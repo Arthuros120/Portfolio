@@ -1,0 +1,36 @@
+# Spec 16 — CV download (PDF)
+
+## Final need
+Recruiters can download Arthur’s CV in one click, in the visitor’s language.
+
+## Visual result
+- “Download CV” action in the hero (Spec 03), the contact section (Spec 09), and the header (desktop) / menu (mobile) (Spec 01).
+- Label includes format and size, e.g. “Download CV (PDF, 180 KB)”, so the user knows what to expect (accessibility + GreenIT).
+- **Should** show the CV’s last update date next to the contact action.
+
+## Behaviour
+- Static files in the repo, one per locale, e.g. `public/cv/arthur-hamelin-cv-fr.pdf` and `…-en.pdf`. The active locale picks the file; if only one exists, both locales use it and the label says its language.
+- Plain link with the `download` attribute and a clear file name; no JavaScript needed.
+- File metadata (path, size, update date) declared in YAML; size **Should** be computed at build rather than typed by hand.
+- **Optional:** Umami event on download (Spec 17).
+
+## Content rules (Must)
+- **Arthur, 2026-12-16:** he will produce the CV himself later, in the site’s art direction. Until then the CV stays a `[TO PROVIDE]` file.
+- The public CV **must not** contain a private postal address or personal phone number; e-mail = the public contact e-mail.
+- PDF optimised: ≤ 500 KB **Should**, embedded fonts subsetted, text selectable (not a scanned image), document title and language set (accessible PDF basics).
+
+## Data expected
+```yaml
+# illustrative shape only
+cv:
+  fr: { file: /cv/arthur-hamelin-cv-fr.pdf, updated: "[TO PROVIDE]" }
+  en: { file: /cv/arthur-hamelin-cv-en.pdf, updated: "[TO PROVIDE]" }
+```
+
+## Acceptance criteria
+- Download works in both locales, on mobile and desktop, keyboard only.
+- Production build fails if no CV file exists (Spec 14).
+- Playwright checks that the link resolves to an existing PDF (Spec 18).
+
+## Dependencies
+Specs 01, 03, 09, 11, 14, 17, 18.

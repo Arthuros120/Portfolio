@@ -1,0 +1,49 @@
+# AGENTS.md — Instructions for whoever works on this portfolio
+
+This file is for the next contributor, human or AI agent (`CLAUDE.md` is a symbolic link to it). Read it fully before doing anything.
+
+## Context
+- Personal portfolio of **Arthur Hamelin**, full-stack developer. Owner and sole decision-maker: Arthur.
+- This folder holds the **specification pack**, not the code. It describes the final need; you choose how to slice the work.
+- Talk to Arthur in **French**. Specs and code are in **English**.
+
+## Read order
+1. `README.md` (French notice, decision list, open topics)
+2. `GLOBAL.md` (vision, doctrine, stack, content policy)
+3. `specs/01` → `specs/20`, in order
+
+## Workflow
+1. **Mockup before code.** The pack first goes to Claude Design for a mockup. Do not start implementing UI before Arthur has validated the mockup. The mockup is the visual reference; the specs are the behavioural reference.
+2. **Small, reviewable increments** (one feature or spec per branch/PR), each meeting the definition of done (Spec 18).
+3. **Never publish** the container image or deploy without Arthur’s explicit request (Spec 15).
+
+## Doctrine (non-negotiable)
+- **Performance is a hard requirement.** Budgets in Spec 18 are acceptance criteria, enforced by Lighthouse CI.
+- **GreenIT:** fewer bytes, requests, and JavaScript. Static first.
+- **Simple code.** If a component needs a comment to explain its cleverness, simplify it.
+- **Don’t reinvent the wheel.** Platform features → Nuxt / Nuxt UI → official modules → small maintained library → custom code (with a written reason).
+- **Accessibility from day one**, including the accessibility panel (Spec 13).
+- **Privacy by design:** no third-party embeds, no consent-requiring cookies, Umami Cloud (Hobby) only (Spec 17).
+
+## Content rules
+- Never invent facts: projects, dates, employers, metrics, quotes, contacts.
+- Use `[PLACEHOLDER]` / `[TO PROVIDE]` for missing content; the production guard (Spec 14) blocks them from shipping. Never weaken or bypass that guard to make a release pass.
+- MonOrga (Enedis) is restricted public content: no internal screenshots or confidential details.
+- Never commit secrets. The public contact e-mail (2026-12-16) and the phone number of the legal notice (2026-12-17) are the ones Arthur chose to publish; like the legal address they live in the content files only, and the phone number is shown nowhere but the legal notice.
+
+## Open topics: do not decide alone
+| Topic | Status | Spec |
+|---|---|---|
+| Boat scene | Nothing left open since 2026-12-14: Arthur validated the last decisions (rendering on a single 2D canvas, moored state, narrow screens, big wave, graduate cap). Implement Spec 04 as written; follow its **Recommendation** items unless he says otherwise. | 03, 04 |
+| Site mockup v10 | Awaiting Arthur’s review (2026-12-17). The pack was aligned on the mockup v10 the same evening (README decision 29): where a spec and the mockup differ, ask him; the choices he has not confirmed are listed in the README, open topics. The v10 redraws the five interest illustrations as one simple object each, drawn like the scene’s sailing boat (Spec 08: Arthur asked for “a simple illustration, little information”; the objects are **Recommendation (mockup v10)**). The v9 removes the grain (Spec 12: rejected by Arthur), the boat and the hover overlap of the step cards, which get a band of sea and their summary (Spec 04), turns the modals into solid paper with the same band (Spec 02), tries ink stamps for the interests (Spec 08) and drops the shadow under the recommendations (Spec 20); **Recommendation (mockup v9)**. The v8 adds drawn textures (Spec 12), tightens the contact (Spec 09), redraws the five interest illustrations (Spec 08), lays the tools out in columns with eight test tools (Spec 07) and gives the step cards a clear hover and a wave line (Spec 04); all marked **Recommendation (mockup v8)**. The v7 docks the section wave line under the header, its boat following the scroll (Spec 12, **Recommendation (mockup v7)** for the details), and redraws the storm of the 500 page (Spec 15). The v6 redraws the error illustrations and the legal page, gathers every illustration on one design-system board, and proposes text typefaces (**Recommendation (mockup v6)**: Figtree; his pick). He prefers the style of the mockup v3; the style of the mockup v4 is dropped. Items marked **Recommendation (mockup v3)**, **(mockup v4)** or **(mockup v5)** are the mockups’ own choices: follow them unless he says otherwise. The title typeface is his pick (he likes Chewy). | 01, 02, 03, 04, 07, 08, 09, 12, 15, 17, 20 |
+| Legal notice: “EI” mention, phone number in the structured data | To confirm with Arthur before launch (the number itself is settled: legal notice only). | 06, 17 |
+| Recommendations in a public repository | **TO DEFINE**: how a withdrawn recommendation leaves the repository history. | 20 |
+
+## When to ask Arthur
+- Ask for: form/design blockers, open topics above, conflicts between mockup and specs, any budget that cannot be met, any new dependency of significant weight.
+- Don’t ask for: routine missing content (use placeholders), implementation details covered by the doctrine.
+
+## Before saying “done”
+- `lint`, `typecheck`, placeholder guard, production build, Playwright smoke suite, and Lighthouse budgets pass.
+- Checked in fr/en, light/dark, keyboard only, reduced motion, 320 px width.
+- If you changed a behaviour described here, update the relevant spec in the same change, and record the decision in `README.md`.

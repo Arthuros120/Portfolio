@@ -1,0 +1,65 @@
+# Spec 18 — Quality doctrine, performance & GreenIT budgets, testing
+
+## Final need
+The site is **fast, light, and simple**, and stays that way. Performance is a **hard requirement**: budgets below are acceptance criteria for every feature, checked automatically.
+
+## Doctrine (Must)
+- **Simple code, no needless complexity.** Small readable components, explicit props, no generic frameworks-within-the-framework, no premature abstraction. Prefer deleting code to adding options.
+- **Do not reinvent the wheel.** Use, in this order: platform features (HTML, CSS), Nuxt / Nuxt UI built-ins, official Nuxt modules, then a well-maintained small library. Custom implementations of modals, tooltips, i18n, image optimisation, SEO tags, or history management are not accepted without a written reason.
+- **Every dependency is justified** (what it replaces, its weight). No animation library for what CSS can do.
+- **GreenIT:** minimise bytes, requests, DOM size, and CPU work. Static first, JavaScript only where interaction needs it. No autoplay media, no polling, no third-party scripts except Umami (Spec 17).
+
+## Performance budgets (Must, mobile, Lighthouse default throttling)
+| Metric | Budget |
+|---|---|
+| Lighthouse Performance | ≥ 95 |
+| Lighthouse Accessibility | 100 |
+| Lighthouse Best Practices | 100 |
+| Lighthouse SEO | 100 |
+| Largest Contentful Paint | ≤ 1.8 s |
+| Cumulative Layout Shift | ≤ 0.05 |
+| Total Blocking Time | ≤ 150 ms |
+| JavaScript on first load (compressed) | ≤ 150 KB |
+| Total first-load transfer (compressed, above the fold) | ≤ 500 KB |
+| Requests on first load | ≤ 30 |
+
+These are starting budgets: they may only be **tightened**, or loosened with Arthur’s explicit agreement.
+
+## GreenIT target
+- **EcoIndex grade A target, B minimum** on the landing page (measured with the EcoIndex CLI or GreenIT-Analysis).
+- Images: AVIF/WebP via build-time optimisation, responsive sizes, explicit width/height, lazy below the fold.
+- Fonts: system stack or ≤ 2 self-hosted subsetted `woff2` families, `font-display: swap`; dyslexia font loaded only on demand (Spec 13).
+- Icons bundled, only those used.
+- Hashed assets cacheable long-term (headers settled in Spec 15’s open topic).
+- Animations pause when off-screen; `backdrop-filter` used sparingly.
+
+## Testing (Must)
+### Playwright (simple)
+- One small smoke suite, Chromium only locally (CI **Should** add WebKit for Safari/iOS behaviour), running against the production static output.
+- Covers the critical paths only, roughly 10 tests:
+  1. Landing renders in fr and en, no console errors.
+  2. Anchor nav reaches each section.
+  3. Deep link `?project=<id>&image=<n>` opens modal + lightbox; Back closes lightbox, then modal.
+  4. Timeline: keyboard step change (extended once Spec 04 is defined).
+  5. Theme persists across reload.
+  6. Language detection redirects once; manual switch overrides and persists (Spec 11).
+  7. Mailto link has the expected address and encoded subject.
+  8. CV link resolves to an existing PDF.
+  9. No request to third-party domains except Umami in production mode; no non-functional cookie.
+  10. Accessibility scan with `@axe-core/playwright`: no violations on the landing, both themes.
+- Tests are short, readable, and avoid brittle selectors (use roles and labels, which also validates accessibility).
+
+### Husky git hooks
+- **pre-commit:** `lint-staged` (ESLint + formatter on staged files only). Must stay fast (a few seconds).
+- **pre-push:** typecheck, placeholder guard (report mode), static build, Playwright smoke suite. Target under ~2 minutes; if it grows beyond that, trim tests rather than skip the hook.
+- Hooks must not be bypassed as a habit; CI runs the same checks anyway.
+
+### Lighthouse CI
+- `@lhci/cli` (Lighthouse CI) in GitHub Actions against the static output, mobile preset, several runs median, **assertions on the budgets above**; a regression fails the pipeline.
+- **Recommendation:** also a local script (`pnpm lighthouse`) for checking before pushing; not in a git hook (too slow).
+
+## Definition of done (every feature)
+Lint, typecheck, placeholder guard, build, Playwright, and Lighthouse budgets pass; works in fr/en, light/dark, keyboard only, reduced motion, 320 px width.
+
+## Dependencies
+GLOBAL; applies to all specs; Specs 13, 14, 15, 17.

@@ -1,0 +1,71 @@
+# Spec 05 — Projects grid, detail modal, image bento
+
+## Final need
+Projects appear as a responsive card grid. A card opens a **detail modal** with long description and an image **bento**. Same interaction pattern for every project, including restricted ones.
+
+## Visual result
+- **Section title (Arthur, 2026-12-17):** it must say that not everything reached port. Mockup v4: “Ce que j’ai mené à bon port… ou pas” (he asked for “ou non” or something like it; exact wording his). The sentence under it presents the theme and does not explain the cards (Spec 12).
+- Cards: thumbnail, title, short description, optional stack badges, affordance to open. **Recommendation (mockups v3 to v10):** above the title, the kind of project (“Application web interne”, “Site web”) and a short chip for its frame (“public restreint”, “code public”, “stage à Miami”); a “Vidéo” mark in the accent colour on a project that has one; the stack as small tags; an “Ouvrir le projet” pill.
+- The grid wraps on several rows. Arthur asked to see five projects in it (2026-12-16). **Recommendation (mockup v3):** up to three columns on wide screens, one featured project on a wider card.
+- Detail modal: long description + bento of mixed-size media.
+- **Rich description (Must, Arthur 2026-12-16):** the long description takes **headings and styled text** (paragraphs, lists, emphasis, links), not one flat paragraph. **Recommendation:** Markdown in the content, turned into static HTML at build, no Markdown parser shipped to the browser (Specs 14, 18).
+- **Video (Must, Arthur 2026-12-16):** a project can embed a video showing the app or the project (his words: probably generated with Remotion). It is one item of the bento, marked as a video on its tile and on the card of a project that has one.
+- **Link to the path:** a project tied to a step names it: “Voir l’étape « Enedis » dans le parcours” / “See the “Enedis” step in the path” (wording reviewed on 2026-12-16 after Arthur’s comment).
+- Hover/focus on bento images enlarges subtly; activating opens a fullscreen lightbox (also modal-layered).
+- Solid surfaces: the project modal is solid paper, like the step modal (Spec 02, mockup v9); **no glow**.
+
+## MonOrga / restricted public projects
+- **Must remain in the grid** (not excluded).
+- Framing: project management / missions — not internal implementation secrets.
+- **Must not** show confidential application screenshots or internal-only figures.
+- **Must (Arthur, 2026-12-16): no employer logo; the bento uses illustrations only, more detailed and clean than those of the mockup.**
+- Non-restricted projects **Should** include real screenshots when Arthur provides them.
+
+## Projects to show (Arthur, 2026-12-16)
+- **Ce portfolio** (it stays; illustrations and photos to make), **MonOrga** (restricted), **CashBa**, **RunningMap**, **Lifespanning**. Descriptions, stacks and visuals are `[TO PROVIDE]`; nothing may be invented about them.
+- Arthur has other projects to bring back later (he named a video-call app with a kiosk, built on the French State’s video-conferencing project). Adding one stays content-only.
+
+## Video rules
+- Self-hosted file, **no third-party player or embed** (Specs 10, 17, 19). Native `<video>` with controls, a poster image, `preload="none"`, explicit dimensions; never autoplay with sound.
+- It opens in the lightbox like an image and counts in `image=<n>` (Spec 02). Leaving the lightbox stops it.
+- Captions or a transcript when it carries speech; a text alternative in every case (Spec 13).
+- Weight is budgeted (Spec 18): nothing is downloaded before the visitor asks to play.
+- Reduced motion: no autoplay, the poster stays until the visitor plays.
+
+## Interactions & states
+- Card activate → project modal, URL becomes `?project=<id>` (Spec 02).
+- Image activate → lightbox above, URL becomes `?project=<id>&image=<n>` (1-based position in the bento); Esc/Back closes top layer first.
+- Empty media: graceful neutral tiles, not broken images.
+- Images are optimised at build (modern formats, explicit dimensions, lazy-loaded below the fold; Spec 18).
+
+## Mobile / touch / keyboard
+- Grid: 1 column mobile → more on larger breakpoints.
+- Cards and images operable with keyboard; lightbox traps focus; alt text required.
+
+## Reduced motion
+- Disable enlarge animations; lightbox can appear without motion.
+
+## Data expected
+```yaml
+# illustrative shape only
+projects:
+  - id: monorga
+    restricted: true
+    title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    summary: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    description: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }   # rich text (Markdown)
+    stack: []
+    step: null   # optional: id of the path step it belongs to (Spec 06)
+    media: []    # images and videos, in bento order; public-safe only when restricted
+                 # a video: { video: /projects/…, poster: /projects/…, captions: … }
+```
+Do **not** ship fake “example apps” presented as Arthur’s real work. If temporary layout fixtures are needed during development, mark them `[PLACEHOLDER — layout fixture]`; the production placeholder guard (Spec 14) blocks them from shipping.
+
+## Acceptance criteria
+- Grid + modal + bento/lightbox behaviours work end-to-end.
+- Restricted flag changes content rules without changing the interaction pattern.
+- No confidential internals.
+- Adding a project is content-only (YAML + assets).
+
+## Dependencies
+Specs 02, 11, 12, 14, 18.

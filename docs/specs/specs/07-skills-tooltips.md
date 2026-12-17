@@ -1,0 +1,48 @@
+# Spec 07 — Skills logos & tooltips
+
+## Final need
+A sober skills area: technology logos grouped by category. Hover/focus reveals what Arthur did with that technology.
+
+## Visual result
+- Groups such as languages, frameworks, data, devops/tools (**labels via i18n**).
+- Logo grid, consistent size, ample whitespace. **Groups kept (Arthur, 2026-12-16).**
+- **Groups laid out in several columns (Must, Arthur 2026-12-17 evening: “plan my on-board tools over several columns”).** **Recommendation (mockup v8):** each group is one compartment (label on top, its tiles below); three columns on desktop, two on tablets, one on phones (tiles as rows, as before); a last group left alone on its row takes the full width. **To test the layout he asked to add** Terraform, Azure, Azure DevOps, GitHub Actions, Jira, Confluence, Checkmarx and SonarQube (he wrote “checkmarks” and “sonarr”: read as Checkmarx and SonarQube, to confirm). The mockup files them under “DevOps et outils” and two new groups, “Qualité et sécurité” and “Gestion de projet” (group names and filing are the mockup’s, to confirm); their sentences, durations and projects are not written. Monochrome marks as for the others (Azure and Azure DevOps come from an older release of the same free icon set, which later dropped them: check the licence at implementation).
+- **Monochrome logos (Must, Arthur 2026-12-16):** technology and brand marks are drawn in **one colour, in the site’s own colours** (tokens, both themes), never in brand colours. Free-licence marks bundled at build (the mockup uses Simple Icons, CC0); a technology with no free mark, or that is not a brand, gets a neutral pictogram next to its name. No logo from a CDN. **Should:** check each brand’s usage rules before launch.
+- **New group “IA” / “AI” (Arthur, 2026-12-16; names settled on 2026-12-17):** Claude, Codex, **Grok Build**, n8n, **CrewAI**, PyTorch (in progress), RAG, **ub-mode**. His answers of 2026-12-17: “Grok Build is the new Cursor”, “CrewAgent” was CrewAI, and ub-mode is the project at `github.com/unclebob/ub-mode`, which its README describes as an agent skill that enforces disciplined software engineering principles when the agent writes or changes code. **Grok Build replaces Cursor (Arthur, 2026-12-17: “Grok Build replaces Cursor, specify it”):** Cursor is not listed. **Recommendation (mockup v5):** the sentence of the Grok Build tile says so (“Remplace Cursor : c’est le nouveau Cursor.”, wording to validate). **The Grok Build tile shows the Cursor logo (Arthur, 2026-12-17: “take the Cursor logo for Grok Build”)**, in monochrome like the other marks.
+- **No explanatory sentence under the title (Arthur, 2026-12-17, Spec 12):** the tiles must be understood without reading. They keep the flat look of the mockup v3 (the “keys” of the mockup v4 are dropped with its style, Spec 12).
+- A skill being learnt carries an “in progress” mark (text, not colour alone).
+- Tooltip / small popover on hover **and** focus with short usage note. Use the Nuxt UI tooltip/popover primitives rather than a custom implementation.
+
+## Interactions & states
+- Keyboard focus opens the same content as hover (**tooltips validated by Arthur, 2026-12-16**; a click pins them, on phones the sentence stays visible under the name).
+- **More on demand (Must, Arthur 2026-12-16):** each skill can say **how Arthur used it and for how long**. **Recommendation (mockup v3):** a click, tap or Enter pins a small panel with the usage note, the duration and the projects that use it (links to their modal); it closes with Esc or a click outside. Every field is optional: an empty one is not shown.
+- Touch: first tap can reveal tooltip; second tap follows any link if present (**Recommendation**), or use a details pattern on small screens.
+- No fake numeric “skill bars”.
+
+## Mobile / touch / keyboard
+- Tooltips must not be hover-only.
+- Contrast of tooltip surfaces meets AA.
+
+## Reduced motion
+- Popover appear/disappear without bouncing.
+
+## Data expected
+```yaml
+skills:
+  - id: typescript
+    category: languages
+    label: TypeScript
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: ...            # monochrome mark, or a neutral pictogram
+    since: "[TO PROVIDE]"   # optional: start of use, the duration is computed from it
+    status: learning     # optional: shown as “in progress”
+    projects: []         # optional: ids of projects that use it (Spec 05)
+```
+
+## Acceptance criteria
+- All skills come from content files.
+- Every skill is reachable and understandable with keyboard only.
+- Works in both themes/languages.
+
+## Dependencies
+Specs 11, 12, 13, 14.
