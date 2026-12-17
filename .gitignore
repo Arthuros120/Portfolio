@@ -1,0 +1,25 @@
+# Dependencies and builds
+node_modules/
+.nuxt/
+.output/
+.data/
+dist/
+.cache/
+coverage/
+
+# Tests
+playwright-report/
+test-results/
+.lighthouseci/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS and editors
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
