@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mécanique du voilier</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#ffffff}
+@media (prefers-color-scheme:dark){body{background:#0f172b}}
+/* jetons du site : sky (primary) et slate (neutral), thèmes clair et sombre.
+   Le bandeau suit son propre ciel, de jour ou de nuit, quel que soit le thème de la page */
+.t-light,.scene.day .band,.scene.day .inband{--bg:#ffffff;--tx:#314158;--hi:#0f172b;--mu:#62748e;--bd:#e2e8f0;--bda:#cad5e2;--el:#f1f5f9;--pri:#00a6f4;--ptx:#0069a8;--pbg:#0069a8;--pbgH:#00598a;--pon:#ffffff;--inv:#0f172b;--invTx:#ffffff;--tint:#f3faff;--chip:#e4f3ff;--stageBd:#a3d0f3;--stage:#f0f8ff;--hdr:rgba(255,255,255,.78);--dotInv:#00bcff}
+.t-dark,.scene.night .band,.scene.night .inband{--bg:#0f172b;--tx:#e2e8f0;--hi:#ffffff;--mu:#90a1b9;--bd:#1d293d;--bda:#314158;--el:#1d293d;--pri:#00bcff;--ptx:#00bcff;--pbg:#00bcff;--pbgH:#74d4ff;--pon:#0f172b;--inv:#ffffff;--invTx:#0f172b;--tint:#121f36;--chip:#152b45;--stageBd:#275d81;--stage:#122138;--hdr:rgba(15,23,43,.78);--dotInv:#0069a8}
+.root{min-height:100vh;background:var(--bg);color:var(--tx);font-family:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased}
+.kicker,.cat,.num,.smeta,.hint,.rmnote,.lg,.mp-y,.rr{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace}
+.root button{font-family:inherit}
+.root :is(a,button):focus-visible{outline:2px solid var(--ptx);outline-offset:2px}
+.ic{width:1.25rem;height:1.25rem;flex:none}
+
+/* en-tête du site */
+.site-header{z-index:20;background:var(--hdr);border-bottom:1px solid var(--bd)}
+.site-bar{width:min(100%,80rem);margin:0 auto;box-sizing:border-box;min-height:4rem;padding:.25rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem}
+.wordmark{display:inline-flex;align-items:center;min-height:2.75rem;font-size:1.25rem;font-weight:600;letter-spacing:-.03em;white-space:nowrap;text-decoration:none}
+.root .wordmark{color:var(--hi)}
+.site-nav{display:none;gap:.25rem}
+.navl{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .625rem;border-radius:.375rem;font-size:.875rem;font-weight:500;text-decoration:none}
+.root .navl{color:var(--mu)}
+.root .navl:hover{color:var(--hi);background:var(--el)}
+.tools{flex:1 1 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.25rem .75rem}
+.tg{display:flex;align-items:center;gap:.25rem}
+/* contact et CV gardent une place dans l'en-tête : le nom et ses liens restent au port quand le voilier s'en va */
+.hcta{display:none;align-items:center;gap:.25rem}
+.rmb .ic{display:none}
+
+/* boutons du site : pilules */
+.ub{display:inline-flex;align-items:center;justify-content:center;gap:.375rem;min-width:2.75rem;min-height:2.75rem;box-sizing:border-box;padding:.375rem .875rem;border:1px solid transparent;border-radius:9999px;background:transparent;font-size:.875rem;line-height:1.25rem;font-weight:500;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.root .ub{color:var(--tx)}
+.ub.ghost:hover{background:var(--el)}
+.ub.out{background:var(--bg);border-color:var(--bda)}
+.ub.out:hover{background:var(--el)}
+.root .ub.solid{background:var(--inv);color:var(--invTx)}
+.root .ub.pri{background:var(--pbg);color:var(--pon)}
+.root .ub.pri:hover{background:var(--pbgH)}
+/* un bouton en attente reste atteignable au clavier : il est grisé, pas retiré */
+.root .ub[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointer-events:none}
+
+/* sections : le contenu tient dans la largeur du site, le bandeau en sort */
+.site-main{padding:0 0 3rem}
+.wrap{width:min(100%,80rem);margin-inline:auto;box-sizing:border-box;padding-inline:1rem}
+.section{padding-block:3.5rem .5rem}
+.section.first{padding-block-start:0}
+.sub{padding-top:1.75rem}
+.kicker{margin:0 0 .35rem;font-size:.8125rem}
+.title{margin:0 0 .75rem;color:var(--hi);font-size:clamp(1.75rem,3vw,2.25rem);font-weight:600;line-height:1.15}
+.lead{max-width:44rem;margin:0 0 1.25rem;line-height:1.6}
+
+/* la scène : un bandeau qui court d'un bord à l'autre de la page et l'ouvre, juste sous l'en-tête. La vue reste centrée sur l'étape
+   en cours, le décor défile. Sur tablette et téléphone, le haut du ciel est réservé au texte (--sz) : le nom au port, puis la carte et
+   l'étape en cours ; la scène se joue dessous et remplit ce qui reste du premier écran (--hd : la hauteur de l'en-tête).
+   Posés par la scène : --mm, le bas de la carte ; --st, le haut de la scène ; --hz, l'horizon ; --wy, la ligne d'eau du voilier */
+.scene{--sz:18.75rem;--hd:3.5625rem;position:relative;margin:0 0 1.1rem}
+.band{position:relative;height:calc(var(--sz) + clamp(18.75rem,calc(100vh - var(--sz) - var(--hd)),30rem));border-bottom:1px solid var(--stageBd);overflow:hidden;background:var(--stage);color:var(--tx)}
+@supports (height:100svh){.band{height:calc(var(--sz) + clamp(18.75rem,calc(100svh - var(--sz) - var(--hd)),30rem))}}
+.skyz{position:absolute;left:0;right:0;top:0;height:var(--sz);pointer-events:none}
+.sea{position:absolute;inset:0;width:100%;height:100%;display:block}
+.skybtn{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;z-index:1}
+.busy .skybtn{cursor:default}
+/* les flèches : étape précédente à gauche, suivante à droite. Elles lèvent le même vent que la scène, pour qui ne veut pas viser */
+.arw{position:absolute;z-index:3;top:calc(var(--st,6.1rem) + (100% - var(--st,6.1rem)) * .78);width:3rem;height:3rem;min-width:0;margin-top:-1.5rem;padding:0;transition:opacity .35s ease,background-color .15s ease,border-color .15s ease,color .15s ease}
+.arw.p{left:max(.75rem,calc(50% - 39.25rem))}
+.arw.n{right:max(.75rem,calc(50% - 39.25rem))}
+.arw .ic{width:1.5rem;height:1.5rem}
+/* le port de départ : c'est le hero. Le nom, une phrase, les liens et, sous le voilier amarré, le bouton qui lance le voyage. Tout cela
+   tient au quai : --px le fait défiler avec le ponton quand le voilier s'éloigne, --pa l'efface à mesure, et tout revient avec lui */
+.id{position:absolute;z-index:2;left:1rem;right:1rem;top:0;height:var(--sz);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;pointer-events:none;transform:translateX(var(--px,0px));opacity:var(--pa,1)}
+.id :is(a,button){pointer-events:auto}
+.id.gone,.go.gone{visibility:hidden}
+.idk{margin:0 0 .4rem;color:var(--ptx)}
+.idn{margin:0 0 .65rem;color:var(--hi);font-size:clamp(2.125rem,11vw,3.25rem);line-height:1.05;font-weight:600;letter-spacing:-.03em}
+.idl{max-width:30rem;margin:0 0 1rem;line-height:1.5;text-wrap:pretty}
+.ida{display:flex;flex-wrap:wrap;gap:.5rem;margin:0}
+/* le bouton du départ. Il grossit puis reprend sa taille, toutes les trois secondes, tant que personne n'a lancé le voyage :
+   on comprend qu'il faut cliquer dessus. « Me contacter » fait de même à la dernière escale */
+.go{position:absolute;z-index:3;left:50%;top:calc(var(--wy,70%) + 2.5rem);margin:0;transform:translateX(calc(-50% + var(--px,0px)));opacity:var(--pa,1)}
+.gob{min-height:3rem;padding:.5rem 1.375rem .5rem 1.125rem;gap:.55rem;font-size:1rem;line-height:1.5rem;font-weight:600}
+.grow{animation:grow 3s cubic-bezier(.4,0,.2,1) 1.2s infinite}
+@keyframes grow{0%,46%,100%{transform:scale(1)}16%,26%{transform:scale(1.14)}}
+/* au port, la scène est nue : la carte, la légende et les flèches n'entrent qu'une fois le voilier parti, le texte de l'étape à l'arrivée */
+.mp,.lg{transition:opacity .35s ease}
+.root .scene.port :is(.mp,.lg,.arw){opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
+/* l'aide du premier regard : elle paraît au moment où le pointeur de la démonstration clique */
+.hint{position:absolute;z-index:2;top:calc(var(--st,6.1rem) - .25rem);left:50%;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100% - 2rem);margin:0;padding:.3rem .7rem;border:1px solid var(--bda);border-radius:9999px;background:var(--bg);font-size:.75rem;line-height:1.35;text-align:center;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.hint.on{opacity:1}
+/* la note des animations réduites : une ligne discrète dans un coin du ciel */
+.rmnote{position:absolute;z-index:2;top:calc(var(--st,6.1rem) + .55rem);right:max(1rem,calc(50% - 39rem));display:flex;align-items:flex-start;justify-content:flex-end;gap:.4rem;max-width:min(31rem,62%);margin:0;font-size:.75rem;line-height:1.4;text-align:right;pointer-events:none}
+.rmnote .ic{width:1rem;height:1rem;margin-top:.03rem}
+
+/* l'étape en cours s'écrit dans le ciel : sous la carte sur tablette et téléphone, à gauche du voilier sur grand écran.
+      Au port de départ, elle laisse la place au nom (off) */
+.now{position:absolute;z-index:2;left:1rem;right:1rem;top:calc(var(--mm,6.1rem) + .15rem);box-sizing:border-box;max-height:calc(var(--sz) - var(--mm,6.1rem) + 1.1rem);overflow:hidden;margin:0;color:var(--tx);pointer-events:none}
+.now :is(a,button){pointer-events:auto}
+.now.off{visibility:hidden;animation:none}
+.now.isstep .tags{display:none}
+.now:not(.isstep){max-height:none;overflow:visible}
+.now .nowp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.now .tags{margin-top:.5rem}
+.now .nowa.cta{margin:.6rem 0 0}
+.nowk{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .45rem;text-transform:lowercase}
+.rank{margin-left:.3rem;padding-left:.75rem;border-left:1px solid var(--bda);color:var(--mu)}
+.nowt{margin:0 0 .35rem;color:var(--hi);font-size:1.125rem;line-height:1.2;font-weight:600;letter-spacing:-.01em;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.nowm{display:flex;flex-wrap:wrap;gap:0 1.25rem}
+.nowl{margin:0;font-size:.9375rem;line-height:1.55}
+.nowp{margin:.15rem 0 0;font-size:.8125rem;line-height:1.4}
+.nowp .sw,.spar .sw,.dpar .sw{margin-right:.45rem;vertical-align:-.06rem}
+.nowa{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.25rem;margin:.35rem 0 0}
+.nowa.cta{margin:.8rem 0 .5rem}
+/* mots clés : les badges du site (neutral, subtle) */
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;margin:.65rem 0 0;padding:0}
+.tag{display:inline-flex;align-items:center;padding:.25rem .5rem;border-radius:.375rem;background:var(--el);box-shadow:inset 0 0 0 1px var(--bda);color:var(--hi);font-size:.75rem;line-height:1rem;font-weight:500;white-space:nowrap}
+.now.f0{animation:nowA .5s ease both}
+.now.f1{animation:nowB .5s ease both}
+@keyframes nowA{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:none}}
+@keyframes nowB{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* la carte du voyage : la mer en petit, posée dans le ciel au-dessus du voilier. Une ligne d'eau et, à distance égale comme dans la scène,
+   les haltes : leur repère et leur nom. Le petit voilier y avance en même temps que le grand : derrière lui la route est tracée, devant
+   elle reste en pointillé. Sous les noms, chaque étape qui dure tire son trait d'eau jusqu'à l'endroit du voyage où elle s'arrête :
+   deux traits l'un sous l'autre, ce sont deux étapes menées en même temps. Celui de l'étape affichée est foncé, ceux qui la croisent
+   sont bleus, comme l'anneau que portent leurs haltes */
+.mp{position:absolute;z-index:3;top:.5rem;left:max(.5rem,calc(50% - 39.5rem));right:max(.5rem,calc(50% - 39.5rem));margin:0}
+.mp-scroll{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+.mp-scroll::-webkit-scrollbar{display:none}
+.mp-in{--wl:2.05rem;position:relative;min-width:64rem}
+.mp-sea{position:absolute;left:0;top:calc(var(--wl) - 5px);width:100%;height:10px;overflow:visible;pointer-events:none}
+.mp-sea path{fill:none;stroke-linecap:round}
+.mp-sea.todo path{stroke:var(--mu);stroke-width:1.6;stroke-dasharray:.1 6;opacity:.75}
+.mp-sea.done{clip-path:inset(-3px calc((1 - var(--mp,0)) * 100%) -3px 0)}
+.mp-sea.done path{stroke:var(--pri);stroke-width:2}
+.mp-stops{list-style:none;position:relative;z-index:1;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));margin:0;padding:0}
+.mp-li{display:flex;min-width:0}
+.mp-b{position:relative;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;margin:0;padding:.3rem .1rem 2.05rem;border:0;border-radius:.5rem;background:none;font-size:.8125rem;line-height:1.15;font-weight:500;text-align:center;cursor:pointer;transition:color .2s ease}
+.root .mp-b{color:var(--tx)}
+/* la mini-carte défile dans son cadre : l'anneau du focus se trace à l'intérieur du bouton pour ne pas y être rogné */
+.root .mp-b:focus-visible{outline-offset:-2px}
+.mp-b .gl{width:1.25rem;height:1.25rem;transition:color .2s ease}
+/* le point de la halte, sur la ligne d'eau : creux devant le voilier, plein derrière lui, cerclé pour une étape menée en parallèle */
+.mp-d{position:absolute;left:50%;top:var(--wl);width:.5rem;height:.5rem;margin:-.25rem 0 0 -.25rem;box-sizing:border-box;border:1.5px solid var(--mu);border-radius:50%;background:var(--bg)}
+.mp-b.past .mp-d,.mp-b.on .mp-d{border-color:var(--pri);background:var(--pri)}
+.mp-b.call .mp-d{border-style:dashed}
+.mp-b.live .mp-d{width:.75rem;height:.75rem;margin:-.375rem 0 0 -.375rem;border:2px solid var(--pri);background:var(--chip)}
+.mp-t{max-width:100%;margin-top:1.05rem;overflow-wrap:anywhere;text-wrap:balance}
+.root .mp-b.on{color:var(--hi)}
+.mp-b.on .mp-t{font-weight:600}
+.root .mp-b.on .gl,.root .mp-b.live .gl{color:var(--ptx)}
+/* les périodes : quatre traits d'eau au plus, sous les noms. Chacun est la même vague que la ligne d'eau, dont on ne garde que la part
+   qui va de la halte à la fin de l'étape ; il finit sur un point, ou en chevron pour un poste en cours */
+.mp-per{position:absolute;left:0;right:0;bottom:.3rem;height:24px;pointer-events:none}
+.mp-pl,.mp-pe{--c:color-mix(in srgb,var(--mu) 62%,transparent)}
+.mp-pl.li,.mp-pe.li{--c:var(--pri)}
+.mp-pl.on,.mp-pe.on{--c:var(--hi)}
+.mp-pl{position:absolute;left:0;width:100%;height:6px;margin-top:-3px;overflow:visible}
+.mp-pl path{fill:none;stroke:var(--c);stroke-width:1.5;stroke-linecap:round;transition:stroke .2s ease}
+.mp-pl.li path,.mp-pl.on path{stroke-width:2}
+.mp-pe{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--c);transition:background-color .2s ease}
+.mp-pe.li,.mp-pe.on{width:6px;height:6px;margin:-3px 0 0 -3px}
+.mp-pe.open{width:5px;height:5px;margin:-3.4px 0 0 -6px;border-radius:0;background:none;border:solid var(--c);border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
+.mp-y{position:absolute;left:calc(50% + .85rem);top:.62rem;font-size:.6875rem;line-height:1;white-space:nowrap;color:var(--mu)}
+/* le voilier de la carte : celui de la scène, en petit. Il s'arrête juste avant le repère de la halte */
+.mp-cur{position:absolute;z-index:2;left:calc(var(--mp,0) * 100%);top:0;width:0;pointer-events:none}
+.mp-boat{position:absolute;left:-2.05rem;top:calc(var(--wl) - 1.5rem);width:1.1rem;height:1.55rem}
+.mp-boat svg{display:block;width:100%;height:100%;overflow:visible}
+.mp-boat .s1{fill:var(--pri)}
+.mp-boat .s2{fill:color-mix(in srgb,var(--pri) 45%,var(--bg))}
+.mp-boat .s3{fill:var(--hi)}
+/* l'anneau « en parallèle », tel qu'il paraît sur la carte : il précède ces mots partout où ils s'écrivent */
+.sw{display:inline-block;flex:none;width:.75rem;height:.75rem;box-sizing:border-box;border:2px solid var(--pri);border-radius:50%;background:var(--chip)}
+/* sur un écran étroit, la carte défile : ses bords s'estompent */
+@media (max-width:61.99rem){.mp-scroll{-webkit-mask-image:linear-gradient(90deg,transparent,#000 1rem,#000 calc(100% - 1rem),transparent);mask-image:linear-gradient(90deg,transparent,#000 1rem,#000 calc(100% - 1rem),transparent)}}
+
+/* la légende : une ligne. Les quatre repères et ce qu'ils marquent, le trait d'une étape qui dure, l'anneau d'une étape menée en parallèle.
+   Elle se pose dans le ciel, sous la carte, quand le bandeau est assez haut ; sinon elle le suit, juste dessous */
+.lg{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.1rem;box-sizing:border-box;width:min(100% - 2rem,78rem);margin:.7rem auto 0;padding:0;font-size:.75rem;line-height:1.25rem;text-transform:lowercase;color:var(--tx)}
+.lg-i{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
+.lg-g{display:inline-flex;flex:none;width:1.125rem;height:1.125rem}
+.lg-g svg{width:100%;height:100%;display:block}
+.lg-l{flex:none;width:1.75rem;height:.625rem}
+
+/* les repères : un pictogramme par nature d'étape, le même dans le bandeau, la légende et les cartes */
+.gl{display:inline-flex;flex:none;width:1.25rem;height:1.25rem}
+.gl svg{width:100%;height:100%;display:block}
+.gl g{display:none}
+.gl.k-start .g-start,.gl.k-school .g-school,.gl.k-job .g-job,.gl.k-intern .g-intern,.gl.k-biz .g-biz,.gl.k-port .g-port,.gl.k-call .g-call{display:inline}
+
+/* les étapes : une carte par étape, toutes lisibles en permanence */
+.steps{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.9rem}
+.step{position:relative;display:flex;flex-direction:column;align-items:flex-start;box-sizing:border-box;min-width:0;padding:.8rem 1rem .6rem;border:1px solid var(--bd);border-radius:.5rem;background:var(--bg);transition:border-color .2s ease,background-color .2s ease}
+.step.on{border-color:var(--pri);background:var(--tint)}
+.step.call{border-style:dashed;border-color:var(--bda)}
+.step.call.on{border-color:var(--pri)}
+.step:has(.stepbtn:focus-visible){outline:2px solid var(--ptx);outline-offset:2px}
+.stop{display:flex;align-items:center;gap:.5rem;margin:0 0 .55rem}
+.num{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;box-sizing:border-box;border:1px solid var(--bda);border-radius:9999px;font-size:.75rem;font-weight:600;color:var(--hi);transition:background-color .2s ease,border-color .2s ease}
+.step.done .num{border-color:transparent;background:var(--chip)}
+.step.on .num{border-color:transparent;background:var(--pri);color:#0f172b}
+.cat{font-size:.75rem;text-transform:lowercase}
+.stitle{margin:0 0 .4rem;color:var(--hi);font-size:1rem;line-height:1.3;font-weight:600}
+.stepbtn{padding:0;border:0;background:none;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.stepbtn::after{content:"";position:absolute;inset:0;border-radius:.5rem}
+.root .stepbtn:focus-visible{outline:none}
+.smeta{margin:0 0 .3rem;font-size:.8125rem;line-height:1.35;overflow-wrap:anywhere}
+.more{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;border:0;background:none;font-size:.875rem;font-weight:600;text-decoration:none;cursor:pointer}
+.root .more{color:var(--ptx)}
+.more:hover,.more:focus-visible{text-decoration:underline;text-underline-offset:.18em}
+.fine{margin:0;font-size:.875rem;line-height:1.5}
+/* une ancre atteinte ne se glisse pas sous l'en-tête, qui reste collé en haut de la page */
+.root [id]:not(.anc){scroll-margin-top:5rem}
+/* les ancres du menu : un repère sans hauteur, remonté de la hauteur de l'en-tête, pour que le titre visé n'arrive pas caché dessous */
+.anc{display:block;position:relative;top:-5rem;height:0;visibility:hidden;pointer-events:none}
+/* l'action de la carte, « En savoir plus » ou « Me contacter » : en haut à droite, là où la fiche aura sa croix */
+.morebtn{position:absolute;z-index:1;top:.5rem;right:.55rem;min-width:0;min-height:2rem;padding:.25rem .7rem;font-size:.8125rem}
+.morebtn::before{content:"";position:absolute;inset:-.375rem 0}
+.step .stop{padding-right:7.6rem}
+/* le complément de la carte. Sans survol possible, il reste lisible par un lecteur d'écran et la fiche le reprend */
+.sx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ssum{margin:.5rem 0 0;font-size:.875rem;line-height:1.5;color:var(--tx)}
+.spar{margin:.4rem 0 0;font-size:.8125rem;line-height:1.4}
+.sx .smeta{margin:0}
+.sx .tags{margin-top:.6rem}
+
+/* les recommandations. Au port, la personne postée près de la capitainerie prend la parole une fois le voilier amarré : sa bulle porte la phrase courte, le nom
+   et le rôle de son auteur, puis le lien vers la lettre. C'est du vrai texte, posé sur grand écran à gauche de la capitainerie, sous le texte de l'étape :
+   elle ne recouvre ni ce texte, ni les îles du sillage, ni le voilier, et sa pointe se tourne vers qui parle.
+   Posés par la scène : --bl, --bt et --bw, sa place et sa largeur ; --ty, la hauteur de sa pointe ; --rx et --ry, le haut de la casquette de qui parle */
+.bub{position:absolute;z-index:3;left:var(--bl,9rem);top:var(--bt,50%);width:var(--bw,17.5rem);box-sizing:border-box;margin:0;padding:.6rem .8rem .55rem;border:1px solid var(--bda);border-radius:.5rem;background:var(--bg);color:var(--tx)}
+.bub::after{content:"";position:absolute;right:-7px;top:calc(var(--ty,50%) - 6px);width:12px;height:12px;box-sizing:border-box;border:solid var(--bda);border-width:0 1px 1px 0;background:var(--bg);transform:rotate(-45deg)}
+.bub.pre{visibility:hidden}
+.bub.on{animation:bub .2s ease both}
+@keyframes bub{from{opacity:0;transform:scale(.5)}}
+.bub{transform-origin:var(--tl,50%) calc(100% + 7px);outline:0}
+.bub::after{right:auto;left:calc(var(--tl,50%) - 6px);top:auto;bottom:-7px;transform:rotate(45deg)}
+.bub.on{animation-timing-function:cubic-bezier(.2,.9,.3,1.15)}
+.bub .bq{padding-right:1.1rem}
+.bx{position:absolute;top:.3rem;right:.3rem;width:1.6rem;height:1.6rem;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:999px;background:none;color:var(--mu);cursor:pointer}
+.bx .ic{width:.9rem;height:.9rem}.bx:hover{color:var(--tx);background:var(--el)}
+.bq{margin:0;color:var(--hi);font-size:.875rem;line-height:1.4;text-wrap:pretty}
+.bf{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5rem;margin:.4rem 0 0;font-size:.8125rem;line-height:1.35}
+.rn{color:var(--hi);font-weight:600}
+.rr{font-size:.75rem}
+.ba{display:flex;align-items:center;gap:.75rem;min-height:1.5rem;margin:.1rem 0 0}
+.bub .more{min-height:1.5rem;font-size:.8125rem}
+.bnx{display:inline-flex;align-items:center;gap:.05rem;min-height:1.5rem;margin:0 -.2rem 0 auto;padding:0 .2rem 0 .5rem;border:1px solid var(--bda);border-radius:9999px;background:var(--bg);font-size:.75rem;line-height:1;cursor:pointer}
+.root .bnx{color:var(--tx)}
+.bnx:hover{background:var(--el)}
+.bnx .ic{width:.95rem;height:.95rem}
+/* quand la bulle entière ne tient pas, il en reste les guillemets, au-dessus de qui parle : un bouton pour qui pointe, doublé par un lien du texte de l'étape */
+.bub.mini{left:calc(var(--rx,50%) - 1.05rem);top:var(--ry,60%);width:2.1rem;height:1.65rem;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:.8125rem;line-height:1;font-weight:600;cursor:pointer;transform:translateY(calc(-100% - .8rem))}
+.root .bub.mini{color:var(--ptx)}
+.bub.mini.on{animation-name:bubm}
+@keyframes bubm{from{opacity:0;transform:translateY(calc(-100% - .4rem))}}
+.bub.mini::after{left:calc(50% - 5px);right:auto;top:auto;bottom:-6px;width:10px;height:10px;transform:rotate(45deg)}
+.bub.mini::before{content:"";position:absolute;inset:-.5rem -.35rem -.85rem}
+.bub.mini{transform-origin:50% calc(100% + 6px);transition:scale .18s ease,border-color .18s ease}
+.bub.mini:hover,.bub.mini:focus-visible,.bub.mini.act{scale:1.16;border-color:var(--ptx)}
+.bub.mini:hover::after,.bub.mini:focus-visible::after,.bub.mini.act::after{border-color:var(--ptx)}
+/* les trois points : la personne parle. Ils sautent l'un après l'autre ; tant que personne ne l'a écoutée, la bulle vibre, penche, grossit puis rétrécit */
+.dd{display:inline-flex;gap:3px;align-items:center}
+/* chaque personne porte la sienne. Au survol, au focus, ou d'elle-même une fois à l'arrivée (tz), elle s'ouvre sur une invitation à cliquer */
+.bub.mini{left:auto;top:auto;width:auto;min-width:2.1rem;margin-left:-1.05rem;padding:0 .5rem;white-space:nowrap;font-weight:500;font-size:.8125rem}
+.bub.mini.rt{margin-left:0;margin-right:-1.05rem;transform-origin:calc(100% - 1.05rem) calc(100% + 6px)}
+.bub.mini{transform-origin:1.05rem calc(100% + 6px)}
+.bub.mini::after{left:calc(1.05rem - 5px)}.bub.mini.rt::after{left:auto;right:calc(1.05rem - 5px)}
+.bub.mini.gone{visibility:hidden}
+.bub.mini:hover,.bub.mini:focus-visible,.bub.mini.tz{z-index:4}
+.tzt{display:none;color:var(--tx)}
+.bub.mini:hover .tzt,.bub.mini:focus-visible .tzt,.bub.mini.tz .tzt{display:inline}
+.bub.mini:hover .dd,.bub.mini:focus-visible .dd,.bub.mini.tz .dd{display:none}
+.bub.mini:hover,.bub.mini:focus-visible,.bub.mini.tz{scale:1.05;border-color:var(--ptx)}
+.bub.mini.call:hover,.bub.mini.call:focus-visible,.bub.mini.call.tz{animation:none}
+.dd i{width:4px;height:4px;border-radius:50%;background:currentColor;animation:dd 1.2s ease-in-out infinite}
+.dd i:nth-child(2){animation-delay:.15s}.dd i:nth-child(3){animation-delay:.3s}
+@keyframes dd{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-3px);opacity:1}}
+.bub.mini.call{animation:bubm .2s ease both,wig 2.8s ease-in-out .9s infinite}
+@keyframes wig{0%,52%,100%{scale:1;rotate:0deg;translate:0 0}8%{scale:1.22;rotate:-7deg;translate:-1px -2px}16%{scale:.9;rotate:6deg;translate:1px 0}24%{scale:1.18;rotate:-5deg;translate:-1px -1px}32%{scale:.95;rotate:3deg;translate:0 0}40%{scale:1.08;rotate:0deg}}
+.qm{margin-right:.4rem;font-family:ui-sans-serif,system-ui,sans-serif;font-weight:600;color:var(--ptx)}
+.srec{margin:.15rem 0 0}
+/* la même recommandation, dans la fiche de l'étape et dans la section qui les réunit toutes : la phrase, qui la signe, puis la lettre */
+.rec{margin:0}
+.rq{margin:0;color:var(--hi);font-size:1rem;line-height:1.5;text-wrap:pretty}
+.rq.rl{font-weight:600}
+.rby{display:flex;flex-direction:column;gap:.1rem;margin:.7rem 0 0;font-size:.875rem;line-height:1.35}
+.ra{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.25rem;margin:.2rem 0 0}
+.recs{list-style:none;display:grid;gap:.9rem;margin:0 0 1rem;padding:0}
+.rcard{display:flex;flex-direction:column;box-sizing:border-box;min-width:0;padding:1rem 1rem .3rem;border:1px solid var(--bd);border-radius:.5rem;background:var(--bg)}
+.rcard .ra{margin-top:auto;padding-top:.35rem}
+.drecs{margin:1.1rem 0 0;padding-top:1rem;border-top:1px solid color-mix(in oklch,var(--bda) 70%,transparent)}
+.dk{margin:0 0 .6rem;font-weight:400;text-transform:lowercase}
+.drecs .ra + .rec{margin-top:1.1rem}
+.drecs .rq{font-size:.9375rem;line-height:1.55}
+.drecs .ra{margin-top:0}
+
+/* la fiche d'une étape : la fenêtre du site, un verre dépoli sans ombre */
+.ovl{position:fixed;inset:0;z-index:50;display:flex;box-sizing:border-box;padding:1rem;overflow:auto;overscroll-behavior:contain;background:color-mix(in oklch,black 46%,transparent);animation:ovl .16s ease}
+.ovl::before{content:"";position:absolute;top:0;left:0;width:1px;height:calc(100% + 1px);pointer-events:none}
+.ovl{scrollbar-width:none}
+.ovl::-webkit-scrollbar{display:none}
+.dlg{position:relative;margin:auto;width:min(100%,36rem);box-sizing:border-box;border:1px solid color-mix(in oklch,var(--bda) 70%,transparent);border-radius:.5rem;background:color-mix(in oklch,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.12);backdrop-filter:blur(18px) saturate(1.12);color:var(--tx);animation:dlg .16s ease}
+.dlg:focus{outline:none}
+.root .dlg:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.dhead{position:relative;padding:1.1rem 4.25rem 1rem 1.5rem;border-bottom:1px solid color-mix(in oklch,var(--bda) 70%,transparent)}
+.dt{margin:0;color:var(--hi);font-size:1.25rem;line-height:1.25;font-weight:600;letter-spacing:-.01em;text-wrap:pretty}
+.dorg{margin:.25rem 0 0;font-size:.875rem;line-height:1.4;color:var(--mu)}
+.dclose{position:absolute;top:1rem;right:1rem;padding:0}
+.dbody{padding:1.1rem 1.5rem 1.5rem}
+.dbody .smeta{margin:0 0 .2rem}
+.dsum{margin:.7rem 0 0;line-height:1.6;color:var(--hi)}
+.dlist{margin:.7rem 0 0;padding:0 0 0 1.1rem;font-size:.9375rem;line-height:1.55}
+.dlist li{margin:.3rem 0 0;padding-left:.15rem}
+.dlist li::marker{color:var(--mu)}
+.dpar{margin:.9rem 0 0;font-size:.875rem;line-height:1.5}
+.dbody .tags{margin-top:.9rem}
+@keyframes ovl{from{background-color:transparent}}
+@keyframes dlg{from{opacity:0;transform:translateY(.4rem) scale(.985)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dlg{background:var(--bg)}}
+@media (max-width:47.99rem){.ovl{padding:0}.dlg{align-self:flex-start;width:100%;min-height:100%;margin:0;border:0;border-radius:0;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}.dhead{position:sticky;top:0;z-index:1;background:var(--bg)}}
+
+/* notes de la maquette */
+.notes{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem 2rem;padding-top:.25rem}
+.nt{margin:0 0 .4rem;color:var(--hi);font-size:1.05rem;font-weight:600}
+.np{margin:0;font-size:.9375rem;line-height:1.6}
+
+/* au survol ou au clavier, la carte s'agrandit vers le bas, par-dessus ses voisines : rien d'autre ne bouge sur la page.
+   Le complément part de la fin du texte de la carte, recouvre son bas et descend aussi loin qu'il faut ; il ne retient pas le pointeur */
+@media (hover:hover) and (pointer:fine){
+.mp-b:hover .mp-t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.root .mp-b:hover .gl{color:var(--ptx)}
+.sx{position:relative;flex:1 1 0;align-self:stretch;width:auto;height:auto;min-height:0;overflow:visible;clip-path:none;background:inherit}
+.sx-p{position:absolute;top:0;left:calc(-1rem - 1px);right:calc(-1rem - 1px);display:grid;grid-template-rows:0fr;min-height:calc(100% + .6rem + 1px);box-sizing:border-box;padding:0 1rem;border:1px solid var(--pri);border-top:0;border-radius:0 0 .5rem .5rem;background:inherit;opacity:0;pointer-events:none;transition:grid-template-rows .22s ease,opacity .16s ease}
+.sx-in{min-height:0;overflow:hidden}
+.sx-in::after{content:"";display:block;height:.9rem}
+.step:hover,.step:has(:focus-visible){z-index:3;border-color:var(--pri)}
+.step:hover .sx-p,.step:has(:focus-visible) .sx-p{grid-template-rows:1fr;opacity:1;transition-delay:.12s}
+.step.call .sx-p{border-style:dashed;border-top:0}
+/* la carte agrandie a déjà son contour bleu : au clavier, l'anneau de focus se pose sur son titre plutôt qu'autour d'elle */
+.step:has(.stepbtn:focus-visible){outline:none}
+.root .stepbtn:focus-visible{outline:2px solid var(--ptx);outline-offset:3px;border-radius:.25rem}
+}
+@media (min-width:40rem){.steps,.notes,.recs{grid-template-columns:repeat(2,minmax(0,1fr))}.step.call{grid-column:1/-1}.site-header{position:sticky;top:0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.scene{--hd:4.0625rem}}
+@media (min-width:64rem){.steps,.notes,.recs{grid-template-columns:repeat(3,minmax(0,1fr))}.step.call{grid-column:span 2}.site-nav{display:flex}}
+/* à partir de 75rem, le bandeau remplit le premier écran sous l'en-tête et le ciel s'ouvre à gauche du voilier, dans l'alignement du
+   contenu de la page : le nom s'y pose au port, puis l'étape en cours. Deux lignes de titre au plus : le texte ne descend jamais dans la mer */
+@media (min-width:75rem){
+.scene{--sz:0rem}
+.band{height:clamp(33rem,calc(100vh - 4.0625rem),50rem)}
+@supports (height:100svh){.band{height:clamp(33rem,calc(100svh - 4.0625rem),50rem)}}
+.hcta{display:flex}
+.id{left:max(1rem,calc(50% - 39rem));right:calc(50% + 7rem);height:var(--hz,22rem);padding-bottom:1.5rem}
+.idn{font-size:clamp(3rem,4.6vw,4rem)}
+.idl{font-size:1.125rem;line-height:1.55}
+.now.isstep .tags{display:flex}
+.now .tags{margin-top:.65rem}
+.now .nowa.cta{margin:.8rem 0 .5rem}
+.now .nowp{display:block}
+.now.tight .tags{display:none}
+.lg{position:absolute;z-index:2;top:calc(var(--mm,6.1rem) + .6rem);right:max(1rem,calc(50% - 39rem));width:auto;margin:0;justify-content:flex-end;pointer-events:none;transition:color .3s ease,opacity .35s ease}
+.rmnote{top:calc(var(--mm,6.1rem) + 2.2rem)}
+.now{left:max(1rem,calc(50% - 39rem));right:auto;top:calc(var(--mm,6.1rem) + .85rem);width:min(25rem,31vw);max-height:none;overflow:visible}
+.now :is(.kicker,.rank,.nowt,.smeta,.nowl,.nowp,.tag,.more){transition:color .3s ease,background-color .3s ease,box-shadow .3s ease}
+.nowt{margin-bottom:.5rem;font-size:1.375rem}
+.hint{top:calc(var(--hy,50%) + 1.7rem);left:auto;right:calc(100% - var(--hx,50%) - .9rem);transform:none;white-space:nowrap}}
+/* sur téléphone, l'en-tête tient sur une ligne : ses boutons se réduisent à leur pictogramme */
+@media (max-width:40rem){.site-bar{min-height:3.5rem;padding:.125rem .75rem;gap:.25rem .5rem}.wordmark{font-size:1.125rem}.tools{gap:.25rem}.tg .ub,.rmb{padding:0}.rmb .ic{display:block}.tg .lbl,.rmb .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.arw{width:2.75rem;height:2.75rem;margin-top:-1.375rem}.arw.p{left:.5rem}.arw.n{right:.5rem}}
+@media (prefers-reduced-motion:reduce){.ub,.step,.num,.hint,.mp,.lg,.arw,.mp-b,.mp-b .gl,.sx-p,.now *{transition:none}.now.f0,.now.f1,.ovl,.dlg,.grow,.bub.on,.bub.mini.call,.dd i{animation:none}.dd i{opacity:1}.bub.mini{transition:none}}
+.rm .ub,.rm .step,.rm .num,.rm .hint,.rm .mp,.rm .lg,.rm .arw,.rm .mp-b,.rm .mp-b .gl,.rm .sx-p,.rm .now *{transition:none}
+.rm .now.f0,.rm .now.f1,.rm .ovl,.rm .dlg,.rm .grow,.rm .bub.on,.rm .bub.mini.call,.rm .dd i{animation:none}.rm .dd i{opacity:1}
+</style>
+</helmet>
+<div data-root class="root {{themeClass}} {{rmClass}}">
+
+<header class="site-header">
+<div class="site-bar">
+<a href="#parcours" class="wordmark">Arthur Hamelin</a>
+<nav class="site-nav" aria-label="Sections de la maquette">
+<a href="#parcours" class="navl">Parcours</a>
+<a href="#etapes" class="navl">Étapes</a>
+<a href="#notes" class="navl">Notes</a>
+</nav>
+<div class="tools">
+<div class="hcta">
+<a href="#contact" class="ub out">Me contacter</a>
+<a href="#cv" class="ub ghost">CV</a>
+</div>
+<div role="group" aria-label="Thème" class="tg">
+<button type="button" class="ub {{thLight.cls}}" onClick="{{thLight.pick}}" aria-pressed="{{thLight.on}}">
+<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+<span class="lbl">Clair</span>
+</button>
+<button type="button" class="ub {{thDark.cls}}" onClick="{{thDark.pick}}" aria-pressed="{{thDark.on}}">
+<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+<span class="lbl">Sombre</span>
+</button>
+<button type="button" class="ub {{thSys.cls}}" onClick="{{thSys.pick}}" aria-pressed="{{thSys.on}}">
+<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>
+<span class="lbl">Système</span>
+</button>
+</div>
+<button type="button" class="ub {{rm.cls}} rmb" onClick="{{toggleReduced}}" aria-pressed="{{rm.on}}" title="Animations réduites">
+<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M10 15V9"></path><path d="M14 15V9"></path></svg>
+<span class="lbl">Animations réduites</span>
+</button>
+</div>
+</div>
+</header>
+
+<main class="site-main">
+
+<section class="section first" aria-label="Parcours">
+<span id="parcours" class="anc"></span>
+<div class="scene {{sceneCls}}">
+<div data-stage class="band">
+<canvas data-sea aria-hidden="true" class="sea"></canvas>
+<div data-sky class="skyz" aria-hidden="true"></div>
+<button type="button" class="skybtn" tabindex="-1" aria-hidden="true" onClick="{{onSky}}"></button>
+<div class="id {{idCls}}">
+<p class="kicker idk">développeur full-stack · nantes</p>
+<h1 id="t-hero" class="idn">Arthur Hamelin</h1>
+<p class="idl">Mon parcours est une traversée&nbsp;: naviguez d’étape en étape pour la suivre.</p>
+<p class="ida"><a href="#projets" class="ub out">Voir les projets</a><a href="#contact" class="ub out">Me contacter</a><a href="#cv" class="ub out">Télécharger le CV</a></p>
+</div>
+<p class="go {{idCls}}"><button type="button" class="ub pri gob {{goCls}}" onClick="{{next}}" aria-disabled="{{nextOff}}"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z"></path><path d="M21 14 10 2 3 14h18Z"></path><path d="M10 2v16"></path></svg>Naviguer</button></p>
+<button type="button" class="ub out arw p" onClick="{{prev}}" aria-disabled="{{prevOff}}" aria-label="Étape précédente" title="Étape précédente">
+<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+</button>
+<button type="button" class="ub pri arw n" onClick="{{next}}" aria-disabled="{{nextOff}}" aria-label="Étape suivante" title="Étape suivante">
+<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+</button>
+<nav data-mm class="mp" aria-label="Mini-carte du parcours">
+<div class="mp-scroll">
+<div data-map class="mp-in">
+<svg class="mp-sea todo" aria-hidden="true" viewBox="0 0 1300 10" preserveAspectRatio="none"><path d="M0 5 q12.5 -5 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0" vector-effect="non-scaling-stroke"></path></svg>
+<svg class="mp-sea done" aria-hidden="true" viewBox="0 0 1300 10" preserveAspectRatio="none"><path d="M0 5 q12.5 -5 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0" vector-effect="non-scaling-stroke"></path></svg>
+<div class="mp-per" aria-hidden="true">
+<sc-for list="{{map.per}}" as="p" hint-placeholder-count="9">
+<svg class="mp-pl {{p.cls}}" style="{{p.st}}" viewBox="0 0 1200 6" preserveAspectRatio="none"><path d="M0 3 q12.5 -2.6 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0" vector-effect="non-scaling-stroke"></path></svg>
+<span class="mp-pe {{p.cls}}" style="{{p.se}}"></span>
+</sc-for>
+</div>
+<ol class="mp-stops">
+<sc-for list="{{map.stops}}" as="b" hint-placeholder-count="12">
+<li class="mp-li">
+<button type="button" class="mp-b {{b.cls}}" onClick="{{b.pick}}" aria-current="{{b.current}}" title="{{b.tip}}"><span class="{{b.glyph}}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g class="g-start"><rect x="2.5" y="14.2" width="13" height="2.8" rx=".9"></rect><path d="M6 17v4.5M12 17v4.5"></path><path d="M9 14.2V3.4"></path><path d="M9 3.4l7.6 2.7L9 8.8"></path></g><g class="g-school"><rect x="4" y="17.5" width="16" height="4" rx="2"></rect><path d="M8.2 17.5 9.6 9.5h4.8l1.4 8"></path><path d="M10.4 9.5V6.4h3.2v3.1"></path><path d="M9.4 6.4 12 3.5l2.6 2.9z"></path></g><g class="g-job"><rect x="4" y="17.5" width="16" height="4" rx="2"></rect><path d="M7.5 17.5V10.2a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v7.3"></path><path d="M12 9.2V2.8"></path><path d="M12 2.8l4.8 1.7L12 6.2"></path></g><g class="g-intern"><rect x="4" y="17.5" width="16" height="4" rx="2"></rect><path d="M7.4 17.5 11.3 8.8a.8.8 0 0 1 1.4 0l3.9 8.7"></path><path d="M12 8.2V6.6"></path><circle cx="12" cy="4.6" r="1.9"></circle></g><g class="g-biz"><path d="M2.6 13.4h18.8c-.4 3.4-1.8 6-4.2 7.8H6.4c-2.1-1.8-3.3-4.4-3.8-7.8z"></path><path d="M10 13.4V3"></path><path d="M10 3h7v4.8h-7"></path></g><g class="g-port"><rect x="2.5" y="12.2" width="19" height="2.8" rx=".9"></rect><path d="M6.5 15v6M12 15v6M17.5 15v6"></path><path d="M5.5 12.2V6.6"></path><rect x="3.9" y="3.4" width="3.2" height="3.2" rx=".6"></rect><path d="M17.5 12.2V9.8M16.2 9.8h2.6"></path></g><g class="g-call" stroke-dasharray="2 2.3"><rect x="2.5" y="12.2" width="19" height="2.8" rx=".9"></rect><path d="M6.5 15v6M12 15v6M17.5 15v6"></path><path d="M5.5 12.2V6.6"></path><rect x="3.9" y="3.4" width="3.2" height="3.2" rx=".6"></rect><path d="M17.5 12.2V9.8M16.2 9.8h2.6"></path></g></svg></span><span class="mp-y" aria-hidden="true">{{b.yr}}</span><span class="mp-d" aria-hidden="true"></span><span class="mp-t">{{b.short}}</span><span class="sr">{{b.sr}}</span></button>
+</li>
+</sc-for>
+</ol>
+<div class="mp-cur" aria-hidden="true"><span class="mp-boat"><svg viewBox="-56 -152 118 166"><path class="s1" d="M2 -131 L2 -43.5 L-44 -41.5 C-37 -73 -20 -108 2 -131 Z"></path><path class="s2" d="M8 -119 L56 -23 C40 -22 22 -25 9 -31 C13 -60 12 -92 8 -119 Z"></path><path class="s3" d="M2 -139 h5.4 v130 h-5.4 Z"></path><path class="s1" d="M7.4 -139 V-151 Q17 -152 27 -145.5 Q17 -142 7.4 -139 Z"></path><path class="s3" d="M-52 -17 C-30 -11 20 -11 58 -23 C52 -8 34 8 6 10 C-20 12 -42 8 -49 -4 Z"></path></svg></span></div>
+</div>
+</div>
+</nav>
+<sc-if value="{{showHint}}" hint-placeholder-val="{{ false }}">
+<p class="hint {{hintCls}}" aria-hidden="true">{{hintText}}</p>
+</sc-if>
+<sc-if value="{{showRm}}" hint-placeholder-val="{{ false }}">
+<p class="rmnote" role="note">
+<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M10 15V9"></path><path d="M14 15V9"></path></svg>
+<span>{{rmText}}</span>
+</p>
+</sc-if>
+</div>
+<ul class="lg {{lgCls}}" aria-hidden="true">
+<li class="lg-i"><span class="lg-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="17.5" width="16" height="4" rx="2"></rect><path d="M8.2 17.5 9.6 9.5h4.8l1.4 8"></path><path d="M10.4 9.5V6.4h3.2v3.1"></path><path d="M9.4 6.4 12 3.5l2.6 2.9z"></path></svg></span>formation</li>
+<li class="lg-i"><span class="lg-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="17.5" width="16" height="4" rx="2"></rect><path d="M7.5 17.5V10.2a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v7.3"></path><path d="M12 9.2V2.8"></path><path d="M12 2.8l4.8 1.7L12 6.2"></path></svg></span>job étudiant</li>
+<li class="lg-i"><span class="lg-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="17.5" width="16" height="4" rx="2"></rect><path d="M7.4 17.5 11.3 8.8a.8.8 0 0 1 1.4 0l3.9 8.7"></path><path d="M12 8.2V6.6"></path><circle cx="12" cy="4.6" r="1.9"></circle></svg></span>stage</li>
+<li class="lg-i"><span class="lg-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="12.2" width="19" height="2.8" rx=".9"></rect><path d="M6.5 15v6M12 15v6M17.5 15v6"></path><path d="M5.5 12.2V6.6"></path><rect x="3.9" y="3.4" width="3.2" height="3.2" rx=".6"></rect><path d="M17.5 12.2V9.8M16.2 9.8h2.6"></path></svg></span>emploi</li>
+<li class="lg-i"><span class="lg-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 13.4h18.8c-.4 3.4-1.8 6-4.2 7.8H6.4c-2.1-1.8-3.3-4.4-3.8-7.8z"></path><path d="M10 13.4V3"></path><path d="M10 3h7v4.8h-7"></path></svg></span>entreprise</li>
+<li class="lg-i"><svg class="lg-l" viewBox="0 0 28 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 5q3.6 -3.2 7.2 0t7.2 0t5 -.6"></path><circle cx="24" cy="4.6" r="2.5" fill="currentColor" stroke="none"></circle></svg>durée d’une étape</li>
+<li class="lg-i"><span class="sw"></span>en parallèle</li>
+</ul>
+<article class="now {{nowCls}}" aria-labelledby="t-now">
+<p class="kicker nowk"><span class="{{now.glyph}}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g class="g-start"><rect x="2.5" y="14.2" width="13" height="2.8" rx=".9"></rect><path d="M6 17v4.5M12 17v4.5"></path><path d="M9 14.2V3.4"></path><path d="M9 3.4l7.6 2.7L9 8.8"></path></g><g class="g-school"><rect x="4" y="17.5" width="16" height="4" rx="2"></rect><path d="M8.2 17.5 9.6 9.5h4.8l1.4 8"></path><path d="M10.4 9.5V6.4h3.2v3.1"></path><path d="M9.4 6.4 12 3.5l2.6 2.9z"></path></g><g class="g-job"><rect x="4" y="17.5" width="16" height="4" rx="2"></rect><path d="M7.5 17.5V10.2a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v7.3"></path><path d="M12 9.2V2.8"></path><path d="M12 2.8l4.8 1.7L12 6.2"></path></g><g class="g-intern"><rect x="4" y="17.5" width="16" height="4" rx="2"></rect><path d="M7.4 17.5 11.3 8.8a.8.8 0 0 1 1.4 0l3.9 8.7"></path><path d="M12 8.2V6.6"></path><circle cx="12" cy="4.6" r="1.9"></circle></g><g class="g-biz"><path d="M2.6 13.4h18.8c-.4 3.4-1.8 6-4.2 7.8H6.4c-2.1-1.8-3.3-4.4-3.8-7.8z"></path><path d="M10 13.4V3"></path><path d="M10 3h7v4.8h-7"></path></g><g class="g-port"><rect x="2.5" y="12.2" width="19" height="2.8" rx=".9"></rect><path d="M6.5 15v6M12 15v6M17.5 15v6"></path><path d="M5.5 12.2V6.6"></path><rect x="3.9" y="3.4" width="3.2" height="3.2" rx=".6"></rect><path d="M17.5 12.2V9.8M16.2 9.8h2.6"></path></g><g class="g-call" stroke-dasharray="2 2.3"><rect x="2.5" y="12.2" width="19" height="2.8" rx=".9"></rect><path d="M6.5 15v6M12 15v6M17.5 15v6"></path><path d="M5.5 12.2V6.6"></path><rect x="3.9" y="3.4" width="3.2" height="3.2" rx=".6"></rect><path d="M17.5 12.2V9.8M16.2 9.8h2.6"></path></g></svg></span><span>{{now.cat}}</span><sc-if value="{{now.hasRank}}" hint-placeholder-val="{{ true }}"><span class="rank">{{now.rank}}</span></sc-if></p>
+<h2 id="t-now" class="nowt">{{now.title}}</h2>
+<sc-if value="{{now.isStep}}" hint-placeholder-val="{{ true }}">
+<p class="smeta">{{now.org}}</p>
+<p class="smeta nowm"><span>{{now.dates}}</span><sc-if value="{{now.hasPlace}}" hint-placeholder-val="{{ true }}"><span>{{now.place}}</span></sc-if></p>
+<sc-if value="{{now.hasPar}}" hint-placeholder-val="{{ false }}">
+<p class="nowp"><span class="sw" aria-hidden="true"></span>En parallèle&nbsp;: {{now.par}}</p>
+</sc-if>
+</sc-if>
+<sc-if value="{{now.hasLine}}" hint-placeholder-val="{{ false }}">
+<p class="nowl">{{now.line}}</p>
+</sc-if>
+<sc-if value="{{now.hasTags}}" hint-placeholder-val="{{ true }}">
+<ul class="tags" aria-label="{{now.tagsLabel}}">
+<sc-for list="{{now.tags}}" as="tg" hint-placeholder-count="3">
+<li class="tag">{{tg.t}}</li>
+</sc-for>
+</ul>
+</sc-if>
+<sc-if value="{{now.isStep}}" hint-placeholder-val="{{ true }}">
+<p class="nowa"><button type="button" class="more" onClick="{{now.open}}" aria-haspopup="dialog">En savoir plus</button><sc-if value="{{now.hasRec}}" hint-placeholder-val="{{ false }}"><button type="button" class="more nrec" onClick="{{now.openRec}}" aria-haspopup="dialog"><span class="qm" aria-hidden="true">«&nbsp;»</span>{{now.recLabel}}</button></sc-if></p>
+</sc-if>
+<sc-if value="{{now.isCall}}" hint-placeholder-val="{{ false }}">
+<p class="nowa cta"><a href="#contact" class="ub pri {{callCls}}" onClick="{{onCall}}">Me contacter</a></p>
+</sc-if>
+</article>
+<sc-for list="{{bub.spk}}" as="d" hint-placeholder-count="1">
+<button type="button" class="bub mini inband on {{d.cls}}" style="{{d.st}}" aria-expanded="{{d.exp}}" aria-label="{{d.label}}" onClick="{{d.tap}}" onKeyDown="{{d.key}}"><span class="dd" aria-hidden="true"><i></i><i></i><i></i></span><span class="tzt" aria-hidden="true">{{d.tease}}</span></button>
+</sc-for>
+<sc-if value="{{bub.full}}" hint-placeholder-val="{{ false }}">
+<figure data-bub class="bub inband {{bub.cls}}" aria-label="Recommandation" tabindex="-1" onKeyDown="{{bub.key}}">
+<button type="button" class="bx" aria-label="Fermer la recommandation" onClick="{{bub.shut}}"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+<blockquote class="bq">{{bub.q}}</blockquote>
+<figcaption class="bf"><span class="rn">{{bub.name}}</span><sc-if value="{{bub.hasRole}}" hint-placeholder-val="{{ true }}"><span class="rr">{{bub.role}}</span></sc-if></figcaption>
+<sc-if value="{{bub.hasAct}}" hint-placeholder-val="{{ true }}">
+<p class="ba"><sc-if value="{{bub.isPdf}}" hint-placeholder-val="{{ true }}"><a class="more" href="#recommandations" onClick="{{bub.pdf}}">Lire la lettre (PDF)</a></sc-if><sc-if value="{{bub.isAsk}}" hint-placeholder-val="{{ false }}"><a class="more" href="#contact">Lettre sur demande</a></sc-if><sc-if value="{{bub.many}}" hint-placeholder-val="{{ false }}"><button type="button" class="bnx" onClick="{{bub.next}}" aria-label="{{bub.nextLabel}}"><span aria-hidden="true">{{bub.count}}</span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></button></sc-if></p>
+</sc-if>
+</figure>
+</sc-if>
+<p role="status" class="sr">{{live}}</p>
+</div>
+
+<div class="wrap sub">
+<span id="etapes" class="anc"></span>
+<p class="kicker">parcours</p>
+<h2 id="t-etapes" class="title">Toutes les étapes</h2>
+<p class="lead">{{lead}}</p>
+<ol class="steps" aria-labelledby="t-etapes">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="9">
+<li class="step {{st.cls}}">
+<p class="stop"><sc-if value="{{st.isStep}}" hint-placeholder-val="{{ true }}"><span class="num" aria-hidden="true">{{st.num}}</span></sc-if><span class="{{st.glyph}}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g class="g-school"><rect x="4" y="17.5" width="16" height="4" rx="2"></rect><path d="M8.2 17.5 9.6 9.5h4.8l1.4 8"></path><path d="M10.4 9.5V6.4h3.2v3.1"></path><path d="M9.4 6.4 12 3.5l2.6 2.9z"></path></g><g class="g-job"><rect x="4" y="17.5" width="16" height="4" rx="2"></rect><path d="M7.5 17.5V10.2a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v7.3"></path><path d="M12 9.2V2.8"></path><path d="M12 2.8l4.8 1.7L12 6.2"></path></g><g class="g-intern"><rect x="4" y="17.5" width="16" height="4" rx="2"></rect><path d="M7.4 17.5 11.3 8.8a.8.8 0 0 1 1.4 0l3.9 8.7"></path><path d="M12 8.2V6.6"></path><circle cx="12" cy="4.6" r="1.9"></circle></g><g class="g-biz"><path d="M2.6 13.4h18.8c-.4 3.4-1.8 6-4.2 7.8H6.4c-2.1-1.8-3.3-4.4-3.8-7.8z"></path><path d="M10 13.4V3"></path><path d="M10 3h7v4.8h-7"></path></g><g class="g-port"><rect x="2.5" y="12.2" width="19" height="2.8" rx=".9"></rect><path d="M6.5 15v6M12 15v6M17.5 15v6"></path><path d="M5.5 12.2V6.6"></path><rect x="3.9" y="3.4" width="3.2" height="3.2" rx=".6"></rect><path d="M17.5 12.2V9.8M16.2 9.8h2.6"></path></g><g class="g-call" stroke-dasharray="2 2.3"><rect x="2.5" y="12.2" width="19" height="2.8" rx=".9"></rect><path d="M6.5 15v6M12 15v6M17.5 15v6"></path><path d="M5.5 12.2V6.6"></path><rect x="3.9" y="3.4" width="3.2" height="3.2" rx=".6"></rect><path d="M17.5 12.2V9.8M16.2 9.8h2.6"></path></g></svg></span><span class="cat">{{st.cat}}</span></p>
+<p class="stitle"><button type="button" class="stepbtn" onClick="{{st.pick}}" aria-current="{{st.current}}">{{st.title}}</button></p>
+<sc-if value="{{st.isStep}}" hint-placeholder-val="{{ true }}">
+<p class="smeta">{{st.org}}</p>
+<p class="smeta">{{st.dates}}</p>
+<button type="button" class="ub out morebtn" onClick="{{st.open}}" aria-haspopup="dialog">En savoir plus<span class="sr">, {{st.title}}</span></button>
+<sc-if value="{{st.hasRecs}}" hint-placeholder-val="{{ false }}">
+<p class="smeta srec"><span class="qm" aria-hidden="true">«&nbsp;»</span>{{st.recsLabel}}</p>
+</sc-if>
+</sc-if>
+<sc-if value="{{st.isCall}}" hint-placeholder-val="{{ false }}">
+<p class="smeta">{{st.line}}</p>
+<a href="#contact" class="ub pri morebtn">Me contacter</a>
+</sc-if>
+<div class="sx">
+<div class="sx-p">
+<div class="sx-in">
+<sc-if value="{{st.hasPlace}}" hint-placeholder-val="{{ true }}">
+<p class="smeta">{{st.place}}</p>
+</sc-if>
+<p class="ssum">{{st.sum}}</p>
+<sc-if value="{{st.hasPar}}" hint-placeholder-val="{{ false }}">
+<p class="spar"><span class="sw" aria-hidden="true"></span>En parallèle&nbsp;: {{st.par}}</p>
+</sc-if>
+<sc-if value="{{st.hasTags}}" hint-placeholder-val="{{ true }}">
+<ul class="tags" aria-label="{{st.tagsLabel}}">
+<sc-for list="{{st.tags}}" as="tg" hint-placeholder-count="3">
+<li class="tag">{{tg.t}}</li>
+</sc-for>
+</ul>
+</sc-if>
+</div>
+</div>
+</div>
+</li>
+</sc-for>
+</ol>
+<p class="fine">Étapes reprises de ton CV et, pour l’activité de DJ, de ton post LinkedIn, classées par date de début. L’activité de DJ commence en janvier 2025 et se poursuit aujourd’hui, à un rythme très réduit, comme tu l’as indiqué. Ton CV décrit les trois jobs étudiants en une seule ligne&nbsp;: leurs titres, leurs lieux et le partage des missions sont ma lecture, à corriger.</p>
+</div>
+</section>

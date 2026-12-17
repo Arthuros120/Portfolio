@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Système de design : polices de titre et de texte autour de Chewy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Baloo+2:wght@700;800&family=Caveat+Brush&family=Chewy&family=Happy+Monkey&family=DM+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Figtree:wght@400;600;700;800&family=Fredoka:wght@600;700&family=Grandstander:wght@700;800&family=Lexend:wght@400;600;700&family=Lilita+One&family=Literata:ital,wght@0,400;0,600;0,700;1,400&family=Newsreader:ital,wght@1,500&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Quicksand:wght@500;600;700&family=Rubik:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+body{margin:0;background:#ffffff}
+@media (prefers-color-scheme:dark){body{background:#0f172b}}
+/* jetons du site : sky (primary) et slate (neutral), thèmes clair et sombre.
+   Le bandeau suit son propre ciel, de jour ou de nuit, quel que soit le thème de la page */
+.t-light,.scene.day .band,.scene.day .inband{--bg:#ffffff;--tx:#314158;--hi:#0f172b;--mu:#62748e;--bd:#e2e8f0;--bda:#cad5e2;--el:#f1f5f9;--pri:#00a6f4;--ptx:#0069a8;--pbg:#0069a8;--pbgH:#00598a;--pon:#ffffff;--inv:#0f172b;--invTx:#ffffff;--tint:#f3faff;--chip:#e4f3ff;--stageBd:#a3d0f3;--stage:#f0f8ff;--hdr:rgba(255,255,255,.78);--dotInv:#00bcff}
+.t-dark,.scene.night .band,.scene.night .inband{--bg:#0f172b;--tx:#e2e8f0;--hi:#ffffff;--mu:#90a1b9;--bd:#1d293d;--bda:#314158;--el:#1d293d;--pri:#00bcff;--ptx:#00bcff;--pbg:#00bcff;--pbgH:#74d4ff;--pon:#0f172b;--inv:#ffffff;--invTx:#0f172b;--tint:#121f36;--chip:#152b45;--stageBd:#275d81;--stage:#122138;--hdr:rgba(15,23,43,.78);--dotInv:#0069a8}
+.root{min-height:100vh;background:var(--bg);color:var(--tx);font-family:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased}
+.kicker,.cat,.num,.smeta,.hint,.rmnote,.lg,.mp-y,.rr{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace}
+.root button{font-family:inherit}
+.root :is(a,button):focus-visible{outline:2px solid var(--ptx);outline-offset:2px}
+.ic{width:1.25rem;height:1.25rem;flex:none}
+
+/* en-tête du site */
+.site-header{z-index:20;background:var(--hdr);border-bottom:1px solid var(--bd)}
+.site-bar{width:min(100%,80rem);margin:0 auto;box-sizing:border-box;min-height:4rem;padding:.25rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem}
+.wordmark{display:inline-flex;align-items:center;min-height:2.75rem;font-size:1.25rem;font-weight:600;letter-spacing:-.03em;white-space:nowrap;text-decoration:none}
+.root .wordmark{color:var(--hi)}
+.site-nav{display:none;gap:.25rem}
+.navl{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .625rem;border-radius:.375rem;font-size:.875rem;font-weight:500;text-decoration:none}
+.root .navl{color:var(--mu)}
+.root .navl:hover{color:var(--hi);background:var(--el)}
+.tools{flex:1 1 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.25rem .75rem}
+.tg{display:flex;align-items:center;gap:.25rem}
+/* contact et CV gardent une place dans l'en-tête : le nom et ses liens restent au port quand le voilier s'en va */
+.hcta{display:none;align-items:center;gap:.25rem}
+.rmb .ic{display:none}
+
+/* boutons du site : pilules */
+.ub{display:inline-flex;align-items:center;justify-content:center;gap:.375rem;min-width:2.75rem;min-height:2.75rem;box-sizing:border-box;padding:.375rem .875rem;border:1px solid transparent;border-radius:9999px;background:transparent;font-size:.875rem;line-height:1.25rem;font-weight:500;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.root .ub{color:var(--tx)}
+.ub.ghost:hover{background:var(--el)}
+.ub.out{background:var(--bg);border-color:var(--bda)}
+.ub.out:hover{background:var(--el)}
+.root .ub.solid{background:var(--inv);color:var(--invTx)}
+.root .ub.pri{background:var(--pbg);color:var(--pon)}
+.root .ub.pri:hover{background:var(--pbgH)}
+/* un bouton en attente reste atteignable au clavier : il est grisé, pas retiré */
+.root .ub[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointer-events:none}
+
+/* sections : le contenu tient dans la largeur du site, le bandeau en sort */
+.site-main{padding:0 0 3rem}
+.wrap{width:min(100%,80rem);margin-inline:auto;box-sizing:border-box;padding-inline:1rem}
+.section{padding-block:3.5rem .5rem}
+.section.first{padding-block-start:0}
+.sub{padding-top:1.75rem}
+.kicker{margin:0 0 .35rem;font-size:.8125rem}
+.title{margin:0 0 .75rem;color:var(--hi);font-size:clamp(1.75rem,3vw,2.25rem);font-weight:600;line-height:1.15}
+.lead{max-width:44rem;margin:0 0 1.25rem;line-height:1.6}
+
+/* la scène : un bandeau qui court d'un bord à l'autre de la page et l'ouvre, juste sous l'en-tête. La vue reste centrée sur l'étape
+   en cours, le décor défile. Sur tablette et téléphone, le haut du ciel est réservé au texte (--sz) : le nom au port, puis la carte et
+   l'étape en cours ; la scène se joue dessous et remplit ce qui reste du premier écran (--hd : la hauteur de l'en-tête).
+   Posés par la scène : --mm, le bas de la carte ; --st, le haut de la scène ; --hz, l'horizon ; --wy, la ligne d'eau du voilier */
+.scene{--sz:18.75rem;--hd:3.5625rem;position:relative;margin:0 0 1.1rem}
+.band{position:relative;height:calc(var(--sz) + clamp(18.75rem,calc(100vh - var(--sz) - var(--hd)),30rem));border-bottom:1px solid var(--stageBd);overflow:hidden;background:var(--stage);color:var(--tx)}
+@supports (height:100svh){.band{height:calc(var(--sz) + clamp(18.75rem,calc(100svh - var(--sz) - var(--hd)),30rem))}}
+.skyz{position:absolute;left:0;right:0;top:0;height:var(--sz);pointer-events:none}
+.sea{position:absolute;inset:0;width:100%;height:100%;display:block}
+.skybtn{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;z-index:1}
+.busy .skybtn{cursor:default}
+/* les flèches : étape précédente à gauche, suivante à droite. Elles lèvent le même vent que la scène, pour qui ne veut pas viser */
+.arw{position:absolute;z-index:3;top:calc(var(--st,6.1rem) + (100% - var(--st,6.1rem)) * .78);width:3rem;height:3rem;min-width:0;margin-top:-1.5rem;padding:0;transition:opacity .35s ease,background-color .15s ease,border-color .15s ease,color .15s ease}
+.arw.p{left:max(.75rem,calc(50% - 39.25rem))}
+.arw.n{right:max(.75rem,calc(50% - 39.25rem))}
+.arw .ic{width:1.5rem;height:1.5rem}
+/* le port de départ : c'est le hero. Le nom, une phrase, les liens et, sous le voilier amarré, le bouton qui lance le voyage. Tout cela
+   tient au quai : --px le fait défiler avec le ponton quand le voilier s'éloigne, --pa l'efface à mesure, et tout revient avec lui */
+.id{position:absolute;z-index:2;left:1rem;right:1rem;top:0;height:var(--sz);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;pointer-events:none;transform:translateX(var(--px,0px));opacity:var(--pa,1)}
+.id :is(a,button){pointer-events:auto}
+.id.gone,.go.gone{visibility:hidden}
+.idk{margin:0 0 .4rem;color:var(--ptx)}
+.idn{margin:0 0 .65rem;color:var(--hi);font-size:clamp(2.125rem,11vw,3.25rem);line-height:1.05;font-weight:600;letter-spacing:-.03em}
+.idl{max-width:30rem;margin:0 0 1rem;line-height:1.5;text-wrap:pretty}
+.ida{display:flex;flex-wrap:wrap;gap:.5rem;margin:0}
+/* le bouton du départ. Il grossit puis reprend sa taille, toutes les trois secondes, tant que personne n'a lancé le voyage :
+   on comprend qu'il faut cliquer dessus. « Me contacter » fait de même à la dernière escale */
+.go{position:absolute;z-index:3;left:50%;top:calc(var(--wy,70%) + 2.5rem);margin:0;transform:translateX(calc(-50% + var(--px,0px)));opacity:var(--pa,1)}
+.gob{min-height:3rem;padding:.5rem 1.375rem .5rem 1.125rem;gap:.55rem;font-size:1rem;line-height:1.5rem;font-weight:600}
+.grow{animation:grow 3s cubic-bezier(.4,0,.2,1) 1.2s infinite}
+@keyframes grow{0%,46%,100%{transform:scale(1)}16%,26%{transform:scale(1.14)}}
+/* au port, la scène est nue : la carte, la légende et les flèches n'entrent qu'une fois le voilier parti, le texte de l'étape à l'arrivée */
+.mp,.lg{transition:opacity .35s ease}
+.root .scene.port :is(.mp,.lg,.arw){opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
+/* l'aide du premier regard : elle paraît au moment où le pointeur de la démonstration clique */
+.hint{position:absolute;z-index:2;top:calc(var(--st,6.1rem) - .25rem);left:50%;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100% - 2rem);margin:0;padding:.3rem .7rem;border:1px solid var(--bda);border-radius:9999px;background:var(--bg);font-size:.75rem;line-height:1.35;text-align:center;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.hint.on{opacity:1}
+/* la note des animations réduites : une ligne discrète dans un coin du ciel */
+.rmnote{position:absolute;z-index:2;top:calc(var(--st,6.1rem) + .55rem);right:max(1rem,calc(50% - 39rem));display:flex;align-items:flex-start;justify-content:flex-end;gap:.4rem;max-width:min(31rem,62%);margin:0;font-size:.75rem;line-height:1.4;text-align:right;pointer-events:none}
+.rmnote .ic{width:1rem;height:1rem;margin-top:.03rem}
+
+/* l'étape en cours s'écrit dans le ciel : sous la carte sur tablette et téléphone, à gauche du voilier sur grand écran.
+      Au port de départ, elle laisse la place au nom (off) */
+.now{position:absolute;z-index:2;left:1rem;right:1rem;top:calc(var(--mm,6.1rem) + .15rem);box-sizing:border-box;max-height:calc(var(--sz) - var(--mm,6.1rem) + 1.1rem);overflow:hidden;margin:0;color:var(--tx);pointer-events:none}
+.now :is(a,button){pointer-events:auto}
+.now.off{visibility:hidden;animation:none}
+.now.isstep .tags{display:none}
+.now:not(.isstep){max-height:none;overflow:visible}
+.now .nowp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.now .tags{margin-top:.5rem}
+.now .nowa.cta{margin:.6rem 0 0}
+.nowk{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .45rem;text-transform:lowercase}
+.rank{margin-left:.3rem;padding-left:.75rem;border-left:1px solid var(--bda);color:var(--mu)}
+.nowt{margin:0 0 .35rem;color:var(--hi);font-size:1.125rem;line-height:1.2;font-weight:600;letter-spacing:-.01em;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.nowm{display:flex;flex-wrap:wrap;gap:0 1.25rem}
+.nowl{margin:0;font-size:.9375rem;line-height:1.55}
+.nowp{margin:.15rem 0 0;font-size:.8125rem;line-height:1.4}
+.nowp .sw,.spar .sw,.dpar .sw{margin-right:.45rem;vertical-align:-.06rem}
+.nowa{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.25rem;margin:.35rem 0 0}
+.nowa.cta{margin:.8rem 0 .5rem}
+/* mots clés : les badges du site (neutral, subtle) */
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;margin:.65rem 0 0;padding:0}
+.tag{display:inline-flex;align-items:center;padding:.25rem .5rem;border-radius:.375rem;background:var(--el);box-shadow:inset 0 0 0 1px var(--bda);color:var(--hi);font-size:.75rem;line-height:1rem;font-weight:500;white-space:nowrap}
+.now.f0{animation:nowA .5s ease both}
+.now.f1{animation:nowB .5s ease both}
+@keyframes nowA{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:none}}
+@keyframes nowB{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* la carte du voyage : la mer en petit, posée dans le ciel au-dessus du voilier. Une ligne d'eau et, à distance égale comme dans la scène,
+   les haltes : leur repère et leur nom. Le petit voilier y avance en même temps que le grand : derrière lui la route est tracée, devant
+   elle reste en pointillé. Sous les noms, chaque étape qui dure tire son trait d'eau jusqu'à l'endroit du voyage où elle s'arrête :
+   deux traits l'un sous l'autre, ce sont deux étapes menées en même temps. Celui de l'étape affichée est foncé, ceux qui la croisent
+   sont bleus, comme l'anneau que portent leurs haltes */
+.mp{position:absolute;z-index:3;top:.5rem;left:max(.5rem,calc(50% - 39.5rem));right:max(.5rem,calc(50% - 39.5rem));margin:0}
+.mp-scroll{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+.mp-scroll::-webkit-scrollbar{display:none}
+.mp-in{--wl:2.05rem;position:relative;min-width:64rem}
+.mp-sea{position:absolute;left:0;top:calc(var(--wl) - 5px);width:100%;height:10px;overflow:visible;pointer-events:none}
+.mp-sea path{fill:none;stroke-linecap:round}
+.mp-sea.todo path{stroke:var(--mu);stroke-width:1.6;stroke-dasharray:.1 6;opacity:.75}
+.mp-sea.done{clip-path:inset(-3px calc((1 - var(--mp,0)) * 100%) -3px 0)}
+.mp-sea.done path{stroke:var(--pri);stroke-width:2}
+.mp-stops{list-style:none;position:relative;z-index:1;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));margin:0;padding:0}
+.mp-li{display:flex;min-width:0}
+.mp-b{position:relative;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;margin:0;padding:.3rem .1rem 2.05rem;border:0;border-radius:.5rem;background:none;font-size:.8125rem;line-height:1.15;font-weight:500;text-align:center;cursor:pointer;transition:color .2s ease}
+.root .mp-b{color:var(--tx)}
+/* la mini-carte défile dans son cadre : l'anneau du focus se trace à l'intérieur du bouton pour ne pas y être rogné */
+.root .mp-b:focus-visible{outline-offset:-2px}
+.mp-b .gl{width:1.25rem;height:1.25rem;transition:color .2s ease}
+/* le point de la halte, sur la ligne d'eau : creux devant le voilier, plein derrière lui, cerclé pour une étape menée en parallèle */
+.mp-d{position:absolute;left:50%;top:var(--wl);width:.5rem;height:.5rem;margin:-.25rem 0 0 -.25rem;box-sizing:border-box;border:1.5px solid var(--mu);border-radius:50%;background:var(--bg)}
+.mp-b.past .mp-d,.mp-b.on .mp-d{border-color:var(--pri);background:var(--pri)}
+.mp-b.call .mp-d{border-style:dashed}
+.mp-b.live .mp-d{width:.75rem;height:.75rem;margin:-.375rem 0 0 -.375rem;border:2px solid var(--pri);background:var(--chip)}
+.mp-t{max-width:100%;margin-top:1.05rem;overflow-wrap:anywhere;text-wrap:balance}
+.root .mp-b.on{color:var(--hi)}
+.mp-b.on .mp-t{font-weight:600}
+.root .mp-b.on .gl,.root .mp-b.live .gl{color:var(--ptx)}
+/* les périodes : quatre traits d'eau au plus, sous les noms. Chacun est la même vague que la ligne d'eau, dont on ne garde que la part
+   qui va de la halte à la fin de l'étape ; il finit sur un point, ou en chevron pour un poste en cours */
+.mp-per{position:absolute;left:0;right:0;bottom:.3rem;height:24px;pointer-events:none}
+.mp-pl,.mp-pe{--c:color-mix(in srgb,var(--mu) 62%,transparent)}
+.mp-pl.li,.mp-pe.li{--c:var(--pri)}
+.mp-pl.on,.mp-pe.on{--c:var(--hi)}
+.mp-pl{position:absolute;left:0;width:100%;height:6px;margin-top:-3px;overflow:visible}
+.mp-pl path{fill:none;stroke:var(--c);stroke-width:1.5;stroke-linecap:round;transition:stroke .2s ease}
+.mp-pl.li path,.mp-pl.on path{stroke-width:2}
+.mp-pe{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--c);transition:background-color .2s ease}
+.mp-pe.li,.mp-pe.on{width:6px;height:6px;margin:-3px 0 0 -3px}
+.mp-pe.open{width:5px;height:5px;margin:-3.4px 0 0 -6px;border-radius:0;background:none;border:solid var(--c);border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
+.mp-y{position:absolute;left:calc(50% + .85rem);top:.62rem;font-size:.6875rem;line-height:1;white-space:nowrap;color:var(--mu)}
+/* le voilier de la carte : celui de la scène, en petit. Il s'arrête juste avant le repère de la halte */
+.mp-cur{position:absolute;z-index:2;left:calc(var(--mp,0) * 100%);top:0;width:0;pointer-events:none}
+.mp-boat{position:absolute;left:-2.05rem;top:calc(var(--wl) - 1.5rem);width:1.1rem;height:1.55rem}
+.mp-boat svg{display:block;width:100%;height:100%;overflow:visible}
+.mp-boat .s1{fill:var(--pri)}
+.mp-boat .s2{fill:color-mix(in srgb,var(--pri) 45%,var(--bg))}
+.mp-boat .s3{fill:var(--hi)}
+/* l'anneau « en parallèle », tel qu'il paraît sur la carte : il précède ces mots partout où ils s'écrivent */
+.sw{display:inline-block;flex:none;width:.75rem;height:.75rem;box-sizing:border-box;border:2px solid var(--pri);border-radius:50%;background:var(--chip)}
+/* sur un écran étroit, la carte défile : ses bords s'estompent */
+@media (max-width:61.99rem){.mp-scroll{-webkit-mask-image:linear-gradient(90deg,transparent,#000 1rem,#000 calc(100% - 1rem),transparent);mask-image:linear-gradient(90deg,transparent,#000 1rem,#000 calc(100% - 1rem),transparent)}}
+
+/* la légende : une ligne. Les quatre repères et ce qu'ils marquent, le trait d'une étape qui dure, l'anneau d'une étape menée en parallèle.
+   Elle se pose dans le ciel, sous la carte, quand le bandeau est assez haut ; sinon elle le suit, juste dessous */
+.lg{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.1rem;box-sizing:border-box;width:min(100% - 2rem,78rem);margin:.7rem auto 0;padding:0;font-size:.75rem;line-height:1.25rem;text-transform:lowercase;color:var(--tx)}
+.lg-i{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
+.lg-g{display:inline-flex;flex:none;width:1.125rem;height:1.125rem}
+.lg-g svg{width:100%;height:100%;display:block}
+.lg-l{flex:none;width:1.75rem;height:.625rem}
+
+/* les repères : un pictogramme par nature d'étape, le même dans le bandeau, la légende et les cartes */
+.gl{display:inline-flex;flex:none;width:1.25rem;height:1.25rem}
+.gl svg{width:100%;height:100%;display:block}
+.gl g{display:none}
+.gl.k-start .g-start,.gl.k-school .g-school,.gl.k-job .g-job,.gl.k-intern .g-intern,.gl.k-biz .g-biz,.gl.k-port .g-port,.gl.k-call .g-call{display:inline}
+
+/* les étapes : une carte par étape, toutes lisibles en permanence */
+.steps{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.9rem}
+.step{position:relative;display:flex;flex-direction:column;align-items:flex-start;box-sizing:border-box;min-width:0;padding:.8rem 1rem .6rem;border:1px solid var(--bd);border-radius:.5rem;background:var(--bg);transition:border-color .2s ease,background-color .2s ease}
+.step.on{border-color:var(--pri);background:var(--tint)}
+.step.call{border-style:dashed;border-color:var(--bda)}
+.step.call.on{border-color:var(--pri)}
+.step:has(.stepbtn:focus-visible){outline:2px solid var(--ptx);outline-offset:2px}
+.stop{display:flex;align-items:center;gap:.5rem;margin:0 0 .55rem}
+.num{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;box-sizing:border-box;border:1px solid var(--bda);border-radius:9999px;font-size:.75rem;font-weight:600;color:var(--hi);transition:background-color .2s ease,border-color .2s ease}
+.step.done .num{border-color:transparent;background:var(--chip)}
+.step.on .num{border-color:transparent;background:var(--pri);color:#0f172b}
+.cat{font-size:.75rem;text-transform:lowercase}
+.stitle{margin:0 0 .4rem;color:var(--hi);font-size:1rem;line-height:1.3;font-weight:600}
+.stepbtn{padding:0;border:0;background:none;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.stepbtn::after{content:"";position:absolute;inset:0;border-radius:.5rem}
+.root .stepbtn:focus-visible{outline:none}
+.smeta{margin:0 0 .3rem;font-size:.8125rem;line-height:1.35;overflow-wrap:anywhere}
+.more{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;border:0;background:none;font-size:.875rem;font-weight:600;text-decoration:none;cursor:pointer}
+.root .more{color:var(--ptx)}
+.more:hover,.more:focus-visible{text-decoration:underline;text-underline-offset:.18em}
+.fine{margin:0;font-size:.875rem;line-height:1.5}
+/* une ancre atteinte ne se glisse pas sous l'en-tête, qui reste collé en haut de la page */
+.root [id]:not(.anc){scroll-margin-top:5rem}
+/* les ancres du menu : un repère sans hauteur, remonté de la hauteur de l'en-tête, pour que le titre visé n'arrive pas caché dessous */
+.anc{display:block;position:relative;top:-5rem;height:0;visibility:hidden;pointer-events:none}
+/* l'action de la carte, « En savoir plus » ou « Me contacter » : en haut à droite, là où la fiche aura sa croix */
+.morebtn{position:absolute;z-index:1;top:.5rem;right:.55rem;min-width:0;min-height:2rem;padding:.25rem .7rem;font-size:.8125rem}
+.morebtn::before{content:"";position:absolute;inset:-.375rem 0}
+.step .stop{padding-right:7.6rem}
+/* le complément de la carte. Sans survol possible, il reste lisible par un lecteur d'écran et la fiche le reprend */
+.sx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ssum{margin:.5rem 0 0;font-size:.875rem;line-height:1.5;color:var(--tx)}
+.spar{margin:.4rem 0 0;font-size:.8125rem;line-height:1.4}
+.sx .smeta{margin:0}
+.sx .tags{margin-top:.6rem}
+
+/* les recommandations. Au port, la personne postée près de la capitainerie prend la parole une fois le voilier amarré : sa bulle porte la phrase courte, le nom
+   et le rôle de son auteur, puis le lien vers la lettre. C'est du vrai texte, posé sur grand écran à gauche de la capitainerie, sous le texte de l'étape :
+   elle ne recouvre ni ce texte, ni les îles du sillage, ni le voilier, et sa pointe se tourne vers qui parle.
+   Posés par la scène : --bl, --bt et --bw, sa place et sa largeur ; --ty, la hauteur de sa pointe ; --rx et --ry, le haut de la casquette de qui parle */
+.bub{position:absolute;z-index:3;left:var(--bl,9rem);top:var(--bt,50%);width:var(--bw,17.5rem);box-sizing:border-box;margin:0;padding:.6rem .8rem .55rem;border:1px solid var(--bda);border-radius:.5rem;background:var(--bg);color:var(--tx)}
+.bub::after{content:"";position:absolute;right:-7px;top:calc(var(--ty,50%) - 6px);width:12px;height:12px;box-sizing:border-box;border:solid var(--bda);border-width:0 1px 1px 0;background:var(--bg);transform:rotate(-45deg)}
+.bub.pre{visibility:hidden}
+.bub.on{animation:bub .2s ease both}
+@keyframes bub{from{opacity:0;transform:scale(.5)}}
+.bub{transform-origin:var(--tl,50%) calc(100% + 7px);outline:0}
+.bub::after{right:auto;left:calc(var(--tl,50%) - 6px);top:auto;bottom:-7px;transform:rotate(45deg)}
+.bub.on{animation-timing-function:cubic-bezier(.2,.9,.3,1.15)}
+.bub .bq{padding-right:1.1rem}
+.bx{position:absolute;top:.3rem;right:.3rem;width:1.6rem;height:1.6rem;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:999px;background:none;color:var(--mu);cursor:pointer}
+.bx .ic{width:.9rem;height:.9rem}.bx:hover{color:var(--tx);background:var(--el)}
+.bq{margin:0;color:var(--hi);font-size:.875rem;line-height:1.4;text-wrap:pretty}
+.bf{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5rem;margin:.4rem 0 0;font-size:.8125rem;line-height:1.35}
+.rn{color:var(--hi);font-weight:600}
+.rr{font-size:.75rem}
+.ba{display:flex;align-items:center;gap:.75rem;min-height:1.5rem;margin:.1rem 0 0}
+.bub .more{min-height:1.5rem;font-size:.8125rem}
+.bnx{display:inline-flex;align-items:center;gap:.05rem;min-height:1.5rem;margin:0 -.2rem 0 auto;padding:0 .2rem 0 .5rem;border:1px solid var(--bda);border-radius:9999px;background:var(--bg);font-size:.75rem;line-height:1;cursor:pointer}
+.root .bnx{color:var(--tx)}
+.bnx:hover{background:var(--el)}
+.bnx .ic{width:.95rem;height:.95rem}
+/* quand la bulle entière ne tient pas, il en reste les guillemets, au-dessus de qui parle : un bouton pour qui pointe, doublé par un lien du texte de l'étape */
+.bub.mini{left:calc(var(--rx,50%) - 1.05rem);top:var(--ry,60%);width:2.1rem;height:1.65rem;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:.8125rem;line-height:1;font-weight:600;cursor:pointer;transform:translateY(calc(-100% - .8rem))}
+.root .bub.mini{color:var(--ptx)}
+.bub.mini.on{animation-name:bubm}
+@keyframes bubm{from{opacity:0;transform:translateY(calc(-100% - .4rem))}}
+.bub.mini::after{left:calc(50% - 5px);right:auto;top:auto;bottom:-6px;width:10px;height:10px;transform:rotate(45deg)}
+.bub.mini::before{content:"";position:absolute;inset:-.5rem -.35rem -.85rem}
+.bub.mini{transform-origin:50% calc(100% + 6px);transition:scale .18s ease,border-color .18s ease}
+.bub.mini:hover,.bub.mini:focus-visible,.bub.mini.act{scale:1.16;border-color:var(--ptx)}
+.bub.mini:hover::after,.bub.mini:focus-visible::after,.bub.mini.act::after{border-color:var(--ptx)}
+/* les trois points : la personne parle. Ils sautent l'un après l'autre ; tant que personne ne l'a écoutée, la bulle vibre, penche, grossit puis rétrécit */
+.dd{display:inline-flex;gap:3px;align-items:center}
+/* chaque personne porte la sienne. Au survol, au focus, ou d'elle-même une fois à l'arrivée (tz), elle s'ouvre sur une invitation à cliquer */
+.bub.mini{left:auto;top:auto;width:auto;min-width:2.1rem;margin-left:-1.05rem;padding:0 .5rem;white-space:nowrap;font-weight:500;font-size:.8125rem}
+.bub.mini.rt{margin-left:0;margin-right:-1.05rem;transform-origin:calc(100% - 1.05rem) calc(100% + 6px)}
+.bub.mini{transform-origin:1.05rem calc(100% + 6px)}
+.bub.mini::after{left:calc(1.05rem - 5px)}.bub.mini.rt::after{left:auto;right:calc(1.05rem - 5px)}
+.bub.mini.gone{visibility:hidden}
+.bub.mini:hover,.bub.mini:focus-visible,.bub.mini.tz{z-index:4}
+.tzt{display:none;color:var(--tx)}
+.bub.mini:hover .tzt,.bub.mini:focus-visible .tzt,.bub.mini.tz .tzt{display:inline}
+.bub.mini:hover .dd,.bub.mini:focus-visible .dd,.bub.mini.tz .dd{display:none}
+.bub.mini:hover,.bub.mini:focus-visible,.bub.mini.tz{scale:1.05;border-color:var(--ptx)}
+.bub.mini.call:hover,.bub.mini.call:focus-visible,.bub.mini.call.tz{animation:none}
+.dd i{width:4px;height:4px;border-radius:50%;background:currentColor;animation:dd 1.2s ease-in-out infinite}
+.dd i:nth-child(2){animation-delay:.15s}.dd i:nth-child(3){animation-delay:.3s}
+@keyframes dd{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-3px);opacity:1}}
+.bub.mini.call{animation:bubm .2s ease both,wig 2.8s ease-in-out .9s infinite}
+@keyframes wig{0%,52%,100%{scale:1;rotate:0deg;translate:0 0}8%{scale:1.22;rotate:-7deg;translate:-1px -2px}16%{scale:.9;rotate:6deg;translate:1px 0}24%{scale:1.18;rotate:-5deg;translate:-1px -1px}32%{scale:.95;rotate:3deg;translate:0 0}40%{scale:1.08;rotate:0deg}}
+.qm{margin-right:.4rem;font-family:ui-sans-serif,system-ui,sans-serif;font-weight:600;color:var(--ptx)}
+.srec{margin:.15rem 0 0}
+/* la même recommandation, dans la fiche de l'étape et dans la section qui les réunit toutes : la phrase, qui la signe, puis la lettre */
+.rec{margin:0}
+.rq{margin:0;color:var(--hi);font-size:1rem;line-height:1.5;text-wrap:pretty}
+.rq.rl{font-weight:600}
+.rby{display:flex;flex-direction:column;gap:.1rem;margin:.7rem 0 0;font-size:.875rem;line-height:1.35}
+.ra{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.25rem;margin:.2rem 0 0}
+.recs{list-style:none;display:grid;gap:.9rem;margin:0 0 1rem;padding:0}
+.rcard{display:flex;flex-direction:column;box-sizing:border-box;min-width:0;padding:1rem 1rem .3rem;border:1px solid var(--bd);border-radius:.5rem;background:var(--bg)}
+.rcard .ra{margin-top:auto;padding-top:.35rem}
+.drecs{margin:1.1rem 0 0;padding-top:1rem;border-top:1px solid color-mix(in oklch,var(--bda) 70%,transparent)}
+.dk{margin:0 0 .6rem;font-weight:400;text-transform:lowercase}
+.drecs .ra + .rec{margin-top:1.1rem}
+.drecs .rq{font-size:.9375rem;line-height:1.55}
+.drecs .ra{margin-top:0}
+
+/* la fiche d'une étape : la fenêtre du site, un verre dépoli sans ombre */
+.ovl{position:fixed;inset:0;z-index:50;display:flex;box-sizing:border-box;padding:1rem;overflow:auto;overscroll-behavior:contain;background:color-mix(in oklch,black 46%,transparent);animation:ovl .16s ease}
+.ovl::before{content:"";position:absolute;top:0;left:0;width:1px;height:calc(100% + 1px);pointer-events:none}
+.ovl{scrollbar-width:none}
+.ovl::-webkit-scrollbar{display:none}
+.dlg{position:relative;margin:auto;width:min(100%,36rem);box-sizing:border-box;border:1px solid color-mix(in oklch,var(--bda) 70%,transparent);border-radius:.5rem;background:color-mix(in oklch,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.12);backdrop-filter:blur(18px) saturate(1.12);color:var(--tx);animation:dlg .16s ease}
+.dlg:focus{outline:none}
+.root .dlg:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.dhead{position:relative;padding:1.1rem 4.25rem 1rem 1.5rem;border-bottom:1px solid color-mix(in oklch,var(--bda) 70%,transparent)}
+.dt{margin:0;color:var(--hi);font-size:1.25rem;line-height:1.25;font-weight:600;letter-spacing:-.01em;text-wrap:pretty}
+.dorg{margin:.25rem 0 0;font-size:.875rem;line-height:1.4;color:var(--mu)}
+.dclose{position:absolute;top:1rem;right:1rem;padding:0}
+.dbody{padding:1.1rem 1.5rem 1.5rem}
+.dbody .smeta{margin:0 0 .2rem}
+.dsum{margin:.7rem 0 0;line-height:1.6;color:var(--hi)}
+.dlist{margin:.7rem 0 0;padding:0 0 0 1.1rem;font-size:.9375rem;line-height:1.55}
+.dlist li{margin:.3rem 0 0;padding-left:.15rem}
+.dlist li::marker{color:var(--mu)}
+.dpar{margin:.9rem 0 0;font-size:.875rem;line-height:1.5}
+.dbody .tags{margin-top:.9rem}
+@keyframes ovl{from{background-color:transparent}}
+@keyframes dlg{from{opacity:0;transform:translateY(.4rem) scale(.985)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dlg{background:var(--bg)}}
+@media (max-width:47.99rem){.ovl{padding:0}.dlg{align-self:flex-start;width:100%;min-height:100%;margin:0;border:0;border-radius:0;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}.dhead{position:sticky;top:0;z-index:1;background:var(--bg)}}
+
+/* notes de la maquette */
+.notes{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem 2rem;padding-top:.25rem}
+.nt{margin:0 0 .4rem;color:var(--hi);font-size:1.05rem;font-weight:600}
+.np{margin:0;font-size:.9375rem;line-height:1.6}
+
+/* au survol ou au clavier, la carte s'agrandit vers le bas, par-dessus ses voisines : rien d'autre ne bouge sur la page.
+   Le complément part de la fin du texte de la carte, recouvre son bas et descend aussi loin qu'il faut ; il ne retient pas le pointeur */
+@media (hover:hover) and (pointer:fine){
+.mp-b:hover .mp-t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.root .mp-b:hover .gl{color:var(--ptx)}
+.sx{position:relative;flex:1 1 0;align-self:stretch;width:auto;height:auto;min-height:0;overflow:visible;clip-path:none;background:inherit}
+.sx-p{position:absolute;top:0;left:calc(-1rem - 1px);right:calc(-1rem - 1px);display:grid;grid-template-rows:0fr;min-height:calc(100% + .6rem + 1px);box-sizing:border-box;padding:0 1rem;border:1px solid var(--pri);border-top:0;border-radius:0 0 .5rem .5rem;background:inherit;opacity:0;pointer-events:none;transition:grid-template-rows .22s ease,opacity .16s ease}
+.sx-in{min-height:0;overflow:hidden}
+.sx-in::after{content:"";display:block;height:.9rem}
+.step:hover,.step:has(:focus-visible){z-index:3;border-color:var(--pri)}
+.step:hover .sx-p,.step:has(:focus-visible) .sx-p{grid-template-rows:1fr;opacity:1;transition-delay:.12s}
+.step.call .sx-p{border-style:dashed;border-top:0}
+/* la carte agrandie a déjà son contour bleu : au clavier, l'anneau de focus se pose sur son titre plutôt qu'autour d'elle */
+.step:has(.stepbtn:focus-visible){outline:none}
+.root .stepbtn:focus-visible{outline:2px solid var(--ptx);outline-offset:3px;border-radius:.25rem}
+}
+@media (min-width:40rem){.steps,.notes,.recs{grid-template-columns:repeat(2,minmax(0,1fr))}.step.call{grid-column:1/-1}.site-header{position:sticky;top:0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.scene{--hd:4.0625rem}}
+@media (min-width:64rem){.steps,.notes,.recs{grid-template-columns:repeat(3,minmax(0,1fr))}.step.call{grid-column:span 2}.site-nav{display:flex}}
+/* à partir de 75rem, le bandeau remplit le premier écran sous l'en-tête et le ciel s'ouvre à gauche du voilier, dans l'alignement du
+   contenu de la page : le nom s'y pose au port, puis l'étape en cours. Deux lignes de titre au plus : le texte ne descend jamais dans la mer */
+@media (min-width:75rem){
+.scene{--sz:0rem}
+.band{height:clamp(33rem,calc(100vh - 4.0625rem),50rem)}
+@supports (height:100svh){.band{height:clamp(33rem,calc(100svh - 4.0625rem),50rem)}}
+.hcta{display:flex}
+.id{left:max(1rem,calc(50% - 39rem));right:calc(50% + 7rem);height:var(--hz,22rem);padding-bottom:1.5rem}
+.idn{font-size:clamp(3rem,4.6vw,4rem)}
+.idl{font-size:1.125rem;line-height:1.55}
+.now.isstep .tags{display:flex}
+.now .tags{margin-top:.65rem}
+.now .nowa.cta{margin:.8rem 0 .5rem}
+.now .nowp{display:block}
+.now.tight .tags{display:none}
+.lg{position:absolute;z-index:2;top:calc(var(--mm,6.1rem) + .6rem);right:max(1rem,calc(50% - 39rem));width:auto;margin:0;justify-content:flex-end;pointer-events:none;transition:color .3s ease,opacity .35s ease}
+.rmnote{top:calc(var(--mm,6.1rem) + 2.2rem)}
+.now{left:max(1rem,calc(50% - 39rem));right:auto;top:calc(var(--mm,6.1rem) + .85rem);width:min(25rem,31vw);max-height:none;overflow:visible}
+.now :is(.kicker,.rank,.nowt,.smeta,.nowl,.nowp,.tag,.more){transition:color .3s ease,background-color .3s ease,box-shadow .3s ease}
+.nowt{margin-bottom:.5rem;font-size:1.375rem}
+.hint{top:calc(var(--hy,50%) + 1.7rem);left:auto;right:calc(100% - var(--hx,50%) - .9rem);transform:none;white-space:nowrap}}
+/* sur téléphone, l'en-tête tient sur une ligne : ses boutons se réduisent à leur pictogramme */
+@media (max-width:40rem){.site-bar{min-height:3.5rem;padding:.125rem .75rem;gap:.25rem .5rem}.wordmark{font-size:1.125rem}.tools{gap:.25rem}.tg .ub,.rmb{padding:0}.rmb .ic{display:block}.tg .lbl,.rmb .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.arw{width:2.75rem;height:2.75rem;margin-top:-1.375rem}.arw.p{left:.5rem}.arw.n{right:.5rem}}
+@media (prefers-reduced-motion:reduce){.ub,.step,.num,.hint,.mp,.lg,.arw,.mp-b,.mp-b .gl,.sx-p,.now *{transition:none}.now.f0,.now.f1,.ovl,.dlg,.grow,.bub.on,.bub.mini.call,.dd i{animation:none}.dd i{opacity:1}.bub.mini{transition:none}}
+.rm .ub,.rm .step,.rm .num,.rm .hint,.rm .mp,.rm .lg,.rm .arw,.rm .mp-b,.rm .mp-b .gl,.rm .sx-p,.rm .now *{transition:none}
+.rm .now.f0,.rm .now.f1,.rm .ovl,.rm .dlg,.rm .grow,.rm .bub.on,.rm .bub.mini.call,.rm .dd i{animation:none}.rm .dd i{opacity:1}
+
+/* ---------- le site autour de la scène : en-tête complet, sections, fenêtres et réglages. Mêmes jetons, mêmes boutons, mêmes cartes ---------- */
+.skip{position:absolute;left:1rem;top:-4rem;z-index:60;padding:.6rem 1rem;border-radius:9999px;background:var(--inv);font-size:.875rem;font-weight:600;text-decoration:none}
+.root .skip{color:var(--invTx)}
+.skip:focus{top:.6rem}
+.root .navl.cur{color:var(--hi);background:var(--el)}
+.icb{padding:0}
+.lang .ub{min-width:2.75rem;padding:.375rem .5rem;font-size:.8125rem;font-weight:600;letter-spacing:.03em}
+.thi{display:inline-flex}
+.thi g{display:none}
+.thi.i-light .g-sun,.thi.i-dark .g-moon,.thi.i-system .g-sys{display:inline}
+/* les réglages s'ouvrent sous leur bouton : le thème (trois choix) et le panneau d'accessibilité */
+.pop{position:relative;display:inline-flex}
+.pp{position:absolute;z-index:30;top:calc(100% + .5rem);right:0;box-sizing:border-box;border:1px solid var(--bda);border-radius:.75rem;background:var(--bg);color:var(--tx);animation:dlg .16s ease}
+.pp:focus{outline:none}
+.thm-m{display:flex;flex-direction:column;gap:.125rem;width:11.5rem;padding:.375rem}
+.thm-o{justify-content:flex-start;gap:.6rem;width:100%;border-radius:.5rem}
+.ax{width:min(21rem,calc(100vw - 1.5rem));padding:.25rem 1rem .75rem}
+.ax-h{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.25rem}
+.ax-t{margin:0;color:var(--hi);font-size:1rem;font-weight:600}
+.ax-h .ub{margin-right:-.5rem;padding:0}
+.ax-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;min-height:3.5rem;border-top:1px solid var(--bd)}
+.ax-l{display:flex;flex-direction:column;gap:.1rem;color:var(--hi);font-size:.875rem;font-weight:500;line-height:1.3}
+.ax-l small{color:var(--mu);font-size:.75rem;font-weight:400}
+.ax-sw{position:relative;flex:none;width:2.75rem;height:1.5rem;box-sizing:border-box;padding:0;border:1px solid var(--bda);border-radius:9999px;background:var(--el);cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
+.ax-sw::before{content:"";position:absolute;inset:-.7rem 0}
+.ax-sw span{position:absolute;top:.125rem;left:.125rem;width:1.125rem;height:1.125rem;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--bda);transition:transform .15s ease}
+.ax-sw[aria-checked="true"]{background:var(--pbg);border-color:var(--pbg)}
+.ax-sw[aria-checked="true"] span{transform:translateX(1.25rem);background:var(--pon);box-shadow:none}
+.ax-sz .ub{min-width:2.75rem;padding:.375rem .5rem;font-weight:600}
+.ax-sz .ub:nth-child(2){font-size:1rem}
+.ax-sz .ub:nth-child(3){font-size:1.125rem}
+.ax-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1rem;margin:0;border-top:1px solid var(--bd)}
+.ax-f .smeta{margin:0;color:var(--mu)}
+/* le menu, sous 75rem : les ancres, la langue, le CV et le contact dans un volet sous l'en-tête */
+.mn{position:absolute;z-index:25;top:100%;left:0;right:0;box-sizing:border-box;max-height:calc(100vh - 3.5rem);overflow:auto;padding:.25rem 1rem 1.25rem;border-bottom:1px solid var(--bd);background:var(--bg);animation:dlg .16s ease}
+.mn:focus{outline:none}
+.mn-l{list-style:none;margin:0;padding:0}
+.mn-a{display:flex;align-items:center;justify-content:space-between;min-height:3.25rem;border-bottom:1px solid var(--bd);font-size:1.0625rem;font-weight:500;text-decoration:none}
+.root .mn-a{color:var(--hi)}
+.root .mn-a.cur{color:var(--ptx)}
+.mn-a .ic{color:var(--mu)}
+.mn-r{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem;min-height:3.5rem;border-bottom:1px solid var(--bd);font-size:.875rem;font-weight:500;color:var(--hi)}
+.mn-c{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}
+.mn-c .ub{flex:1 1 9rem}
+.mn-back{position:fixed;inset:0;z-index:15;background:color-mix(in oklch,black 46%,transparent);animation:ovl .16s ease}
+@media (max-width:39.99rem){.site-header{position:relative}.lang.hd{display:none}.ax{right:-3rem}}
+@media (min-width:40rem){.mn .lang-r{display:none}}
+
+/* le port de départ : une ligne de disponibilité sous les liens, quand le ciel a la place */
+.idv{display:none}
+.sz{font-weight:400;opacity:.8}
+
+/* cartes cliquables : le titre porte le lien ou le bouton, toute la carte y répond */
+.cardbtn{padding:0;border:0;background:none;font:inherit;color:inherit;text-align:start;text-decoration:none;cursor:pointer}
+.root .cardbtn{color:inherit}
+.cardbtn::after{content:"";position:absolute;inset:0;border-radius:.5rem}
+.root .cardbtn:focus-visible{outline:none}
+.root .cardbtn:focus-visible::after{outline:2px solid var(--ptx);outline-offset:-2px}
+.cgo{display:flex;align-items:center;gap:.35rem;min-height:2.75rem;box-sizing:border-box;margin:auto 0 0;padding-top:.35rem;font-size:.875rem;font-weight:600;color:var(--ptx)}
+.cgo .ic{width:1rem;height:1rem;transition:transform .2s ease}
+
+/* illustrations de la maquette : des aplats dans les couleurs du site, pour tenir la place des visuels */
+.art0{fill:var(--tint)}.art1{fill:var(--pri)}.art2{fill:var(--chip)}.art3{fill:var(--hi)}.art4{fill:none;stroke:var(--bda);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.art5{fill:none;stroke:var(--pri);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.art6{fill:var(--bg);stroke:var(--bda);stroke-width:2}.art7{fill:var(--stageBd)}.art8{fill:color-mix(in srgb,var(--pri) 28%,var(--bg))}.art9{fill:color-mix(in srgb,var(--pri) 55%,var(--bg))}.artd{fill:none;stroke:var(--bda);stroke-width:2;stroke-dasharray:5 6;stroke-linecap:round}.artm{fill:var(--mu)}
+
+/* projets : une grille de cartes, le détail dans une fenêtre, les images en bento puis en grand */
+.pj-g{list-style:none;display:grid;gap:.9rem;margin:0 0 1rem;padding:0}
+.pj-c{position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid var(--bd);border-radius:.5rem;background:var(--bg);overflow:hidden;transition:border-color .2s ease}
+.pj-th{aspect-ratio:16/9;border-bottom:1px solid var(--bd);background:var(--tint);overflow:hidden}
+.pj-th svg{display:block;width:100%;height:100%;transition:transform .35s ease}
+.pj-b{flex:1;display:flex;flex-direction:column;padding:.9rem 1rem .35rem}
+.pj-k{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .7rem;margin:0 0 .4rem;font-size:.75rem;text-transform:lowercase}
+.pj-lock{display:inline-flex;align-items:center;gap:.3rem;color:var(--mu)}
+.pj-lock .ic{width:.875rem;height:.875rem}
+.pj-t{margin:0 0 .35rem;color:var(--hi);font-size:1.125rem;line-height:1.3;font-weight:600}
+.pj-s{margin:0;font-size:.875rem;line-height:1.5}
+.pj-b .tags{margin:.7rem 0 .35rem}
+.dlg.pj-d{width:min(100%,62rem)}
+.pj-db{display:grid;gap:1.5rem}
+.pj-db .dsum{margin-top:0}
+.pj-p{margin:.7rem 0 0;font-size:.9375rem;line-height:1.6}
+.pj-f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem 1rem;margin:1.1rem 0 0;padding:.9rem 0 0;border-top:1px solid color-mix(in oklch,var(--bda) 70%,transparent);font-size:.875rem;line-height:1.45}
+.pj-f dt{padding-top:.08rem;color:var(--mu);font-size:.75rem;text-transform:lowercase}
+.pj-f dd{margin:0;color:var(--hi)}
+.pj-a{display:flex;flex-wrap:wrap;gap:0 1.25rem;margin:.5rem 0 0}
+.pj-bn{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:5.25rem;gap:.5rem;margin:0;padding:0}
+.pj-bn li{min-width:0}
+.pj-bn .b1{grid-column:span 4;grid-row:span 2}
+.pj-bn .b2{grid-column:span 2;grid-row:span 2}
+.pj-bn .b3{grid-column:span 2}
+.pj-im{display:block;width:100%;height:100%;box-sizing:border-box;padding:0;border:1px solid var(--bd);border-radius:.5rem;background:var(--tint);overflow:hidden;cursor:zoom-in;transition:border-color .2s ease}
+.pj-im svg{display:block;width:100%;height:100%;transition:transform .3s ease}
+.pj-im:focus-visible{border-color:var(--pri)}
+.pj-n{display:flex;align-items:flex-start;gap:.45rem;margin:.75rem 0 0;font-size:.8125rem;line-height:1.45;color:var(--mu)}
+.pj-n .ic{width:.875rem;height:.875rem;margin-top:.15rem}
+/* la visionneuse : par-dessus la fenêtre du projet, toujours sombre */
+.ovl.lb{z-index:60;padding:0;background:color-mix(in oklch,#020618 96%,transparent)}
+.lb-x{position:relative;display:flex;flex-direction:column;box-sizing:border-box;width:100%;min-height:100%;padding:.5rem 1rem 1.25rem;color:var(--tx)}
+.lb-x:focus{outline:none}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3rem}
+.lb-top .smeta{margin:0}
+.lb-top .ub{padding:0}
+.lb-st{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:.5rem 4rem}
+.lb-fr{width:min(100%,60rem);aspect-ratio:16/10;border:1px solid var(--bda);border-radius:.5rem;background:var(--tint);overflow:hidden}
+.lb-fr svg{display:block;width:100%;height:100%}
+.lb-cap{max-width:44rem;margin:.75rem auto 0;color:var(--hi);font-size:.9375rem;line-height:1.5;text-align:center;text-wrap:pretty}
+.lb-arw{position:absolute;top:50%;width:3rem;height:3rem;min-width:0;margin-top:-1.5rem;padding:0}
+.lb-arw.p{left:1rem}
+.lb-arw.n{right:1rem}
+.lb-arw .ic{width:1.5rem;height:1.5rem}
+
+/* compétences : des logos par famille, et ce que j'en ai fait au survol ou au focus */
+.sk-gs{display:grid;gap:1.5rem 2rem;margin:0 0 1rem}
+.sk-h{margin:0 0 .65rem;font-size:.8125rem;font-weight:400;text-transform:lowercase}
+.sk-l{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(5.25rem,1fr));gap:.5rem;margin:0;padding:0}
+.sk-i{position:relative}
+.sk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;width:100%;height:5.75rem;box-sizing:border-box;padding:.5rem .25rem;border:1px solid var(--bd);border-radius:.5rem;background:var(--bg);font-size:.75rem;font-weight:500;line-height:1.2;text-align:center;cursor:default;transition:border-color .15s ease,background-color .15s ease}
+.root .sk{color:var(--hi)}
+.sk:hover,.sk:focus-visible{border-color:var(--pri);background:var(--tint)}
+.sk-m{display:inline-flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;border-radius:.5rem;background:var(--el);box-shadow:inset 0 0 0 1px var(--bda);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:.8125rem;font-weight:600}
+.sk.todo{border-style:dashed}
+.root .sk.todo{color:var(--mu)}
+.sk.todo .sk-m{background:none;box-shadow:none;border:1px dashed var(--bda)}
+.sk-tip{--kx:-50%;position:absolute;z-index:5;left:50%;bottom:calc(100% + .55rem);width:max-content;max-width:15rem;box-sizing:border-box;transform:translate(var(--kx),.25rem);padding:.5rem .7rem;border-radius:.5rem;background:var(--inv);color:var(--invTx);font-size:.8125rem;line-height:1.4;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s ease,transform .15s ease,visibility 0s .15s}
+.sk-tip::after{content:"";position:absolute;left:50%;top:100%;margin-left:-.3rem;border:.3rem solid transparent;border-top-color:var(--inv)}
+.sk-i:first-child .sk-tip{--kx:0%;left:0}
+.sk-i:first-child .sk-tip::after{left:2.875rem}
+.sk-i:last-child:not(:first-child) .sk-tip{--kx:0%;left:auto;right:0}
+.sk-i:last-child:not(:first-child) .sk-tip::after{left:auto;right:2.575rem}
+.sk:hover + .sk-tip,.sk:focus + .sk-tip,.sk-tip.show{opacity:1;visibility:visible;transform:translate(var(--kx),0);transition-delay:0s}
+
+/* à propos : quelques lignes, un portrait, les centres d'intérêt */
+.ab{display:grid;gap:1.5rem 2.5rem}
+.ab-r{min-width:0}
+.ab-p{max-width:44rem;margin:0 0 1.25rem;font-size:1.0625rem;line-height:1.6}
+.ab-g{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:0;padding:0}
+.ab-c{display:flex;flex-direction:column;gap:.3rem;min-width:0;padding:1rem;border:1px solid var(--bd);border-radius:.5rem;background:var(--bg)}
+.ab-i{display:inline-flex;align-items:center;justify-content:center;flex:none;width:2.25rem;height:2.25rem;margin-bottom:.35rem;border-radius:.5rem;background:var(--chip);color:var(--ptx)}
+.ab-i svg{width:1.25rem;height:1.25rem}
+.ab-t{margin:0;color:var(--hi);font-size:1rem;line-height:1.3;font-weight:600}
+.ab-s{margin:0;font-size:.875rem;line-height:1.5}
+.ab-c.dj{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.5rem 1.1rem;border-color:var(--stageBd);background:var(--tint)}
+.ab-c.dj .ab-i{margin:0}
+.ab-dj{flex:1 1 16rem;min-width:0}
+.ab-dj .kicker{margin:0 0 .15rem;font-size:.75rem;color:var(--ptx)}
+.ab-da{display:flex;flex-wrap:wrap;gap:0 1.25rem}
+
+/* contact : la dernière escale. Disponibilité, compte à rebours, e-mail prérempli, CV */
+.ct{display:grid;gap:1.5rem 3rem;padding:1.5rem 1.25rem;border:1px solid var(--stageBd);border-radius:.75rem;background:var(--tint)}
+.ct .title{margin-bottom:.6rem}
+.ct .lead{margin-bottom:1rem}
+.ct .tags{margin:0}
+.ct-av{display:flex;align-items:flex-start;gap:.55rem;margin:1.1rem 0 0;color:var(--hi);font-weight:500;line-height:1.45}
+.ct-dot{flex:none;width:.5rem;height:.5rem;margin-top:.5rem;border-radius:50%;background:var(--pri)}
+.ct-cd{margin:.2rem 0 0 1.05rem;font-size:.9375rem;line-height:1.5}
+.ct-b{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.ct-b .ub{width:100%}
+.ct-b .smeta{margin:0 0 .65rem;text-align:center;color:var(--mu)}
+.soc-l{list-style:none;display:flex;flex-wrap:wrap;gap:0 1.25rem;margin:0;padding:0}
+.ct-b .soc-l{justify-content:center;padding-top:.35rem;border-top:1px solid var(--stageBd)}
+.soc{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;font-size:.875rem;font-weight:500;text-decoration:none}
+.root .soc{color:var(--tx)}
+.root .soc:hover{color:var(--hi);text-decoration:underline;text-underline-offset:.18em}
+.soc .ic{width:1.125rem;height:1.125rem}
+
+/* posts LinkedIn : des cartes statiques, sans rien charger de LinkedIn */
+.po-g{list-style:none;display:grid;gap:.9rem;margin:0 0 1rem;padding:0}
+.po-c{position:relative;display:flex;flex-direction:column;min-width:0;padding:1rem 1rem .25rem;border:1px solid var(--bd);border-radius:.5rem;background:var(--bg);transition:border-color .2s ease}
+.po-c .smeta{color:var(--mu)}
+.po-t{margin:0 0 .4rem;color:var(--hi);font-size:1rem;line-height:1.35;font-weight:600}
+.po-x{margin:0 0 .35rem;font-size:.875rem;line-height:1.5}
+
+/* pied de page */
+.ft{border-top:1px solid var(--bd)}
+.ft-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 2rem;padding-block:1rem 1.25rem}
+.ft-n{margin:0;color:var(--hi);font-size:1.0625rem;font-weight:600;letter-spacing:-.03em}
+.ft-a .smeta{margin:.1rem 0 0}
+.ft-l{list-style:none;display:flex;flex-wrap:wrap;gap:0 1.25rem;margin:0;padding:0}
+.ft-c{flex:1 1 100%;margin:.5rem 0 0;padding-top:.9rem;border-top:1px solid var(--bd);color:var(--mu)}
+
+/* notes de la maquette : ce qui est provisoire ou ce que l'écran ne montre pas (adresse, comportement). Le réglage « notes » les masque toutes */
+.mk{display:flex;align-items:flex-start;gap:.6rem;max-width:62rem;margin:.9rem 0 0;font-size:.8125rem;line-height:1.5;color:var(--mu)}
+.mk::before{content:"maquette";flex:none;margin-top:.08rem;padding:0 .4rem;border:1px dashed var(--bda);border-radius:.375rem;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:.6875rem;line-height:1.25rem}
+.nomk .mk{display:none}
+
+/* réglages d'accessibilité : ils changent des jetons, pas des composants */
+.root.dys{font-family:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;letter-spacing:.012em;word-spacing:.06em}
+.root.hc.t-light,.root.hc .scene.day :is(.band,.inband){--tx:#0f172b;--mu:#314158;--bd:#90a1b9;--bda:#62748e;--ptx:#00598a;--pbg:#00598a;--pbgH:#024a70}
+.root.hc.t-dark,.root.hc .scene.night :is(.band,.inband){--tx:#ffffff;--mu:#cad5e2;--bd:#62748e;--bda:#90a1b9;--ptx:#74d4ff;--pbg:#74d4ff}
+.root.hc :is(.more,.soc,.navl){text-decoration:underline;text-underline-offset:.18em}
+
+/* planches d'état de la maquette : la page figée à la hauteur d'un écran, déroulée jusqu'à l'endroit montré */
+.root.still{position:relative;height:100vh;min-height:0;overflow:hidden}
+.root.still .rmnote{display:none}
+
+@media (hover:hover) and (pointer:fine){
+.pj-c:hover,.po-c:hover{border-color:var(--pri)}
+.pj-c:hover .pj-th svg{transform:scale(1.03)}
+.pj-c:hover .cgo .ic,.po-c:hover .cgo .ic{transform:translateX(.2rem)}
+.pj-im:hover{border-color:var(--pri)}
+.pj-im:hover svg{transform:scale(1.05)}
+}
+@media (min-width:40rem){.pj-g,.po-g{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-g{grid-template-columns:repeat(4,minmax(0,1fr))}.sk-gs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:56rem){.pj-db{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.ct{grid-template-columns:minmax(0,1fr) minmax(15rem,18rem);align-items:center;padding:2.5rem}}
+@media (min-width:64rem){.pj-g,.po-g{grid-template-columns:repeat(3,minmax(0,1fr))}.ab{grid-template-columns:minmax(0,19rem) minmax(0,1fr);align-items:start}.site-nav{display:none}}
+@media (min-width:75rem){.site-nav{display:flex}.mnb,.mn,.mn-back{display:none}.sk-gs{grid-template-columns:repeat(4,minmax(0,1fr))}.idv{display:flex;align-items:center;gap:.5rem;margin:.95rem 0 0;font-size:.8125rem;line-height:1.4}.idv .ct-dot{margin:0}}
+/* sur téléphone, pas d'infobulle : chaque compétence devient une ligne, sa phrase toujours lisible ; la visionneuse garde ses flèches en bas */
+@media (max-width:39.99rem){
+.sk-l{grid-template-columns:minmax(0,1fr);gap:.4rem}
+.sk{flex-direction:row;justify-content:flex-start;gap:.7rem;width:100%;height:auto;min-height:3.25rem;padding:.5rem .7rem .15rem;border-bottom:0;border-radius:.5rem .5rem 0 0;font-size:.875rem;text-align:start}
+.sk-tip,.sk-i:first-child .sk-tip,.sk-i:last-child:not(:first-child) .sk-tip{position:static;display:block;width:auto;max-width:none;transform:none;padding:0 .7rem .6rem 3.65rem;border:1px solid var(--bd);border-top:0;border-radius:0 0 .5rem .5rem;background:var(--bg);color:var(--tx);opacity:1;visibility:visible}
+.sk-tip::after{display:none}
+.sk.todo + .sk-tip{border-style:dashed;color:var(--mu)}
+.lb-st{padding:.5rem 0}
+.lb-arw{top:auto;bottom:1rem;margin:0}
+.lb-cap{padding:0 0 4rem}
+.pj-bn{grid-auto-rows:4.25rem}
+}
+@media (prefers-reduced-motion:reduce){.pp,.mn,.mn-back{animation:none}.pj-th svg,.pj-im svg,.cgo .ic,.sk,.sk-tip,.ax-sw,.ax-sw span{transition:none}}
+.rm .pp,.rm .mn,.rm .mn-back{animation:none}.rm .pj-th svg,.rm .pj-im svg,.rm .cgo .ic,.rm .sk,.rm .sk-tip,.rm .ax-sw,.rm .ax-sw span{transition:none}
+
+/* compléments : image d'un post, visionneuse, menu, planche de la page entière (la fenêtre s'ouvre à la hauteur du clic) */
+.sprite{position:absolute}
+.po-h{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.po-h>div:first-child{min-width:0}
+.po-th{flex:none;box-sizing:border-box;margin-bottom:.5rem;border:1px solid var(--bd);border-radius:.5rem;background:var(--tint);overflow:hidden}
+.lb-fg{width:min(100%,60rem);margin:0}
+.lb-fg .lb-fr{width:100%;box-sizing:border-box}
+.mn .tg .ub{padding:.375rem .875rem}
+.pj-d .mk{margin-top:.75rem}
+.root.tall .ovl{align-items:flex-start;padding-top:var(--oy,1rem)}
+.root.tall .dlg{margin:0 auto}
+.root.tall .lb-x{min-height:0;height:50rem}
+/* pages à part : mentions légales et erreur. Même en-tête, même pied de page */
+.pg{padding-block:3rem 1rem}
+.pg-in{max-width:46rem}
+.pg-in .smeta{color:var(--mu)}
+.lg-s{margin:2.25rem 0 0}
+.lg-t{margin:0 0 .6rem;color:var(--hi);font-size:1.25rem;line-height:1.3;font-weight:600}
+.lg-s p{margin:.6rem 0 0;line-height:1.6}
+.lg-s .pj-f{grid-template-columns:minmax(0,12rem) minmax(0,1fr);margin-top:.6rem;padding-top:0;border-top:0}
+.pg .pj-a{margin-top:2rem}
+.pg .pj-a .ic{width:1rem;height:1rem;margin-right:.35rem}
+.er{display:flex;align-items:center;box-sizing:border-box;min-height:calc(100vh - 15.1rem)}
+.er-w{text-align:center}
+.er-w .lead{margin-inline:auto}
+.er-w .ida{justify-content:center}
+.er-art{display:block;width:min(100%,22rem);margin:0 auto 1.5rem;border-radius:.5rem}
+.site-header:has(.mn){background:var(--bg)}
+
+/* planche du système de design : les jetons et les composants, dans les deux thèmes */
+.ds .root{min-height:0}
+.ds-top{padding:2.5rem 0 .5rem}
+.ds-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ds-col{box-sizing:border-box;min-width:0;padding:1.5rem 2rem 2.5rem}
+.ds-col:first-child{padding-left:1rem}
+.ds-k{color:var(--ptx)}
+.ds-h{margin:2rem 0 .9rem;padding-top:1.1rem;border-top:1px solid var(--bd);color:var(--hi);font-size:1.125rem;line-height:1.3;font-weight:600}
+.ds-k + .ds-h{margin-top:.75rem}
+.ds-sw{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 1.25rem;margin:0;padding:0}
+.ds-t{display:grid;grid-template-columns:2.5rem minmax(0,1fr);gap:0 .7rem;align-items:center}
+.ds-c{grid-row:span 2;width:2.5rem;height:2.5rem;border-radius:.5rem;box-shadow:inset 0 0 0 1px var(--bda)}
+.ds-n{color:var(--hi);font-size:.875rem;line-height:1.3;font-weight:500}
+.ds-t .smeta{margin:0;color:var(--mu);font-size:.75rem}
+.ds-ty .smeta{margin:1.1rem 0 .25rem;color:var(--mu)}
+.ds-ty .smeta:first-child{margin-top:0}
+.ds-ty :is(.idn,.title,.dt,.pj-t,.lead,.pj-s,.kicker){margin:0}
+.ds-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:0 0 .5rem}
+.ds-col>.smeta{margin:1rem 0 .4rem;color:var(--mu)}
+.ds .ub.is-h:is(.out,.ghost){background:var(--el)}
+.ds .root .ub.pri.is-h{background:var(--pbgH)}
+.ds .more.is-h{text-decoration:underline;text-underline-offset:.18em}
+.ds .root .is-f{outline:2px solid var(--ptx);outline-offset:2px}
+.ds .ds-cards{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:.5rem}
+.ds .step.call{grid-column:auto}
+.ds .step .stop{padding-right:0}
+.ds-top3{align-items:stretch;gap:.9rem}
+.ds-top3 .ab-c{flex:1 1 9rem}
+.ds-top3 .ab-c.dj{flex:1 1 11rem}
+.ds-tip{flex:none;display:flex;justify-content:flex-end;width:11rem;margin-top:2.6rem;align-self:flex-end}
+.ds-tip .sk{width:5.75rem}
+.ds-foot{padding:0 0 3rem;border-top:1px solid var(--bd)}
+.ds-f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2.5rem}
+.ds-f3 .ds-h{border-top:0}
+.ds-f3 p{margin:0 0 .45rem;font-size:.875rem;line-height:1.5}
+.ds-rad{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 .8rem}
+.ds-rad span{display:inline-flex;align-items:center;justify-content:center;min-width:4rem;height:2.75rem;padding:0 .6rem;box-sizing:border-box;border:1px solid var(--bda);background:var(--el);color:var(--hi);font-size:.75rem;font-weight:500}
+
+.root{overflow-x:clip}
+@media (max-width:39.99rem){.er{min-height:calc(100vh - 21.75rem)}}
+
+/* ================= v3 : la scène se prolonge dans tout le site ================= */
+/* les couleurs de la scène, pour ses rappels dessinés en SVG */
+.t-light{--s-sky:#f6fbff;--s-sky2:#dcf0ff;--s-sea1:#d8eefe;--s-sea2:#b3defd;--s-sea3:#88cbfb;--s-hull:#0f172b;--s-sail:#00a6f4;--s-jib:#9dd4fc;--s-win:#b1ddfd;--s-foam:#fff;--s-pile:#62748e;--s-lh:#506177;--s-lhB:#fff;--s-lhC:#0f172b;--s-isle:#97b0c9;--s-coast:#bdd1e3;--s-cloud:#e3f1fd;--s-sun:#fff;--s-gull:#62748e;--s-c1:#45556c;--s-c2:#90a1b9;--s-c3:#62748e;--s-c4:#314158;--s-ghost:#0084d1;--s-beam:.16}
+.t-dark{--s-sky:#101b30;--s-sky2:#152b45;--s-sea1:#162e48;--s-sea2:#1b486a;--s-sea3:#1d6590;--s-hull:#fff;--s-sail:#00bcff;--s-jib:#1d638d;--s-win:#00bcff;--s-foam:#e2e8f0;--s-pile:#3b4d66;--s-lh:#cad5e2;--s-lhB:#45556c;--s-lhC:#fff;--s-isle:#375370;--s-coast:#253a54;--s-cloud:#182d48;--s-sun:#e2e8f0;--s-gull:#90a1b9;--s-c1:#90a1b9;--s-c2:#cad5e2;--s-c3:#62748e;--s-c4:#a9b8cc;--s-ghost:#00bcff;--s-beam:.22}
+.b-sail{fill:var(--s-sail)}.b-jib{fill:var(--s-jib)}.b-hull{fill:var(--s-hull)}.b-boom{fill:none;stroke:var(--s-hull);stroke-width:2.2;stroke-linecap:round}.b-flag{fill:var(--s-sail)}.b-win{fill:var(--s-win)}
+.m-leg{fill:none;stroke:var(--s-hull);stroke-width:2.7;stroke-linecap:round}.m-head{fill:var(--s-hull)}.m-hat{fill:var(--s-sail)}.m-vis{fill:none;stroke:var(--s-sail);stroke-width:1.7;stroke-linecap:round}
+.bo-g{fill:var(--s-foam);stroke:var(--s-hull);stroke-width:1.1;stroke-linejoin:round}.bo-p{fill:var(--s-jib)}.bo-r{fill:var(--s-sail)}.bo-c{fill:var(--s-pile)}
+.sea1{fill:var(--s-sea1)}.sea2{fill:var(--s-sea2)}.sea3{fill:var(--s-sea3)}
+.wv-l{fill:none;stroke:var(--bda);stroke-width:1.5;stroke-linecap:round}.wv-d{fill:none;stroke:var(--pri);stroke-width:2;stroke-linecap:round}
+.arte{fill:var(--el)}.artw{fill:var(--bg)}.artl{fill:none;stroke:var(--bg);stroke-width:3.5;stroke-linecap:round}.artl2{fill:none;stroke:var(--bg);stroke-width:1.2;opacity:.55}.art5s{fill:none;stroke:var(--pri);stroke-width:3;stroke-linecap:round}.art5t{fill:none;stroke:var(--pri);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.art4s{fill:none;stroke:var(--s-pile);stroke-width:2.5;stroke-linecap:round}.artk{fill:none;stroke:var(--bg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.artc{fill:var(--s-cloud)}.artr{fill:none;stroke:var(--s-pile);stroke-width:2.2;stroke-dasharray:1 5;stroke-linecap:round}
+
+/* titres de section : une italique de carte marine (les noms des eaux y sont écrits penchés) ; la police adaptée la remplace */
+.title{font-size:clamp(2rem,3.4vw,2.75rem);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.root.dys .title,.root.dys .rcard .rq,.root.dys .pj-fg strong{font-family:inherit;font-style:normal;font-weight:600}
+.title:focus{outline:none}
+.root .title:focus-visible{outline:2px solid var(--ptx);outline-offset:.35rem;border-radius:.25rem}
+/* l'ouverture d'une section : la ligne d'eau de la mini-carte, et le voilier un peu plus loin à chaque section */
+.sh{position:relative;height:3rem;margin:0 0 1.25rem}
+.sh-l,.sh-d{position:absolute;left:0;bottom:0;height:12px}
+.sh-l{width:100%}
+.sh-d{width:var(--from);overflow:hidden;transition:width 1.5s cubic-bezier(.3,.6,.2,1)}
+.sh-d svg{display:block;width:100vw}
+.sh-b{position:absolute;bottom:1px;left:var(--from);width:2.1rem;margin-left:-1.05rem;transition:left 1.5s cubic-bezier(.3,.6,.2,1)}
+.sh-b svg,.trip-b svg{display:block;width:100%;height:auto}
+.sh.seen .sh-d{width:var(--to)}.sh.seen .sh-b{left:var(--to)}
+.sh-4{--from:1.1rem;--to:4%}.sh-20{--from:4%;--to:20%}.sh-36{--from:20%;--to:36%}.sh-52{--from:36%;--to:52%}.sh-68{--from:52%;--to:68%}.sh-84{--from:68%;--to:84%}
+
+/* en-tête allégé : ~/ en police à chasse fixe, trois sections en évidence, le reste sous « Plus » */
+.wordmark,.ft-n{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:1.0625rem;font-weight:600;letter-spacing:-.02em}
+.wm-p{color:var(--ptx)}
+.navb{gap:.2rem;border:0;background:none;font-family:inherit;cursor:pointer}
+.navb .chev{width:1rem;height:1rem;transition:transform .15s ease}
+.navb.open .chev{transform:rotate(180deg)}
+.root .navb.open{color:var(--hi);background:var(--el)}
+.site-nav .pp{left:0;right:auto}
+.mo-m{display:flex;flex-direction:column;gap:.125rem;width:13rem;padding:.375rem}
+.mo-a{display:flex;align-items:center;min-height:2.75rem;padding:0 .75rem;border-radius:.5rem;font-size:.875rem;font-weight:500;text-decoration:none}
+.root .mo-a{color:var(--tx)}
+.root .mo-a:hover{background:var(--el);color:var(--hi)}
+.root .mo-a.cur{color:var(--ptx)}
+.hcv{padding-inline:.6rem}
+.lang.hd{font-size:.8125rem;font-weight:600;letter-spacing:.03em}
+.az{line-height:1}.a0{font-size:.8125rem}.a1{font-size:1.0625rem}.a2{font-size:1.375rem}
+.ax-sz .ub{min-width:3rem;height:2.75rem;align-items:flex-end;padding:0 0 .55rem}
+.ax-f{justify-content:flex-start}
+@media (min-width:64rem){.site-nav{display:flex}.mnb,.mn,.mn-back{display:none}}
+/* texte agrandi : la mise en page bascule plus tôt, comme avec le zoom du navigateur */
+@media (min-width:64rem) and (max-width:71.99rem){.root.fs1 .site-nav{display:none}.root.fs1 .mnb{display:inline-flex}.root.fs1 :is(.mn,.mn-back){display:block}}
+@media (min-width:64rem) and (max-width:79.99rem){.root.fs2 .site-nav{display:none}.root.fs2 .mnb{display:inline-flex}.root.fs2 :is(.mn,.mn-back){display:block}}
+
+/* cartes d'étape : toute la carte ouvre la fiche ; « En savoir plus » n'est plus qu'un repère */
+.morebtn.cue{pointer-events:none}
+
+/* projets : cinq cartes, la première en grand */
+.pj-g{grid-template-columns:minmax(0,1fr)}
+.pj-th{position:relative}
+.pj-k{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .7rem;margin:0 0 .4rem;font-size:.8125rem;line-height:1.35;color:var(--mu);text-transform:none}
+.pj-vb,.pj-vl{position:absolute;left:.6rem;bottom:.6rem;display:inline-flex;align-items:center;gap:.2rem;padding:.2rem .6rem .2rem .35rem;border-radius:9999px;background:var(--inv);color:var(--invTx);font-size:.75rem;line-height:1rem;font-weight:600}
+.pj-vl{padding-left:.6rem}
+.pj-vb svg{width:.9rem;height:.9rem;fill:currentColor}
+.cgo .ic{width:.9rem;height:.9rem}
+@media (min-width:40rem){.pj-g{grid-template-columns:repeat(2,minmax(0,1fr))}.pj-w{grid-column:span 2}}
+@media (min-width:64rem){.pj-g{grid-template-columns:repeat(3,minmax(0,1fr))}.pj-w{flex-direction:row}.pj-w .pj-th{flex:0 0 54%;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--bd)}.pj-w .pj-b{padding:1.25rem 1.25rem .5rem}.pj-w .pj-t{font-size:1.5rem}.pj-w .pj-s{font-size:1rem}}
+/* la fenêtre d'un projet : du texte riche (titres, listes, chiffre clé) et une mosaïque où une tuile peut être une vidéo */
+.pj-h{margin:1.4rem 0 0;color:var(--hi);font-size:1.0625rem;line-height:1.3;font-weight:600}
+.pj-ul{margin:.6rem 0 0;padding:0 0 0 1.15rem;font-size:.9375rem;line-height:1.55}
+.pj-ul li{margin:.25rem 0;padding-left:.15rem}
+.pj-ul li::marker{color:var(--pri)}
+.pj-fg{display:flex;flex-direction:column;gap:.15rem;margin:1.1rem 0 0;padding:.15rem 0 .25rem 1rem;border-left:3px solid var(--pri)}
+.pj-fg strong{color:var(--hi);font-size:2.25rem;line-height:1.1}
+.pj-fg > span{font-size:.875rem;line-height:1.4}
+.pj-f dt{font-size:.8125rem;text-transform:none}
+.pj-im{position:relative}
+.pj-pl{position:absolute;left:50%;top:50%;display:flex;align-items:center;justify-content:center;width:3.25rem;height:3.25rem;margin:-1.625rem;border-radius:50%;background:var(--inv)}
+.pj-pl svg{width:1.6rem;height:1.6rem;fill:var(--invTx)}
+.pj-bn.n1 .b1{grid-row:span 3}
+.lb-fr{position:relative}
+.vd-c{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:.75rem;padding:.5rem .9rem;background:color-mix(in oklch,#020618 78%,transparent)}
+.vd-b{min-width:2.5rem;min-height:2.5rem;padding:0}
+.vd-t{flex:1;height:.3rem;border-radius:9999px;background:color-mix(in oklch,white 24%,transparent);overflow:hidden}
+.vd-p{display:block;width:100%;height:100%;background:var(--pri);transform:scaleX(.03);transform-origin:left}
+.vd-d{margin:0;color:#cad5e2}
+.vd-hl{position:absolute;left:46.25%;top:24%;width:25%;height:16%;border:2px solid var(--pri);border-radius:.5rem;opacity:0}
+.playing .vd-p{animation:vd 14s linear forwards}
+.playing .vd-hl{animation:vdhl 7s ease-in-out infinite}
+@keyframes vd{to{transform:scaleX(1)}}
+@keyframes vdhl{0%{opacity:0;left:46.25%;top:24%;width:25%;height:16%}8%,24%{opacity:1;left:46.25%;top:24%;width:25%;height:16%}32%,46%{opacity:1;left:25.6%;top:52%;width:21.25%;height:14%}54%,68%{opacity:1;left:48.1%;top:52%;width:21.25%;height:14%}76%,92%{opacity:1;left:70.6%;top:52%;width:21.25%;height:14%}100%{opacity:0;left:70.6%;top:52%;width:21.25%;height:14%}}
+
+/* compétences : une ligne par famille, les logos d'une seule couleur, celle du site */
+.sk-gs{display:block;margin:0 0 1rem}
+.sk-g{display:grid;gap:.5rem 1.5rem;padding:.9rem 0;border-top:1px solid var(--bd)}
+.sk-g:last-child{border-bottom:1px solid var(--bd)}
+.sk-h{margin:0;padding-top:.45rem;color:var(--hi);font-family:inherit;font-size:.9375rem;line-height:1.3;font-weight:600;text-transform:none}
+.sk-l{display:flex;flex-wrap:wrap;gap:.25rem}
+.sk-i{width:6.25rem}
+.sk{position:relative;height:5.5rem;gap:.5rem;border-color:transparent;background:none;cursor:pointer}
+.sk-m{width:2rem;height:2rem;border-radius:0;background:none;box-shadow:none;color:var(--ptx);font-family:inherit;font-size:.9375rem;font-weight:700;letter-spacing:-.02em}
+.sk-m svg{display:block;width:100%;height:100%;fill:currentColor}
+.sk:hover,.sk:focus-visible,.sk.on{border-color:var(--stageBd);background:var(--tint)}
+.sk.on{border-color:var(--pri)}
+.sk.todo{border:1px dashed var(--bda)}
+.sk.todo .sk-m{border:0;color:var(--mu)}
+.sk-w{position:absolute;top:.25rem;right:.25rem;padding:0 .35rem;border-radius:9999px;background:var(--chip);color:var(--ptx);font-size:.625rem;line-height:1rem;font-weight:600}
+.sk-tip{display:flex;flex-direction:column;gap:.45rem;text-align:start}
+.sk-x{display:none;flex-direction:column;gap:.2rem;padding-top:.45rem;border-top:1px solid color-mix(in srgb,var(--invTx) 26%,transparent)}
+.sk-tip.show .sk-x{display:flex}
+.sk-tip.show{z-index:6}
+.sk-xr{display:flex;gap:.5rem}
+.sk-xr b{flex:none;width:3.6rem;font-weight:600;opacity:.72}
+@media (min-width:64rem){.sk-g{grid-template-columns:11rem minmax(0,1fr)}}
+
+/* à propos : des vignettes dans le dessin de la scène, qui s'animent au survol */
+.vg{display:block;width:100%;height:auto;margin:0 0 .6rem;border-radius:.375rem;background:var(--tint)}
+.ab-c{padding:.75rem .75rem .9rem}
+.ab-c.dj{align-items:center;gap:.75rem 1.25rem;background:var(--bg);border-color:var(--bd)}
+.ab-c.dj .vg{flex:0 0 11rem;width:11rem;margin:0}
+.v-s1{fill:var(--s-sea1)}.v-s3{fill:var(--s-sea3)}.v-pri{fill:var(--s-sail)}.v-jib{fill:var(--s-jib)}.v-hull{fill:var(--s-hull)}.v-isle{fill:var(--s-isle)}.v-wh{fill:var(--bg)}
+.v-ln{fill:none;stroke:var(--s-pile);stroke-width:2;stroke-linecap:round}.v-wl{fill:none;stroke:var(--bg);stroke-width:2;stroke-linecap:round}.v-rope{fill:none;stroke:var(--s-pile);stroke-width:1.5;stroke-dasharray:3 3}.v-ring{fill:none;stroke:var(--bg);stroke-width:.8;opacity:.3}.v-gl{fill:none;stroke:var(--bg);stroke-width:1.5;stroke-linecap:round;opacity:.5}.v-arm{fill:none;stroke:var(--s-isle);stroke-width:3;stroke-linecap:round}.v-deck{fill:var(--bg);stroke:var(--bda);stroke-width:1.5}
+.v-climb{color:var(--s-c1)}
+.v-bob,.v-swing,.v-spin,.v-climb,.er-ndl,.er-rock{transform-box:fill-box}
+.v-bob{transform-origin:50% 92%}.v-swing{transform-origin:50% 0}.v-spin,.er-ndl{transform-origin:50% 50%}.er-rock{transform-origin:50% 92%}
+.ab-c:is(:hover,:focus-within) .v-bob{animation:v-bob 2.2s ease-in-out infinite}
+.ab-c:is(:hover,:focus-within) .v-swing{animation:v-swing 1.3s ease-in-out infinite}
+.ab-c:is(:hover,:focus-within) .v-spin{animation:v-spin 1.8s linear infinite}
+.ab-c:is(:hover,:focus-within) .v-climb{animation:v-climb 2.6s ease-in-out infinite}
+.ab-c:is(:hover,:focus-within) :is(.v-b1,.v-b4){animation:v-blink .9s steps(1) infinite}
+.ab-c:is(:hover,:focus-within) .v-b4{animation-delay:.45s}
+.ab-c:is(:hover,:focus-within) :is(.v-f1,.v-f3){animation:v-fader 1.1s ease-in-out infinite alternate}
+.ab-c:is(:hover,:focus-within) .v-f3{animation-delay:.4s}
+@keyframes v-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(1.5px) rotate(3deg)}}
+@keyframes v-swing{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes v-spin{to{transform:rotate(360deg)}}
+@keyframes v-climb{0%,100%{transform:translate(0,0)}50%{transform:translate(10px,-22px)}}
+@keyframes v-blink{0%,49%{opacity:1}50%,100%{opacity:.3}}
+@keyframes v-fader{from{transform:translateY(-3px)}to{transform:translateY(9px)}}
+
+/* recommandations : une bulle, et le marin qui la dit */
+.recs{gap:1.5rem 1rem}
+.rcard{padding:0;border:0;background:none}
+.rcard .rq{position:relative;padding:1rem 1.1rem;border:1px solid var(--bda);border-radius:1rem 1rem 1rem .25rem;background:var(--bg);font-size:1.1875rem;line-height:1.4}
+.rcard .rq::after{content:"";position:absolute;left:.85rem;top:100%;width:.75rem;height:.75rem;margin-top:-.4rem;border:solid var(--bda);border-width:0 1px 1px 0;background:var(--bg);transform:rotate(45deg)}
+.rcard .rq.rl{font-family:inherit;font-style:normal;font-size:1rem}
+.rcard .rby{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;column-gap:.7rem;margin:.85rem 0 0 .45rem}
+.rc-m{grid-row:1 / span 2;width:1.5rem;height:2.85rem;color:var(--s-c1)}
+.rcard:nth-child(4n+2) .rc-m{color:var(--s-c2)}.rcard:nth-child(4n+3) .rc-m{color:var(--s-c3)}.rcard:nth-child(4n) .rc-m{color:var(--s-c4)}
+.rcard .rn{align-self:end;color:var(--hi);font-weight:600}
+.rcard .rr{align-self:start;font-family:inherit;font-size:.8125rem}
+.rcard .ra{display:flex;flex-wrap:wrap;gap:0 1.25rem;margin:0 0 0 2.65rem;padding-top:0}
+
+/* publications : trois posts épinglés en cartes, les trois derniers en lignes de journal */
+.po-h{margin:1.5rem 0 .75rem;color:var(--hi);font-size:1.0625rem;line-height:1.3;font-weight:600}
+.lead + .po-h{margin-top:0}
+.po-m{display:flex;flex-wrap:wrap;gap:.15rem .7rem;margin:0 0 .35rem;font-size:.8125rem;line-height:1.35;color:var(--mu)}
+.po-pin{display:inline-flex;align-items:center;gap:.25rem;color:var(--ptx);font-weight:600}
+.po-pin .ic{width:.9rem;height:.9rem}
+.po-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.po-hd>div:first-child{min-width:0}
+.po-t{font-size:1.0625rem}
+.po-l{list-style:none;margin:0 0 1rem;padding:0;border-top:1px solid var(--bd)}
+.po-r{position:relative;display:grid;gap:.1rem 1.5rem;padding:.9rem .5rem;border-bottom:1px solid var(--bd);transition:background-color .15s ease}
+.po-d{margin:0;font-size:.8125rem;line-height:1.6;color:var(--mu)}
+.po-r .po-t{margin:0 0 .2rem}
+.po-r .po-x{margin:0}
+.po-r .cgo{min-height:0;margin:0;padding:0}
+@media (min-width:48rem){.po-r{grid-template-columns:7rem minmax(0,1fr) auto;align-items:baseline}}
+@media (hover:hover) and (pointer:fine){.po-r:hover{background:var(--tint)}.pj-c:hover .cgo,.po-c:hover .cgo,.po-r:hover .cgo{text-decoration:underline;text-underline-offset:.18em}}
+
+/* contact : le port d'arrivée. Le ponton en pointillé de la scène, le voilier qui vient s'y amarrer, la bouteille à la mer */
+.ct{display:block;padding:0;overflow:hidden}
+.port{position:relative;overflow:hidden;border-bottom:1px solid var(--stageBd);background:var(--s-sky2)}
+.port-sv{display:block;width:100%;height:auto;aspect-ratio:1280/280}
+.ct-in{display:grid;gap:1.5rem 3rem;padding:1.5rem 1.25rem 1.75rem}
+.ct .lead{margin-bottom:0}
+.ct-av{margin:1rem 0 .9rem}
+.ct-l{margin:0;font-size:.875rem;color:var(--mu)}
+.ct-m{margin:.1rem 0 .9rem;color:var(--hi);font-size:clamp(1.0625rem,2.1vw,1.375rem);line-height:1.3;font-weight:600;letter-spacing:-.01em;overflow-wrap:anywhere}
+.ct-r{display:flex;flex-wrap:wrap;gap:.5rem}
+.ct-b .ub{width:auto}
+.ct-r .ub{flex:1 1 11rem}
+.ct-dr{margin:1rem 0 0;padding:.9rem 1rem 1rem;border:1px dashed var(--stageBd);border-radius:.5rem;background:var(--bg);animation:dlg .2s ease}
+.ct-drt{margin:0 0 .6rem;font-size:.8125rem;color:var(--mu)}
+.ct-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .75rem;margin:0 0 .7rem;padding:0 0 .7rem;border-bottom:1px solid var(--bd);font-size:.875rem;line-height:1.45}
+.ct-dl dt{color:var(--mu)}
+.ct-dl dd{margin:0;color:var(--hi);overflow-wrap:anywhere}
+.ct-drb{margin:.4rem 0 0;font-size:.9375rem;line-height:1.5}
+.ct-cv{display:flex;flex-wrap:wrap;align-items:center;gap:0 1rem;margin:1rem 0 0;padding-top:.4rem;border-top:1px solid var(--stageBd)}
+.ct-cv .ic{width:1.125rem;height:1.125rem;margin-right:.4rem}
+.ct-cvd{font-size:.8125rem;color:var(--mu)}
+.ct-b .soc-l{justify-content:flex-start;padding-top:0;border-top:0}
+@media (min-width:56rem){.ct{padding:0}.ct-in{grid-template-columns:minmax(0,1fr) minmax(18rem,25rem);align-items:start;padding:2rem 2.5rem 2.25rem}}
+@media (max-width:39.99rem){.port-sv{height:11.5rem;aspect-ratio:auto}}
+.p-sun{fill:var(--s-sun);opacity:.85}.p-cloud{fill:var(--s-cloud)}.p-gull{fill:none;stroke:var(--s-gull);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.p-coast{fill:var(--s-coast)}.p-rock{fill:var(--s-isle)}.p-lh{fill:var(--s-lh)}.p-lhb{fill:var(--s-lhB)}.p-lhc{fill:var(--s-lhC)}.p-lamp{fill:var(--s-sail)}
+.p-beam{fill:var(--s-sail);opacity:var(--s-beam);animation:p-beam 4.5s ease-in-out infinite}
+.p-ghost :is(path,rect,circle){fill:none;stroke:var(--s-ghost);stroke-width:1.7;stroke-dasharray:5.5 4;stroke-linejoin:round}
+.p-ghost .s{stroke-dasharray:none;stroke-linecap:round}
+.pw{animation:pw 14s linear infinite}
+.pw.b{--L:-120px;animation-duration:10s}.pw.c{--L:-100px;animation-duration:7s}
+.pb{transform:translate(742px,216px)}
+.port.off .pb{opacity:0}
+.port.arr .pb{animation:pb-in 2.6s cubic-bezier(.22,.7,.2,1) both}
+.pb-k{animation:pb-k 4.2s ease-in-out infinite}
+.pbt{opacity:0;transform:translate(1010px,226px) rotate(-16deg)}
+.port.sent .pbt{opacity:1;animation:pbt 3s cubic-bezier(.3,.5,.3,1) both}
+@keyframes p-beam{0%,100%{opacity:calc(var(--s-beam) * .3)}50%{opacity:var(--s-beam)}}
+@keyframes pw{to{transform:translateX(var(--L,-160px))}}
+@keyframes pb-in{from{transform:translate(-140px,216px)}to{transform:translate(742px,216px)}}
+@keyframes pb-k{0%,100%{transform:rotate(-1.4deg) translateY(0)}50%{transform:rotate(1.6deg) translateY(2px)}}
+@keyframes pbt{0%{opacity:0;transform:translate(762px,186px) rotate(-70deg)}6%{opacity:1}22%{transform:translate(812px,158px) rotate(20deg)}40%{transform:translate(852px,238px) rotate(96deg)}52%{transform:translate(868px,230px) rotate(-30deg)}100%{opacity:1;transform:translate(1010px,226px) rotate(-16deg)}}
+
+/* le trajet : la mer monte en bas de l'écran, le voilier la traverse pendant que la page défile */
+.trip{position:fixed;z-index:40;left:0;right:0;bottom:0;height:7.5rem;pointer-events:none;animation:trip-up .35s ease both}
+.trip.out{animation:trip-down .42s ease both}
+.trip.hold{animation:none}
+.trip-w{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.trip-b{position:absolute;left:0;bottom:1.85rem;width:5rem;animation:trip-x 2s cubic-bezier(.45,.05,.55,.95) both}
+.trip.bw .trip-b{animation-name:trip-xb}
+.trip.bw .trip-b svg{transform:scaleX(-1)}
+.trip-k{display:block;transform-origin:50% 90%;animation:pb-k 1.5s ease-in-out infinite}
+@keyframes trip-x{from{transform:translateX(-6rem)}to{transform:translateX(calc(100vw + 1rem))}}
+@keyframes trip-xb{from{transform:translateX(calc(100vw + 1rem))}to{transform:translateX(-6rem)}}
+@keyframes trip-up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes trip-down{from{transform:none}to{transform:translateY(100%)}}
+.totop{position:fixed;z-index:18;right:1rem;bottom:1rem;gap:.5rem;padding:.25rem .9rem .25rem .6rem;box-shadow:0 2px 10px color-mix(in oklch,#020618 14%,transparent);animation:dlg .2s ease}
+.totop svg{flex:none;width:1.5rem;height:2rem}
+.root.tall .totop{display:none}
+@media (max-width:39.99rem){.totop{padding:.25rem .6rem}.totop span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+
+/* pied de page et pages d'erreur */
+.ft-n{margin:0;color:var(--hi)}
+.ft-r{margin:.1rem 0 0;font-size:.875rem;color:var(--mu)}
+.er-art{width:min(100%,26rem)}
+.er-code{margin:0 0 .35rem;font-size:.875rem;font-weight:500;color:var(--mu)}
+.er-w .ida{gap:.6rem}
+.er-ndl{animation:er-ndl 3.4s ease-in-out infinite}
+.er-rock{animation:er-rock 2.8s ease-in-out infinite}
+.er-ring{animation:er-b 2.2s ease-in-out infinite}
+.er-buoy{fill:none;stroke:var(--pri);stroke-width:7}.er-buoy2{fill:none;stroke:var(--bg);stroke-width:7}
+.er-b1{animation:er-b 2.4s ease-in-out infinite}.er-b2{animation:er-b 2.4s ease-in-out -1.2s infinite}
+.er-mate{color:var(--s-c1)}
+@keyframes er-ndl{0%,100%{transform:rotate(-38deg)}40%{transform:rotate(52deg)}70%{transform:rotate(8deg)}}
+@keyframes er-rock{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(-9deg)}}
+@keyframes er-b{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5px)}}
+
+/* téléphone : compétences en lignes, la fiche sous le nom */
+@media (max-width:39.99rem){
+.sk-l{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem}
+.sk-i{width:auto}
+.sk{height:auto;border-color:var(--bd);background:var(--bg)}
+.sk.on{border-color:var(--pri)}
+.sk-m{width:1.75rem;height:1.75rem}
+.sk-w{position:static;margin-left:auto}
+.sk-x{border-top-color:var(--bd)}
+.sk.on + .sk-tip{border-color:var(--pri)}
+.ab-c.dj .vg{flex-basis:100%;width:100%}
+.rcard .ra{margin-left:.45rem}
+}
+/* animations réduites : tout ce que la v3 ajoute s'arrête aussi */
+.rm :is(.pw,.pb,.pb-k,.pbt,.p-beam,.trip,.trip-b,.trip-k,.er-ndl,.er-rock,.er-ring,.er-b1,.er-b2,.v-bob,.v-swing,.v-spin,.v-climb,.v-b1,.v-b4,.v-f1,.v-f3,.vd-p,.vd-hl,.ct-dr,.totop){animation:none!important}
+.rm :is(.sh-d,.sh-b,.navb .chev,.po-r){transition:none}
+@media (prefers-reduced-motion:reduce){:is(.pw,.pb,.pb-k,.pbt,.p-beam,.trip,.trip-b,.trip-k,.er-ndl,.er-rock,.er-ring,.er-b1,.er-b2,.v-bob,.v-swing,.v-spin,.v-climb,.v-b1,.v-b4,.v-f1,.v-f3,.vd-p,.vd-hl,.ct-dr,.totop){animation:none!important}:is(.sh-d,.sh-b,.navb .chev,.po-r){transition:none}}
+
+.ct-cv .sz{margin-left:.35em}
+.idk{font-size:1.0625rem;font-weight:500}
+.lb-fr .vd-b .ic{width:1.15rem;height:1.15rem}
+@keyframes pb-in-m{from{transform:translate(600px,216px)}to{transform:translate(812px,216px)}}
+@media (max-width:39.99rem){.pb{transform:translate(812px,216px)}.port.arr .pb{animation-name:pb-in-m}}
+.ds-sy{align-items:flex-end;gap:1.5rem}.ds-boat{width:4.5rem;height:auto}.ds-bot{width:4.2rem;height:auto}.ds .sh{margin-top:1.4rem}.ds-rc{display:block;margin:0;padding:0;list-style:none;max-width:22rem}.ds .wordmark{margin:0}
+
+/* ================= v5 : le style de la v3, plus trois choses =================
+   la police des titres (réglable), des bandes claires séparées par une ligne de vagues, et une couleur d'appoint qui est celle de la lumière, dans la scène comme dans le site.
+   Trois réglages de planche (Tweaks) passent par des variables posées sur la racine : --ft (police des titres), --fb (police du texte), --ac (couleur d'appoint). */
+.root{--ft:"Chewy";--ftw:400;--fts:1;--ftl:.005em;--fti:normal;--fb:ui-sans-serif;--ac:#ffc233;font-family:var(--fb),ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"}
+.root{--acTx:#0f172b}
+/* jetons ajoutés : --wash la bande claire (le plan de mer le plus clair de la scène), --deep le fond de la mer, au pied de page */
+.t-light,.scene.day .band,.scene.day .inband{--wash:#e6f4ff;--deep:#0069a8}
+.t-dark,.scene.night .band,.scene.night .inband{--wash:#14263f;--deep:#0a1222}
+
+
+/* titres : la police choisie */
+.title,.idn,.dt,.pj-t,.er-w .title,.pj-fg strong,.ft-h{font-family:var(--ft),var(--fb),ui-sans-serif,system-ui,sans-serif;font-style:var(--fti);font-weight:var(--ftw);letter-spacing:var(--ftl)}
+.title{font-size:calc(clamp(2.25rem,4.6vw,3.5rem) * var(--fts));line-height:1.04;margin:0 0 .9rem}
+.idn{font-size:calc(clamp(2.4rem,11.5vw,3.5rem) * var(--fts));line-height:1;letter-spacing:var(--ftl)}
+@media (min-width:75rem){.idn{font-size:calc(clamp(3rem,5vw,4.25rem) * var(--fts))}}
+.dt{font-size:calc(1.75rem * var(--fts));line-height:1.1}
+.pj-t{font-size:calc(1.5rem * var(--fts));line-height:1.1;letter-spacing:var(--ftl)}
+.pj-fg strong{font-size:calc(2.75rem * var(--fts))}
+.root.dys :is(.title,.idn,.dt,.pj-t,.pj-fg strong,.ft-h){font-family:inherit;font-style:normal;font-weight:700;letter-spacing:0}
+.root.dys .idn{font-size:clamp(2.125rem,11vw,3.25rem)}
+.root.dys .title{font-size:clamp(1.9rem,3.4vw,2.75rem)}
+.root.dys .ct .title{font-size:clamp(2rem,4vw,3.25rem)}
+@media (min-width:75rem){.root.dys .idn{font-size:clamp(3rem,4.6vw,4rem)}}
+/* la phrase d'accroche sous un titre */
+.lead{max-width:38rem;margin:0 0 1.5rem;font-size:1.125rem;line-height:1.5;color:var(--tx);text-wrap:pretty}
+
+/* la couleur d'appoint : la lumière. Un seul bouton la porte, et quelques repères (vidéo, en cours, épinglé, disponibilité) */
+.root .ub.ac{background:var(--ac);border-color:transparent;color:var(--acTx)}
+.root .ub.ac:hover{background:color-mix(in srgb,var(--ac) 86%,#fff)}
+.pj-vb,.pj-vl{background:var(--ac);color:var(--acTx)}
+.sk-w{background:var(--ac);color:var(--acTx)}
+
+@media (min-width:64rem){.pj-w .pj-t{font-size:calc(2rem * var(--fts))}}
+
+/* bandes de couleur : chaque section monte sur la précédente par une ligne de vagues, comme les plans de mer de la scène */
+.site-main{padding-bottom:0}
+.section{position:relative;padding-block:4.25rem 4rem;background:var(--bg)}
+.section.first{padding-block-start:0}
+.bd-wash{background:var(--wash)}
+.section:not(.first)::before,.ft::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:16px;background:inherit;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='16' viewBox='0 0 80 16'%3E%3Cpath d='M0 16V9q20-12 40 0t40 0v7z'/%3E%3C/svg%3E") repeat-x left bottom/80px 16px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='16' viewBox='0 0 80 16'%3E%3Cpath d='M0 16V9q20-12 40 0t40 0v7z'/%3E%3C/svg%3E") repeat-x left bottom/80px 16px;pointer-events:none}
+.section.pg::before{display:none}
+.section.pg{background:none}
+.bd-wash :is(.pj-c,.po-c,.step,.ab-c){background:var(--bg)}
+
+
+
+/* à propos : les photos en carrousel, les vignettes en aplats */
+.ab{gap:2rem 3rem}
+.ph{width:100%;max-width:19rem;margin-inline:auto}
+.ph-t{list-style:none;display:flex;gap:1rem;margin:0;padding:0 0 .6rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.ph-t::-webkit-scrollbar{display:none}
+.ph-s{flex:0 0 100%;min-width:0;scroll-snap-align:center}
+.ph-c{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:.9rem}
+.ph-n{min-width:3rem;margin:0;font-weight:600;text-align:center;color:var(--hi)}
+.ph-c .ub{padding:0}
+.ph-c .ub[aria-disabled="true"]{pointer-events:auto;cursor:default}
+.ab-g{gap:1.25rem 1rem}
+.ab-c{padding:.7rem .7rem 1rem;gap:.25rem}
+.ab-t{font-size:1.0625rem;padding-inline:.3rem}
+.ab-s{padding-inline:.3rem}
+.vg{margin:0 0 .7rem;border-radius:.8rem;background:none}
+.ab-c.dj{display:grid;grid-template-columns:12.5rem minmax(0,1fr);align-items:center;gap:.2rem 1.5rem;padding:.8rem}
+.ab-c.dj .vg{grid-row:1 / span 2;width:100%;margin:0}
+.ab-dj{align-self:end}
+.ab-da{align-self:start}
+.ab-dj .ab-t{font-size:1.25rem}
+.ig{--s-hull:#0f172b;--s-sail:#00a6f4;--s-jib:#fff;--s-win:#b1ddfd}
+.i-b1{fill:#b8e6fe}.i-b3{fill:#314158}.i-b4{fill:#0069a8}.i-b5{fill:#0084d1}.i-bac,.i-ac{fill:var(--ac)}.i-wh{fill:#fff}.i-nv{fill:#0f172b}.i-s2{fill:#b8e6fe}.i-s3{fill:#74d4ff}.i-s5{fill:#00a6f4}.i-s6{fill:#0084d1}.i-s7{fill:#0069a8}.i-sl{fill:#45556c}
+.i-kw,.i-kn,.i-ks,.i-ka{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.i-kw{stroke:#fff;stroke-width:3}.i-kn{stroke:#0f172b;stroke-width:4}.i-ks{stroke:#00a6f4;stroke-width:4.5}.i-ka{stroke:var(--ac);stroke-width:4}
+.i-o5{opacity:.5}.i-o3{opacity:.28}
+.v-punch,.v-lift,.v-sway{transform-box:fill-box}
+.v-sway{transform-origin:50% 0}
+.ab-c:is(:hover,:focus-within) .v-punch{animation:v-punch .7s ease-in-out infinite}
+.ab-c:is(:hover,:focus-within) .v-lift{animation:v-lift 1.6s ease-in-out infinite}
+.ab-c:is(:hover,:focus-within) .v-sway{animation:v-sway 1.8s ease-in-out infinite}
+@keyframes v-punch{0%,100%{transform:translate(0,0)}45%{transform:translate(9px,-4px)}60%{transform:translate(-2px,1px)}}
+@keyframes v-lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes v-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media (min-width:64rem){.ph{margin-inline:0}}
+
+/* recommandations : la citation dans la police du texte */
+.rcard .rq{font-style:italic;font-weight:500}
+
+/* publications : l'épingle en clair */
+.po-pin{padding:.05rem .55rem .05rem .35rem;border-radius:9999px;background:var(--ac);color:var(--acTx)}
+.po-pin .sr{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
+
+/* contact : plus de cadre. La scène du port sur toute la largeur, puis la mer jusqu'au pied de page */
+.section.ct-s{padding:0;background:var(--s-sea3)}
+.section.ct-s::before{background:var(--s-sky)}
+.ct-s>.wrap{width:100%;padding:0}
+.ct{min-height:calc(100vh - 4rem);display:flex;flex-direction:column;border:0;border-radius:0;background:none;overflow:visible}
+.root.tall .ct{min-height:44rem}
+.root.still:not(.tall) .ct{min-height:calc(100vh - 4rem)}
+.port{border-bottom:0;background:var(--s-sea3)}
+.port-sv{margin-bottom:-2px}
+.port-sv{aspect-ratio:auto;height:clamp(13rem,24vw,21rem)}
+.ct-in{flex:1;align-content:center;width:min(100%,80rem);margin-inline:auto;box-sizing:border-box;padding:2.5rem 1rem 3rem}
+.ct-a{color:var(--tx)}
+.t-light .ct-a,.t-light .ct-s .mk{--tx:#1b2a44;--mu:#1b2a44}
+.t-dark .ct-a,.t-dark .ct-s .mk{--tx:#fff;--hi:#fff;--mu:#e2ecf7}
+.ct .title{font-size:calc(clamp(2.5rem,5.4vw,4.25rem) * var(--fts));margin-bottom:.9rem}
+.ct-dot,.idv .ct-dot{width:.7rem;height:.7rem;margin-top:.4rem;background:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 35%,transparent)}
+.idv .ct-dot{margin-top:0}
+.ct-b{padding:1.4rem 1.4rem 1rem;border:1px solid var(--bd);border-radius:1rem;background:var(--bg)}
+.ct-m{font-size:clamp(1.125rem,2.2vw,1.5rem);margin-bottom:1.1rem}
+.ct-r{gap:.7rem;margin-bottom:.35rem}
+.ct-cv{border-top:1px solid var(--bd);margin-top:1.1rem;padding-top:.5rem}
+.ct-s .mk{width:min(100%,80rem);max-width:80rem;margin:0 auto;box-sizing:border-box;padding:0 1rem 3.25rem;color:var(--tx)}
+.ct-s .mk::before{border-color:currentColor}
+.t-light .p-sun{fill:var(--ac);opacity:1}
+.p-lamp,.p-beam{fill:var(--ac)}
+/* comme dans la scène : le faisceau du phare ne se voit que de nuit */
+.t-light .p-beam{display:none}
+@media (min-width:56rem){.ct-in{grid-template-columns:minmax(0,1fr) minmax(19rem,27rem);align-items:center;padding:3rem 1rem 3.5rem}}
+@media (max-width:39.99rem){.port-sv{height:11.5rem}.ct{min-height:0}}
+
+/* pied de page : le fond de la mer */
+.ft{position:relative;border-top:0;background:var(--deep);color:#e8f4ff}
+.t-light .ft{--hi:#fff;--mu:#d8ecfb;--tx:#fff;--ptx:#fff;--bd:rgba(255,255,255,.28)}
+.t-dark .ft{--bd:#1d293d}
+.ft-in{padding-block:1.75rem 1.5rem}
+.root .ft :is(.soc,.more){color:#fff}
+.ft .wm-p{color:var(--ac)}
+
+
+
+/* téléphone */
+@media (max-width:39.99rem){
+.section{padding-block:3.25rem 3rem}
+.ab-c.dj{grid-template-columns:minmax(0,1fr)}
+.ab-c.dj .vg{grid-row:auto}
+.ct-b{padding:1.1rem 1rem .8rem}
+}
+.rm :is(.v-punch,.v-lift,.v-sway){animation:none!important}
+@media (prefers-reduced-motion:reduce){:is(.v-punch,.v-lift,.v-sway){animation:none!important}}
+
+/* planche « Polices de texte » : une carte par candidate, le même contenu dans chacune */
+.fo{padding:2.5rem 0 3rem;min-height:0}
+.fo .mk{display:flex;margin:0 0 .5rem;padding:0;width:auto;max-width:62rem}
+.fo-g{margin:1.9rem 0 .8rem;padding-top:1.1rem;border-top:1px solid var(--bd);color:var(--hi);font-size:1.125rem;line-height:1.3;font-weight:600}
+.fo-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin:0;padding:0;list-style:none}
+.fo-c{display:flex;flex-direction:column;min-width:0;border:1px solid var(--bd);border-radius:.75rem;background:var(--bg);overflow:hidden}
+.fo-hd{padding:.9rem 1rem .85rem;border-bottom:1px solid var(--bd);background:var(--tint)}
+.fo-n{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0;color:var(--hi);font-size:1.25rem;line-height:1.25;font-weight:700}
+.fo-pick{padding:.1rem .55rem;border-radius:9999px;background:var(--ac);color:var(--acTx);font-size:.75rem;line-height:1.25rem;font-weight:600}
+.fo-k{margin:.1rem 0 0;color:var(--mu);font-size:.8125rem;line-height:1.4}
+.fo-w{margin:.45rem 0 0;color:var(--tx);font-size:.875rem;line-height:1.45}
+.fo-b{flex:1;padding:1rem 1rem 1.1rem}
+.fo-b .dt{margin:0 0 .3rem}
+.fo-b .lead{margin:0 0 .6rem;max-width:none;font-size:1.0625rem}
+.fo-b p{margin:0 0 .75rem}
+.fo-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 .75rem}
+.fo-b .fo-m{margin:0 0 .5rem;color:var(--mu);font-size:.8125rem}
+.fo-b .fo-gl{margin:0;padding-top:.7rem;border-top:1px solid var(--bd);color:var(--hi);font-size:1rem;line-height:1.5}
+
+/* ----- illustrations (v6) : le dessin de la scène, repris en SVG. Couleurs : la palette de la scène (base/3-core.js) ----- */
+.t-light{--il-sky0:#f9fcff;--il-sky1:#f0f8ff;--il-sky2:#dcf0ff;--il-sea0:#d8eefe;--il-sea1:#c7e6fe;--il-sea2:#b3defd;--il-sea3:#9fd5fc;--il-sea4:#88cbfb;--il-lo0:#e6f4ff;--il-lo1:#d8eefe;--il-lo2:#c9e7fe;--il-lo3:#b7dffd;--il-lo4:#5fbbf8;--il-cap:#fff;--il-capA:.95;--il-mill:#97aac0;--il-isle2:#667c94;--il-pin:#fff;--il-pinTx:#0f172b;--il-band:#cad5e2;--il-lamp:#90a1b9;--il-pier:#fff;--il-pierTop:#cad5e2;--il-rope:#51647e;--il-st1:#a9bdd2;--il-st2:#7f95ae;--il-rain:#62748e;--il-beamA:.16;--il-dd:inline;--il-nd:none}
+.t-dark{--il-sky0:#101b30;--il-sky1:#122138;--il-sky2:#152b45;--il-sea0:#162e48;--il-sea1:#183a58;--il-sea2:#1b486a;--il-sea3:#1c567c;--il-sea4:#1d6590;--il-lo0:#14263f;--il-lo1:#162f4a;--il-lo2:#183a58;--il-lo3:#1a4466;--il-lo4:#1a4364;--il-cap:#e2e8f0;--il-capA:.5;--il-mill:#3c516b;--il-isle2:#5c758d;--il-pin:#0f172b;--il-pinTx:#fff;--il-band:#45556c;--il-lamp:#62748e;--il-pier:#62748e;--il-pierTop:#90a1b9;--il-rope:#a9b8cc;--il-st1:#2c4460;--il-st2:#3b5674;--il-rain:#90a1b9;--il-beamA:.22;--il-dd:none;--il-nd:inline}
+.il{display:block;width:100%;height:auto}
+.il-day{display:var(--il-dd)}.il-night{display:var(--il-nd)}
+.il-cap{fill:var(--il-cap);opacity:var(--il-capA)}
+.il-star{fill:#fff;opacity:.7}.il-sun{fill:var(--ac)}.il-moon{fill:var(--s-sun)}
+.il-cloud{fill:var(--s-cloud)}.il-st1{fill:var(--il-st1)}.il-st2{fill:var(--il-st2)}
+.il-gull{fill:none;stroke:var(--s-gull);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.il-coast{fill:var(--s-coast)}.il-isle{fill:var(--s-isle)}.il-isle2{fill:var(--il-isle2)}
+.il-mill{fill:none;stroke:var(--il-mill);stroke-linecap:round}
+.il-lh{fill:var(--s-lh)}.il-lhb{fill:var(--s-lhB)}.il-lhc{fill:var(--s-lhC)}
+.il-lit{fill:var(--ac)}.il-lamp{fill:var(--il-lamp)}
+.il-ray{fill:none;stroke:var(--ac);stroke-width:1.7;stroke-linecap:round}
+.il-dial{fill:none;stroke:#fff;stroke-width:1.6;opacity:.55}.il-ndl-n{fill:var(--s-hull)}.il-ndl-s{fill:#fff}
+.il-hull{fill:var(--s-hull)}.il-sail{fill:var(--s-sail)}.il-jib{fill:var(--s-jib)}.il-foam{fill:var(--s-foam)}
+.il-pin{fill:var(--il-pin)}.il-pinon{fill:var(--s-sail)}.il-band{fill:var(--il-band)}
+.il-pier{fill:var(--il-pier)}.il-piertop{fill:var(--il-pierTop)}.il-pile{fill:var(--s-pile)}
+.il-tx{fill:var(--il-pinTx);font:600 15px ui-sans-serif,system-ui,sans-serif;text-anchor:middle}
+.il-ghost{fill:none;stroke:var(--s-ghost);stroke-width:2;stroke-dasharray:6 5;stroke-linecap:round;stroke-linejoin:round}
+.il-ln{fill:none;stroke:var(--s-hull);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.il-ln2{fill:none;stroke:var(--s-pile);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.il-rope{fill:none;stroke:var(--il-rope);stroke-width:1.5;opacity:.8}
+.il-rain{fill:none;stroke:var(--il-rain);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:9 15;opacity:.55}
+.il-bolt{fill:var(--ac)}
+/* ce qui bouge : la mer dérive, le voilier et les bouées dansent, les feux clignotent */
+.il-w{animation:il-w var(--d) linear infinite}
+.il-bob,.il-heel,.il-bo,.il-ndl,.il-spin,.il-roll{transform-box:fill-box}
+.il-bob{transform-origin:50% 92%;animation:il-bob 4.2s ease-in-out infinite}
+.il-heel{transform-origin:50% 92%;animation:il-heel 3.2s ease-in-out infinite}
+.il-bo{transform-origin:50% 100%;animation:il-bo 3.4s ease-in-out infinite}
+.il-ndl{transform-origin:50% 50%;animation:il-ndl 5s ease-in-out infinite}
+.il-spin{transform-origin:0 0;transform-box:view-box;animation:il-spin 9s linear infinite}
+.il-blink{animation:il-blink 3.4s ease-in-out infinite}
+.il-flash{animation:il-flash 3.2s linear infinite}
+.il-bolt.il-a{animation:il-bolt 3.6s linear infinite}
+.il-rain.il-a{animation:il-rain .7s linear infinite}
+.il-beam.il-a{animation:il-beam 4.5s ease-in-out infinite}
+.il-roll{animation:il-roll 2.6s ease-in-out infinite}
+@keyframes il-w{to{transform:translateX(var(--L))}}
+@keyframes il-bob{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(2.5px) rotate(1.6deg)}}
+@keyframes il-heel{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(4px) rotate(4deg)}}
+@keyframes il-bo{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(2px) rotate(2.5deg)}}
+@keyframes il-ndl{0%,100%{transform:rotate(-38deg)}30%{transform:rotate(64deg)}55%{transform:rotate(12deg)}80%{transform:rotate(118deg)}}
+@keyframes il-spin{to{transform:rotate(360deg)}}
+@keyframes il-blink{0%,62%,100%{opacity:1}72%,90%{opacity:.15}}
+@keyframes il-flash{0%,9%{opacity:1}16%,100%{opacity:0}}
+@keyframes il-bolt{0%,100%{opacity:1}3%{opacity:.25}6%{opacity:1}9%{opacity:.4}13%,96%{opacity:1}}
+@keyframes il-rain{to{stroke-dashoffset:-24}}
+@keyframes il-beam{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes il-roll{0%,100%{transform:translateX(0)}50%{transform:translateX(-16px)}}
+.rm .il-a{animation:none!important}
+@media (prefers-reduced-motion:reduce){.il-a{animation:none!important}}
+/* v7, l'orage de l'avarie : pluie en couches semées au hasard, éclair en ligne brisée qui frappe puis s'éteint, ciel qui s'éclaire avec lui */
+.il-rn{fill:none;stroke:var(--il-rain);stroke-linecap:round}
+.il-rn.il-a{animation:il-fall 1s linear infinite}
+.il-spl{fill:none;stroke:var(--s-foam);stroke-width:1.5;stroke-linecap:round;opacity:.75;transform-box:fill-box;transform-origin:50% 100%}
+.il-spl.il-a{animation:il-spl 1.5s ease-out infinite}
+.il-z{fill:var(--ac)}.t-light{--il-zc:#fff1bf}.t-dark{--il-zc:#fff}.il-zc{fill:var(--il-zc,#fff)}.il-zf{fill:var(--s-foam)}.il-zs{fill:none;stroke:var(--s-foam);stroke-width:1.8;stroke-linecap:round}.il-zr{fill:none;stroke:var(--ac);stroke-width:1.8;stroke-linecap:round}
+.il-zap.il-a{animation:il-zap 4s linear infinite}
+.il-skf{fill:#fff;opacity:0}.il-skf.il-a{animation:il-skf 4s linear infinite}
+@keyframes il-fall{to{transform:translate(var(--fx),var(--fy))}}
+@keyframes il-spl{0%{opacity:0;transform:scale(.35)}18%{opacity:.9}100%{opacity:0;transform:scale(1.3)}}
+@keyframes il-zap{0%,34%{opacity:1}44%,89.5%{opacity:0}91%{opacity:1}93%{opacity:.15}95%,100%{opacity:1}}
+@keyframes il-skf{0%,89.5%{opacity:0}91%{opacity:.4}93%{opacity:.04}95%{opacity:.28}100%{opacity:0}}
+/* v8, les textures : traits d'écume sous les crêtes, hachures sur les versants à l'ombre, anneaux pâles autour du soleil, brume sur l'horizon */
+.t-light{--il-hx:rgba(15,23,43,.13);--il-hz:#fff;--il-hzA:.7;--il-mkA:.5}.t-dark{--il-hx:rgba(226,236,247,.1);--il-hz:#8fb8d8;--il-hzA:.14;--il-mkA:.22}
+.il-mk{fill:none;stroke:var(--il-cap);stroke-linecap:round;stroke-width:calc(1px + var(--k)*.22px);opacity:calc(var(--il-mkA)*(.6 + var(--k)*.12))}
+.il-hx{fill:none;stroke:var(--il-hx);stroke-width:1}
+.il-halo{fill:var(--ac);opacity:.13}.il-h2{opacity:.2}
+/* v8, les centres d'intérêt */
+.il-wind{fill:none;stroke:var(--s-jib);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.il-rope2{fill:none;stroke:var(--s-hull);stroke-width:1.6;stroke-linecap:round}
+.il-plank{fill:none;stroke:var(--il-pierTop);stroke-width:5;stroke-linecap:round}
+.il-rec{fill:#0f172b}.il-gr{fill:none;stroke:#45556c;stroke-width:1}
+.il-note{fill:none;stroke:var(--ac);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* v10 : centres d'intérêt, un objet par carte dans les couleurs du voilier ; quelques traits épais aux bouts ronds (corde, mousqueton, bras de la platine) */
+.ob-ls,.ob-lh,.ob-lj,.ob-lw{fill:none;stroke-linecap:round;stroke-linejoin:round}.ob-ls{stroke:var(--s-sail)}.ob-lh{stroke:var(--s-hull)}.ob-lj{stroke:var(--s-jib)}.ob-lw{stroke:var(--s-win)}
+/*PAGE*/
+/* le bandeau : un dessin de la scène sur toute la largeur, sous l'en-tête ; la page remonte dessus par une ligne de vagues */
+.er-band{position:relative;overflow:hidden;line-height:0}
+.er-band .il{aspect-ratio:1280/340;max-height:21.25rem}
+.er-band::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:16px;background:var(--bg);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='16' viewBox='0 0 80 16'%3E%3Cpath d='M0 16V9q20-12 40 0t40 0v7z'/%3E%3C/svg%3E") repeat-x left bottom/80px 16px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='16' viewBox='0 0 80 16'%3E%3Cpath d='M0 16V9q20-12 40 0t40 0v7z'/%3E%3C/svg%3E") repeat-x left bottom/80px 16px;pointer-events:none}
+.section.pg.er{display:block;padding-top:0}
+.er-w{padding-top:2.25rem}
+/* mentions légales */
+.section.pg.ml{padding-top:0}
+.ml-band .il{aspect-ratio:1280/282;max-height:17.625rem}
+.ml-hd{max-width:46rem;padding-top:2.25rem}
+.ml-hd .lead{margin-bottom:.75rem}
+.ml-hd .smeta{margin:0;color:var(--mu)}
+.ml-br{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1.75rem 0 0;padding:0;list-style:none}
+.ml-br li{display:flex;align-items:flex-start;gap:.8rem;padding:1rem 1.1rem 1.05rem;border-radius:.5rem;background:var(--wash)}
+.ml-br .ic{flex:none;width:1.5rem;height:1.5rem;margin-top:.15rem;color:var(--pri)}
+.ml-br strong{display:block;color:var(--hi);font-size:calc(1.375rem * var(--fts));line-height:1.15}
+.ml-br span{display:block;margin-top:.25rem;font-size:.875rem;line-height:1.45}
+.ml-g{display:grid;grid-template-columns:12.5rem minmax(0,1fr);align-items:start;gap:3rem;margin-top:2.75rem}
+.ml-toc{position:sticky;top:5.5rem;font-size:.875rem;line-height:1.4}
+.ml-toc-t{margin:0 0 .6rem;color:var(--mu);font-size:.8125rem}
+.ml-toc ul{margin:0;padding:0;list-style:none;border-left:1px solid var(--bd)}
+.ml-toc a{display:block;margin-left:-1px;padding:.35rem 0 .35rem .9rem;border-left:2px solid transparent;color:var(--tx);text-decoration:none}
+.ml-toc a:hover,.ml-toc a:focus-visible{border-left-color:var(--pri);color:var(--hi)}
+.ml-m{min-width:0;max-width:52rem}
+.ml-2c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.ml-c{padding:1.25rem 1.25rem 1.4rem;border:1px solid var(--bd);border-radius:.5rem;background:var(--bg)}
+.ml-c .pj-f{grid-template-columns:auto minmax(0,1fr);gap:.5rem 1rem;margin-top:.85rem;padding-top:0;border-top:0;font-size:.9375rem}
+.ml-ph{color:var(--mu)!important}
+.lg-t{margin:0 0 .6rem;color:var(--hi);font-size:calc(1.625rem * var(--fts));line-height:1.15}
+.lg-t,.ml-br strong{font-family:var(--ft),var(--fb),ui-sans-serif,system-ui,sans-serif;font-style:var(--fti);font-weight:var(--ftw);letter-spacing:var(--ftl)}
+.root.dys :is(.lg-t,.ml-br strong){font-family:inherit;font-style:normal;font-weight:700;letter-spacing:0}
+.lg-s{margin:2.75rem 0 0}
+.lg-s p{margin:.6rem 0 0;line-height:1.6}
+.ml-li{margin:.25rem 0 0}
+.ml-li>div{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:.25rem 1.5rem;padding:.9rem 0;border-top:1px solid color-mix(in oklch,var(--bda) 70%,transparent)}
+.ml-li>div:first-child{border-top:0;padding-top:.35rem}
+.ml-li dt{color:var(--hi);font-weight:600}
+.ml-li dd{margin:0;line-height:1.55}
+.ml-tag{display:table;margin:0 0 .4rem;padding:.1rem .6rem;border:1px solid var(--bd);border-radius:999px;font-size:.8125rem;line-height:1.5;color:var(--hi);white-space:nowrap}
+.ml-2l{margin-top:1.1rem}
+.ml-b{padding:1rem 1.1rem 1.05rem;border-radius:.5rem;background:var(--wash)}
+.ml-h3{margin:0;color:var(--hi);font-size:1rem;line-height:1.35;font-weight:600}
+.ml-ul{margin:.5rem 0 0;padding:0 0 0 1.1rem;line-height:1.6}
+.lg-s .ml-n{margin:.5rem 0 0;font-size:.875rem;line-height:1.45;color:var(--mu)}
+.ml-a{align-items:center;gap:.6rem 1.25rem;margin-top:1.1rem!important}
+.ml .mk{margin-top:2.5rem}
+@media (max-width:59.99rem){.ml-g{grid-template-columns:minmax(0,1fr);gap:1.75rem}.ml-toc{position:static}.ml-toc ul{display:flex;flex-wrap:wrap;gap:.4rem;border-left:0}.ml-toc a{margin:0;padding:.3rem .8rem;border:1px solid var(--bd);border-radius:999px}}
+@media (max-width:39.99rem){.er-band .il{aspect-ratio:auto;height:12.5rem}.ml-band .il{height:10.5rem}.er-w,.ml-hd{padding-top:1.5rem}.ml-br,.ml-2c{grid-template-columns:minmax(0,1fr)}.ml-li>div{grid-template-columns:minmax(0,1fr)}}
+/* la planche « Illustrations » du système de design */
+.ilb-g{display:grid;gap:1.1rem 1rem;margin:0;padding:0;list-style:none}
+.ilb-2{grid-template-columns:repeat(2,minmax(0,1fr))}.ilb-5{grid-template-columns:repeat(5,minmax(0,1fr))}.ilb-w{grid-column:span 2}
+.ilb-f{min-width:0}
+.ilb-v{display:block;overflow:hidden;border:1px solid var(--bd);border-radius:.5rem;background:var(--bg);line-height:0}
+.ilb .ilb-v svg{display:block;position:static;width:100%;height:auto;max-height:none;margin:0;border-radius:0;aspect-ratio:auto}
+.ilb-c{display:block;margin:.45rem 0 0;font-size:.8125rem;line-height:1.4;color:var(--hi)}
+.ilb-c code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;color:var(--mu);overflow-wrap:anywhere}
+.ilb-p .ilb-v{display:flex;align-items:flex-end;justify-content:center;box-sizing:border-box;height:10rem;padding:1rem .75rem .8rem;background:var(--wash);border-color:transparent}
+.ilb .ilb-p .ilb-v svg{width:auto;max-width:100%;height:100%}
+.t-light .t-dark .p-beam{display:inline}
+.ilb .fo-g span{margin-left:.6rem;color:var(--mu);font-size:.8125rem;font-weight:400}
+/* v7, la ligne d'eau accrochée sous l'en-tête : la première ligne de section croisée vient se ranger sous l'en-tête avec son voilier, qui rapetisse en arrivant ; ensuite il avance avec le défilement. Tout suit la position de la page, rien ne s'anime tout seul */
+.hp{display:none;position:absolute;left:0;right:0;top:100%;height:14px;margin-top:-1px;pointer-events:none}
+.hp::before{content:"";position:absolute;inset:0;background:var(--hdr);opacity:var(--hp-o,1)}
+/* téléphone : l'en-tête ne reste pas à l'écran, la ligne se range donc tout en haut de l'écran, sur une bande à elle */
+@media (max-width:39.99rem){.hp{position:fixed;top:0;margin-top:0;height:31px}.hp::before{background:var(--bg)}}
+.hp-on .hp{display:block}
+.hp-on .site-header{border-bottom-color:transparent}
+.hp-in{position:absolute;left:var(--hp-x,1rem);width:var(--hp-w,calc(100% - 2rem));bottom:0;height:12px;transform:translateY(var(--hp-y,0px))}
+.hp-l{display:block;width:100%}
+.hp-d{position:absolute;left:0;bottom:0;height:12px;overflow:hidden;width:calc(4% + var(--hp-p,0)*92%)}
+.hp-d svg{display:block;width:100vw}
+.hp-b{position:absolute;bottom:1px;left:calc(4% + var(--hp-p,0)*92%);width:2.1rem;margin-left:-1.05rem;transform-origin:50% 100%;transform:scale(var(--hp-k,.55))}
+.hp-b svg{display:block}
+/* une fois la ligne rangée sous l'en-tête, il n'y en a plus qu'une : celles qui ouvrent les sections s'effacent */
+.hp-on .sh>*{visibility:hidden}
+
+
+/* ================= v8 : textures et opacité, contact resserré, outils de bord en colonnes, étapes ================= */
+
+/* ----- v9 : le grain (bruit) de la v8 est retiré partout : à l'écran il passait pour de la saleté. Restent les textures dessinées des scènes
+   (traits d'écume, hachures, halos, brume). --shd sert aux ombres des éléments qui flottent vraiment (fiches, carte survolée) ----- */
+.t-light{--shd:rgba(0,89,138,.28)}
+.t-dark{--shd:rgba(0,0,0,.6)}
+.vgw{position:relative;display:block;overflow:hidden;margin:0 0 .7rem;border-radius:.8rem;line-height:0}
+.vgw .vg{margin:0;border-radius:0}
+.pj-th{position:relative}
+
+/* ----- l'en-tête, ligne d'eau rangée : c'est l'en-tête lui-même qui descend de 13 px, avec son flou ; le texte de la page ne se lit plus au travers ----- */
+@media (min-width:40rem){
+.hp-on .site-header{padding-bottom:calc(13px*var(--hp-o,1));margin-bottom:calc(-13px*var(--hp-o,1))}
+.hp{top:auto;bottom:0;margin-top:0}
+.hp::before{display:none}
+.hp-in{transform:translateY(calc(var(--hp-y,0px) + 13px*(1 - var(--hp-o,1))))}
+}
+
+/* ----- contact : la scène va d'un bord à l'autre de l'écran, le texte la suit de près, la mer s'assombrit vers le fond ----- */
+.ct-s>.wrap{max-width:none}
+.ct,.root.tall .ct,.root.still:not(.tall) .ct{min-height:0}
+.port-sv{height:clamp(13rem,23vw,30rem)}
+.ct-in{position:relative;z-index:2;flex:none;margin-top:-1.5rem;padding:0 1rem 2.25rem}
+.ct-a .title{margin-top:0}
+@media (min-width:56rem){.ct-in{margin-top:-2.75rem;padding:0 1rem 2.75rem}}
+.section.ct-s{background-image:linear-gradient(180deg,transparent clamp(13rem,23vw,30rem),var(--ct-deep))}
+.t-light{--ct-deep:rgba(0,105,168,.3)}.t-dark{--ct-deep:rgba(6,16,34,.55)}
+.ct-b{box-shadow:0 18px 34px -22px var(--shd)}
+
+/* ----- outils de bord : les familles en colonnes, chacune dans son casier ----- */
+.sk-gs{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;align-items:stretch}
+.sk-g,.sk-g:last-child{display:block;padding:.8rem .55rem .55rem;border:1px solid var(--bd);border-radius:.75rem;background:var(--bg)}
+.sk-h{padding:0 .45rem .45rem}
+.sk-i{width:5.6rem}
+.sk{height:5.25rem}
+@media (min-width:40rem){
+.sk-gs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sk-g:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media (min-width:64rem){
+.sk-g{grid-template-columns:none}
+.sk-gs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sk-g:last-child:nth-child(odd){grid-column:auto}
+.sk-g:last-child:nth-child(3n+1){grid-column:1/-1}
+.sk-g:last-child:nth-child(3n+2){grid-column:span 2}
+}
+@media (max-width:39.99rem){
+.sk-g,.sk-g:last-child{padding:0;border:0;border-radius:0;background:none}
+.sk-h{padding:0 0 .5rem}
+.sk-i{width:auto}
+.sk{height:auto}
+}
+
+/* ----- les textures de la scène du port (contact), comme dans la scène du voilier ----- */
+.p-halo{fill:var(--ac);opacity:.13}.p-h2{opacity:.2}
+.t-dark :is(.p-halo){display:none}
+.p-hx{fill:none;stroke:var(--il-hx);stroke-width:1}
+.p-hz0{stop-color:var(--il-hz);stop-opacity:0}.p-hz1{stop-color:var(--il-hz);stop-opacity:var(--il-hzA)}
+.p-mk{fill:none;stroke:var(--s-foam);stroke-linecap:round;stroke-width:1.3;opacity:calc(var(--il-mkA)*.75)}
+.p-mk2{stroke-width:1.5;opacity:calc(var(--il-mkA)*.85)}.p-mk3{stroke-width:1.7;opacity:var(--il-mkA)}
+
+/* ----- centres d'intérêt : cinq fenêtres sur la même mer. La mer ne dérive qu'au survol ou au focus de la carte ----- */
+.vgw .il{aspect-ratio:400/250}
+.ab-c .il-a{animation-play-state:paused}
+.ab-c:is(:hover,:focus-within) .il-a{animation-play-state:running}
+.ab-c.dj .vgw{grid-row:1 / span 2;width:100%;margin:0}
+@media (max-width:39.99rem){.ab-c.dj .vgw{grid-row:auto}}
+@media (max-width:39.99rem){.port-sv{height:11.5rem}}
+
+
+/* ================= v9 : plus de grain ; étapes et fiches refaites autour d'un même motif, la bande de mer à bord de vague ; tampons des centres d'intérêt ================= */
+
+/* ----- le motif : une bande pleine dont le bas est découpé en vague (la même vague que les lignes d'eau du site). Un masque, pas d'image ----- */
+.root{--wvm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='12'%3E%3Cpath d='M0 7q12.5-6 25 0t25 0V0H0z'/%3E%3C/svg%3E")}
+.t-light{--st-hv:#5fbbf8}
+.t-dark{--st-hv:#1f77a8}
+
+/* ----- les cartes qui portent un contour gardent une ombre à peine teintée ; les paroles d'équipage (bulles sans carte) n'en ont plus ----- */
+:is(.pj-c,.po-c,.ab-c,.sk-g){box-shadow:0 10px 20px -18px var(--shd)}
+
+/* ----- étapes : chaque carte est une escale. En tête, une bande de mer : claire à faire, plus dense une fois passée, pleine à l'étape en cours.
+   Plus de voilier ni de ligne dans la carte, plus de volet qui se déplie par-dessus les voisines : le résumé se lit dans la carte, le survol la marque ----- */
+.steps{gap:1.1rem 1rem}
+.steps-lead{margin-top:-.35rem}
+.step{padding:.7rem 1rem .95rem;border-radius:.85rem;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.step.on{background:var(--bg)}
+.step::before{content:"";position:absolute;top:0;left:0;right:0;height:3.7rem;border-radius:calc(.85rem - 1px) calc(.85rem - 1px) 0 0;background:var(--s-sea1);-webkit-mask:var(--wvm) 0 100%/50px 12px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 11px) no-repeat;mask:var(--wvm) 0 100%/50px 12px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 11px) no-repeat;pointer-events:none;transition:background-color .25s ease}
+.step.done::before{background:var(--s-sea2)}
+.step.on::before{background:var(--s-sea3)}
+.step .stop{position:relative;min-height:1.75rem;margin:0 0 1.45rem;gap:.55rem}
+.step .num{width:1.75rem;height:1.75rem;border:0;background:var(--bg);color:var(--hi);font-size:.8125rem}
+.step.done .num{background:var(--bg)}
+.step.on .num{background:var(--ac);color:#0f172b}
+.step .stop .gl{width:1.375rem;height:1.375rem;color:var(--hi)}
+.step .cat{color:var(--hi)}
+.step .stitle{font-size:1.0625rem;transition:color .2s ease}
+.step .morebtn{top:.57rem;right:.7rem;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.root .step .morebtn.out{border-color:transparent;background:var(--bg)}
+.step .stepbtn::after{border-radius:.85rem}
+/* l'invitation finale n'est pas une escale passée : pas de mer, son contour en pointillé suffit */
+.step.call::before{display:none}
+.step.call .stop{margin-bottom:.55rem}
+/* le complément de la carte : plus de volet. Sur téléphone il reste réservé aux lecteurs d'écran (la fiche le reprend) ; dès deux colonnes, le résumé se lit dans la carte */
+.steps .sx{position:absolute;flex:none;align-self:auto;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);background:none}
+.steps .sx-p{position:static;display:block;min-height:0;padding:0;border:0;border-radius:0;background:none;opacity:1;pointer-events:auto;transition:none}
+.steps .sx-in{overflow:visible}
+.steps .sx-in::after{display:none}
+@media (min-width:40rem){
+.steps .sx{position:static;align-self:stretch;width:auto;height:auto;overflow:visible;clip-path:none}
+.steps .sx :is(.smeta,.spar,.tags){position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.steps .ssum{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:.5rem 0 0}
+}
+@keyframes st-roll{to{-webkit-mask-position:50px 100%,0 0;mask-position:50px 100%,0 0}}
+@media (hover:hover) and (pointer:fine){
+/*HV*/
+.step:hover,.step:has(:focus-visible){border-color:var(--pri);transform:translateY(-3px);box-shadow:0 16px 26px -18px var(--shd)}
+.step:hover::before,.step:has(:focus-visible)::before{background:var(--st-hv);animation:st-roll 1.5s linear infinite}
+.root .step:hover .morebtn.out,.root .step:has(:focus-visible) .morebtn.out{background:var(--pbg);color:var(--pon)}
+.step:hover .stitle,.step:has(:focus-visible) .stitle{color:var(--ptx)}
+/*END-HV*/
+}
+.rm .step,.rm .step::before,.rm .morebtn{transition:none}
+.rm .step:hover,.rm .step:has(:focus-visible){transform:none}
+.rm .step::before{animation:none}
+@media (prefers-reduced-motion:reduce){.step,.step::before,.morebtn{transition:none}.step:hover,.step:has(:focus-visible){transform:none}.step::before{animation:none}}
+
+/* ----- fiches (étape, projet) : papier plein, plus de verre dépoli où la page transparaît. La tête reprend la bande de mer des cartes ;
+   le fond de page recule dans un bleu nuit légèrement flou. La fiche flotte : c'est le seul endroit, avec la carte survolée, où une ombre porte ----- */
+.ovl{background:color-mix(in oklch,#041225 60%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.ovl.lb{-webkit-backdrop-filter:none;backdrop-filter:none}
+.dlg{border:0;border-radius:1.1rem;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px var(--bd),0 2.2rem 4.5rem -1.8rem rgba(2,12,30,.65)}
+.dhead{padding:1.2rem 4.75rem 1.85rem 1.6rem;border-bottom:0}
+.dhead::before{content:"";position:absolute;inset:0;border-radius:1.1rem 1.1rem 0 0;background:var(--s-sea1);-webkit-mask:var(--wvm) 0 100%/50px 12px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 11px) no-repeat;mask:var(--wvm) 0 100%/50px 12px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 11px) no-repeat;pointer-events:none}
+.dhead>:not(.dclose){position:relative}
+.dhead .kicker,.dhead .pj-k{color:var(--hi)}
+.dhead .pj-lock{color:var(--tx)}
+.dorg{margin-top:.3rem;color:var(--tx);font-weight:500}
+.root .dclose{top:.95rem;right:.95rem;background:var(--bg)}
+.root .dclose:hover{background:var(--el)}
+.dbody{padding:.95rem 1.6rem 1.6rem}
+.dbody .nowm{gap:.4rem;margin:0 0 .55rem}
+.dbody .nowm span{padding:.2rem .65rem;border-radius:9999px;background:var(--chip);color:var(--hi);font-size:.75rem;line-height:1.25rem}
+.dsum{margin-top:.8rem;font-size:1.0625rem}
+.dlist li::marker{color:var(--pri)}
+.drecs{margin:1.4rem -1.6rem -1.6rem;padding:1.1rem 1.6rem 1.35rem;border-top:0;border-radius:0 0 1.1rem 1.1rem;background:var(--tint)}
+.drecs .rq{position:relative;padding:.75rem .95rem;border:1px solid var(--bda);border-radius:1rem 1rem 1rem .25rem;background:var(--bg);font-style:italic;font-weight:500}
+.drecs .rq.rl{font-style:normal}
+.drecs .rby{margin:.6rem 0 0 .3rem}
+.drecs .ra{margin-left:.3rem}
+.pp{border-radius:.9rem;box-shadow:0 1.4rem 2.6rem -1.4rem rgba(2,12,30,.5)}
+@media (max-width:47.99rem){
+.dlg{border-radius:0;box-shadow:none}
+.dhead::before{border-radius:0}
+.drecs{border-radius:0}
+}
+
+/* ----- centres d'intérêt (v10) : un seul objet par carte, dessiné comme le voilier de la scène, posé sur un lavis pâle.
+   Au survol ou au focus de la carte, l'objet se soulève un peu ; le voilier tangue, comme dans la scène ----- */
+.ab-c .vgw{display:flex;align-items:flex-end;justify-content:center;box-sizing:border-box;height:9rem;margin:0 0 .7rem;padding:1.1rem .75rem .8rem;border-radius:.6rem;background:var(--wash);overflow:hidden}
+.vgw .il-ob{width:auto;max-width:100%;height:100%;aspect-ratio:auto;margin:0;border-radius:0;background:none}
+.il-ob .ob-g{transition:transform .3s cubic-bezier(.3,.9,.4,1)}
+.ab-c:is(:hover,:focus-within) .il-ob .ob-g{transform:translateY(-4px)}
+.rm .ab-c .il-ob .ob-g{transition:none;transform:none}
+@media (prefers-reduced-motion:reduce){.ab-c .il-ob .ob-g{transition:none;transform:none}}
+.ab-c.dj{grid-template-columns:13rem minmax(0,1fr)}
+.ab-c.dj .vgw{align-self:center;margin:0}
+@media (max-width:39.99rem){.ab-c.dj{grid-template-columns:minmax(0,1fr)}.ab-c .vgw{height:7.75rem}}
+
+/* ----- planche Polices : polices de titre à côté de Chewy (17/12, 22 h 16) ----- */
+.fo-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;margin:0;padding:0;list-style:none}
+.fo-b .fo-tt{margin:0 0 .6rem;font-size:2.35rem;line-height:1.05}
+.fo-b .fo-gt{font-family:var(--ft),ui-sans-serif,sans-serif;font-weight:var(--ftw);font-size:1.25rem}
+.fo-wait .fo-b{display:flex;align-items:center;justify-content:center;margin:1rem;border:1.5px dashed var(--bd);border-radius:.6rem}
+.fo-b .fo-ph{margin:0;color:var(--mu);font-size:.9375rem}
+</style>
+</helmet>
+<div data-root class="ds">
+<div class="root t-light fo">
+<div class="wrap">
+<h1 class="title">Polices de titre et de texte autour de Chewy</h1>
+<p class="lead">D’abord trois polices de titre à côté de Chewy, avec le texte en Figtree. Ensuite neuf candidates pour le texte courant, avec le même contenu dans chacune&nbsp;: titre en Chewy, accroche, paragraphe, boutons, étiquettes, accents et chiffres.</p>
+<p class="mk fo-mk">Mon conseil&nbsp;: Figtree. Chewy est grasse et très ronde, elle a besoin d’un texte net et calme à côté d’elle&nbsp;; Figtree l’est, tout en restant chaleureuse. Rubik vient ensuite, si tu veux un texte qui réponde davantage à Chewy. Pour essayer une police sur tout le site&nbsp;: ouvre une planche, puis ses réglages (Tweaks), «&nbsp;policeDuTexte&nbsp;». Toutes sont libres (licence OFL) et seraient hébergées sur le site, jamais chargées depuis un service extérieur.</p>
+<h2 class="fo-g">Polices de titre à côté de Chewy</h2>
+<ul class="fo-4">
+<li class="fo-c" style="font-family: &quot;Figtree&quot;, ui-sans-serif, system-ui, sans-serif"><div class="fo-hd"><h3 class="fo-n">Chewy<span class="fo-pick">Aujourd’hui</span></h3><p class="fo-k">grasse et très ronde</p><p class="fo-w">La police des titres aujourd’hui. Sur Google Fonts, licence libre (OFL).</p></div><div class="fo-b" style="--ft:&quot;Chewy&quot;;--ftw:400;--ftl:0em;--fts:1;--fti:normal"><p class="title fo-tt">Mes outils de bord</p><p class="dt">En dehors du code et de la gestion de projet</p><p class="lead">La caisse à outils que j’embarque à chaque traversée.</p><p class="fo-gl fo-gt">Àé çù «&nbsp;?&nbsp;» ! 2023</p></div></li>
+<li class="fo-c" style="font-family: &quot;Figtree&quot;, ui-sans-serif, system-ui, sans-serif"><div class="fo-hd"><h3 class="fo-n">Happy Monkey</h3><p class="fo-k">trait de feutre, arrondie et légère</p><p class="fo-w">Plus fine et plus enfantine que Chewy, elle tient moins bien en très grand. Sur Google Fonts, licence libre (OFL).</p></div><div class="fo-b" style="--ft:&quot;Happy Monkey&quot;;--ftw:400;--ftl:0em;--fts:1;--fti:normal"><p class="title fo-tt">Mes outils de bord</p><p class="dt">En dehors du code et de la gestion de projet</p><p class="lead">La caisse à outils que j’embarque à chaque traversée.</p><p class="fo-gl fo-gt">Àé çù «&nbsp;?&nbsp;» ! 2023</p></div></li>
+<li class="fo-c fo-wait" style="font-family: &quot;Figtree&quot;, ui-sans-serif, system-ui, sans-serif"><div class="fo-hd"><h3 class="fo-n">Monkisa</h3><p class="fo-k">pas encore affichée</p><p class="fo-w">Gratuite pour un usage personnel seulement (NoFeelingStudio). Pas sur Google Fonts : il me faut son fichier pour l’essayer.</p></div><div class="fo-b"><p class="fo-ph">Fichier de police à venir</p></div></li>
+<li class="fo-c fo-wait" style="font-family: &quot;Figtree&quot;, ui-sans-serif, system-ui, sans-serif"><div class="fo-hd"><h3 class="fo-n">Great Feeling Sans</h3><p class="fo-k">pas encore affichée</p><p class="fo-w">Gratuite pour un usage personnel seulement ; licence commerciale vendue sur Creative Market (Subectype). Il me faut son fichier pour l’essayer.</p></div><div class="fo-b"><p class="fo-ph">Fichier de police à venir</p></div></li>
+</ul>
+<h2 class="fo-g">Sobres : elles laissent toute la place à Chewy</h2>
+<ul class="fo-3">
+<li class="fo-c" style="font-family: ui-sans-serif, ui-sans-serif, system-ui, sans-serif"><div class="fo-hd"><h3 class="fo-n">Système<span class="fo-pick">Aujourd’hui</span></h3><p class="fo-k">la police de l’appareil du visiteur</p><p class="fo-w">Celle de la maquette aujourd’hui. Neutre, rien à charger, mais elle change d’un appareil à l’autre.</p></div><div class="fo-b"><p class="dt">Mes outils de bord</p><p class="lead">La caisse à outils que j’embarque à chaque traversée.</p><p>L’organisation et les contacts de près de 40&nbsp;000 collaborateurs d’Enedis, dans une application que j’ai pilotée du besoin à la mise en production.</p><p class="fo-m">Application web interne, d’octobre&nbsp;2023 à septembre&nbsp;2026</p><div class="fo-row"><span class="ub pri">Voir les projets</span><span class="ub out">Me contacter</span></div><div class="fo-row"><span class="tag">Nuxt</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span></div><p class="fo-gl">é è ê ç à ù œ «&nbsp;?&nbsp;» ! &amp; 0123456789</p></div></li>
+<li class="fo-c" style="font-family: &quot;Figtree&quot;, ui-sans-serif, system-ui, sans-serif"><div class="fo-hd"><h3 class="fo-n">Figtree<span class="fo-pick">Mon conseil</span></h3><p class="fo-k">sans empattement, géométrique et douce</p><p class="fo-w">Nette et amicale, très lisible en petit. Elle calme Chewy sans la refroidir.</p></div><div class="fo-b"><p class="dt">Mes outils de bord</p><p class="lead">La caisse à outils que j’embarque à chaque traversée.</p><p>L’organisation et les contacts de près de 40&nbsp;000 collaborateurs d’Enedis, dans une application que j’ai pilotée du besoin à la mise en production.</p><p class="fo-m">Application web interne, d’octobre&nbsp;2023 à septembre&nbsp;2026</p><div class="fo-row"><span class="ub pri">Voir les projets</span><span class="ub out">Me contacter</span></div><div class="fo-row"><span class="tag">Nuxt</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span></div><p class="fo-gl">é è ê ç à ù œ «&nbsp;?&nbsp;» ! &amp; 0123456789</p></div></li>
+<li class="fo-c" style="font-family: &quot;DM Sans&quot;, ui-sans-serif, system-ui, sans-serif"><div class="fo-hd"><h3 class="fo-n">DM Sans</h3><p class="fo-k">sans empattement, géométrique</p><p class="fo-w">Proche de Figtree, en un peu plus rond et plus serré. Bien pour des textes courts.</p></div><div class="fo-b"><p class="dt">Mes outils de bord</p><p class="lead">La caisse à outils que j’embarque à chaque traversée.</p><p>L’organisation et les contacts de près de 40&nbsp;000 collaborateurs d’Enedis, dans une application que j’ai pilotée du besoin à la mise en production.</p><p class="fo-m">Application web interne, d’octobre&nbsp;2023 à septembre&nbsp;2026</p><div class="fo-row"><span class="ub pri">Voir les projets</span><span class="ub out">Me contacter</span></div><div class="fo-row"><span class="tag">Nuxt</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span></div><p class="fo-gl">é è ê ç à ù œ «&nbsp;?&nbsp;» ! &amp; 0123456789</p></div></li>
+</ul>
+<h2 class="fo-g">Rondes : elles répondent à Chewy</h2>
+<ul class="fo-3">
+<li class="fo-c" style="font-family: &quot;Rubik&quot;, ui-sans-serif, system-ui, sans-serif"><div class="fo-hd"><h3 class="fo-n">Rubik<span class="fo-pick">Deuxième choix</span></h3><p class="fo-k">sans empattement, coins adoucis</p><p class="fo-w">Un peu trapue, les coins à peine arrondis : elle rappelle Chewy sans l’imiter.</p></div><div class="fo-b"><p class="dt">Mes outils de bord</p><p class="lead">La caisse à outils que j’embarque à chaque traversée.</p><p>L’organisation et les contacts de près de 40&nbsp;000 collaborateurs d’Enedis, dans une application que j’ai pilotée du besoin à la mise en production.</p><p class="fo-m">Application web interne, d’octobre&nbsp;2023 à septembre&nbsp;2026</p><div class="fo-row"><span class="ub pri">Voir les projets</span><span class="ub out">Me contacter</span></div><div class="fo-row"><span class="tag">Nuxt</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span></div><p class="fo-gl">é è ê ç à ù œ «&nbsp;?&nbsp;» ! &amp; 0123456789</p></div></li>
+<li class="fo-c" style="font-family: &quot;Nunito&quot;, ui-sans-serif, system-ui, sans-serif"><div class="fo-hd"><h3 class="fo-n">Nunito</h3><p class="fo-k">sans empattement, bouts arrondis</p><p class="fo-w">La police de la v4. Avec Chewy, tout devient très rond, et c’est ce qui tirait la page vers Duolingo.</p></div><div class="fo-b"><p class="dt">Mes outils de bord</p><p class="lead">La caisse à outils que j’embarque à chaque traversée.</p><p>L’organisation et les contacts de près de 40&nbsp;000 collaborateurs d’Enedis, dans une application que j’ai pilotée du besoin à la mise en production.</p><p class="fo-m">Application web interne, d’octobre&nbsp;2023 à septembre&nbsp;2026</p><div class="fo-row"><span class="ub pri">Voir les projets</span><span class="ub out">Me contacter</span></div><div class="fo-row"><span class="tag">Nuxt</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span></div><p class="fo-gl">é è ê ç à ù œ «&nbsp;?&nbsp;» ! &amp; 0123456789</p></div></li>
+<li class="fo-c" style="font-family: &quot;Lexend&quot;, ui-sans-serif, system-ui, sans-serif"><div class="fo-hd"><h3 class="fo-n">Lexend</h3><p class="fo-k">sans empattement, large</p><p class="fo-w">Large et aérée, dessinée pour faciliter la lecture. Elle prend plus de place en largeur.</p></div><div class="fo-b"><p class="dt">Mes outils de bord</p><p class="lead">La caisse à outils que j’embarque à chaque traversée.</p><p>L’organisation et les contacts de près de 40&nbsp;000 collaborateurs d’Enedis, dans une application que j’ai pilotée du besoin à la mise en production.</p><p class="fo-m">Application web interne, d’octobre&nbsp;2023 à septembre&nbsp;2026</p><div class="fo-row"><span class="ub pri">Voir les projets</span><span class="ub out">Me contacter</span></div><div class="fo-row"><span class="tag">Nuxt</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span></div><p class="fo-gl">é è ê ç à ù œ «&nbsp;?&nbsp;» ! &amp; 0123456789</p></div></li>
+</ul>
+<h2 class="fo-g">Avec du caractère</h2>
+<ul class="fo-3">
+<li class="fo-c" style="font-family: &quot;Atkinson Hyperlegible&quot;, ui-sans-serif, system-ui, sans-serif"><div class="fo-hd"><h3 class="fo-n">Atkinson Hyperlegible</h3><p class="fo-k">sans empattement, lettres très distinctes</p><p class="fo-w">Dessinée pour les personnes malvoyantes. Déjà retenue pour le réglage d’accessibilité : une seule famille servirait aux deux. Deux graisses seulement.</p></div><div class="fo-b"><p class="dt">Mes outils de bord</p><p class="lead">La caisse à outils que j’embarque à chaque traversée.</p><p>L’organisation et les contacts de près de 40&nbsp;000 collaborateurs d’Enedis, dans une application que j’ai pilotée du besoin à la mise en production.</p><p class="fo-m">Application web interne, d’octobre&nbsp;2023 à septembre&nbsp;2026</p><div class="fo-row"><span class="ub pri">Voir les projets</span><span class="ub out">Me contacter</span></div><div class="fo-row"><span class="tag">Nuxt</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span></div><p class="fo-gl">é è ê ç à ù œ «&nbsp;?&nbsp;» ! &amp; 0123456789</p></div></li>
+<li class="fo-c" style="font-family: &quot;Plus Jakarta Sans&quot;, ui-sans-serif, system-ui, sans-serif"><div class="fo-hd"><h3 class="fo-n">Plus Jakarta Sans</h3><p class="fo-k">sans empattement, moderne</p><p class="fo-w">Des rondeurs franches et un peu de personnalité, sans tomber dans le rond de Nunito.</p></div><div class="fo-b"><p class="dt">Mes outils de bord</p><p class="lead">La caisse à outils que j’embarque à chaque traversée.</p><p>L’organisation et les contacts de près de 40&nbsp;000 collaborateurs d’Enedis, dans une application que j’ai pilotée du besoin à la mise en production.</p><p class="fo-m">Application web interne, d’octobre&nbsp;2023 à septembre&nbsp;2026</p><div class="fo-row"><span class="ub pri">Voir les projets</span><span class="ub out">Me contacter</span></div><div class="fo-row"><span class="tag">Nuxt</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span></div><p class="fo-gl">é è ê ç à ù œ «&nbsp;?&nbsp;» ! &amp; 0123456789</p></div></li>
+<li class="fo-c" style="font-family: &quot;Literata&quot;, ui-sans-serif, system-ui, sans-serif"><div class="fo-hd"><h3 class="fo-n">Literata</h3><p class="fo-k">à empattements, pour la lecture</p><p class="fo-w">Le contraste le plus marqué avec Chewy : un ton de carnet de bord, moins « site d’appli ».</p></div><div class="fo-b"><p class="dt">Mes outils de bord</p><p class="lead">La caisse à outils que j’embarque à chaque traversée.</p><p>L’organisation et les contacts de près de 40&nbsp;000 collaborateurs d’Enedis, dans une application que j’ai pilotée du besoin à la mise en production.</p><p class="fo-m">Application web interne, d’octobre&nbsp;2023 à septembre&nbsp;2026</p><div class="fo-row"><span class="ub pri">Voir les projets</span><span class="ub out">Me contacter</span></div><div class="fo-row"><span class="tag">Nuxt</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span></div><p class="fo-gl">é è ê ç à ù œ «&nbsp;?&nbsp;» ! &amp; 0123456789</p></div></li>
+</ul>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2709}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

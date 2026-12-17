@@ -1,0 +1,198 @@
+
+<section class="section" aria-labelledby="t-recs">
+<span id="recommandations" class="anc"></span>
+<div class="wrap">
+<p class="kicker">recommandations</p>
+<h2 id="t-recs" class="title">Paroles d’équipage</h2>
+<p class="lead">Celles et ceux avec qui j’ai travaillé en parlent, en une phrase ou dans une lettre.</p>
+<ul class="recs">
+<sc-for list="{{recs}}" as="r" hint-placeholder-count="4">
+<li class="rcard">
+<figure class="rec">
+<sc-if value="{{r.hasQ}}" hint-placeholder-val="{{ true }}">
+<blockquote class="rq">{{r.q}}</blockquote>
+</sc-if>
+<sc-if value="{{r.noQ}}" hint-placeholder-val="{{ false }}">
+<p class="rq rl">Lettre de recommandation</p>
+</sc-if>
+<figcaption class="rby"><span class="rn">{{r.name}}</span><sc-if value="{{r.hasRole}}" hint-placeholder-val="{{ true }}"><span class="rr">{{r.role}}</span></sc-if></figcaption>
+</figure>
+<p class="ra"><sc-if value="{{r.isPdf}}" hint-placeholder-val="{{ true }}"><a class="more" href="#recommandations" onClick="{{r.pdf}}">{{r.pdfText}}</a></sc-if><sc-if value="{{r.isAsk}}" hint-placeholder-val="{{ false }}"><a class="more" href="#contact" onClick="{{r.ask}}">Lettre sur demande</a></sc-if><a class="more" href="#parcours" onClick="{{r.go}}">{{r.goText}}<span class="sr">{{r.goSr}}</span></a></p>
+</li>
+</sc-for>
+</ul>
+<p class="fine">Cette section réunit toutes les recommandations&nbsp;; sur le site, elle se placera juste avant le contact. Son titre et sa phrase d’introduction sont provisoires. Citations, noms et rôles sont des exemples écrits pour la maquette, et les liens vers les lettres n’ouvrent rien&nbsp;: les vraies recommandations restent à réunir, avec l’accord écrit de chaque auteur.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="t-notes">
+<span id="notes" class="anc"></span>
+<div class="wrap">
+<p class="kicker">notes</p>
+<h2 id="t-notes" class="title">Ce que montre cette maquette</h2>
+<div class="notes">
+<div>
+<h3 class="nt">Le hero</h3>
+<p class="np">La scène ouvre la page, juste sous l’en-tête, et remplit le premier écran. Au port de départ, le ciel porte ton nom, ton métier, une phrase et trois liens. Sous le voilier amarré, un seul bouton lance le voyage. La mini-carte, la légende et les flèches attendent que le voilier soit parti. La phrase d’accroche est provisoire&nbsp;: elle reste à écrire avec toi.</p>
+</div>
+<div>
+<h3 class="nt">Le nom reste au port</h3>
+<p class="np">Quand le voilier s’éloigne, ton nom ne le suit pas. Il tient au quai&nbsp;: il défile avec le ponton et s’efface en sortant du cadre, comme un port qu’on laisse derrière soi. Revenir au départ le ramène de la même façon. Contact et CV gardent une place dans l’en-tête, sur grand écran dans cette maquette.</p>
+</div>
+<div>
+<h3 class="nt">L’étape dans le ciel</h3>
+<p class="np">Une fois en mer, titre, organisation, dates et mots clés s’écrivent dans le ciel&nbsp;: à gauche du voilier sur grand écran, sous la mini-carte sur tablette et téléphone, où les mots clés restent dans les cartes et dans la fiche. La vue reste centrée sur la halte en cours et le décor défile à chaque risée. Sur un écran haut, le voilier grandit un peu pour garder sa place.</p>
+</div>
+<div>
+<h3 class="nt">Mini-carte</h3>
+<p class="np">Une ligne d’eau, et les treize haltes à distance égale, comme dans la scène. Chacune porte son pictogramme et son nom&nbsp;; l’année s’écrit là où elle commence. Le petit voilier avance avec le grand&nbsp;: derrière lui la route est tracée, devant elle reste en pointillé. Sous les noms, chaque étape qui dure tire son trait, de son début à sa fin&nbsp;: deux traits l’un au-dessus de l’autre, ce sont deux étapes menées en même temps. Le trait de l’étape affichée est foncé, ceux qui courent en parallèle sont bleus, et leurs haltes se cerclent du même bleu. Ce qui dure encore aujourd’hui, ton poste comme ton activité de DJ, finit en flèche. Sur téléphone, la mini-carte défile et suit le voilier.</p>
+</div>
+<div>
+<h3 class="nt">Légende</h3>
+<p class="np">Elle s’écrit dans le ciel, en haut à droite, avec les pictogrammes de la mini-carte et l’écriture des intitulés&nbsp;: cinq natures d’étape, un trait pour la durée, un anneau pour ce qui se joue en parallèle. Sur tablette et téléphone, elle passe juste sous le bandeau.</p>
+</div>
+<div>
+<h3 class="nt">Point de départ</h3>
+<p class="np">Le voyage ne commence pas sur le premier job. Le voilier attend, amarré à un ponton nu coiffé d’un fanion, et le marin y est encore enfant. Le bouton «&nbsp;Naviguer&nbsp;» largue les amarres&nbsp;: le vent se lève derrière le voilier et le pousse vers la première étape.</p>
+</div>
+<div>
+<h3 class="nt">Bouées et ports</h3>
+<p class="np">Trois bouées pour trois natures d’étape&nbsp;: une tourelle à lanterne pour les formations, un bidon à fanion pour chaque job étudiant, un cône à voyant pour les stages. Ton activité de DJ, menée comme une entreprise, a son repère à elle&nbsp;: une barque à ton pavillon, parce que tu y mènes ta barque. Les vrais emplois sont des ports&nbsp;: un ponton, une capitainerie qui porte le numéro de l’étape, et le voilier s’y amarre. Un feu s’allume au passage du voilier, puis clignote à son rythme&nbsp;: longtemps allumé pour une formation, deux éclats pour un stage, lent pour un port. La dernière halte est un port encore en pointillé, qui reste à construire.</p>
+</div>
+<div>
+<h3 class="nt">Périodes en mer</h3>
+<p class="np">Une étape qui dure tend une ligne, de son repère jusqu’à l’endroit du voyage où elle s’achève, et la ligne dit d’où elle vient. La bouée à fanion d’un job étudiant est celle d’un pêcheur&nbsp;: un cordage à flotteurs et, au bout, son casier. La bouée à feu d’une formation ou d’un stage tient à sa chaîne, qui finit sur une ancre&nbsp;; la barque de l’entreprise aussi. Un port tend sa chaîne de quai, de pieu en pieu, jusqu’à une bitte d’amarrage. Chaque ligne porte le numéro de son étape, posé sur le cordage ou la chaîne juste avant le casier, l’ancre ou la bitte, qui restent entièrement visibles. La ligne de l’étape en cours est foncée et donne sa date de fin, les autres portent leur nom quand la place le permet. Ce qui dure encore aujourd’hui s’efface vers l’escale.</p>
+</div>
+<div>
+<h3 class="nt">L’équipe au port</h3>
+<p class="np">Un vrai poste se tient en équipe. Sur le quai de chaque port, des collègues attendent le voilier, coiffés de la même casquette que le marin&nbsp;: trois au premier, quatre au second. Ils le saluent quand il s’amarre et quand il repart. Sur le port qui reste à construire, une silhouette au trait attend&nbsp;: la personne qui lit. Elle répond au salut du marin.</p>
+</div>
+<div>
+<h3 class="nt">Les recommandations</h3>
+<p class="np">Au port, une fois le voilier amarré, chaque personne qui recommande prend la parole&nbsp;: une petite bulle «&nbsp;...&nbsp;» s’anime au-dessus d’elle, vibre, penche et grossit pour attirer l’œil, jusqu’à ce qu’on l’écoute. À l’arrivée, puis au survol, elle s’ouvre sur une invitation&nbsp;: «&nbsp;J’ai deux mots à te dire. Clique&nbsp;!&nbsp;». Un clic, un appui du doigt ou la touche Entrée, et la grande bulle sort de cette personne, au-dessus de sa tête, sans jamais passer sur le texte de l’étape. Elle porte la phrase courte, le nom et le rôle de son auteur, puis le lien vers la lettre en PDF s’il accepte qu’elle soit publiée, sinon la mention «&nbsp;lettre sur demande&nbsp;». Deux recommandations au même port, ce sont deux personnes du quai, chacune avec sa bulle. Une étape sans port a aussi la sienne&nbsp;: quelqu’un s’agrippe à sa bouée, comme chez Castorama pour une lettre. La croix, Échap ou le départ du voilier referment la bulle. C’est du vrai texte, lisible au clavier, pas un dessin. Si la place manque au-dessus de la personne, la fiche s’ouvre à la place. La fiche et la section des recommandations, plus bas, les reprennent toutes, y compris celles des étapes sans port, et chaque carte dit combien l’étape en compte.</p>
+</div>
+<div>
+<h3 class="nt">Un décor par secteur</h3>
+<p class="np">Chaque étape en entreprise lève son décor au fond de la scène, entre les voiles et la côte de départ&nbsp;: un snack coiffé d’un burger pour la restauration rapide, un magasin sous sa grande enseigne au marteau pour le bricolage, une tour de bureaux à l’enseigne &lt;/&gt; pour l’édition de logiciels, une usine et son chariot élévateur pour l’industrie, une scène de plein air sous son grand disque pour la musique. Chaque décor est une île&nbsp;: elle monte à l’approche de son étape et s’y déploie en entier. Les îlots, la côte, son phare et ses éoliennes restent en place&nbsp;: rien ne disparaît. Sur téléphone, l’île de l’étape passe à gauche du voilier, et le soleil ou la lune se tient au-dessus des toits.</p>
+</div>
+<div>
+<h3 class="nt">Les îles en parallèle</h3>
+<p class="np">Tant que dure la période d’une étape, son île ne se recouche pas. Elle ne bouge pas non plus&nbsp;: c’est le voilier qui repart et passe devant elle. Elle défile derrière ses voiles pendant la traversée, puis reste dans son sillage, à gauche&nbsp;: plus petite, plus pâle. À chaque étape suivante elle s’éloigne encore un peu, toujours vers l’arrière, et se couche à la fin de sa période. Chez Isilog, par exemple, l’école et le magasin de bricolage sont en vue derrière le voilier. Seules restent les îles déjà visitées&nbsp;: une étape qui commence plus tard ne se montre pas d’avance. Sur téléphone et petite tablette, la place manque derrière le voilier&nbsp;: une île ne se montre qu’à son étape. Ce qui dure encore se lit sur les lignes en mer et sur la mini-carte.</p>
+</div>
+<div>
+<h3 class="nt">Une école pour les formations</h3>
+<p class="np">Les trois formations partagent la même île&nbsp;: une école à colonnes, un chapeau de diplômé à son fronton, un drapeau au faîte, deux ailes dont les fenêtres s’allument la nuit. Elle reste levée d’une formation à la suivante. Quand le voilier repart vers un job ou un stage, il passe devant elle et la laisse dans son sillage, où elle reste jusqu’à la fin des études. Aux haltes de formation, le marin troque sa casquette contre le chapeau de diplômé.</p>
+</div>
+<div>
+<h3 class="nt">Enedis&nbsp;: le réseau</h3>
+<p class="np">Aux deux ports Enedis, le réseau électrique se lève en entier&nbsp;: trois éoliennes, un pylône, un poste de transformation, et les poteaux qui portent le courant jusqu’aux maisons. De nuit, leurs fenêtres s’allument. Entre les deux ports, pendant les années de DJ et le stage à Miami, le réseau reste en vue dans le sillage.</p>
+</div>
+<div>
+<h3 class="nt">À l’étranger</h3>
+<p class="np">Le stage à Miami change l’horizon sans rien effacer. À l’approche de l’étape, la côte de départ s’éloigne&nbsp;: son phare rapetisse et passe derrière le voilier, où il rejoint l’école, le réseau d’Enedis et la scène du DJ, laissés dans le sillage. Devant, une ville haute se lève avec ses palmiers, une croix de santé sur un toit et un échassier sur le banc de sable. Une tortue tourne lentement sous les chaînes. Tout revient en repartant vers l’étape suivante.</p>
+</div>
+<div>
+<h3 class="nt">La dernière halte</h3>
+<p class="np">Le port qui reste à construire a son décor&nbsp;: une ville au trait, en pointillé, où une grue pose le premier bloc. Au bout du quai flotte une bouteille à la mer, son message roulé à l’intérieur. Il n’attend plus que d’être lu.</p>
+</div>
+<div>
+<h3 class="nt">Un Mac à bord</h3>
+<p class="np">Dès que l’étape relève de l’informatique, un Mac ouvert se pose sur le rouf du voilier, vu de face&nbsp;: écran allumé, quelques lignes de code et un curseur qui clignote. Il se range pour les jobs étudiants en restauration, en magasin et en usine, et pour les soirées de DJ.</p>
+</div>
+<div>
+<h3 class="nt">La vie autour</h3>
+<p class="np">Des nuages dérivent, des goélands tournent au-dessus du mât, deux bancs de poissons passent sous les chaînes et l’un d’eux saute de temps en temps. Au large croisent deux voiliers et un caseyeur, le bateau des pêcheurs de casiers. Plus discrets encore&nbsp;: une baleine souffle au loin quand le voilier est à l’arrêt depuis un moment, puis sonde en montrant sa queue, une fois sur deux avec son petit&nbsp;; deux dauphins sautent devant l’étrave pendant les longues traversées&nbsp;; un phoque fait la sieste sur un rocher et un cormoran fait sécher ses ailes près de la balise. Tout reste pâle et lent, pour ne rien disputer au voilier.</p>
+</div>
+<div>
+<h3 class="nt">Bouton, flèches et aide</h3>
+<p class="np">Au port, tant qu’on n’a touché à rien, le bouton «&nbsp;Naviguer&nbsp;» grossit puis reprend sa taille, toutes les trois secondes&nbsp;: on comprend qu’il faut cliquer dessus. Pendant ce temps, un pointeur vient cliquer derrière le voilier pour montrer d’où naît le vent. Tout s’arrête à la première interaction. Une fois le voilier parti, deux flèches bordent la scène&nbsp;: étape précédente à gauche, étape suivante à droite. À la dernière escale, «&nbsp;Me contacter&nbsp;» grossit de la même façon, jusqu’à ce qu’on s’en serve.</p>
+</div>
+<div>
+<h3 class="nt">Un clic, une étape</h3>
+<p class="np">Derrière le voilier, la risée le pousse jusqu’à l’étape suivante. Devant lui, un vent de face le ramène à la précédente. Tant qu’il est en route, cliquer encore ne fait rien et les flèches restent grisées. Un clic dans l’eau fait aussi un plouf&nbsp;: une gerbe, puis des ronds qui s’élargissent. Pour aller plus loin d’un coup, on choisit une halte sur la mini-carte ou une étape dans la liste&nbsp;: les risées s’enchaînent et une grosse vague porte le voilier.</p>
+</div>
+<div>
+<h3 class="nt">Le temps qui passe</h3>
+<p class="np">C’est le marin qui le montre. Enfant au départ, il grandit d’un coup à chaque étape atteinte et il est adulte à la dernière. Il rajeunit si l’on revient en arrière. Le jour et la nuit, eux, ne suivent que le thème&nbsp;: jour en clair, nuit en sombre, où le faisceau du phare balaie la mer.</p>
+</div>
+<div>
+<h3 class="nt">Cartes et fiche</h3>
+<p class="np">Au survol ou au clavier, une carte s’agrandit sans déplacer les autres&nbsp;: lieu, résumé, périodes menées en parallèle, mots clés. «&nbsp;En savoir plus&nbsp;» ouvre la fiche complète dans la fenêtre du site&nbsp;: verre dépoli, Échap ou un clic à côté pour fermer, plein écran sur téléphone. Dans cette maquette, Échap quitte aussi la vue en plein écran&nbsp;: la croix ou un clic à côté suffisent.</p>
+</div>
+<div>
+<h3 class="nt">Direction artistique</h3>
+<p class="np">Couleurs, typographies, boutons, badges et cartes viennent du site actuel&nbsp;: sky et slate, intitulés en monospace, boutons pilule, bordures fines, aucune ombre. Tout ce qui s’ajoute à la scène reste dans ces deux familles de couleurs. En thème clair, boutons et liens bleus passent en sky 700 pour rester lisibles.</p>
+</div>
+<div>
+<h3 class="nt">Clavier et lecteur d’écran</h3>
+<p class="np">Tout passe aussi par de vrais boutons&nbsp;: «&nbsp;Naviguer&nbsp;», les deux flèches, chaque halte de la mini-carte, chaque carte et sa fiche. Au clavier, on lit le nom, la phrase et les liens, puis «&nbsp;Naviguer&nbsp;». Quand le port s’efface, le focus passe à la flèche suivante&nbsp;; il revient au bouton au retour. La scène est décorative pour un lecteur d’écran, le texte porte le contenu. Les onze étapes et l’escale restent lisibles en permanence.</p>
+</div>
+<div>
+<h3 class="nt">Animations réduites et sobriété</h3>
+<p class="np">Avec les animations réduites, tout se fige&nbsp;: les étapes changent instantanément, le nom disparaît et revient sans défiler, les boutons ne grossissent pas, les feux restent allumés sans clignoter, il n’y a ni plouf, ni baleine, ni dauphins, et une note discrète le signale dans le bandeau. Le dessin est fait d’aplats en 2D, sans image, sans police à télécharger, sans bibliothèque. Il ralentit au repos et se met en pause hors de l’écran ou derrière une fiche ouverte.</p>
+</div>
+</div>
+<p id="contact" class="fine" style="margin-top: 2rem"><span id="projets"></span><span id="cv"></span>Dans cette maquette, «&nbsp;Voir les projets&nbsp;», «&nbsp;Me contacter&nbsp;» et «&nbsp;Télécharger le CV&nbsp;» mènent ici. Sur le site, ils ouvriront la section Projets, la section Contact et le CV en PDF.</p>
+</div>
+</section>
+
+</main>
+
+<sc-if value="{{modal.open}}" hint-placeholder-val="{{ false }}">
+<div class="ovl" onClick="{{modal.close}}">
+<div data-dlg class="dlg" role="dialog" aria-modal="true" aria-labelledby="t-dlg" tabindex="-1" onClick="{{modal.keep}}" onKeyDown="{{modal.key}}">
+<div class="dhead">
+<p class="kicker nowk"><span class="{{modal.glyph}}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g class="g-school"><rect x="4" y="17.5" width="16" height="4" rx="2"></rect><path d="M8.2 17.5 9.6 9.5h4.8l1.4 8"></path><path d="M10.4 9.5V6.4h3.2v3.1"></path><path d="M9.4 6.4 12 3.5l2.6 2.9z"></path></g><g class="g-job"><rect x="4" y="17.5" width="16" height="4" rx="2"></rect><path d="M7.5 17.5V10.2a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v7.3"></path><path d="M12 9.2V2.8"></path><path d="M12 2.8l4.8 1.7L12 6.2"></path></g><g class="g-intern"><rect x="4" y="17.5" width="16" height="4" rx="2"></rect><path d="M7.4 17.5 11.3 8.8a.8.8 0 0 1 1.4 0l3.9 8.7"></path><path d="M12 8.2V6.6"></path><circle cx="12" cy="4.6" r="1.9"></circle></g><g class="g-biz"><path d="M2.6 13.4h18.8c-.4 3.4-1.8 6-4.2 7.8H6.4c-2.1-1.8-3.3-4.4-3.8-7.8z"></path><path d="M10 13.4V3"></path><path d="M10 3h7v4.8h-7"></path></g><g class="g-port"><rect x="2.5" y="12.2" width="19" height="2.8" rx=".9"></rect><path d="M6.5 15v6M12 15v6M17.5 15v6"></path><path d="M5.5 12.2V6.6"></path><rect x="3.9" y="3.4" width="3.2" height="3.2" rx=".6"></rect><path d="M17.5 12.2V9.8M16.2 9.8h2.6"></path></g><g class="g-call" stroke-dasharray="2 2.3"><rect x="2.5" y="12.2" width="19" height="2.8" rx=".9"></rect><path d="M6.5 15v6M12 15v6M17.5 15v6"></path><path d="M5.5 12.2V6.6"></path><rect x="3.9" y="3.4" width="3.2" height="3.2" rx=".6"></rect><path d="M17.5 12.2V9.8M16.2 9.8h2.6"></path></g></svg></span><span>{{modal.cat}}</span></p>
+<h2 id="t-dlg" class="dt">{{modal.title}}</h2>
+<p class="dorg">{{modal.org}}</p>
+<button type="button" class="ub ghost dclose" onClick="{{modal.close}}" aria-label="Fermer la fiche">
+<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+</button>
+</div>
+<div class="dbody">
+<p class="smeta nowm"><span>{{modal.dates}}</span><sc-if value="{{modal.hasPlace}}" hint-placeholder-val="{{ true }}"><span>{{modal.place}}</span></sc-if></p>
+<sc-if value="{{modal.hasSect}}" hint-placeholder-val="{{ true }}">
+<p class="smeta">{{modal.sect}}</p>
+</sc-if>
+<p class="dsum">{{modal.sum}}</p>
+<sc-if value="{{modal.hasMore}}" hint-placeholder-val="{{ true }}">
+<ul class="dlist">
+<sc-for list="{{modal.more}}" as="m" hint-placeholder-count="3">
+<li>{{m.t}}</li>
+</sc-for>
+</ul>
+</sc-if>
+<sc-if value="{{modal.hasPar}}" hint-placeholder-val="{{ true }}">
+<p class="dpar"><span class="sw" aria-hidden="true"></span>En parallèle&nbsp;: {{modal.par}}</p>
+</sc-if>
+<sc-if value="{{modal.hasTags}}" hint-placeholder-val="{{ true }}">
+<ul class="tags" aria-label="Mots clés">
+<sc-for list="{{modal.tags}}" as="tg" hint-placeholder-count="3">
+<li class="tag">{{tg.t}}</li>
+</sc-for>
+</ul>
+</sc-if>
+<sc-if value="{{modal.hasRecs}}" hint-placeholder-val="{{ false }}">
+<div data-recs class="drecs">
+<h3 class="kicker dk">{{modal.recsTitle}}</h3>
+<sc-for list="{{modal.recs}}" as="r" hint-placeholder-count="1">
+<figure class="rec">
+<sc-if value="{{r.hasQ}}" hint-placeholder-val="{{ true }}">
+<blockquote class="rq">{{r.q}}</blockquote>
+</sc-if>
+<sc-if value="{{r.noQ}}" hint-placeholder-val="{{ false }}">
+<p class="rq rl">Lettre de recommandation</p>
+</sc-if>
+<figcaption class="rby"><span class="rn">{{r.name}}</span><sc-if value="{{r.hasRole}}" hint-placeholder-val="{{ true }}"><span class="rr">{{r.role}}</span></sc-if></figcaption>
+</figure>
+<p class="ra"><sc-if value="{{r.isPdf}}" hint-placeholder-val="{{ true }}"><a class="more" href="#recommandations" onClick="{{r.pdf}}">{{r.pdfText}}</a></sc-if><sc-if value="{{r.isAsk}}" hint-placeholder-val="{{ false }}"><a class="more" href="#contact" onClick="{{r.ask}}">Lettre sur demande</a></sc-if></p>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":5665}}'>
