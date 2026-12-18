@@ -32,6 +32,7 @@ CI runs the same checks, so do not skip the hooks as a habit.
 
 - `pnpm test`: unit tests (Vitest, `test/unit/`).
 - `pnpm test:e2e`: Playwright smoke suite (`test/e2e/`) against the static output, served on port 4173; build it first with `pnpm generate:preview`. Chromium locally (`pnpm exec playwright install chromium` once), Chromium and WebKit in CI.
+- `pnpm lighthouse`: Lighthouse CI on the static landing with the Spec 18 budgets (`lighthouserc.cjs`), median of 3 mobile runs; also run in CI. Not in a hook (too slow). The budgets may only be tightened, unless Arthur agrees otherwise.
 
 ## Placeholder guard
 

@@ -2,7 +2,7 @@
 import content from '#content'
 
 const { profile } = content
-useSeoMeta({ title: profile.name })
+useSeoMeta({ title: profile.name, description: profile.summary.fr })
 </script>
 
 <template>
