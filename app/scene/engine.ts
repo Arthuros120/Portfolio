@@ -4,7 +4,10 @@ import { clamp } from './math'
 import { PaletteMixer } from './palette'
 import { drawBigWave, drawWaveRow, toScreen } from './sea'
 import { createSimulation, isCalm, updateSimulation, type Voyage } from './simulation'
-import { drawSky } from './sky'
+import { drawCoastHills, drawLighthouseHead } from './coast'
+import { drawIslets } from './islets'
+import { drawFarBoats, drawGulls } from './offing'
+import { drawHaze, drawSky } from './sky'
 import type { Geometry, SceneStatus, SceneStop, SceneView, Simulation } from './types'
 
 /** What the page gives the engine. */
@@ -33,6 +36,7 @@ export class SceneEngine {
   private readonly context: CanvasRenderingContext2D
   private readonly options: EngineOptions
   private readonly palette: PaletteMixer
+  private readonly abroadStops: number[]
   private geometry: Geometry | null = null
   private simulation: Simulation | null = null
   private status: SceneStatus
@@ -58,6 +62,7 @@ export class SceneEngine {
     this.context = canvas.getContext('2d')!
     this.options = options
     this.palette = new PaletteMixer(document.documentElement)
+    this.abroadStops = options.stops.flatMap((stop, index) => (stop.abroad ? [index] : []))
     this.goal = options.position
     this.reduced = options.reduced
     this.status = { position: options.position, target: options.position, busy: false }
@@ -168,7 +173,7 @@ export class SceneEngine {
    */
   private view(): SceneView | null {
     if (!this.geometry || !this.simulation) return null
-    return { geometry: this.geometry, simulation: this.simulation, palette: this.palette.at(this.simulation.darkness) }
+    return { geometry: this.geometry, simulation: this.simulation, palette: this.palette.at(this.simulation.darkness), reduced: this.reduced }
   }
 
   /**
@@ -271,6 +276,7 @@ export class SceneEngine {
     const voyage: Voyage = {
       goal: this.goal,
       reduced: this.reduced,
+      abroadStops: this.abroadStops,
       onReach: index => this.report({ position: index }),
     }
     updateSimulation(view, seconds, voyage)
@@ -285,8 +291,15 @@ export class SceneEngine {
     context.setTransform(view.geometry.pixelRatio, 0, 0, view.geometry.pixelRatio, 0, 0)
     context.globalAlpha = 1
     drawSky(context, view)
+    drawCoastHills(context, view)
+    drawLighthouseHead(context, view)
+    drawHaze(context, view)
+    drawGulls(context, view)
+    drawFarBoats(context, view, 0)
     drawWaveRow(context, view, 0)
+    drawFarBoats(context, view, 1)
     drawWaveRow(context, view, 1)
+    drawIslets(context, view)
     drawBigWave(context, view)
     for (let row = 2; row < 5; row++) drawWaveRow(context, view, row)
   }

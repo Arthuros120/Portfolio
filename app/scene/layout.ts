@@ -1,6 +1,6 @@
 import { ROWS } from './constants'
 import { clamp } from './math'
-import type { Geometry } from './types'
+import type { FarLayout, Geometry, Stage, Wake } from './types'
 
 /** What the page says about the box of the scene, read by the engine on every resize. */
 export interface Frame {
@@ -38,6 +38,83 @@ function spacingFor(width: number, boatLength: number): number {
   return inside >= smallest ? Math.min(460, inside) : Math.max(smallest, 0.431 * width + 21)
 }
 
+/** What the far layout reads of the geometry. */
+type FarBasis = Pick<Geometry, 'width' | 'wide' | 'scale' | 'softScale' | 'focusX' | 'boatLength' | 'textRight'>
+
+/**
+ * A stage for the sector islands from a left edge and the room there: the whole illustration (250 wide) if it fits at
+ * three quarters of its scale or more, its heart (150 wide) otherwise.
+ * @param left Left edge.
+ * @param room Room available.
+ * @param side 1 right of the boat, -1 left of it.
+ * @param softScale The scale of the landscape.
+ * @returns The stage.
+ */
+function fitStage(left: number, room: number, side: number, softScale: number): Stage {
+  const fullScale = Math.min(softScale, room / 250)
+  const full = fullScale >= softScale * 0.76
+  return { left, scale: full ? fullScale : Math.min(softScale, room / 150), full, side }
+}
+
+/**
+ * Where the islands of running periods stay: in the boat's wake, left of it, before its sails and clear of the text
+ * and of the sun. Only when the stage is right of the boat; on narrow screens there is no room behind it, and an
+ * island shows at its own step only (Arthur, 2026-12-14).
+ * @param basis The geometry so far.
+ * @param stage The stage.
+ * @param sunRight Right edge of the sun on narrow screens.
+ * @returns The wake, or null.
+ */
+function wakeFor(basis: FarBasis, stage: Stage | null, sunRight: number): Wake | null {
+  if (!stage || stage.side < 0) return null
+  const softScale = basis.softScale
+  const wakeRight = basis.focusX - basis.boatLength * 0.47 - 14 * softScale
+  const left = basis.wide ? basis.textRight : sunRight
+  const scale = Math.min(0.55 * stage.scale, (wakeRight - left) / 190)
+  if (scale < 0.25) return null
+  return { x: wakeRight - 150 * scale, scale, glide: true, recede: Math.min(70 * softScale, wakeRight - 150 * scale - left), rise: 12 * stage.scale }
+}
+
+/**
+ * The far plane, set around the boat so nothing passes behind its sails. The home coast stands right of the boat: its
+ * lighthouse near the edge (near the sun when the text holds the left of the sky), its wind turbines on its left. It
+ * barely drifts over the whole voyage. On phones the turbines go; on very wide screens everything stays within the
+ * page's content width.
+ * @param basis The geometry so far.
+ * @returns The far layout.
+ */
+function farLayoutFor(basis: FarBasis): FarLayout {
+  const { width, wide, softScale, focusX, boatLength } = basis
+  const mills = width >= 560
+  const sunRadius = 10 + 28 * Math.min(1, basis.scale)
+  const half = Math.min(width / 2, 640)
+  const sunX = wide ? focusX + half - sunRadius - 24 : Math.max(sunRadius + 22, focusX - half * 0.66)
+  const lighthouseX = wide ? sunX - sunRadius - 30 * softScale : focusX + half - 26 * softScale
+  const coastDrift = Math.min(26 * softScale, half * 0.05)
+  const rightLeft = focusX + boatLength * 0.29 + 30 * softScale
+  const right = fitStage(rightLeft, lighthouseX - coastDrift - (mills ? 118 : 14) * softScale - 12 * softScale - rightLeft, 1, softScale)
+  let stage: Stage | null = right
+  if (!wide && !right.full) {
+    const left = fitStage(8, focusX - boatLength * 0.36 - 8, -1, softScale)
+    if (left.full || left.scale > right.scale) stage = left
+  }
+  if (stage.scale < 0.3) stage = null
+  const wake = wakeFor(basis, stage, sunX + sunRadius + 8)
+  // Abroad, the lighthouse of the home coast moves between the wake and the sails.
+  const wakeRight = focusX - boatLength * 0.47 - 14 * softScale
+  const lighthouseAwayX = !stage || stage.side < 0 ? null : wake?.glide ? wakeRight + 5 * softScale : focusX - boatLength * 0.5 - 34 * softScale
+  return {
+    sunRadius,
+    sunX,
+    coastDrift,
+    lighthouseX,
+    lighthouseAwayX,
+    mills: mills ? [[-52 * softScale, 56], [-100 * softScale, 44]] : [],
+    stage,
+    wake,
+  }
+}
+
 /**
  * Computes the sizes and places of the scene for its box.
  * @param frame The box of the scene and what the page put on top of it.
@@ -62,6 +139,10 @@ export function computeGeometry(frame: Frame, stopCount: number): Geometry {
   const buoyLineDepth = amplitude[ROWS.buoys]! + bobbing[ROWS.buoys]! + (floatGap >= 11 ? 8 : 6)
   // The row of the buoys rises if needed, so its four lines of floats always stay above the bottom of the banner.
   rowBase[ROWS.buoys] = Math.min(rowBase[ROWS.buoys]!, height - (buoyLineDepth + 3 * floatGap + Math.max(6.2, floatGap * 0.62) + 7))
+  const focusX = width * 0.5
+  const textLeft = wide ? Math.max(16, width / 2 - 624) - 14 : -1
+  const textRight = wide ? textLeft + Math.min(400, width * 0.31) + 28 : -1
+  const far = farLayoutFor({ width, wide, scale, softScale, focusX, boatLength, textRight })
   return {
     width,
     height,
@@ -74,7 +155,7 @@ export function computeGeometry(frame: Frame, stopCount: number): Geometry {
     softScale,
     boatScale: boatLength / 110,
     spacing,
-    focusX: width * 0.5,
+    focusX,
     stopX: [...Array(stopCount).keys()].map(index => index * spacing),
     rowBase,
     amplitude,
@@ -83,5 +164,9 @@ export function computeGeometry(frame: Frame, stopCount: number): Geometry {
     floatGap,
     buoyLineDepth,
     portLineDepth: amplitude[ROWS.boat]! + bobbing[ROWS.boat]! + 5,
+    textLeft,
+    textRight,
+    identityRight: wide ? width / 2 - 98 : -1,
+    far,
   }
 }

@@ -54,6 +54,50 @@ export interface Geometry {
   /** Depth of the first float line of the buoys, and of the ports, under their row. */
   buoyLineDepth: number
   portLineDepth: number
+  /** The column the step text takes in the sky on wide screens (stars and clouds leave it free), -1 elsewhere. */
+  textLeft: number
+  textRight: number
+  /** How far the name reaches at the departure port, on wide screens; -1 elsewhere. */
+  identityRight: number
+  far: FarLayout
+}
+
+/** Where the sector islands rise: right of the boat first, left of it when there is no room (narrow screens). */
+export interface Stage {
+  /** Left edge of the stage. */
+  left: number
+  scale: number
+  /** The whole illustration fits, or only its heart. */
+  full: boolean
+  /** 1 right of the boat, -1 left of it. */
+  side: number
+}
+
+/** Where the islands of running periods stay, in the boat's wake. */
+export interface Wake {
+  x: number
+  scale: number
+  /** The boat sails past the island, which keeps its place. */
+  glide: boolean
+  /** How far the island recedes at each later step. */
+  recede: number
+  /** How much higher it sits. */
+  rise: number
+}
+
+/** The far plane, set around the boat so nothing sits behind its sails (layout.ts). */
+export interface FarLayout {
+  sunRadius: number
+  sunX: number
+  /** How far the home coast drifts over the whole voyage. */
+  coastDrift: number
+  lighthouseX: number
+  /** Where the lighthouse goes when the home coast is left behind, abroad; null when it stays. */
+  lighthouseAwayX: number | null
+  /** The wind turbines: offset from the lighthouse and height. */
+  mills: [number, number][]
+  stage: Stage | null
+  wake: Wake | null
 }
 
 /** A crossing under way: from one place of the world to another, through the stops it passes. */
@@ -105,6 +149,13 @@ export interface Simulation {
   night: number
   nightTarget: number
   darkness: number
+  /** Height of the sun and of the moon, from the horizon (0) to the top of the sky (1): they rise along the voyage. */
+  sunHeight: number
+  moonHeight: number
+  /** How far abroad the voyage is, from 0 to 1: the home coast is left behind. */
+  abroad: number
+  /** What is left of the departure port's layer, from 1 at the pier to 0 by mid-crossing. */
+  portPresence: number
   /** The big wave of long moves: its strength, eased, aimed, its direction, its height factor and its place. */
   bigWave: number
   bigWaveEased: number
@@ -129,4 +180,6 @@ export interface SceneView {
   geometry: Geometry
   simulation: Simulation
   palette: Palette
+  /** Reduced motion: lights stay steady, nothing swings. */
+  reduced: boolean
 }

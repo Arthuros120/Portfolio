@@ -8,10 +8,13 @@
 const COLOUR_LISTS = { sky: 3, sea: 5, seaLow: 5 } as const
 
 /** Single colours. Token `--scene-night-white-cap` is `whiteCap` by night. */
-const COLOURS = ['whiteCap'] as const
+const COLOURS = [
+  'whiteCap', 'star', 'sun', 'sunRing', 'coast', 'isle', 'isleShade', 'mill', 'lighthouse', 'lighthouseBand', 'lighthouseCap',
+  'lighthouseLamp', 'lighthouseOff', 'beam', 'cloud', 'gull', 'farSail', 'farJib', 'farHull', 'markerOn', 'hatch', 'haze',
+] as const
 
 /** Opacities by day and by night: numbers, not colours, so they stay here. */
-const OPACITIES = { whiteCap: [0.95, 0.5] } as const
+const OPACITIES = { whiteCap: [0.95, 0.5], beam: [0.16, 0.22], hatch: [0.13, 0.1], haze: [0.7, 0.14] } as const
 
 type ListName = keyof typeof COLOUR_LISTS
 type ColourName = typeof COLOURS[number]
@@ -41,7 +44,7 @@ function tokenName(time: Time, name: string, index?: number): string {
 }
 
 /**
- * Reads a colour written as `#rrggbb` or `#rgb`.
+ * Reads a colour written as `#rrggbb` or `#rgb`, as tokens are.
  * @param value The token's value.
  * @returns Its red, green and blue channels; black when the token is missing.
  */
@@ -135,4 +138,14 @@ export class PaletteMixer {
     }
     return this.lastPalette
   }
+}
+
+/**
+ * A colour of the palette with some transparency, for gradients that fade out.
+ * @param colour A colour of the palette, as `rgb(r,g,b)`.
+ * @param alpha Its opacity, from 0 to 1.
+ * @returns The colour as `rgba(r,g,b,alpha)`.
+ */
+export function withAlpha(colour: string, alpha: number): string {
+  return colour.replace('rgb(', 'rgba(').replace(')', `,${alpha})`)
 }
