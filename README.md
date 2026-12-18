@@ -17,3 +17,12 @@ Run `pnpm install`, then `pnpm dev` (development server) or `pnpm generate` (sta
 ## Working on it
 
 Read `AGENTS.md` first.
+
+## Git hooks
+
+`pnpm install` sets up the [Husky](https://typicode.github.io/husky/) hooks:
+
+- **pre-commit** runs `lint-staged`: ESLint fixes and checks the staged files only (a few seconds).
+- **pre-push** runs `pnpm typecheck` and `pnpm generate` (under 2 minutes). The placeholder guard and the Playwright smoke suite join it with their issues.
+
+CI runs the same checks, so do not skip the hooks as a habit.
