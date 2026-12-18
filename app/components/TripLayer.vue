@@ -8,7 +8,7 @@ const trip = useTrip()
   <div
     v-if="trip"
     class="trip"
-    :class="{ out: trip.out, back: trip.dir < 0 }"
+    :class="{ out: trip.out, back: trip.direction < 0 }"
     aria-hidden="true"
   >
     <svg
@@ -24,7 +24,7 @@ const trip = useTrip()
     /></svg>
     <span
       class="trip-b"
-      :style="{ animationDuration: `${trip.T}ms` }"
+      :style="{ animationDuration: `${trip.duration}ms` }"
     ><SceneBoat class="trip-k block" /></span>
     <svg
       class="trip-w"

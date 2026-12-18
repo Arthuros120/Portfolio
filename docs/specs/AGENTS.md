@@ -20,7 +20,7 @@ This file is for the next contributor, human or AI agent (`CLAUDE.md` is a symbo
 ## Doctrine (non-negotiable)
 - **Performance is a hard requirement.** Budgets in Spec 18 are acceptance criteria, enforced by Lighthouse CI.
 - **GreenIT:** fewer bytes, requests, and JavaScript. Static first.
-- **Simple code.** If a component needs a comment to explain its cleverness, simplify it.
+- **Simple code, and documented.** If a component needs a comment to explain its cleverness, simplify it; then still give every function its JSDoc, real-word names and comments that say why (code standards, Spec 18).
 - **Don’t reinvent the wheel.** Platform features → Nuxt / Nuxt UI → official modules → small maintained library → custom code (with a written reason).
 - **Accessibility from day one**, including the accessibility panel (Spec 13).
 - **Privacy by design:** no third-party embeds, no consent-requiring cookies, Umami Cloud (Hobby) only (Spec 17).
@@ -47,4 +47,5 @@ This file is for the next contributor, human or AI agent (`CLAUDE.md` is a symbo
 ## Before saying “done”
 - `lint`, `typecheck`, placeholder guard, production build, Playwright smoke suite, and Lighthouse budgets pass.
 - Checked in fr/en, light/dark, keyboard only, reduced motion, 320 px width.
+- Code standards of Spec 18 met (names, JSDoc, why-comments, file length, complexity, no hard-coded colour, i18n texts); PR title in Conventional Commits.
 - If you changed a behaviour described here, update the relevant spec in the same change, and record the decision in `README.md`.

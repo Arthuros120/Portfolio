@@ -4,6 +4,11 @@ import { gotoHydrated } from './hydrated'
 // Spec 12 / #22: the first wave line docks under the header, its boat follows the scroll.
 test.use({ locale: 'fr-FR' })
 
+/**
+ * How far the docked boat has sailed along the header.
+ * @param page The Playwright page.
+ * @returns The `--hp-p` value, from 0 to 1.
+ */
 const progress = (page: import('@playwright/test').Page) =>
   page.evaluate(() => Number(document.documentElement.style.getPropertyValue('--hp-p')))
 

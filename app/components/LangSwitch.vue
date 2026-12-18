@@ -2,7 +2,7 @@
 // One button for the other language (Spec 11, mockup board Main): its code, named in that language.
 // setLocale stores the choice in the cookie, so detection never runs again.
 const { locale, locales, setLocale, t } = useI18n()
-const other = computed(() => locales.value.find(l => l.code !== locale.value)!)
+const other = computed(() => locales.value.find(language => language.code !== locale.value)!)
 </script>
 
 <template>

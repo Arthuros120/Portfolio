@@ -12,7 +12,7 @@ export default defineNuxtConfig({
       // app/composables/useA11y.ts. Spec 19's CSP must allow it by hash.
       script: [{
         tagPosition: 'head',
-        innerHTML: `try{var s=JSON.parse(localStorage.getItem('a11y')||'{}'),c=document.documentElement.classList;s.dys&&c.add('dys');s.size===1&&c.add('fs1');s.size===2&&c.add('fs2');s.hc&&c.add('hc');s.rm===true&&c.add('reduce-motion')}catch(e){}`,
+        innerHTML: `try{var settings=JSON.parse(localStorage.getItem('a11y')||'{}'),classes=document.documentElement.classList;settings.dys&&classes.add('dys');settings.size===1&&classes.add('fs1');settings.size===2&&classes.add('fs2');settings.hc&&classes.add('hc');settings.rm===true&&classes.add('reduce-motion')}catch{}`,
       }],
     },
   },
@@ -23,7 +23,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-12-18',
   nitro: {
     prerender: {
-      routes: ['/', '/en', ...(process.env.E2E_FIXTURES === 'true' ? fixtures.map(f => `/e2e/${f}`) : [])],
+      routes: ['/', '/en', ...(process.env.E2E_FIXTURES === 'true' ? fixtures.map(fixture => `/e2e/${fixture}`) : [])],
       // The legal notice page comes with issue #40: remove this line then.
       ignore: ['/mentions-legales', '/en/legal-notice'],
     },
@@ -33,16 +33,22 @@ export default defineNuxtConfig({
   },
   hooks: {
     // Test pages for the e2e suite, built only when E2E_FIXTURES=true (CI preview build), never in production.
+    /**
+     * Adds the fixture pages of the e2e suite.
+     * @param pages The pages Nuxt found in `app/pages`.
+     */
     'pages:extend'(pages) {
       if (process.env.E2E_FIXTURES !== 'true') return
-      for (const f of fixtures) {
-        const file = `${f[0]!.toUpperCase()}${f.slice(1)}Fixture.vue`
-        pages.push({ name: `e2e-${f}`, path: `/e2e/${f}`, file: fileURLToPath(new URL(`./test/fixtures/${file}`, import.meta.url)) })
+      for (const fixture of fixtures) {
+        const file = `${fixture[0]!.toUpperCase()}${fixture.slice(1)}Fixture.vue`
+        pages.push({ name: `e2e-${fixture}`, path: `/e2e/${fixture}`, file: fileURLToPath(new URL(`./test/fixtures/${file}`, import.meta.url)) })
       }
     },
   },
   eslint: {
     config: {
+      // JSDoc rules come with @nuxt/eslint (eslint-plugin-jsdoc): no extra dependency (Spec 18, decision 34).
+      tooling: { jsdoc: true, unicorn: false, regexp: false },
       stylistic: true,
     },
   },

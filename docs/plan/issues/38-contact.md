@@ -1,6 +1,6 @@
 ---
 title: "Contact port"
-labels: [phase-3, feature]
+labels: [phase-4, feature]
 milestone: "Lot 1"
 depends_on: [4, 20, 22]
 branch: feat/38-contact
@@ -20,7 +20,7 @@ branch: feat/38-contact
 
 ## Acceptance criteria
 - [ ] Smoke test: mailto address and encoded subject
-- [ ] Definition of done of Spec 18: lint, typecheck, placeholder guard, build, Playwright and Lighthouse budgets pass; checked in fr/en, light/dark, keyboard only, reduced motion, 320 px
+- [ ] Definition of done of Spec 18: lint, typecheck, placeholder guard, build, Playwright and Lighthouse budgets pass; checked in fr/en, light/dark, keyboard only, reduced motion, 320 px; code standards of Spec 18 (real-word names, JSDoc on every function, comments that say why, ≤ 500 lines per file, complexity ≤ 15, no hard-coded colour, texts in i18n)
 
 ## Pull request
-One PR from the branch above, titled like this issue, closing it.
+One PR from the branch above to `dev`, titled in Conventional Commits (e.g. `feat(contact): contact port (#38)`), closing it.

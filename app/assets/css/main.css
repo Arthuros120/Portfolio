@@ -37,6 +37,10 @@
   --color-deep: var(--site-deep);
   --color-sail: var(--site-sail);
   --color-accent: var(--site-accent);
+  --color-on-deep: var(--site-on-deep);
+  --color-on-deep-muted: var(--site-on-deep-muted);
+  --color-on-deep-strong: var(--site-on-deep-strong);
+  --color-on-deep-line: var(--site-on-deep-line);
 
   /* Typefaces: titles in Chewy (Arthur, 2026-12-17), text in the system stack (mockup v3). The
      accessibility panel swaps them through --site-font-* (Spec 13). */
@@ -64,6 +68,11 @@
   --site-stage-border: #a3d0f3;
   --site-chip: #e4f3ff;
   --site-deep: #0069a8; /* the deep sea, at the footer */
+  /* Texts and lines on the deep sea, the same in both themes (mockup `.ft`). */
+  --site-on-deep: #e8f4ff;
+  --site-on-deep-muted: #d8ecfb;
+  --site-on-deep-strong: #fff;
+  --site-on-deep-line: rgb(255 255 255 / 28%);
   --site-sail: var(--ui-color-primary-500);
   /* Accent = the colour of light (scene lamps, availability dot…). Never a text colour on light grounds. */
   --site-accent: #ffc233;

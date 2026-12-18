@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { httpsUrl, isoDate, localized, marker, text } from './base'
 
 const localizedList = z.strictObject({ fr: z.array(text).min(1), en: z.array(text).min(1) })
-  .refine(l => l.fr.length === l.en.length, 'fr and en must have the same number of entries')
+  .refine(list => list.fr.length === list.en.length, 'fr and en must have the same number of entries')
 
 /** Sector illustrations of the boat scene: closed list owned by Spec 04. */
 export const SCENES = ['school', 'food', 'diy', 'software', 'plant', 'grid', 'club', 'abroad-city'] as const
@@ -13,7 +13,7 @@ const pathDate = z.union([z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'expect
 
 export const recommendationSchema = z.strictObject({
   quote: z.strictObject({ fr: text.optional(), en: text.optional() })
-    .refine(q => q.fr || q.en, 'a quote needs at least one language').optional(),
+    .refine(quote => quote.fr || quote.en, 'a quote needs at least one language').optional(),
   author: text.optional(),
   role: localized,
   letter: z.enum(['public', 'on-request']).optional(),
@@ -21,9 +21,9 @@ export const recommendationSchema = z.strictObject({
   lang: z.enum(['fr', 'en']).optional(),
   profile: httpsUrl.nullable().optional(),
   consent: isoDate,
-}).superRefine((r, ctx) => {
-  if (!r.quote && !r.letter) ctx.addIssue({ code: 'custom', message: 'needs a quote, a letter or both' })
-  if (r.letter === 'public' && !r.file) ctx.addIssue({ code: 'custom', path: ['file'], message: 'required when the letter is public' })
+}).superRefine((recommendation, ctx) => {
+  if (!recommendation.quote && !recommendation.letter) ctx.addIssue({ code: 'custom', message: 'needs a quote, a letter or both' })
+  if (recommendation.letter === 'public' && !recommendation.file) ctx.addIssue({ code: 'custom', path: ['file'], message: 'required when the letter is public' })
 })
 
 export const stepSchema = z.strictObject({
@@ -45,24 +45,29 @@ export const stepSchema = z.strictObject({
   highlight: z.boolean().default(false),
   hidden: z.boolean().default(false),
   recommendations: z.array(recommendationSchema).optional(),
-}).superRefine((s, ctx) => {
-  if (s.awarded !== undefined && s.kind !== 'education') ctx.addIssue({ code: 'custom', path: ['awarded'], message: 'only for education steps' })
-  const start = toMonth(s.start, 'start')
-  const end = s.end === undefined ? start : toMonth(s.end, 'end')
+}).superRefine((step, ctx) => {
+  if (step.awarded !== undefined && step.kind !== 'education') ctx.addIssue({ code: 'custom', path: ['awarded'], message: 'only for education steps' })
+  const start = toMonth(step.start, 'start')
+  const end = step.end === undefined ? start : toMonth(step.end, 'end')
   if (start !== null && end !== null && end < start) ctx.addIssue({ code: 'custom', path: ['end'], message: 'is before start' })
 })
 
 export const pathSchema = z.strictObject({ path: z.array(stepSchema) }).superRefine(({ path }, ctx) => {
   const seen = new Set<string>()
-  path.forEach((step, i) => {
-    if (seen.has(step.id)) ctx.addIssue({ code: 'custom', path: ['path', i, 'id'], message: `duplicate id "${step.id}"` })
+  path.forEach((step, index) => {
+    if (seen.has(step.id)) ctx.addIssue({ code: 'custom', path: ['path', index, 'id'], message: `duplicate id "${step.id}"` })
     seen.add(step.id)
   })
 })
 
 export type Step = z.infer<typeof stepSchema>
 
-/** Month index of a path date (`YYYY` counts as January for a start, December for an end); null for a marker. `present` is +Infinity. */
+/**
+ * Month index of a path date, to compare dates.
+ * @param value `YYYY-MM`, `YYYY` (January for a start, December for an end), `present` or a marker.
+ * @param edge Whether the date starts or ends a step.
+ * @returns The month index, +Infinity for `present`, null for a marker.
+ */
 export function toMonth(value: string, edge: 'start' | 'end'): number | null {
   if (value === 'present') return Number.POSITIVE_INFINITY
   const match = /^(\d{4})(?:-(\d{2}))?$/.exec(value)
@@ -71,37 +76,79 @@ export function toMonth(value: string, edge: 'start' | 'end'): number | null {
   return Number(match[1]) * 12 + month - 1
 }
 
-/** Month range of a step; a step without `end` is a one-date milestone. Null while a date is a marker. */
+/**
+ * Month range of a step; a step without `end` is a one-date milestone.
+ * @param step The step's dates.
+ * @returns First and last month, or null while a date is a marker.
+ */
 export function range(step: Pick<Step, 'start' | 'end'>): [number, number] | null {
   const start = toMonth(step.start, 'start')
   const end = step.end === undefined ? toMonth(step.start, 'end') : toMonth(step.end, 'end')
   return start === null || end === null ? null : [start, end]
 }
 
-/** Rendered steps, ordered by start then end; steps with a marker date go last, in file order. */
+/**
+ * Rendered steps, ordered by start then end; steps with a marker date go last, in file order.
+ * @param path Every step of `path.yaml`.
+ * @returns The visible steps, in order.
+ */
 export function orderedSteps(path: Step[]): Step[] {
-  const key = (s: Step) => range(s) ?? [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY]
+  /**
+   * Sort key of a step.
+   * @param step A step.
+   * @returns Its month range, or infinity while a date is a marker.
+   */
+  const sortKey = (step: Step) => range(step) ?? [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY]
   return path
-    .filter(s => !s.hidden)
-    .map((s, i) => ({ s, i, k: key(s) }))
-    .sort((a, b) => a.k[0] - b.k[0] || a.k[1] - b.k[1] || a.i - b.i)
-    .map(x => x.s)
+    .filter(step => !step.hidden)
+    .map((step, index) => ({ step, index, months: sortKey(step) }))
+    .sort((first, second) => first.months[0] - second.months[0] || first.months[1] - second.months[1] || first.index - second.index)
+    .map(entry => entry.step)
 }
 
-/** Whether two steps share at least one month. */
-export function overlaps(a: Step, b: Step): boolean {
-  const ra = range(a)
-  const rb = range(b)
-  return !!ra && !!rb && ra[0] <= rb[1] && rb[0] <= ra[1]
+/**
+ * Whether two steps share at least one month.
+ * @param first A step.
+ * @param second Another step.
+ * @returns True when their month ranges meet.
+ */
+export function overlaps(first: Step, second: Step): boolean {
+  const firstRange = range(first)
+  const secondRange = range(second)
+  return !!firstRange && !!secondRange && firstRange[0] <= secondRange[1] && secondRange[0] <= firstRange[1]
 }
 
-/** Steps that overlap the given one, in path order. */
+/**
+ * Steps that overlap the given one, in path order.
+ * @param path Every step of `path.yaml`.
+ * @param step The step to compare with.
+ * @returns The other visible steps that share a month with it.
+ */
 export function parallelSteps(path: Step[], step: Step): Step[] {
-  return orderedSteps(path).filter(s => s !== step && overlaps(s, step))
+  return orderedSteps(path).filter(other => other !== step && overlaps(other, step))
 }
 
+/**
+ * Whether a step is still running.
+ * @param step A step.
+ * @returns True when it ends at `present`.
+ */
 export const isCurrent = (step: Step) => step.end === 'present'
+/**
+ * Whether a step took place outside France.
+ * @param step A step.
+ * @returns True when its country is not FR.
+ */
 export const isAbroad = (step: Step) => !!step.place && step.place.country !== 'FR'
+/**
+ * Whether the scene shows a crew on the boat for this step (Spec 04).
+ * @param step A step.
+ * @returns True for jobs.
+ */
 export const hasCrew = (step: Step) => step.kind === 'job'
-/** Scene illustration, education defaulting to `school`. */
+/**
+ * Scene illustration of a step, education defaulting to `school`.
+ * @param step A step.
+ * @returns The illustration, or undefined when the step has none.
+ */
 export const sceneOf = (step: Step) => step.scene ?? (step.kind === 'education' ? 'school' : undefined)

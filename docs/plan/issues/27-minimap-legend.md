@@ -1,6 +1,6 @@
 ---
 title: "Mini-map, legend and big wave"
-labels: [phase-2, feature]
+labels: [phase-3, feature]
 milestone: "Lot 1"
 depends_on: [26]
 branch: feat/27-minimap-legend
@@ -19,7 +19,7 @@ branch: feat/27-minimap-legend
 
 ## Acceptance criteria
 - [ ] Mini-map fully keyboard operable
-- [ ] Definition of done of Spec 18: lint, typecheck, placeholder guard, build, Playwright and Lighthouse budgets pass; checked in fr/en, light/dark, keyboard only, reduced motion, 320 px
+- [ ] Definition of done of Spec 18: lint, typecheck, placeholder guard, build, Playwright and Lighthouse budgets pass; checked in fr/en, light/dark, keyboard only, reduced motion, 320 px; code standards of Spec 18 (real-word names, JSDoc on every function, comments that say why, ≤ 500 lines per file, complexity ≤ 15, no hard-coded colour, texts in i18n)
 
 ## Pull request
-One PR from the branch above, titled like this issue, closing it.
+One PR from the branch above to `dev`, titled in Conventional Commits (e.g. `feat(minimap): mini-map, legend and big wave (#27)`), closing it.

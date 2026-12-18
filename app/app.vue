@@ -2,7 +2,7 @@
 import { en, fr } from '@nuxt/ui/locale'
 
 const { locale, locales } = useI18n()
-useHead(() => ({ htmlAttrs: { lang: locales.value.find(l => l.code === locale.value)?.language } }))
+useHead(() => ({ htmlAttrs: { lang: locales.value.find(language => language.code === locale.value)?.language } }))
 // Nuxt UI's own strings (close buttons…) follow the site language.
 const uiLocale = computed(() => (locale.value === 'en' ? en : fr))
 // Language cookie notice, on a first visit only (Spec 17); loaded after mount, so it costs no first-load JS.

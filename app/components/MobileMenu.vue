@@ -44,13 +44,13 @@ const menuOpen = ref(false)
           class="flex gap-1"
         >
           <UButton
-            v-for="l in locales"
-            :key="l.code"
-            :lang="l.language"
-            :label="l.name"
-            :aria-pressed="l.code === locale"
-            :variant="l.code === locale ? 'solid' : 'outline'"
-            @click="setLocale(l.code)"
+            v-for="language in locales"
+            :key="language.code"
+            :lang="language.language"
+            :label="language.name"
+            :aria-pressed="language.code === locale"
+            :variant="language.code === locale ? 'solid' : 'outline'"
+            @click="setLocale(language.code)"
           />
         </div>
       </div>

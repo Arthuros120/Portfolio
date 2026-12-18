@@ -4,6 +4,13 @@ import type { RouterConfig } from 'nuxt/schema'
 // never moves the page, even when the URL keeps a section anchor. Otherwise: the saved position
 // on Back / Forward, then the anchor, then the top, as Nuxt does by default.
 export default <RouterConfig>{
+  /**
+   * Where the page goes after a navigation.
+   * @param to The new route.
+   * @param from The previous route.
+   * @param savedPosition The position saved for Back and Forward, if any.
+   * @returns The position to scroll to, or false to stay.
+   */
   scrollBehavior(to, from, savedPosition) {
     if (to.path === from.path && to.hash === from.hash) return false
     if (savedPosition) return savedPosition

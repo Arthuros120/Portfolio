@@ -5,7 +5,13 @@ const { t, tm, rt } = useI18n()
 const { settings, reduced, set, reset } = useA11y()
 const open = ref(false)
 const sizes = [0, 1, 2] as const
-const label = (key: string, i: number) => rt((tm(key) as unknown as string[])[i]!)
+/**
+ * One label of a list in the locale files, such as the three text sizes.
+ * @param key The i18n key of the list.
+ * @param index The label's position in the list.
+ * @returns The translated label.
+ */
+const label = (key: string, index: number) => rt((tm(key) as unknown as string[])[index]!)
 const systemReduced = computed(() => settings.value.rm === null && reduced.value)
 </script>
 
@@ -61,17 +67,17 @@ const systemReduced = computed(() => settings.value.rm === null && reduced.value
             class="flex gap-1"
           >
             <UButton
-              v-for="i in sizes"
-              :key="i"
-              :variant="settings.size === i ? 'solid' : 'outline'"
-              :aria-pressed="settings.size === i"
-              :aria-label="label('a11y.sizes', i)"
+              v-for="size in sizes"
+              :key="size"
+              :variant="settings.size === size ? 'solid' : 'outline'"
+              :aria-pressed="settings.size === size"
+              :aria-label="label('a11y.sizes', size)"
               class="size-11 justify-center font-semibold"
-              @click="set({ size: i })"
+              @click="set({ size })"
             >
               <span
                 aria-hidden="true"
-                :class="['text-sm', 'text-base', 'text-lg'][i]"
+                :class="['text-sm', 'text-base', 'text-lg'][size]"
               >A</span>
             </UButton>
           </div>

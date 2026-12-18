@@ -6,19 +6,19 @@ const props = defineProps<{ step: 0 | 1 | 2 | 3 | 4 | 5 }>()
 const stops = ['1.1rem', '4%', '20%', '36%', '52%', '68%', '84%']
 const el = useTemplateRef<HTMLElement>('el')
 const seen = ref(false)
-let io: IntersectionObserver | undefined
+let observer: IntersectionObserver | undefined
 
 onMounted(() => {
   if (!('IntersectionObserver' in window)) return void (seen.value = true)
-  io = new IntersectionObserver((entries) => {
-    if (entries.some(e => e.isIntersecting)) {
+  observer = new IntersectionObserver((entries) => {
+    if (entries.some(entry => entry.isIntersecting)) {
       seen.value = true
-      io?.disconnect()
+      observer?.disconnect()
     }
   }, { threshold: 0.9 })
-  io.observe(el.value!)
+  observer.observe(el.value!)
 })
-onBeforeUnmount(() => io?.disconnect())
+onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>

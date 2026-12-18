@@ -10,20 +10,29 @@ import { findMarkers, findMissingFiles, findMissingLetters, readContent } from '
  */
 export default defineNuxtModule({
   meta: { name: 'content-guard' },
+  /**
+   * Validates the content at build and in dev, and adds the output guard to strict builds.
+   * @param _options The module options (none).
+   * @param nuxt The Nuxt instance.
+   */
   setup(_options, nuxt) {
     const logger = useLogger('content')
     const root = nuxt.options.rootDir
     const strict = !nuxt.options.dev && !nuxt.options._prepare && process.env.ALLOW_PLACEHOLDERS !== 'true'
     let markers: string[] = []
 
-    /** Returns every problem; in report mode only logs the placeholders. */
+    /**
+     * Checks the content: schemas, links between files, then placeholders.
+     * @param report True to log the placeholders left when they do not block the build.
+     * @returns Every problem found; empty when the content may be built.
+     */
     function check(report: boolean) {
       const { content, errors } = readContent(root)
       if (errors.length) return errors
       const links = [...checkReferences(content), ...findMissingLetters(content, root)]
       if (links.length) return links
       markers = findMarkers(content, root)
-      if (strict) return [...markers, ...findMissingFiles(content, root)].map(m => `placeholder guard: ${m}`)
+      if (strict) return [...markers, ...findMissingFiles(content, root)].map(marker => `placeholder guard: ${marker}`)
       if (report && markers.length) logger.warn(`${markers.length} placeholders left (blocked in production):\n  ${markers.join('\n  ')}`)
       return []
     }
@@ -35,14 +44,14 @@ export default defineNuxtModule({
         if (nuxt.options.dev) logger.error(`Invalid content:\n  ${errors.join('\n  ')}`)
         else throw new Error(`Invalid content:\n  ${errors.join('\n  ')}`)
       }
-      await updateTemplates({ filter: t => t.filename === 'content-placeholders.mjs' })
+      await updateTemplates({ filter: template => template.filename === 'content-placeholders.mjs' })
     })
 
     nuxt.hook('builder:watch', async (_event, path) => {
       if (!path.startsWith('content/') && !path.startsWith('i18n/locales/')) return
       const errors = check(false)
       if (errors.length) logger.error(`Invalid content:\n  ${errors.join('\n  ')}`)
-      await updateTemplates({ filter: t => t.filename === 'content-placeholders.mjs' })
+      await updateTemplates({ filter: template => template.filename === 'content-placeholders.mjs' })
     })
 
     // Dev-only list for the placeholder badge.
@@ -65,7 +74,7 @@ export default defineNuxtModule({
         nitro.options.prerender.failOnError = true
         nitro.hooks.hook('prerender:generate', (route) => {
           const body = typeof route.contents === 'string' ? route.contents : ''
-          const left = MARKERS.filter(m => body.includes(m))
+          const left = MARKERS.filter(marker => body.includes(marker))
           if (left.length) route.error = Object.assign(new Error(`Placeholder guard: ${left.join(', ')} in the generated ${route.route}`), { statusCode: 500, statusMessage: `placeholder guard: ${left.join(', ')} left in the output` })
         })
       })

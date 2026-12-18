@@ -11,16 +11,16 @@ const networks = [
   { key: 'github', label: 'GitHub', icon: 'i-lucide-github' },
   { key: 'instagram', label: 'Instagram', icon: 'i-lucide-instagram' },
 ] as const
-const links = computed(() => networks.filter(n => social.value?.[n.key]).map(n => ({ ...n, href: social.value![n.key]! })))
+const links = computed(() => networks.filter(network => social.value?.[network.key]).map(network => ({ ...network, href: social.value![network.key]! })))
 const repository = 'https://github.com/Arthuros120/Portfolio'
 const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="bg-deep text-[#e8f4ff]">
+  <footer class="bg-deep text-on-deep">
     <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-1 px-4 pt-7 pb-6">
       <div>
-        <p class="font-mono text-[1.0625rem] font-semibold tracking-tight text-white">
+        <p class="font-mono text-[1.0625rem] font-semibold tracking-tight text-on-deep-strong">
           <span
             class="text-accent"
             aria-hidden="true"
@@ -28,7 +28,7 @@ const year = new Date().getFullYear()
         </p>
         <p
           v-if="profile"
-          class="mt-0.5 text-sm text-[#d8ecfb]"
+          class="mt-0.5 text-sm text-on-deep-muted"
         >
           {{ t('hero.roleIn', { role: profile.role[lang], city: profile.location[lang] }) }}
         </p>
@@ -39,18 +39,18 @@ const year = new Date().getFullYear()
         :aria-label="t('footer.social')"
       >
         <li
-          v-for="l in links"
-          :key="l.key"
+          v-for="link in links"
+          :key="link.key"
         >
           <a
             class="footer-link"
-            :href="l.href"
+            :href="link.href"
             target="_blank"
             rel="noopener noreferrer"
           ><UIcon
-            :name="l.icon"
+            :name="link.icon"
             class="size-4.5"
-          />{{ l.label }}<span class="sr-only">, {{ t('footer.newTab') }}</span></a>
+          />{{ link.label }}<span class="sr-only">, {{ t('footer.newTab') }}</span></a>
         </li>
       </ul>
       <ul class="flex flex-wrap gap-x-5">
@@ -75,7 +75,7 @@ const year = new Date().getFullYear()
           >{{ t('footer.backToScene') }}</a>
         </li>
       </ul>
-      <p class="mt-2 basis-full border-t border-white/28 pt-3.5 text-sm text-[#d8ecfb]">
+      <p class="mt-2 basis-full border-t border-on-deep-line pt-3.5 text-sm text-on-deep-muted">
         {{ t('footer.copyright', { year }) }}
       </p>
     </div>
@@ -88,7 +88,7 @@ const year = new Date().getFullYear()
   gap: 0.375rem;
   align-items: center;
   min-height: 2.75rem;
-  color: #fff;
+  color: var(--site-on-deep-strong);
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.25rem;

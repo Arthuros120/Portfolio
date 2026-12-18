@@ -3,53 +3,77 @@ import { join } from 'node:path'
 import { parse } from 'yaml'
 import { contentSchemas, MARKERS, type Content } from '../../shared/content/schemas'
 
-/** Every marker left in content that would be rendered, as `file: field` (Spec 14). Hidden steps are skipped. */
+/**
+ * Every marker left in content that would be rendered (Spec 14). Hidden steps are skipped.
+ * @param content The validated content.
+ * @param rootDir The project root, to read the locale files.
+ * @returns One `file: field` entry per marker found.
+ */
 export function findMarkers(content: Content, rootDir: string): string[] {
   const found: string[] = []
+  /**
+   * Looks for markers in a value and everything it holds.
+   * @param value Any part of the content.
+   * @param where The path of that value, for the report.
+   */
   const walk = (value: unknown, where: string) => {
     if (typeof value === 'string') {
-      if (MARKERS.some(m => value.includes(m))) found.push(where)
+      if (MARKERS.some(marker => value.includes(marker))) found.push(where)
     }
-    else if (Array.isArray(value)) value.forEach((v, i) => walk(v, `${where}.${i}`))
+    else if (Array.isArray(value)) value.forEach((item, index) => walk(item, `${where}.${index}`))
     else if (value && typeof value === 'object') {
       if ((value as { hidden?: boolean }).hidden === true) return
-      for (const [k, v] of Object.entries(value)) walk(v, `${where}.${k}`)
+      for (const [field, item] of Object.entries(value)) walk(item, `${where}.${field}`)
     }
   }
   for (const [name, data] of Object.entries(content)) {
-    for (const [k, v] of Object.entries(data)) walk(v, `content/${name}.yaml: ${k}`)
+    for (const [field, item] of Object.entries(data)) walk(item, `content/${name}.yaml: ${field}`)
   }
 
   const locales = join(rootDir, 'i18n/locales')
   if (existsSync(locales)) {
     for (const file of readdirSync(locales)) {
-      readFileSync(join(locales, file), 'utf8').split('\n').forEach((line, i) => {
-        if (MARKERS.some(m => line.includes(m))) found.push(`i18n/locales/${file}: line ${i + 1}`)
+      readFileSync(join(locales, file), 'utf8').split('\n').forEach((line, index) => {
+        if (MARKERS.some(marker => line.includes(marker))) found.push(`i18n/locales/${file}: line ${index + 1}`)
       })
     }
   }
   return found
 }
 
-/** Files the content points to that must exist in every build: public recommendation letters. */
+/**
+ * Files the content points to that must exist in every build: public recommendation letters.
+ * @param content The validated content.
+ * @param rootDir The project root, where `public/` is.
+ * @returns One message per missing letter.
+ */
 export function findMissingLetters(content: Content, rootDir: string): string[] {
   const missing: string[] = []
-  content.path.path.forEach((step, i) => step.recommendations?.forEach((r, j) => {
-    if (!step.hidden && r.letter === 'public' && r.file && !existsSync(join(rootDir, 'public', r.file))) {
-      missing.push(`content/path.yaml: path.${i}.recommendations.${j}.file: ${r.file} does not exist (step "${step.id}")`)
+  content.path.path.forEach((step, stepIndex) => step.recommendations?.forEach((recommendation, index) => {
+    if (!step.hidden && recommendation.letter === 'public' && recommendation.file && !existsSync(join(rootDir, 'public', recommendation.file))) {
+      missing.push(`content/path.yaml: path.${stepIndex}.recommendations.${index}.file: ${recommendation.file} does not exist (step "${step.id}")`)
     }
   }))
   return missing
 }
 
-/** Files a production build needs: the CV of each locale. */
+/**
+ * Files a production build needs: the CV of each locale.
+ * @param content The validated content.
+ * @param rootDir The project root, where `public/` is.
+ * @returns One message per missing CV.
+ */
 export function findMissingFiles(content: Content, rootDir: string): string[] {
   return (['fr', 'en'] as const)
     .filter(locale => !existsSync(join(rootDir, 'public', content.cv[locale].file)))
     .map(locale => `content/cv.yaml: ${locale}.file: ${content.cv[locale].file} does not exist`)
 }
 
-/** Reads and validates every file of `content/` against its schema; `errors` names file and field. */
+/**
+ * Reads and validates every file of `content/` against its schema.
+ * @param rootDir The project root.
+ * @returns The content, and the errors, each naming its file and field.
+ */
 export function readContent(rootDir: string): { content: Content, errors: string[] } {
   const content: Record<string, unknown> = {}
   const errors: string[] = []
@@ -65,7 +89,7 @@ export function readContent(rootDir: string): { content: Content, errors: string
     }
     const result = schema.safeParse(raw)
     if (result.success) content[name] = result.data
-    else errors.push(...result.error.issues.map(i => `${where}: ${i.path.join('.') || '(root)'}: ${i.message}`))
+    else errors.push(...result.error.issues.map(issue => `${where}: ${issue.path.join('.') || '(root)'}: ${issue.message}`))
   }
   return { content: content as Content, errors }
 }
