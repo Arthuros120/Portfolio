@@ -66,6 +66,12 @@ export function createSimulation(geometry: Geometry, position: number, night: nu
     demo: null,
     demoNext: null,
     used: false,
+    reached: geometry.stopX.map(() => -99),
+    moor: 0,
+    crewAt: null,
+    crewTime: -99,
+    byeAt: null,
+    byeTime: -99,
   }
 }
 
@@ -132,6 +138,7 @@ function updateMove(view: SceneView, seconds: number, voyage: Voyage): void {
       const more = move.marks.length > 0 && move.chained
       // On a long move, each stop passed raises the next gust.
       if (more) raiseGust(view, move.direction)
+      simulation.reached[mark.index] = simulation.time
       voyage.onReach(mark.index, more, move.direction)
     }
     if (share >= 1) {

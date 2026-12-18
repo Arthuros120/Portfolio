@@ -143,6 +143,21 @@
   --scene-day-foam: #ffffff;
   --scene-day-wind: #3072a3;
   --scene-day-pointer: #ffffff;
+  --scene-day-glow: var(--site-accent);
+  --scene-day-buoy: #ffffff;
+  --scene-day-buoy-text: #0f172b;
+  --scene-day-buoy-on-text: #0f172b;
+  --scene-day-band: #cad5e2;
+  --scene-day-lamp: #90a1b9;
+  --scene-day-pier: #ffffff;
+  --scene-day-pier-top: #cad5e2;
+  --scene-day-pile: #62748e;
+  --scene-day-ghost: #0084d1;
+  --scene-day-rope: #51647e;
+  --scene-day-crew-1: #45556c;
+  --scene-day-crew-2: #90a1b9;
+  --scene-day-crew-3: #62748e;
+  --scene-day-crew-4: #314158;
   --scene-night-sky-1: #101b30;
   --scene-night-sky-2: #122138;
   --scene-night-sky-3: #152b45;
@@ -196,6 +211,21 @@
   --scene-night-foam: #e2e8f0;
   --scene-night-wind: #94d3f9;
   --scene-night-pointer: #0f172b;
+  --scene-night-glow: var(--site-accent);
+  --scene-night-buoy: #0f172b;
+  --scene-night-buoy-text: #ffffff;
+  --scene-night-buoy-on-text: #0f172b;
+  --scene-night-band: #45556c;
+  --scene-night-lamp: #62748e;
+  --scene-night-pier: #62748e;
+  --scene-night-pier-top: #90a1b9;
+  --scene-night-pile: #3b4d66;
+  --scene-night-ghost: #00bcff;
+  --scene-night-rope: #a9b8cc;
+  --scene-night-crew-1: #90a1b9;
+  --scene-night-crew-2: #cad5e2;
+  --scene-night-crew-3: #62748e;
+  --scene-night-crew-4: #a9b8cc;
   /* One wave, repeated along a line (mockup v9). */
   --site-wave-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='12'%3E%3Cpath d='M0 7q12.5-6 25 0t25 0V0H0z'/%3E%3C/svg%3E");
 }

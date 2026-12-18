@@ -6,6 +6,8 @@ import { drawBigWave, drawWaveRow, toScreen } from './sea'
 import { createSimulation, isCalm, updateSimulation, type Voyage } from './simulation'
 import { drawBoat, drawFoam, drawShade, drawSpray } from './boat'
 import { drawCoastHills, drawLighthouseHead } from './coast'
+import { drawBuoyRings, drawBuoys, pickStop } from './markers'
+import { drawMooring, drawPiers } from './piers'
 import { drawIslets } from './islets'
 import { drawFarBoats, drawGulls } from './offing'
 import { drawHaze, drawSky } from './sky'
@@ -107,7 +109,8 @@ export class SceneEngine {
 
   /**
    * A click in the scene: the wind rises where the visitor clicked. Behind the boat it pushes it forward, ahead of it
-   * the headwind sends it back. In the water, the click also throws a pebble, even during a crossing.
+   * the headwind sends it back. In the water, the click also throws a pebble, even during a crossing. A click on a
+   * marker sails to its stop.
    * @param x Where the click landed, in pixels from the left of the canvas.
    * @param y Its height, in pixels from the top of the canvas.
    */
@@ -115,7 +118,14 @@ export class SceneEngine {
     const view = this.view()
     if (!view) return
     view.simulation.used = true
-    if (this.animated() && throwPebble(view, x, y)) this.kick()
+    const picked = pickStop(view, x, y)
+    if (picked < 0 && this.animated() && throwPebble(view, x, y)) this.kick()
+    // Let a boat under way arrive; a marker clicked takes the boat there.
+    if (view.simulation.move || view.simulation.queue.length) return
+    if (picked >= 0 && picked !== this.goal) {
+      this.goTo(picked)
+      return
+    }
     this.wind(x < toScreen(view, view.simulation.boatX) ? 1 : -1, [x, y])
   }
 
@@ -210,7 +220,7 @@ export class SceneEngine {
    */
   private view(): SceneView | null {
     if (!this.geometry || !this.simulation) return null
-    return { geometry: this.geometry, simulation: this.simulation, palette: this.palette.at(this.simulation.darkness), reduced: this.reduced, coarse: this.coarse }
+    return { geometry: this.geometry, simulation: this.simulation, palette: this.palette.at(this.simulation.darkness), reduced: this.reduced, coarse: this.coarse, stops: this.options.stops, position: this.status.position, goal: this.goal }
   }
 
   /**
@@ -241,6 +251,7 @@ export class SceneEngine {
   private jump(index: number): void {
     this.goal = index
     this.place(index)
+    this.simulation!.reached[index] = this.simulation!.time
     this.report({ position: index, target: index, busy: false })
     this.paint()
     this.kick()
@@ -326,15 +337,19 @@ export class SceneEngine {
     drawSplashes(context, view, 1)
     drawIslets(context, view)
     drawBigWave(context, view)
+    drawPiers(context, view)
     drawGusts(context, view)
     drawBoat(context, view)
+    drawMooring(context, view)
     drawWaveRow(context, view, 2)
     drawShade(context, view)
     drawFoam(context, view)
     drawSplashes(context, view, 2)
     drawWaveRow(context, view, 3)
     drawSplashes(context, view, 3)
+    drawBuoys(context, view)
     drawWaveRow(context, view, 4)
+    drawBuoyRings(context, view)
     drawSplashes(context, view, 4)
     drawSpray(context, view)
     drawDemo(context, view)

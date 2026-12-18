@@ -2,7 +2,7 @@
 title: "Life in the sea of the scene"
 labels: [phase-3, feature]
 milestone: "Lot 1"
-depends_on: [82, 24]
+depends_on: [82, 87]
 branch: feat/83-scene-life
 ---
 
@@ -10,7 +10,7 @@ branch: feat/83-scene-life
 
 **Goal.** The discreet fauna of the mockup, kept subtle.
 
-**Specs:** 04, 18 (in `docs/specs/`). **Depends on:** #82 Sailboat, sailor and wind of the scene, #24 Feed the scene from `path.yaml`. **Part of:** #23 Port the canvas engine of the boat scene (split decided by Arthur, 2026-12-18).
+**Specs:** 04, 18 (in `docs/specs/`). **Depends on:** #82 Sailboat, sailor and wind of the scene, #87 Markers of the steps in the scene. **Part of:** #23 Port the canvas engine of the boat scene (split decided by Arthur, 2026-12-18).
 
 ## Scope
 - Fish shoals and their jumps, the whale and its calf at rest, dolphins on long moves

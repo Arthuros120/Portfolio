@@ -167,6 +167,7 @@ export function computeGeometry(frame: Frame, stopCount: number): Geometry {
     textLeft,
     textRight,
     identityRight: wide ? width / 2 - 98 : -1,
+    pinScale: wide ? clamp(sceneHeight / 520, 0.85, 1) : 1,
     // On narrow screens the sun rises on the left: the click comes closer to the boat so it does not land on it.
     demoX: Math.max(34, focusX - boatLength * (wide ? 1.15 : 0.84)),
     demoY: rowBase[ROWS.boat]! - boatLength * (wide ? 0.5 : 0.64),

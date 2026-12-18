@@ -9,6 +9,20 @@ const SHAPES = {
   cabin: 'M-20 -12 L-17 -25 Q-16.5 -27 -14 -27 L15 -27 Q18.5 -27 20 -24.5 L26 -12 Z',
   /** The creel boat of the far plane. */
   creelHull: 'M-50 -13 L-46 4 Q-44 9 -36 9 L30 9 Q42 8 52 -19 L36 -15 Z',
+  /** The buoys share one float. Education: a turret, its cap and a lamp under its roof. */
+  float: 'M-20 -1 a7 7 0 0 1 7 -7 h26 a7 7 0 0 1 7 7 a7 7 0 0 1 -7 7 h-26 a7 7 0 0 1 -7 -7 Z',
+  can: 'M-12.5 -8 L-9 -35.4 Q-8.5 -39 -5 -39 L5 -39 Q8.5 -39 9 -35.4 L12.5 -8 Z',
+  canCap: 'M-9.43 -32 L-9 -35.4 Q-8.5 -39 -5 -39 L5 -39 Q8.5 -39 9 -35.4 L9.43 -32 Z',
+  roof: 'M-5.6 -52.4 L0 -58 L5.6 -52.4 Z',
+  /** Student job: a squat drum under a pennant. Internship: a cone under a lamp. */
+  drum: 'M-13 -8 L-13 -30.5 Q-13 -34 -9.5 -34 L9.5 -34 Q13 -34 13 -30.5 L13 -8 Z',
+  drumCap: 'M-13 -27.5 L-13 -30.5 Q-13 -34 -9.5 -34 L9.5 -34 Q13 -34 13 -30.5 L13 -27.5 Z',
+  cone: 'M-13.8 -8 L-2.4 -42 Q0 -46.6 2.4 -42 L13.8 -8 Z',
+  coneCap: 'M-5.75 -32 L-2.4 -42 Q0 -46.6 2.4 -42 L5.75 -32 Z',
+  /** The business: a skiff, its rubbing strake and its dark keel. */
+  skiff: 'M-23.5 -19.5 L24.5 -21.5 Q23.5 -8 15.5 2.5 Q13.8 4.6 11 4.6 L-15.5 4.6 Q-19.6 4.6 -20.6 0.6 Z',
+  skiffCap: 'M-23.5 -19.5 L24.5 -21.5 L24.05 -17.4 L-22.9 -15.4 Z',
+  skiffKeel: 'M-21.05 -2.5 L18.8 -2.5 Q17.4 0.2 15.5 2.5 Q13.8 4.6 11 4.6 L-15.5 4.6 Q-19.6 4.6 -20.6 0.6 Z',
   /** The pointer of the demonstration. */
   cursor: 'M0 0 L0 16.5 L4.4 12.6 L7.3 19 L9.9 17.8 L7.1 11.6 L12.6 11.4 Z',
 } as const

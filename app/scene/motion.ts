@@ -286,6 +286,32 @@ export function demoPush(simulation: Simulation, spacing: number, moored: boolea
 }
 
 /**
+ * At a pier, the boat moors once it has stopped facing forward, and casts off as soon as the wind rises. The crew of
+ * the pier greets it when it is tied, and waves again when it leaves.
+ * @param view The scene.
+ * @param seconds Time since the last frame.
+ * @param crossing The voyage.
+ */
+function updateMooring(view: SceneView, seconds: number, crossing: Crossing): void {
+  const { geometry, simulation } = view
+  const idle = !simulation.move && !simulation.queue.length
+  const home = geometry.stopX[crossing.goal]!
+  const tied = idle && isQuay(crossing.stops[crossing.goal]) && Math.abs(simulation.boatX - home) < 1 && simulation.boat.face > 0.9
+  if (crossing.reduced) simulation.moor = tied ? 1 : 0
+  else simulation.moor = tied && simulation.idle > 0.3 ? Math.min(1, simulation.moor + seconds * 2.4) : Math.max(0, simulation.moor - seconds * 7)
+  if (tied && simulation.moor > 0.55) {
+    if (simulation.crewAt === crossing.goal) return
+    simulation.crewAt = crossing.goal
+    simulation.crewTime = simulation.time
+  }
+  else if (simulation.crewAt !== null && !idle) {
+    simulation.byeAt = simulation.crewAt
+    simulation.byeTime = simulation.time
+    simulation.crewAt = null
+  }
+}
+
+/**
  * Advances the boat, its helmsman, its particles and the demonstration by one frame.
  * @param view The scene.
  * @param seconds Time since the last frame, 0 to only settle the state.
@@ -297,5 +323,6 @@ export function updateBoat(view: SceneView, seconds: number, crossing: Crossing)
   updateSailor(view, seconds, crossing)
   updateGear(view, seconds, crossing)
   updateDemo(view, crossing)
+  updateMooring(view, seconds, crossing)
   clearSplashes(view)
 }

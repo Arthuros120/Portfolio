@@ -5,18 +5,19 @@
  */
 
 /** Lists of colours, by name, with their length. Token `--scene-day-sea-low-3` is `seaLow[2]` by day. */
-const COLOUR_LISTS = { sky: 3, sea: 5, seaLow: 5 } as const
+const COLOUR_LISTS = { sky: 3, sea: 5, seaLow: 5, crew: 4 } as const
 
 /** Single colours. Token `--scene-night-white-cap` is `whiteCap` by night. */
 const COLOURS = [
   'whiteCap', 'star', 'sun', 'sunRing', 'coast', 'isle', 'isleShade', 'mill', 'lighthouse', 'lighthouseBand', 'lighthouseCap',
   'lighthouseLamp', 'lighthouseOff', 'beam', 'cloud', 'gull', 'farSail', 'farJib', 'farHull', 'markerOn', 'hatch', 'haze',
   'sail', 'jib', 'hull', 'window', 'flag', 'coat', 'head', 'hat', 'hatBand', 'mac', 'macBase', 'macScreen', 'macText', 'macDot',
-  'shade', 'foam', 'wind', 'pointer',
+  'shade', 'foam', 'wind', 'pointer', 'glow', 'buoy', 'buoyText', 'buoyOnText', 'band', 'lamp', 'pier', 'pierTop', 'pile', 'ghost',
+  'rope',
 ] as const
 
 /** Opacities by day and by night: numbers, not colours, so they stay here. */
-const OPACITIES = { whiteCap: [0.95, 0.5], beam: [0.16, 0.22], hatch: [0.13, 0.1], haze: [0.7, 0.14], shade: [0.14, 0.3], wind: [0.7, 0.85] } as const
+const OPACITIES = { whiteCap: [0.95, 0.5], beam: [0.16, 0.22], hatch: [0.13, 0.1], haze: [0.7, 0.14], shade: [0.14, 0.3], wind: [0.7, 0.85], rope: [0.8, 0.8] } as const
 
 type ListName = keyof typeof COLOUR_LISTS
 type ColourName = typeof COLOURS[number]
