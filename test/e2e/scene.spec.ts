@@ -19,7 +19,7 @@ test('one click behind the boat sails exactly one step, however many clicks foll
   const box = (await scene.boundingBox())!
   for (let click = 0; click < 3; click++) await page.mouse.click(box.x + box.width * 0.2, box.y + box.height * 0.5)
   await expect(scene).toHaveAttribute('data-busy', 'true')
-  // Frames are capped at 50 ms of simulated time, so a slow software-rendered browser in CI takes longer than 1.7 s.
+  // Frames count at most 100 ms, so a slow software-rendered browser in CI takes longer than the 1.7 s crossing.
   await expect(scene).toHaveAttribute('data-busy', 'false', { timeout: 20000 })
   await expect(scene).toHaveAttribute('data-position', '1')
 })
