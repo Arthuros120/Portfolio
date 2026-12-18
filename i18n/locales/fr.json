@@ -49,5 +49,26 @@
   },
   "modal": {
     "close": "Fermer la fiche"
+  },
+  "a11y": {
+    "title": "Accessibilité",
+    "close": "Fermer les réglages d’accessibilité",
+    "dys": "Police adaptée à la dyslexie",
+    "size": "Taille du texte",
+    "sizes": [
+      "Taille normale",
+      "Grande taille",
+      "Très grande taille"
+    ],
+    "sizeNotes": [
+      "100 %",
+      "112,5 %",
+      "125 %"
+    ],
+    "hc": "Contraste renforcé",
+    "rm": "Animations réduites",
+    "rmSystem": "Demandées par votre navigateur",
+    "rmNote": "La scène reste fixe",
+    "reset": "Réinitialiser les réglages"
   }
 }

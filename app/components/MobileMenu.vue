@@ -16,7 +16,7 @@ const menuOpen = ref(false)
     :ui="{ content: 'top-14 max-w-none translate-y-0 rounded-none sm:max-w-none' }"
   >
     <UButton
-      class="min-[75rem]:hidden"
+      class="nav-full:hidden"
       variant="ghost"
       color="neutral"
       :icon="menuOpen ? 'i-lucide-x' : 'i-lucide-menu'"

@@ -8,6 +8,12 @@ export default defineNuxtConfig({
   app: {
     head: {
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+      // Accessibility panel settings before first paint (Spec 13), like the theme. Same logic as
+      // app/composables/useA11y.ts. Spec 19's CSP must allow it by hash.
+      script: [{
+        tagPosition: 'head',
+        innerHTML: `try{var s=JSON.parse(localStorage.getItem('a11y')||'{}'),c=document.documentElement.classList;s.dys&&c.add('dys');s.size===1&&c.add('fs1');s.size===2&&c.add('fs2');s.hc&&c.add('hc');s.rm===true&&c.add('reduce-motion')}catch(e){}`,
+      }],
     },
   },
   css: ['~/assets/css/main.css'],
@@ -44,7 +50,11 @@ export default defineNuxtConfig({
     // Self-hosted, never loaded from a CDN (Specs 12, 17): files come from the @fontsource npm
     // package, so the build needs no font service. Chewy, Apache 2.0 licence.
     // Text stays in the system stack until Arthur picks a text face: one web font only (Spec 18).
-    families: [{ name: 'Chewy', provider: 'npm', weights: [400], styles: ['normal'], subsets: ['latin'] }],
+    families: [
+      { name: 'Chewy', provider: 'npm', weights: [400], styles: ['normal'], subsets: ['latin'] },
+      // Dyslexia-friendly face of the accessibility panel (Spec 13), downloaded only when switched on.
+      { name: 'Atkinson Hyperlegible', provider: 'npm', weights: [400, 700], styles: ['normal'], subsets: ['latin'], preload: false },
+    ],
     defaults: { weights: [400], subsets: ['latin'] },
     // The font names live in CSS variables, so the accessibility panel can swap them.
     processCSSVariables: true,

@@ -49,5 +49,26 @@
   },
   "modal": {
     "close": "Close"
+  },
+  "a11y": {
+    "title": "Accessibility",
+    "close": "Close the accessibility settings",
+    "dys": "Dyslexia-friendly font",
+    "size": "Text size",
+    "sizes": [
+      "Normal size",
+      "Large size",
+      "Extra large size"
+    ],
+    "sizeNotes": [
+      "100%",
+      "112.5%",
+      "125%"
+    ],
+    "hc": "Stronger contrast",
+    "rm": "Reduced motion",
+    "rmSystem": "Requested by your browser",
+    "rmNote": "The scene stays still",
+    "reset": "Reset settings"
   }
 }
