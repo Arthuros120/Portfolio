@@ -1,9 +1,13 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Arthur Hamelin' })
+import content from '#content'
+
+const { profile } = content
+useSeoMeta({ title: profile.name })
 </script>
 
 <template>
   <main>
-    <h1>Arthur Hamelin</h1>
+    <h1>{{ profile.name }}</h1>
+    <p>{{ profile.role.fr }} à {{ profile.location.fr }}</p>
   </main>
 </template>
