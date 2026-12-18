@@ -37,7 +37,7 @@ No dedicated “freelance services” section. Instead, a clear statement of ope
 - **Simple code:** readable components, no clever abstractions, no premature generalisation. A newcomer should understand a component in one read.
 - **Do not reinvent the wheel:** use Nuxt UI components, official Nuxt modules, and platform features (native `<dialog>` semantics, CSS, `mailto`) before writing custom code. Add a dependency only when it removes more complexity than it brings.
 - **Accessibility from day one** (Spec 13): designed in, not retrofitted.
-- **Privacy by default:** no cookies requiring consent, no third-party iframes, cookieless analytics only (Spec 17).
+- **Privacy by default:** no cookies requiring consent, no third-party iframes, cookieless analytics only (Spec 17). Only strictly necessary cookies: the language (Spec 11) and, in the private area, the session (Spec 21).
 
 ## Design direction
 - **Premium quality bar: Apple-level design and motion.** Sober, clear, professional; nothing that looks cheap or templated.
@@ -53,15 +53,15 @@ No dedicated “freelance services” section. Instead, a clear statement of ope
 ## Technical intent
 **Stack:**
 - Nuxt (Vue) + TypeScript (strict) + Nuxt UI + Tailwind CSS
-- Static generation (`nuxt generate` or current equivalent)
-- Content in **YAML**, typed and validated at build; no runtime backend/DB/API
+- **Hybrid rendering (Arthur, 2026-12-18, README decision 32):** one Nuxt app on a Nitro server. Every public page is **prerendered at build** (`routeRules`), so SEO, performance and GreenIT are those of a static site; the server only adds what a static host cannot: the language redirect of the root (Spec 11) and, in a later lot, the **private area** (Spec 21: automatic CVs and cover letters behind a login). Nothing may move a public page off prerendering.
+- Content in **YAML**, typed and validated at build; public pages need no runtime database or API
 - Nuxt i18n: **fr** (default) + **en**, browser-language detection with redirect, user choice always wins (Spec 11)
 - Nuxt Icon with icons **bundled** (no runtime icon CDN)
 - Images optimised at build (Nuxt Image or equivalent)
 - Contact: **pre-filled `mailto` only**; CV as a static PDF (Spec 16)
 - Analytics: **Umami Cloud, Hobby plan**, cookieless (Spec 17)
 - Public GitHub repository; no secrets in repo
-- CI builds the site, runs quality gates (lint, typecheck, Playwright, Lighthouse) and publishes a versioned container image to GHCR
+- CI builds the site, runs quality gates (lint, typecheck, Playwright, Lighthouse) and publishes a versioned container image to GHCR (Nitro `node-server` output, Spec 15)
 - **Out of scope:** deployment orchestration and reverse-proxy configuration, which live in a separate deployment repository
 
 **Versions:** inspect the live repository and keep current compatible versions; do not copy pinned versions from documents.
