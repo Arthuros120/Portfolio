@@ -24,9 +24,14 @@ Read `AGENTS.md` first.
 `pnpm install` sets up the [Husky](https://typicode.github.io/husky/) hooks:
 
 - **pre-commit** runs `lint-staged`: ESLint fixes and checks the staged files only (a few seconds).
-- **pre-push** runs `pnpm test` (unit tests), `pnpm typecheck` and `pnpm generate:preview`, which lists the placeholders left (under 2 minutes). The Playwright smoke suite joins it with its issue.
+- **pre-push** runs `pnpm test` (unit tests), `pnpm typecheck` and `pnpm generate:preview`, which lists the placeholders left, then `pnpm test:e2e` (under 2 minutes).
 
 CI runs the same checks, so do not skip the hooks as a habit.
+
+## Tests
+
+- `pnpm test`: unit tests (Vitest, `test/unit/`).
+- `pnpm test:e2e`: Playwright smoke suite (`test/e2e/`) against the static output, served on port 4173; build it first with `pnpm generate:preview`. Chromium locally (`pnpm exec playwright install chromium` once), Chromium and WebKit in CI.
 
 ## Placeholder guard
 
