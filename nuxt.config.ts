@@ -1,13 +1,18 @@
 export default defineNuxtConfig({
-  modules: ['@nuxt/ui'],
-  css: ['~/assets/css/main.css'],
+  modules: ['@nuxt/eslint', '@nuxt/ui'],
   app: {
     head: {
       htmlAttrs: { lang: 'fr' },
     },
   },
+  css: ['~/assets/css/main.css'],
+  compatibilityDate: '2026-12-18',
   typescript: {
     strict: true,
   },
-  compatibilityDate: '2026-12-18',
+  eslint: {
+    config: {
+      stylistic: true,
+    },
+  },
 })
