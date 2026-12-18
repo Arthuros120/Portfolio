@@ -1,4 +1,4 @@
-import { CROSSING_SECONDS, GUST_DELAY } from './constants'
+import { CROSSING_SECONDS, GUST_DELAY, ROWS } from './constants'
 import { computeGeometry, type Frame } from './layout'
 import { clamp } from './math'
 import { PaletteMixer, type SceneTokens } from './palette'
@@ -82,7 +82,7 @@ export class SceneEngine {
     this.abroadStops = options.stops.flatMap((stop, index) => (stop.abroad ? [index] : []))
     this.goal = options.position
     this.reduced = options.reduced
-    this.status = { position: options.position, target: options.position, busy: false }
+    this.status = { position: options.position, target: options.position, busy: false, portShift: 0, portPresence: options.position === 0 ? 1 : 0, boatBottom: 0, used: false }
   }
 
   /**
@@ -324,6 +324,23 @@ export class SceneEngine {
     }
     updateSimulation(view, seconds, voyage)
     if (this.status.busy && !view.simulation.move && !view.simulation.queue.length) this.report({ busy: false })
+    this.reportPort(view)
+  }
+
+  /**
+   * Tells the page where the departure port's layer is, rounded so a resting scene sends nothing.
+   * @param view The scene.
+   */
+  private reportPort(view: SceneView): void {
+    const { geometry, simulation } = view
+    const left = clamp((simulation.camera - geometry.stopX[0]!) / geometry.spacing, 0, 1)
+    this.report({
+      portShift: this.reduced ? 0 : Math.round(-left * geometry.spacing * 10) / 10,
+      portPresence: Math.round(simulation.portPresence * 1000) / 1000,
+      // The hull reaches 12 units under the waterline (shapes.ts).
+      boatBottom: Math.round(geometry.rowBase[ROWS.boat]! + 12 * geometry.scale),
+      used: simulation.used,
+    })
   }
 
   /** Draws the scene, from the farthest plane to the nearest. */
@@ -381,7 +398,7 @@ export class SceneEngine {
    */
   private report(patch: Partial<SceneStatus>): void {
     const next = { ...this.status, ...patch }
-    if (next.position === this.status.position && next.target === this.status.target && next.busy === this.status.busy) return
+    if ((Object.keys(next) as (keyof SceneStatus)[]).every(key => next[key] === this.status[key])) return
     this.status = next
     this.options.onStatus(next)
   }

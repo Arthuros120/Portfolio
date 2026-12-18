@@ -8,6 +8,9 @@ import type { SceneStatus, SceneStop } from '~/scene/types'
 const props = defineProps<{ stops: SceneStop[] }>()
 const emit = defineEmits<{ status: [status: SceneStatus] }>()
 
+const { t } = useI18n()
+const root = useTemplateRef<HTMLElement>('root')
+const port = useTemplateRef<HTMLElement>('port')
 const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
 const textZone = useTemplateRef<HTMLElement>('textZone')
 const colorMode = useColorMode()
@@ -15,7 +18,15 @@ const { reduced } = useA11y()
 const modalOpen = useAnyModalOpen()
 let engine: SceneHost | undefined
 // Where the boat is, for the page and its tests; the HTML layers of #25 to #27 read it too.
-const status = ref<SceneStatus>({ position: 0, target: 0, busy: false })
+const status = ref<SceneStatus>({ position: 0, target: 0, busy: false, portShift: 0, portPresence: 1, boatBottom: 0, used: false })
+// The departure port's layer slides with the pier and is gone by mid-crossing (Spec 03): gone, it leaves the tab order.
+const portGone = computed(() => status.value.portPresence <= 0.01)
+const portStyle = computed(() => ({
+  '--port-shift': `${status.value.portShift}px`,
+  '--port-presence': status.value.portPresence,
+  // Until the scene has measured its boat, the style sheet's place stands.
+  ...(status.value.boatBottom ? { '--boat-bottom': `${status.value.boatBottom}px` } : {}),
+}))
 
 /** Starts the engine in a worker, or on the page where the browser has no OffscreenCanvas. */
 function startEngine() {
@@ -46,6 +57,15 @@ watch(() => colorMode.value, mode => engine?.setNight(mode === 'dark'))
 watch(reduced, value => engine?.setReduced(value))
 // The scene pauses behind a modal (Spec 04).
 watch(modalOpen, open => engine?.setPaused(open))
+// Focus is never lost when the port's layer leaves (Spec 13): it goes to the scene, whose controls follow (#26).
+watch(portGone, (gone) => {
+  if (gone && port.value?.contains(document.activeElement)) root.value?.focus({ preventScroll: true })
+})
+
+/** The sail control: a gust from behind, the boat leaves the departure port for the first step. */
+function setSail() {
+  engine?.wind(1)
+}
 
 /**
  * A click in the scene raises the wind where it landed.
@@ -58,9 +78,12 @@ function raiseWind(event: MouseEvent) {
 
 <template>
   <div
+    ref="root"
     class="path-scene"
+    :style="portStyle"
     :data-position="status.position"
     :data-busy="status.busy"
+    tabindex="-1"
   >
     <canvas
       ref="canvas"
@@ -81,8 +104,25 @@ function raiseWind(event: MouseEvent) {
       @click="raiseWind"
     />
     <!-- The identity layer of the departure port (Spec 03), server-rendered: the LCP of the page. -->
-    <div class="path-scene__identity">
-      <slot />
+    <div
+      ref="port"
+      class="path-scene__port"
+      :class="{ 'path-scene__port--gone': portGone }"
+      :inert="portGone"
+    >
+      <div class="path-scene__identity">
+        <slot />
+      </div>
+      <p class="path-scene__sail">
+        <UButton
+          size="xl"
+          icon="i-lucide-sailboat"
+          :label="t('hero.sail')"
+          class="path-scene__sail-button"
+          :class="{ 'path-scene__sail-button--invite': !status.used && !reduced }"
+          @click="setSail"
+        />
+      </p>
     </div>
   </div>
 </template>
@@ -134,10 +174,23 @@ function raiseWind(event: MouseEvent) {
   pointer-events: none;
 }
 
+// The departure port's layer: it slides with the pier (the engine's shift) and fades out by mid-crossing.
+.path-scene__port {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--port-presence, 1);
+  transform: translateX(var(--port-shift, 0));
+
+  &--gone {
+    visibility: hidden;
+  }
+}
+
 .path-scene__identity {
   // Over the click layer, but only its links and buttons take the pointer.
   position: absolute;
-  z-index: 1;
   inset: 0 1rem auto;
   display: flex;
   flex-direction: column;
@@ -155,6 +208,40 @@ function raiseWind(event: MouseEvent) {
     left: max(1rem, calc(50% - 39rem));
     height: 51.5%;
     padding-bottom: 1.5rem;
+  }
+}
+
+// Spec 04: centred between the bottom of the moored boat and the bottom of the hero, at every size.
+.path-scene__sail {
+  position: absolute;
+  top: calc((var(--boat-bottom, 70%) + 100%) / 2);
+  left: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+
+.path-scene__sail-button {
+  min-height: 3rem;
+  padding-inline: 1.125rem 1.375rem;
+  font-weight: 600;
+  pointer-events: auto;
+
+  // A gentle loop, 1 to 1.14 every 3 s, until the first use of the scene (Spec 04, Arthur 2026-12-14).
+  &--invite {
+    animation: path-scene-invite 3s ease-in-out 1s infinite;
+  }
+}
+
+@keyframes path-scene-invite {
+  0%,
+  46%,
+  100% {
+    transform: scale(1);
+  }
+
+  16%,
+  26% {
+    transform: scale(1.14);
   }
 }
 

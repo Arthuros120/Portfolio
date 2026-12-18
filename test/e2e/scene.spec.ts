@@ -42,3 +42,19 @@ test.describe('reduced motion', () => {
     await expect(scene).toHaveAttribute('data-busy', 'false')
   })
 })
+
+// The hero's layer (#25, Specs 03 and 04): identity and actions in the HTML, the sail control under the boat.
+test('the sail control leaves the departure port, and the port layer goes with it', async ({ page }) => {
+  await gotoHydrated(page, '/')
+  const scene = page.locator('.path-scene')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.locator('.hero-actions a')).toHaveCount(3)
+  await expect.poll(() => scene.locator('canvas').evaluate((element: HTMLCanvasElement) => element.width)).toBeGreaterThan(300)
+  const sail = page.getByRole('button', { name: /^(Naviguer|Sail)$/ })
+  await sail.focus()
+  await page.keyboard.press('Enter')
+  await expect(scene).toHaveAttribute('data-position', '1', { timeout: 20000 })
+  // Gone by mid-crossing: out of the tab order, and the focus is not lost.
+  await expect(sail).toBeHidden()
+  await expect(scene).toBeFocused()
+})

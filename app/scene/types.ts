@@ -315,6 +315,16 @@ export interface SceneStatus {
   target: number
   /** The boat is under way: the controls wait for its arrival. */
   busy: boolean
+  /**
+   * The departure port's HTML layer (Spec 03) slides with the pier: its shift in pixels and what is left of it, from 1
+   * at the quay to 0 by mid-crossing.
+   */
+  portShift: number
+  portPresence: number
+  /** The bottom of the moored boat, in pixels from the top of the canvas: the sail control sits under it. */
+  boatBottom: number
+  /** The visitor has used the scene: the sail control stops inviting the click. */
+  used: boolean
 }
 
 /** What a drawing needs: the sizes, the motion and the colours of this frame. */
