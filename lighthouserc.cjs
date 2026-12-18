@@ -5,8 +5,10 @@ module.exports = {
   ci: {
     collect: {
       staticDistDir: '.output/public',
-      // The landing only: error pages get their own checks with Spec 15.
-      url: ['http://localhost/index.html'],
+      // The landing in both languages; error pages get their own checks with Spec 15.
+      url: ['http://localhost/', 'http://localhost/en'],
+      // A French browser, so the root is measured without the language redirect.
+      settings: { chromeFlags: '--lang=fr-FR --accept-lang=fr-FR' },
       numberOfRuns: 3,
     },
     assert: {
@@ -18,8 +20,8 @@ module.exports = {
         'largest-contentful-paint': ['error', { maxNumericValue: 1800, aggregationMethod: 'median-run' }],
         'cumulative-layout-shift': ['error', { maxNumericValue: 0.05, aggregationMethod: 'median-run' }],
         'total-blocking-time': ['error', { maxNumericValue: 150, aggregationMethod: 'median-run' }],
-        // Transfer sizes (compressed), in bytes: 150 KB of JavaScript, 500 KB in all, 30 requests.
-        'resource-summary:script:size': ['error', { maxNumericValue: 150 * 1024 }],
+        // Transfer sizes (compressed), in bytes: 220 KB of JavaScript (Arthur, 2026-12-18), 500 KB in all, 30 requests.
+        'resource-summary:script:size': ['error', { maxNumericValue: 220 * 1024 }],
         'resource-summary:total:size': ['error', { maxNumericValue: 500 * 1024 }],
         'resource-summary:total:count': ['error', { maxNumericValue: 30 }],
       },
