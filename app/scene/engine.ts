@@ -256,7 +256,9 @@ export class SceneEngine {
     if (this.destroyed || this.paused || this.reduced || !this.animated()) return
     this.skippedFrame = !this.skippedFrame
     if (!(isCalm(this.simulation!) && this.skippedFrame && this.lastTime)) {
-      const seconds = this.lastTime ? Math.min(0.05, (time - this.lastTime) / 1000) : 0.016
+      // A slow frame still counts up to 100 ms, so a slow device keeps the crossing close to its real duration; a longer
+      // gap (a tab coming back) must not make the boat jump.
+      const seconds = this.lastTime ? Math.min(0.1, (time - this.lastTime) / 1000) : 0.016
       this.lastTime = time
       this.update(seconds)
       this.paint()
