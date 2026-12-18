@@ -5,6 +5,7 @@ const { locale, t } = useI18n()
 const lang = computed(() => locale.value as 'fr' | 'en')
 const { data: profile } = await useContentData('profile')
 const { data: path } = await useContentData('path')
+const { data: cv } = await useContentData('cv')
 const stops = computed(() => toSceneStops(path.value?.path ?? [], { locale: lang.value, today: t('scene.today') }))
 useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?.summary[lang.value] })
 </script>
@@ -19,7 +20,7 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
       id="path"
       :aria-label="t('nav.path')"
     >
-      <!-- The rest of the identity layer (sentence, actions, sail control) comes with #25. -->
+      <!-- The identity layer of the departure port (Spec 03); the sail control is the scene's own. -->
       <PathScene :stops="stops">
         <p class="hero-role">
           {{ t('hero.roleIn', { role: profile.role[lang], city: profile.location[lang] }) }}
@@ -27,6 +28,32 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
         <h1 class="hero-name">
           {{ profile.name }}
         </h1>
+        <p class="hero-sentence">
+          {{ profile.summary[lang] }}
+        </p>
+        <!-- Anchors of this page: a prefetch would only fetch its own payload again, one request over budget (Spec 18). -->
+        <p class="hero-actions">
+          <UButton
+            to="#projects"
+            :prefetch="false"
+            variant="outline"
+            :label="t('hero.projects')"
+          />
+          <UButton
+            to="#contact"
+            :prefetch="false"
+            variant="outline"
+            :label="t('hero.contact')"
+          />
+          <UButton
+            v-if="cv"
+            :to="cv[lang].file"
+            external
+            variant="outline"
+            :aria-label="t('hero.cvLabel')"
+            :label="t('hero.cv')"
+          />
+        </p>
       </PathScene>
     </section>
   </main>
@@ -40,13 +67,37 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
 }
 
 .hero-name {
-  margin: 0;
+  margin: 0 0 0.65rem;
   color: var(--ui-text-highlighted);
   font-size: clamp(2.125rem, 11vw, 3.25rem);
   line-height: 1.05;
 
   @media (min-width: 75rem) {
     font-size: clamp(3rem, 4.6vw, 4rem);
+  }
+}
+
+.hero-sentence {
+  max-width: 30rem;
+  margin: 0 0 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+
+  @media (min-width: 75rem) {
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+}
+
+// CTAs wrap and stay 44 px high (Spec 03).
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+
+  :deep(a) {
+    min-height: 2.75rem;
   }
 }
 </style>

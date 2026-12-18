@@ -1,6 +1,11 @@
 {
   "hero": {
-    "roleIn": "{role} in {city}"
+    "roleIn": "{role} in {city}",
+    "projects": "View projects",
+    "contact": "Contact me",
+    "cv": "Download the CV",
+    "cvLabel": "Download the CV (PDF)",
+    "sail": "Sail"
   },
   "theme": {
     "title": "Theme",
