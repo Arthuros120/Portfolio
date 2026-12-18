@@ -24,6 +24,14 @@ Read `AGENTS.md` first.
 `pnpm install` sets up the [Husky](https://typicode.github.io/husky/) hooks:
 
 - **pre-commit** runs `lint-staged`: ESLint fixes and checks the staged files only (a few seconds).
-- **pre-push** runs `pnpm test` (unit tests), `pnpm typecheck` and `pnpm generate` (under 2 minutes). The placeholder guard and the Playwright smoke suite join it with their issues.
+- **pre-push** runs `pnpm test` (unit tests), `pnpm typecheck` and `pnpm generate:preview`, which lists the placeholders left (under 2 minutes). The Playwright smoke suite joins it with its issue.
 
 CI runs the same checks, so do not skip the hooks as a habit.
+
+## Placeholder guard
+
+Content may hold `[PLACEHOLDER]` and `[TO PROVIDE]` while it is being written (Spec 14).
+
+- `pnpm dev` and `pnpm generate:preview` (`ALLOW_PLACEHOLDERS=true`) list them in the build output; in dev a badge in the corner of the page counts them.
+- `pnpm generate` is the production build: it fails, naming the file and field of each marker left in rendered content (hidden path steps excepted) and each missing CV file. Never use `ALLOW_PLACEHOLDERS` for a release.
+- Every build fails on a public recommendation letter whose PDF is missing. A recommendation needs the date of its author's written agreement (`consent`), so none can be committed before it exists.

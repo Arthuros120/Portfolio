@@ -20,7 +20,7 @@ export const recommendationSchema = z.strictObject({
   file: z.string().regex(/^\/recommendations\/[\w-]+\.pdf$/).optional(),
   lang: z.enum(['fr', 'en']).optional(),
   profile: httpsUrl.nullable().optional(),
-  consent: z.union([isoDate, marker]),
+  consent: isoDate,
 }).superRefine((r, ctx) => {
   if (!r.quote && !r.letter) ctx.addIssue({ code: 'custom', message: 'needs a quote, a letter or both' })
   if (r.letter === 'public' && !r.file) ctx.addIssue({ code: 'custom', path: ['file'], message: 'required when the letter is public' })
