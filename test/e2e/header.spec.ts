@@ -1,10 +1,11 @@
 import { expect, test } from '@playwright/test'
+import { gotoHydrated } from './hydrated'
 
 // Spec 01: header controls by keyboard, open state, phone menu, 320 px without horizontal scroll.
 test.use({ locale: 'fr-FR' })
 
 test('"Plus" opens by keyboard, looks open and closes with Esc', async ({ page }) => {
-  await page.goto('/')
+  await gotoHydrated(page, '/')
   const more = page.getByRole('button', { name: 'Plus' })
   await more.focus()
   await page.keyboard.press('Enter')
@@ -26,7 +27,7 @@ test.describe('phone', () => {
   test.use({ viewport: { width: 320, height: 640 } })
 
   test('menu opens, holds the sections, closes with Esc and no horizontal scroll', async ({ page }) => {
-    await page.goto('/')
+    await gotoHydrated(page, '/')
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
     await expect(page.getByRole('navigation', { name: 'Sections' })).toBeHidden()
     const button = page.getByRole('button', { name: 'Ouvrir le menu' })
