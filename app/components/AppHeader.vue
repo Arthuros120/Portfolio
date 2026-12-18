@@ -8,6 +8,7 @@ const { data: cv } = await useContentData('cv')
 
 const direct = ['path', 'projects', 'skills'] as const
 const more = ['about', 'recommendations', 'posts'] as const
+useHeaderDock(useTemplateRef<HTMLElement>('header'))
 const moreOpen = ref(false)
 </script>
 
@@ -16,7 +17,10 @@ const moreOpen = ref(false)
     href="#content"
     class="fixed -top-16 left-4 z-60 rounded-full bg-inverted px-4 py-2.5 text-sm font-semibold text-inverted focus:top-2.5"
   >{{ t('header.skip') }}</a>
-  <header class="sticky top-0 z-20 border-b border-default bg-(--site-header) backdrop-blur-sm">
+  <header
+    ref="header"
+    class="site-header relative z-20 border-b border-default bg-(--site-header) sm:sticky sm:backdrop-blur-sm sm:top-0"
+  >
     <div class="mx-auto flex min-h-14 w-full max-w-7xl flex-wrap items-center gap-x-2 gap-y-1 px-3 py-0.5 lg:min-h-16 lg:gap-x-6 lg:px-4">
       <a
         href="#top"
@@ -92,11 +96,34 @@ const moreOpen = ref(false)
         <LazyMobileMenu hydrate-on-interaction />
       </div>
     </div>
+    <div
+      class="hp"
+      aria-hidden="true"
+    >
+      <div class="hp-in">
+        <WaveStroke class="block w-full" />
+        <span class="hp-d"><WaveStroke done /></span>
+        <span class="hp-b"><SceneBoat class="block" /></span>
+      </div>
+    </div>
   </header>
 </template>
 
 <style scoped>
 @reference "../assets/css/main.css";
+
+/* The docked wave line (mockup v7 \`.hp\`), driven by useHeaderDock. */
+.hp { display: none; position: fixed; left: 0; right: 0; top: 0; height: 31px; pointer-events: none; }
+.hp::before { content: ""; position: absolute; inset: 0; background: var(--ui-bg); opacity: var(--hp-o, 1); }
+.hp-in { position: absolute; left: var(--hp-x, 1rem); width: var(--hp-w, calc(100% - 2rem)); bottom: 0; height: 12px; transform: translateY(var(--hp-y, 0px)); }
+.hp-d { position: absolute; left: 0; bottom: 0; height: 12px; overflow: hidden; width: calc(4% + var(--hp-p, 0) * 92%); }
+.hp-d :deep(svg) { display: block; width: 100vw; }
+.hp-b { position: absolute; bottom: 1px; left: calc(4% + var(--hp-p, 0) * 92%); width: 2.1rem; margin-left: -1.05rem; transform-origin: 50% 100%; transform: scale(var(--hp-k, .55)); }
+@media (min-width: 40rem) {
+  .hp { position: absolute; top: auto; bottom: 0; height: 14px; }
+  .hp::before { display: none; }
+  .hp-in { transform: translateY(calc(var(--hp-y, 0px) + 13px * (1 - var(--hp-o, 1)))); }
+}
 
 .nav-link {
   @apply inline-flex min-h-11 cursor-pointer items-center rounded-md px-2.5 text-sm font-medium text-muted hover:bg-elevated hover:text-highlighted;
