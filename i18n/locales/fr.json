@@ -76,5 +76,8 @@
     "text": "Il retient votre langue, rien d’autre : ni pistage, ni publicité.",
     "ok": "Compris",
     "more": "En savoir plus sur ce cookie"
+  },
+  "scene": {
+    "today": "aujourd’hui"
   }
 }

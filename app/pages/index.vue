@@ -5,7 +5,7 @@ const { locale, t } = useI18n()
 const lang = computed(() => locale.value as 'fr' | 'en')
 const { data: profile } = await useContentData('profile')
 const { data: path } = await useContentData('path')
-const stops = computed(() => toSceneStops(path.value?.path ?? []))
+const stops = computed(() => toSceneStops(path.value?.path ?? [], { locale: lang.value, today: t('scene.today') }))
 useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?.summary[lang.value] })
 </script>
 

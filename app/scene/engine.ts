@@ -3,10 +3,12 @@ import { computeGeometry, type Frame } from './layout'
 import { clamp } from './math'
 import { PaletteMixer } from './palette'
 import { drawBigWave, drawWaveRow, toScreen } from './sea'
+import { computeTimeline, type Timeline } from './timeline'
 import { createSimulation, isCalm, updateSimulation, type Voyage } from './simulation'
 import { drawBoat, drawFoam, drawShade, drawSpray } from './boat'
 import { drawCoastHills, drawLighthouseHead } from './coast'
-import { drawBuoyRings, drawBuoys, pickStop } from './markers'
+import { drawBuoyRings, drawBuoys, isBuoy, pickStop } from './markers'
+import { drawPeriods } from './periods'
 import { drawMooring, drawPiers } from './piers'
 import { drawIslets } from './islets'
 import { drawFarBoats, drawGulls } from './offing'
@@ -42,6 +44,7 @@ export class SceneEngine {
   private readonly palette: PaletteMixer
   private readonly abroadStops: number[]
   private readonly coarse: boolean
+  private readonly timeline: Timeline
   private geometry: Geometry | null = null
   private simulation: Simulation | null = null
   private status: SceneStatus
@@ -68,6 +71,7 @@ export class SceneEngine {
     this.options = options
     this.palette = new PaletteMixer(document.documentElement)
     this.coarse = window.matchMedia('(pointer: coarse)').matches
+    this.timeline = computeTimeline(options.stops, isBuoy)
     this.abroadStops = options.stops.flatMap((stop, index) => (stop.abroad ? [index] : []))
     this.goal = options.position
     this.reduced = options.reduced
@@ -200,7 +204,7 @@ export class SceneEngine {
    */
   private view(): SceneView | null {
     if (!this.geometry || !this.simulation) return null
-    return { geometry: this.geometry, simulation: this.simulation, palette: this.palette.at(this.simulation.darkness), reduced: this.reduced, coarse: this.coarse, stops: this.options.stops, position: this.status.position, goal: this.goal }
+    return { geometry: this.geometry, simulation: this.simulation, palette: this.palette.at(this.simulation.darkness), reduced: this.reduced, coarse: this.coarse, stops: this.options.stops, timeline: this.timeline, position: this.status.position, goal: this.goal }
   }
 
   /**
@@ -342,12 +346,14 @@ export class SceneEngine {
     drawWaveRow(context, view, 2)
     drawShade(context, view)
     drawFoam(context, view)
+    drawPeriods(context, view, false)
     drawSplashes(context, view, 2)
     drawWaveRow(context, view, 3)
     drawSplashes(context, view, 3)
     drawBuoys(context, view)
     drawWaveRow(context, view, 4)
     drawBuoyRings(context, view)
+    drawPeriods(context, view, true)
     drawSplashes(context, view, 4)
     drawSpray(context, view)
     drawDemo(context, view)

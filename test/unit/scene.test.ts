@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { computeGeometry } from '../../app/scene/layout'
+import { isBuoy } from '../../app/scene/markers'
 import { toSceneStops } from '../../app/scene/stops'
+import { computeTimeline } from '../../app/scene/timeline'
 import type { Step } from '../../shared/content/path'
 
 // The boat scene's engine (#80): its layout, its stops and its palette tokens (Spec 04).
@@ -19,20 +21,55 @@ describe('scene layout', () => {
   })
 })
 
+/**
+ * A step of the path, with only what the stops read.
+ * @param id The step's id.
+ * @param start Its start date.
+ * @param extra Fields to change.
+ * @returns The step.
+ */
+const step = (id: string, start: string, extra: Partial<Step> = {}) =>
+  ({ id, kind: 'job', title: { fr: id, en: id }, start, it: false, highlight: false, hidden: false, ...extra }) as Step
+const words = { locale: 'en', today: 'today' } as const
+
 describe('scene stops', () => {
   it('frame the visible steps, in date order, between the departure and the final port of call', () => {
-    /**
-     * A step of the path, with only what the stops read.
-     * @param id The step's id.
-     * @param start Its start date.
-     * @param extra Fields to change.
-     * @returns The step.
-     */
-    const step = (id: string, start: string, extra: Partial<Step> = {}) =>
-      ({ id, kind: 'job', title: { fr: id, en: id }, start, it: false, highlight: false, hidden: false, ...extra }) as Step
-    const stops = toSceneStops([step('later', '2024-01'), step('hidden', '2019-01', { hidden: true }), step('abroad', '2020-01', { place: { city: 'Miami', country: 'US' }, kind: 'internship' })])
+    const stops = toSceneStops([step('later', '2024-01'), step('hidden', '2019-01', { hidden: true }), step('abroad', '2020-01', { place: { city: 'Miami', country: 'US' }, kind: 'internship' })], words)
     expect(stops.map(stop => stop.kind)).toEqual(['start', 'internship', 'job', 'call'])
     expect(stops[1]!.abroad).toBe(true)
+  })
+
+  it('write the end date of a step as its line shows it', () => {
+    const stops = toSceneStops([step('ended', '2020-09', { end: '2022-05' }), step('running', '2023-01', { end: 'present' }), step('milestone', '2021')], words)
+    expect(stops.map(stop => stop.endLabel)).toEqual(['', '05/2022', '', 'today', ''])
+    expect(stops[2]!.point).toBe(true)
+  })
+})
+
+// The period lines of the steps (#88): where each line ends, its lane, and what ran alongside (Spec 04).
+describe('scene timeline', () => {
+  const stops = toSceneStops([
+    step('school', '2020-09', { end: '2023-06', kind: 'education' }),
+    step('student-job', '2021-01', { end: '2022-05', kind: 'student-job' }),
+    step('internship', '2023-04', { end: '2023-06', kind: 'internship' }),
+    step('job', '2023-09', { end: 'present' }),
+  ], words)
+  const timeline = computeTimeline(stops, isBuoy)
+
+  it('ends each period where the voyage stands at its end date', () => {
+    // The school ends in June 2023, between the internship (April) and the job (September).
+    expect(timeline.reach[1]).toBeCloseTo(3.4)
+    expect(timeline.reach[2]).toBeGreaterThan(2)
+    expect(timeline.reach[2]).toBeLessThan(3)
+    expect(timeline.open[4]).toBe(true)
+    expect(timeline.reach[4]).toBeCloseTo(4.62)
+  })
+
+  it('puts overlapping buoy lines side by side and knows what ran alongside', () => {
+    expect(timeline.lanes[1]).toBe(1)
+    expect(timeline.lanes[2]).toBe(2)
+    expect([...timeline.parallels[1]!]).toEqual([2, 3])
+    expect(timeline.parallels[0]!.size).toBe(0)
   })
 })
 
