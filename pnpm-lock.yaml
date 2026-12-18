@@ -198,6 +198,9 @@ importers:
         specifier: ^4.3.5
         version: 4.3.5
     devDependencies:
+      '@fontsource/chewy':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@lhci/cli':
         specifier: ^0.17.0
         version: 0.17.0(@types/node@26.6.12)(supports-color@10.2.2)
@@ -678,6 +681,9 @@ packages:
     resolution: {integrity: sha512-043dyEKD9TDSfz080YH2vobubgg+NIo/9Fw4RAl7sEMpD8Am1DNrrSTl/GpMBjyGHoD/FbJY2QLawY+HSQsEIA==}
     peerDependencies:
       vue: '>=3.3.0'
+
+  '@fontsource/chewy@5.3.1':
+    resolution: {integrity: sha512-F12FV6oefp5jfTgac9rYHjG6e1SvKdUMPNuKoKtCVswYQr1j75Bt56QQ3r3XFzOhuN3YaCRvLq0vLxSzVtQwUQ==}
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -7001,6 +7007,8 @@ snapshots:
       '@floating-ui/dom': 1.8.0
       '@floating-ui/utils': 0.2.12
       vue: 3.5.47(typescript@6.0.3)
+
+  '@fontsource/chewy@5.3.1': {}
 
   '@formatjs/fast-memoize@3.1.8': {}
 
