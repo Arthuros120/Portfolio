@@ -4,6 +4,7 @@
 const emit = defineEmits<{ close: [] }>()
 const { t } = useI18n()
 
+/** Hides the notice for good: the choice stays in localStorage, not in a second cookie. */
 function close() {
   localStorage.setItem('cookie-notice', 'seen')
   emit('close')
@@ -38,8 +39,8 @@ function close() {
             rx="8"
           />
           <circle
-            v-for="([x, y], n) in holes"
-            :key="n"
+            v-for="([x, y], index) in holes"
+            :key="index"
             class="h"
             :cx="x"
             :cy="y"

@@ -17,8 +17,12 @@ const modes = [
 const mounted = ref(false)
 onMounted(() => (mounted.value = true))
 const preference = computed(() => (mounted.value ? colorMode.preference : 'system'))
-const current = computed(() => modes.find(m => m.value === preference.value) ?? modes[2])
+const current = computed(() => modes.find(mode => mode.value === preference.value) ?? modes[2])
 
+/**
+ * Applies a theme and closes the panel.
+ * @param value `light`, `dark` or `system`.
+ */
 function pick(value: string) {
   colorMode.preference = value
   open.value = false
@@ -42,14 +46,14 @@ function pick(value: string) {
         class="flex flex-col gap-1 p-1"
       >
         <UButton
-          v-for="m in modes"
-          :key="m.value"
-          :icon="m.icon"
-          :label="t(`theme.${m.value}`)"
-          :aria-pressed="preference === m.value"
-          :variant="preference === m.value ? 'soft' : 'ghost'"
-          :color="preference === m.value ? 'primary' : 'neutral'"
-          @click="pick(m.value)"
+          v-for="mode in modes"
+          :key="mode.value"
+          :icon="mode.icon"
+          :label="t(`theme.${mode.value}`)"
+          :aria-pressed="preference === mode.value"
+          :variant="preference === mode.value ? 'soft' : 'ghost'"
+          :color="preference === mode.value ? 'primary' : 'neutral'"
+          @click="pick(mode.value)"
         />
       </div>
     </template>

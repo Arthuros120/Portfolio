@@ -4,14 +4,22 @@ import type { LocationQuery } from 'vue-router'
 export const MODAL_KEYS = ['project', 'step'] as const
 export type ModalKey = typeof MODAL_KEYS[number]
 
+/**
+ * Copies a route query without some of its keys.
+ * @param query The route query.
+ * @param keys The keys to leave out.
+ * @returns The query without those keys.
+ */
 function without(query: LocationQuery, ...keys: string[]) {
-  return Object.fromEntries(Object.entries(query).filter(([k]) => !keys.includes(k)))
+  return Object.fromEntries(Object.entries(query).filter(([name]) => !keys.includes(name)))
 }
 
 /**
  * One detail modal driven by the router query (Spec 02, GLOBAL): `?project=monorga`, `?step=…`.
  * Opening pushes a history entry, so Back closes it and Forward reopens it; a cold deep link opens it
  * on load. Closing goes Back when the entry is ours, and otherwise replaces the URL without the key.
+ * @param key The query parameter of this modal.
+ * @returns The open item's id, an `isOpen` model for the modal, and `open` and `close`.
  */
 export function useDetailModal(key: ModalKey) {
   const route = useRoute()
@@ -21,10 +29,15 @@ export function useDetailModal(key: ModalKey) {
     return typeof value === 'string' && value ? value : null
   })
 
+  /**
+   * Opens the modal on one item.
+   * @param value The item's id, written in the URL.
+   */
   function open(value: string) {
     router.push({ query: { ...route.query, [key]: value }, hash: route.hash })
   }
 
+  /** Closes the modal: Back when its history entry is ours, so Forward can reopen it. */
   function close() {
     if (!id.value) return
     const closed = router.resolve({ query: without(route.query, key, 'image'), hash: route.hash })
@@ -42,8 +55,11 @@ export function useDetailModal(key: ModalKey) {
   return { id, isOpen, open, close }
 }
 
-/** True while any detail modal is open: the boat scene pauses its animation (hook for #23). */
+/**
+ * Whether any detail modal is open: the boat scene pauses its animation (hook for #23).
+ * @returns True while a modal key is in the URL.
+ */
 export function useAnyModalOpen() {
   const route = useRoute()
-  return computed(() => MODAL_KEYS.some(k => typeof route.query[k] === 'string'))
+  return computed(() => MODAL_KEYS.some(modalKey => typeof route.query[modalKey] === 'string'))
 }
