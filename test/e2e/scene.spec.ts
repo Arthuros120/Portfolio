@@ -54,7 +54,24 @@ test('the sail control leaves the departure port, and the port layer goes with i
   await sail.focus()
   await page.keyboard.press('Enter')
   await expect(scene).toHaveAttribute('data-position', '1', { timeout: 20000 })
-  // Gone by mid-crossing: out of the tab order, and the focus is not lost.
+  // Gone by mid-crossing: out of the tab order, and the focus passes to the next arrow.
   await expect(sail).toBeHidden()
-  await expect(scene).toBeFocused()
+  await expect(page.getByRole('button', { name: /^(Étape suivante|Next step)$/ })).toBeFocused()
+})
+
+// Navigation by keyboard (#26, Spec 04): one press, one step, announced; back at the port the focus returns.
+test('the arrows move one step by keyboard, announce it, and hand the focus back at the port', async ({ page }) => {
+  await gotoHydrated(page, '/')
+  const scene = page.locator('.path-scene')
+  await expect.poll(() => scene.locator('canvas').evaluate((element: HTMLCanvasElement) => element.width)).toBeGreaterThan(300)
+  await page.getByRole('button', { name: /^(Naviguer|Sail)$/ }).focus()
+  await page.keyboard.press('Enter')
+  await expect(scene).toHaveAttribute('data-position', '1', { timeout: 20000 })
+  await expect(scene).toHaveAttribute('data-busy', 'false', { timeout: 20000 })
+  await expect(scene.locator('[aria-live]')).toContainText(/1/)
+  const previous = page.getByRole('button', { name: /^(Étape précédente|Previous step)$/ })
+  await previous.focus()
+  await page.keyboard.press('Enter')
+  await expect(scene).toHaveAttribute('data-position', '0', { timeout: 20000 })
+  await expect(page.getByRole('button', { name: /^(Naviguer|Sail)$/ })).toBeFocused({ timeout: 20000 })
 })

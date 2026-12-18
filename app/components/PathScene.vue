@@ -11,6 +11,8 @@ const emit = defineEmits<{ status: [status: SceneStatus] }>()
 const { t } = useI18n()
 const root = useTemplateRef<HTMLElement>('root')
 const port = useTemplateRef<HTMLElement>('port')
+const sail = useTemplateRef<{ $el: HTMLElement }>('sail')
+const nextArrow = useTemplateRef<{ $el: HTMLElement }>('nextArrow')
 const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
 const textZone = useTemplateRef<HTMLElement>('textZone')
 const colorMode = useColorMode()
@@ -57,14 +59,36 @@ watch(() => colorMode.value, mode => engine?.setNight(mode === 'dark'))
 watch(reduced, value => engine?.setReduced(value))
 // The scene pauses behind a modal (Spec 04).
 watch(modalOpen, open => engine?.setPaused(open))
-// Focus is never lost when the port's layer leaves (Spec 13): it goes to the scene, whose controls follow (#26).
+// Moored at the departure port, the arrows are hidden; they fade in as the port's layer leaves (Spec 04).
+const moored = computed(() => status.value.portPresence >= 0.99)
+const last = computed(() => props.stops.length - 1)
+// Focus is never lost when the port's layer leaves or returns (Specs 04, 13): it passes from the sail control to the
+// next arrow, and back on return.
 watch(portGone, (gone) => {
-  if (gone && port.value?.contains(document.activeElement)) root.value?.focus({ preventScroll: true })
+  if (gone && port.value?.contains(document.activeElement)) nextArrow.value?.$el.focus({ preventScroll: true })
+})
+watch(moored, (isMoored) => {
+  if (isMoored && root.value?.querySelector('.path-scene__arrows')?.contains(document.activeElement)) {
+    // The layer was inert while away: the control can take the focus once Vue has rendered it back.
+    void nextTick(() => sail.value?.$el.focus({ preventScroll: true }))
+  }
 })
 
-/** The sail control: a gust from behind, the boat leaves the departure port for the first step. */
-function setSail() {
-  engine?.wind(1)
+// Step changes are announced once the boat has arrived (Spec 04): a polite live region, never the canvas.
+const announcement = computed(() => {
+  if (status.value.busy) return ''
+  const stop = props.stops[status.value.position]
+  if (!stop || stop.kind === 'start') return t('scene.atPort')
+  if (stop.kind === 'call') return t('scene.atCall')
+  return t('scene.atStep', { index: status.value.position, total: last.value - 1, title: stop.label })
+})
+
+/**
+ * A gust from behind or a headwind: one step forward or back. The engine ignores it while the boat is under way.
+ * @param direction 1 forward, -1 back.
+ */
+function wind(direction: number) {
+  engine?.wind(direction)
 }
 
 /**
@@ -95,7 +119,7 @@ function raiseWind(event: MouseEvent) {
       class="path-scene__text-zone"
       aria-hidden="true"
     />
-    <!-- The click raises the wind; keyboard visitors get named controls of their own (#26). -->
+    <!-- The click raises the wind; keyboard visitors have the sail control and the arrows. -->
     <button
       type="button"
       class="path-scene__wind"
@@ -115,15 +139,46 @@ function raiseWind(event: MouseEvent) {
       </div>
       <p class="path-scene__sail">
         <UButton
+          ref="sail"
           size="xl"
           icon="i-lucide-sailboat"
           :label="t('hero.sail')"
           class="path-scene__sail-button"
           :class="{ 'path-scene__sail-button--invite': !status.used && !reduced }"
-          @click="setSail"
+          @click="wind(1)"
         />
       </p>
     </div>
+    <div
+      class="path-scene__arrows"
+      :class="{ 'path-scene__arrows--moored': moored }"
+      :inert="moored"
+    >
+      <UButton
+        variant="outline"
+        icon="i-lucide-chevron-left"
+        class="path-scene__arrow path-scene__arrow--previous"
+        :aria-label="t('scene.previous')"
+        :title="t('scene.previous')"
+        :aria-disabled="status.position === 0"
+        @click="wind(-1)"
+      />
+      <UButton
+        ref="nextArrow"
+        icon="i-lucide-chevron-right"
+        class="path-scene__arrow path-scene__arrow--next"
+        :aria-label="t('scene.next')"
+        :title="t('scene.next')"
+        :aria-disabled="status.position === last"
+        @click="wind(1)"
+      />
+    </div>
+    <p
+      class="path-scene__announcement"
+      aria-live="polite"
+    >
+      {{ announcement }}
+    </p>
   </div>
 </template>
 
@@ -243,6 +298,70 @@ function raiseWind(event: MouseEvent) {
   26% {
     transform: scale(1.14);
   }
+}
+
+// The arrows (mockup `.arw`): three quarters down the scene, at the edges of the content column.
+.path-scene__arrows {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  opacity: calc(1 - var(--port-presence, 1));
+
+  &--moored {
+    visibility: hidden;
+  }
+}
+
+.path-scene__arrow {
+  position: absolute;
+  top: calc(var(--text-zone) + (100% - var(--text-zone)) * 0.78);
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: -1.375rem;
+  pointer-events: auto;
+
+  &--previous {
+    left: 0.5rem;
+  }
+
+  &--next {
+    right: 0.5rem;
+  }
+
+  &[aria-disabled='true'] {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  :deep(span) {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    width: 3rem;
+    height: 3rem;
+    margin-top: -1.5rem;
+
+    &--previous {
+      left: max(0.75rem, calc(50% - 39.25rem));
+    }
+
+    &--next {
+      right: max(0.75rem, calc(50% - 39.25rem));
+    }
+  }
+}
+
+.path-scene__announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .path-scene__wind {

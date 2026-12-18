@@ -83,6 +83,11 @@
     "more": "More about this cookie"
   },
   "scene": {
-    "today": "today"
+    "today": "today",
+    "previous": "Previous step",
+    "next": "Next step",
+    "atPort": "Departure port",
+    "atCall": "Port of call to come",
+    "atStep": "Step {index} of {total}: {title}"
   }
 }
