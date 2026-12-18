@@ -1,5 +1,12 @@
 {
   "hero": {
     "roleIn": "{role} in {city}"
+  },
+  "theme": {
+    "title": "Theme",
+    "label": "Theme: {mode}",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
   }
 }
