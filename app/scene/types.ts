@@ -1,5 +1,6 @@
 import type { KINDS } from '#shared/content/path'
 import type { Palette } from './palette'
+import type { Timeline } from './timeline'
 
 /**
  * The kind of a stop of the voyage: the departure pier, a step of the path (Spec 06), or the final port of call that
@@ -14,6 +15,13 @@ export interface SceneStop {
   it: boolean
   /** A step abroad: the home coast is left behind. */
   abroad: boolean
+  /** First and last month of the step (last is +Infinity while it runs), null while a date is still a marker. */
+  months: [number, number] | null
+  /** A one-date milestone: no period line. */
+  point: boolean
+  /** The step's short name, and the end date written on the line of the current step ("05/2022", "today"). */
+  label: string
+  endLabel: string
 }
 
 /**
@@ -288,6 +296,7 @@ export interface SceneView {
   /** A touch screen: the demonstration shows a fingertip instead of a pointer. */
   coarse: boolean
   stops: SceneStop[]
+  timeline: Timeline
   /** The stop the boat is at or has just passed, and the one it heads to. */
   position: number
   goal: number

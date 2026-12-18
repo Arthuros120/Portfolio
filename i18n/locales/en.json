@@ -76,5 +76,8 @@
     "text": "It remembers your language, nothing else: no tracking, no ads.",
     "ok": "Got it",
     "more": "More about this cookie"
+  },
+  "scene": {
+    "today": "today"
   }
 }
