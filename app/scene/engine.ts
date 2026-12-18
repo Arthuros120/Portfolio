@@ -4,11 +4,13 @@ import { clamp } from './math'
 import { PaletteMixer } from './palette'
 import { drawBigWave, drawWaveRow, toScreen } from './sea'
 import { createSimulation, isCalm, updateSimulation, type Voyage } from './simulation'
+import { drawBoat, drawFoam, drawShade, drawSpray } from './boat'
 import { drawCoastHills, drawLighthouseHead } from './coast'
 import { drawIslets } from './islets'
 import { drawFarBoats, drawGulls } from './offing'
 import { drawHaze, drawSky } from './sky'
 import type { Geometry, SceneStatus, SceneStop, SceneView, Simulation } from './types'
+import { drawDemo, drawGusts, drawSplashes, raiseGust, throwPebble } from './wind'
 
 /** What the page gives the engine. */
 export interface EngineOptions {
@@ -37,6 +39,7 @@ export class SceneEngine {
   private readonly options: EngineOptions
   private readonly palette: PaletteMixer
   private readonly abroadStops: number[]
+  private readonly coarse: boolean
   private geometry: Geometry | null = null
   private simulation: Simulation | null = null
   private status: SceneStatus
@@ -62,6 +65,7 @@ export class SceneEngine {
     this.context = canvas.getContext('2d')!
     this.options = options
     this.palette = new PaletteMixer(document.documentElement)
+    this.coarse = window.matchMedia('(pointer: coarse)').matches
     this.abroadStops = options.stops.flatMap((stop, index) => (stop.abroad ? [index] : []))
     this.goal = options.position
     this.reduced = options.reduced
@@ -81,14 +85,23 @@ export class SceneEngine {
    * A gust from behind (1) moves the boat one step forward, a headwind (-1) one step back. One interaction, one step:
    * while the boat is under way, the scene ignores more gusts.
    * @param direction 1 forward, -1 back.
+   * @param at Where the visitor clicked, on the canvas: the wind lines rise there.
    */
-  wind(direction: number): void {
+  wind(direction: number, at?: [number, number]): void {
     const simulation = this.simulation
-    if (!simulation || simulation.move || simulation.queue.length) return
+    const view = this.view()
+    if (!simulation || !view || simulation.move || simulation.queue.length) return
+    simulation.used = true
     const target = clamp(this.goal + direction, 0, this.options.stops.length - 1)
-    if (target === this.goal) return
     if (!this.animated()) {
-      this.jump(target)
+      if (target !== this.goal) this.jump(target)
+      return
+    }
+    raiseGust(view, direction, at)
+    // At either end of the voyage, the gust goes by and the boat only heels.
+    if (target === this.goal) {
+      simulation.boat.angleVelocity += direction * 1.1
+      this.kick()
       return
     }
     this.goal = target
@@ -99,13 +112,16 @@ export class SceneEngine {
 
   /**
    * A click in the scene: the wind rises where the visitor clicked. Behind the boat it pushes it forward, ahead of it
-   * the headwind sends it back.
+   * the headwind sends it back. In the water, the click also throws a pebble, even during a crossing.
    * @param x Where the click landed, in pixels from the left of the canvas.
+   * @param y Its height, in pixels from the top of the canvas.
    */
-  windAt(x: number): void {
+  windAt(x: number, y: number): void {
     const view = this.view()
     if (!view) return
-    this.wind(x < toScreen(view, view.simulation.boatX) ? 1 : -1)
+    view.simulation.used = true
+    if (this.animated() && throwPebble(view, x, y)) this.kick()
+    this.wind(x < toScreen(view, view.simulation.boatX) ? 1 : -1, [x, y])
   }
 
   /**
@@ -116,6 +132,7 @@ export class SceneEngine {
   goTo(index: number): void {
     const simulation = this.simulation
     if (!simulation || index === this.goal) return
+    simulation.used = true
     if (!this.animated()) {
       this.jump(index)
       return
@@ -173,7 +190,7 @@ export class SceneEngine {
    */
   private view(): SceneView | null {
     if (!this.geometry || !this.simulation) return null
-    return { geometry: this.geometry, simulation: this.simulation, palette: this.palette.at(this.simulation.darkness), reduced: this.reduced }
+    return { geometry: this.geometry, simulation: this.simulation, palette: this.palette.at(this.simulation.darkness), reduced: this.reduced, coarse: this.coarse }
   }
 
   /**
@@ -196,6 +213,8 @@ export class SceneEngine {
     this.geometry = computeGeometry({ width, height, pixelRatio, ...this.options.measure() }, this.options.stops.length)
     if (!this.simulation) this.simulation = createSimulation(this.geometry, this.goal, this.options.night ? 1 : 0)
     else if (!old || old.width !== width || old.spacing !== this.geometry.spacing) this.place(this.goal)
+    // Settle the boat on the waves before the first picture.
+    this.update(0)
     this.paint()
     this.kick()
   }
@@ -210,6 +229,7 @@ export class SceneEngine {
     simulation.queue = []
     simulation.boatX = simulation.camera = this.geometry!.stopX[index]!
     simulation.bigWave = simulation.bigWaveEased = 0
+    simulation.boat.face = simulation.boat.faceTarget = 1
   }
 
   /**
@@ -277,6 +297,7 @@ export class SceneEngine {
       goal: this.goal,
       reduced: this.reduced,
       abroadStops: this.abroadStops,
+      stops: this.options.stops,
       onReach: index => this.report({ position: index }),
     }
     updateSimulation(view, seconds, voyage)
@@ -297,11 +318,24 @@ export class SceneEngine {
     drawGulls(context, view)
     drawFarBoats(context, view, 0)
     drawWaveRow(context, view, 0)
+    drawSplashes(context, view, 0)
     drawFarBoats(context, view, 1)
     drawWaveRow(context, view, 1)
+    drawSplashes(context, view, 1)
     drawIslets(context, view)
     drawBigWave(context, view)
-    for (let row = 2; row < 5; row++) drawWaveRow(context, view, row)
+    drawGusts(context, view)
+    drawBoat(context, view)
+    drawWaveRow(context, view, 2)
+    drawShade(context, view)
+    drawFoam(context, view)
+    drawSplashes(context, view, 2)
+    drawWaveRow(context, view, 3)
+    drawSplashes(context, view, 3)
+    drawWaveRow(context, view, 4)
+    drawSplashes(context, view, 4)
+    drawSpray(context, view)
+    drawDemo(context, view)
   }
 
   /**

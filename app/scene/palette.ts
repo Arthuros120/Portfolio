@@ -11,10 +11,12 @@ const COLOUR_LISTS = { sky: 3, sea: 5, seaLow: 5 } as const
 const COLOURS = [
   'whiteCap', 'star', 'sun', 'sunRing', 'coast', 'isle', 'isleShade', 'mill', 'lighthouse', 'lighthouseBand', 'lighthouseCap',
   'lighthouseLamp', 'lighthouseOff', 'beam', 'cloud', 'gull', 'farSail', 'farJib', 'farHull', 'markerOn', 'hatch', 'haze',
+  'sail', 'jib', 'hull', 'window', 'flag', 'coat', 'head', 'hat', 'hatBand', 'mac', 'macBase', 'macScreen', 'macText', 'macDot',
+  'shade', 'foam', 'wind', 'pointer',
 ] as const
 
 /** Opacities by day and by night: numbers, not colours, so they stay here. */
-const OPACITIES = { whiteCap: [0.95, 0.5], beam: [0.16, 0.22], hatch: [0.13, 0.1], haze: [0.7, 0.14] } as const
+const OPACITIES = { whiteCap: [0.95, 0.5], beam: [0.16, 0.22], hatch: [0.13, 0.1], haze: [0.7, 0.14], shade: [0.14, 0.3], wind: [0.7, 0.85] } as const
 
 type ListName = keyof typeof COLOUR_LISTS
 type ColourName = typeof COLOURS[number]

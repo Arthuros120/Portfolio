@@ -52,7 +52,7 @@ watch(modalOpen, open => engine?.setPaused(open))
  * @param event The click.
  */
 function raiseWind(event: MouseEvent) {
-  engine?.windAt(event.offsetX)
+  engine?.windAt(event.offsetX, event.offsetY)
 }
 </script>
 

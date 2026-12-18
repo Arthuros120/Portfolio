@@ -9,6 +9,8 @@ const SHAPES = {
   cabin: 'M-20 -12 L-17 -25 Q-16.5 -27 -14 -27 L15 -27 Q18.5 -27 20 -24.5 L26 -12 Z',
   /** The creel boat of the far plane. */
   creelHull: 'M-50 -13 L-46 4 Q-44 9 -36 9 L30 9 Q42 8 52 -19 L36 -15 Z',
+  /** The pointer of the demonstration. */
+  cursor: 'M0 0 L0 16.5 L4.4 12.6 L7.3 19 L9.9 17.8 L7.1 11.6 L12.6 11.4 Z',
 } as const
 
 export type ShapeName = keyof typeof SHAPES
@@ -29,9 +31,9 @@ export function shape(name: ShapeName): Path2D {
  * Fills a rectangle with rounded corners, or a plain one where the browser cannot round them.
  * @param context The canvas.
  * @param box The rectangle: left, top, width and height.
- * @param radius The corners' radius.
+ * @param radius The corners' radius, or one per corner from the top left.
  */
-export function fillRoundRect(context: CanvasRenderingContext2D, box: [number, number, number, number], radius: number): void {
+export function fillRoundRect(context: CanvasRenderingContext2D, box: [number, number, number, number], radius: number | number[]): void {
   context.beginPath()
   if (context.roundRect) context.roundRect(...box, radius)
   else context.rect(...box)
