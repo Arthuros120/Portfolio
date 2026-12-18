@@ -2,7 +2,7 @@
 title: "Feed the scene from `path.yaml`"
 labels: [phase-3, feature]
 milestone: "Lot 1"
-depends_on: [5, 23]
+depends_on: [5, 80, 81]
 branch: feat/24-scene-data
 ---
 
@@ -10,7 +10,7 @@ branch: feat/24-scene-data
 
 **Goal.** The scene draws what the content says.
 
-**Specs:** 04, 06 (in `docs/specs/`). **Depends on:** #5 Path content model (`path.yaml`), #23 Port the canvas engine of the boat scene.
+**Specs:** 04, 06 (in `docs/specs/`). **Depends on:** #5 Path content model (`path.yaml`), #80 Scene engine core and sea, #81 Sky, coast and far landscape of the scene.
 
 ## Scope
 - Markers by kind (three buoys, ports with crew, the moored business boat)

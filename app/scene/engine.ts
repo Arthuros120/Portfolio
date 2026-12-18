@@ -1,0 +1,304 @@
+import { CROSSING_SECONDS, GUST_DELAY } from './constants'
+import { computeGeometry, type Frame } from './layout'
+import { clamp } from './math'
+import { PaletteMixer } from './palette'
+import { drawBigWave, drawWaveRow, toScreen } from './sea'
+import { createSimulation, isCalm, updateSimulation, type Voyage } from './simulation'
+import { drawSky } from './sky'
+import type { Geometry, SceneStatus, SceneStop, SceneView, Simulation } from './types'
+
+/** What the page gives the engine. */
+export interface EngineOptions {
+  stops: SceneStop[]
+  /** The stop the boat starts at. */
+  position: number
+  night: boolean
+  reduced: boolean
+  /** Reads what the page puts on top of the canvas (text zone, mini-map), in pixels. */
+  measure: () => Pick<Frame, 'textZone' | 'minimapBottom'>
+  /**
+   * Called when the position, the target or the busy state changes.
+   * @param status The new status.
+   */
+  onStatus: (status: SceneStatus) => void
+}
+
+/**
+ * The boat scene on its canvas (Spec 04): one 2D canvas that only draws the picture, every piece of information
+ * staying in the HTML. About 30 frames per second at rest, paused off-screen, behind a modal and in a hidden tab;
+ * a still picture with reduced motion.
+ */
+export class SceneEngine {
+  private readonly canvas: HTMLCanvasElement
+  private readonly context: CanvasRenderingContext2D
+  private readonly options: EngineOptions
+  private readonly palette: PaletteMixer
+  private geometry: Geometry | null = null
+  private simulation: Simulation | null = null
+  private status: SceneStatus
+  private goal: number
+  private reduced: boolean
+  private paused = false
+  private visible = true
+  private frame = 0
+  private lastTime = 0
+  private skippedFrame = false
+  private destroyed = false
+  private readonly resizeObserver: ResizeObserver
+  private readonly intersectionObserver: IntersectionObserver
+  private readonly onVisibility = () => this.kick()
+
+  /**
+   * Mounts the scene on its canvas and draws the first frame.
+   * @param canvas The canvas, sized by the style sheet.
+   * @param options What the page gives the engine.
+   */
+  constructor(canvas: HTMLCanvasElement, options: EngineOptions) {
+    this.canvas = canvas
+    this.context = canvas.getContext('2d')!
+    this.options = options
+    this.palette = new PaletteMixer(document.documentElement)
+    this.goal = options.position
+    this.reduced = options.reduced
+    this.status = { position: options.position, target: options.position, busy: false }
+    this.resizeObserver = new ResizeObserver(() => this.resize())
+    this.resizeObserver.observe(canvas)
+    this.intersectionObserver = new IntersectionObserver((entries) => {
+      this.visible = entries.at(-1)!.isIntersecting
+      this.kick()
+    })
+    this.intersectionObserver.observe(canvas)
+    document.addEventListener('visibilitychange', this.onVisibility)
+    this.resize()
+  }
+
+  /**
+   * A gust from behind (1) moves the boat one step forward, a headwind (-1) one step back. One interaction, one step:
+   * while the boat is under way, the scene ignores more gusts.
+   * @param direction 1 forward, -1 back.
+   */
+  wind(direction: number): void {
+    const simulation = this.simulation
+    if (!simulation || simulation.move || simulation.queue.length) return
+    const target = clamp(this.goal + direction, 0, this.options.stops.length - 1)
+    if (target === this.goal) return
+    if (!this.animated()) {
+      this.jump(target)
+      return
+    }
+    this.goal = target
+    simulation.queue.push({ to: target, at: simulation.time + GUST_DELAY, duration: CROSSING_SECONDS, chained: false })
+    this.report({ target, busy: true })
+    this.kick()
+  }
+
+  /**
+   * A click in the scene: the wind rises where the visitor clicked. Behind the boat it pushes it forward, ahead of it
+   * the headwind sends it back.
+   * @param x Where the click landed, in pixels from the left of the canvas.
+   */
+  windAt(x: number): void {
+    const view = this.view()
+    if (!view) return
+    this.wind(x < toScreen(view, view.simulation.boatX) ? 1 : -1)
+  }
+
+  /**
+   * Sails straight to a stop, chosen on the mini-map: the boat passes every stop on the way, one gust after another,
+   * carried by the big wave.
+   * @param index The stop.
+   */
+  goTo(index: number): void {
+    const simulation = this.simulation
+    if (!simulation || index === this.goal) return
+    if (!this.animated()) {
+      this.jump(index)
+      return
+    }
+    const steps = Math.abs(index - this.goal)
+    const chained = steps > 1
+    this.goal = index
+    simulation.move = null
+    simulation.queue = [{ to: index, at: simulation.time + GUST_DELAY, duration: chained ? Math.min(4.6, 1.2 + steps * 0.42) : CROSSING_SECONDS, chained }]
+    this.report({ target: index, busy: true })
+    this.kick()
+  }
+
+  /**
+   * Pauses the scene behind a modal, or resumes it.
+   * @param paused True while a modal is open.
+   */
+  setPaused(paused: boolean): void {
+    this.paused = paused
+    this.kick()
+  }
+
+  /**
+   * Turns reduced motion on or off: the scene becomes a still picture, step changes are instant.
+   * @param reduced True for reduced motion.
+   */
+  setReduced(reduced: boolean): void {
+    this.reduced = reduced
+    if (reduced && this.simulation && (this.simulation.move || this.simulation.queue.length)) this.jump(this.goal)
+    this.kick()
+  }
+
+  /**
+   * Follows the theme: day scene in the light theme, night scene in the dark one.
+   * @param night True for the dark theme.
+   */
+  setNight(night: boolean): void {
+    if (!this.simulation) return
+    this.simulation.nightTarget = night ? 1 : 0
+    this.kick()
+  }
+
+  /** Stops the loop and lets go of the page. */
+  destroy(): void {
+    this.destroyed = true
+    cancelAnimationFrame(this.frame)
+    this.resizeObserver.disconnect()
+    this.intersectionObserver.disconnect()
+    document.removeEventListener('visibilitychange', this.onVisibility)
+  }
+
+  /**
+   * The scene's state for the drawings, once it has a size.
+   * @returns The view, or null before the first resize.
+   */
+  private view(): SceneView | null {
+    if (!this.geometry || !this.simulation) return null
+    return { geometry: this.geometry, simulation: this.simulation, palette: this.palette.at(this.simulation.darkness) }
+  }
+
+  /**
+   * The motion runs: no reduced motion, and the scene is in view.
+   * @returns True when the scene animates.
+   */
+  private animated(): boolean {
+    return !this.reduced && this.visible && document.visibilityState !== 'hidden'
+  }
+
+  /** Sizes the canvas and the world to the box. If only the height changed, a crossing under way goes on. */
+  private resize(): void {
+    const width = this.canvas.clientWidth
+    const height = this.canvas.clientHeight
+    if (!width || !height) return
+    const pixelRatio = Math.min(2, window.devicePixelRatio || 1)
+    const pixels = [Math.round(width * pixelRatio), Math.round(height * pixelRatio)] as const
+    if (this.canvas.width !== pixels[0] || this.canvas.height !== pixels[1]) [this.canvas.width, this.canvas.height] = pixels
+    const old = this.geometry
+    this.geometry = computeGeometry({ width, height, pixelRatio, ...this.options.measure() }, this.options.stops.length)
+    if (!this.simulation) this.simulation = createSimulation(this.geometry, this.goal, this.options.night ? 1 : 0)
+    else if (!old || old.width !== width || old.spacing !== this.geometry.spacing) this.place(this.goal)
+    this.paint()
+    this.kick()
+  }
+
+  /**
+   * Puts the boat at a stop at once, with no crossing.
+   * @param index The stop.
+   */
+  private place(index: number): void {
+    const simulation = this.simulation!
+    simulation.move = null
+    simulation.queue = []
+    simulation.boatX = simulation.camera = this.geometry!.stopX[index]!
+    simulation.bigWave = simulation.bigWaveEased = 0
+  }
+
+  /**
+   * Moves to a stop instantly: reduced motion, or the scene is out of view.
+   * @param index The stop.
+   */
+  private jump(index: number): void {
+    this.goal = index
+    this.place(index)
+    this.report({ position: index, target: index, busy: false })
+    this.paint()
+    this.kick()
+  }
+
+  /** Starts the loop if the scene should move, or draws one still picture with reduced motion. */
+  private kick(): void {
+    if (this.destroyed || !this.simulation) return
+    if (this.reduced) {
+      this.settle()
+      return
+    }
+    if (this.frame || this.paused || !this.animated()) return
+    this.lastTime = 0
+    this.frame = requestAnimationFrame(time => this.tick(time))
+  }
+
+  /** Reduced motion: the boat rests at its stop and the scene is drawn once. */
+  private settle(): void {
+    cancelAnimationFrame(this.frame)
+    this.frame = 0
+    const simulation = this.simulation!
+    simulation.night = simulation.nightTarget
+    if (!simulation.move && !simulation.queue.length) this.place(this.goal)
+    this.update(0)
+    this.paint()
+  }
+
+  /**
+   * One frame of the loop. At rest it draws every other frame.
+   * @param time The time of the frame, in milliseconds.
+   */
+  private tick(time: number): void {
+    this.frame = 0
+    if (this.destroyed || this.paused || this.reduced || !this.animated()) return
+    this.skippedFrame = !this.skippedFrame
+    if (!(isCalm(this.simulation!) && this.skippedFrame && this.lastTime)) {
+      // A slow frame still counts up to 100 ms, so a slow device keeps the crossing close to its real duration; a longer
+      // gap (a tab coming back) must not make the boat jump.
+      const seconds = this.lastTime ? Math.min(0.1, (time - this.lastTime) / 1000) : 0.016
+      this.lastTime = time
+      this.update(seconds)
+      this.paint()
+    }
+    this.frame = requestAnimationFrame(next => this.tick(next))
+  }
+
+  /**
+   * Advances the simulation and tells the page what changed.
+   * @param seconds Time since the last frame.
+   */
+  private update(seconds: number): void {
+    const view = this.view()
+    if (!view) return
+    const voyage: Voyage = {
+      goal: this.goal,
+      reduced: this.reduced,
+      onReach: index => this.report({ position: index }),
+    }
+    updateSimulation(view, seconds, voyage)
+    if (this.status.busy && !view.simulation.move && !view.simulation.queue.length) this.report({ busy: false })
+  }
+
+  /** Draws the scene, from the farthest plane to the nearest. */
+  private paint(): void {
+    const view = this.view()
+    if (!view) return
+    const context = this.context
+    context.setTransform(view.geometry.pixelRatio, 0, 0, view.geometry.pixelRatio, 0, 0)
+    context.globalAlpha = 1
+    drawSky(context, view)
+    drawWaveRow(context, view, 0)
+    drawWaveRow(context, view, 1)
+    drawBigWave(context, view)
+    for (let row = 2; row < 5; row++) drawWaveRow(context, view, row)
+  }
+
+  /**
+   * Updates the status and tells the page, only when something changed.
+   * @param patch What changed.
+   */
+  private report(patch: Partial<SceneStatus>): void {
+    const next = { ...this.status, ...patch }
+    if (next.position === this.status.position && next.target === this.status.target && next.busy === this.status.busy) return
+    this.status = next
+    this.options.onStatus(next)
+  }
+}

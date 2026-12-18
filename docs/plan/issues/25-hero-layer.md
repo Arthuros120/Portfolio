@@ -2,7 +2,7 @@
 title: "Hero HTML layer"
 labels: [phase-3, feature]
 milestone: "Lot 1"
-depends_on: [23, 15]
+depends_on: [82, 15]
 branch: feat/25-hero-layer
 ---
 
@@ -10,7 +10,7 @@ branch: feat/25-hero-layer
 
 **Goal.** Identity, actions and the start control over the scene.
 
-**Specs:** 03, 04 (in `docs/specs/`). **Depends on:** #23 Port the canvas engine of the boat scene, #15 French and English, language detection.
+**Specs:** 03, 04 (in `docs/specs/`). **Depends on:** #82 Sailboat, sailor and wind of the scene, #15 French and English, language detection.
 
 ## Scope
 - Name, role line, Contact and Download CV actions in the sky; name stays at the departure port

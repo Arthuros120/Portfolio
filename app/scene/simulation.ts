@@ -1,0 +1,186 @@
+import { NIGHT_FALL_SECONDS, ROWS } from './constants'
+import { clamp, ease, smooth } from './math'
+import { updateBigWave } from './sea'
+import type { Geometry, QueuedMove, SceneView, Simulation } from './types'
+
+/** What the simulation asks of the engine while it runs. */
+export interface Voyage {
+  /** The stop the boat is heading to, or resting at. */
+  goal: number
+  /** The visitor asked for reduced motion: every change is instant. */
+  reduced: boolean
+  /**
+   * Called when the boat passes or reaches a stop.
+   * @param index The stop.
+   * @param more More stops follow in this move.
+   * @param direction 1 forward, -1 back.
+   */
+  onReach: (index: number, more: boolean, direction: number) => void
+}
+
+/**
+ * The state of a new scene, the boat resting at a stop.
+ * @param geometry The geometry of the scene.
+ * @param position The stop the boat rests at.
+ * @param night 1 if the scene starts at night.
+ * @returns The simulation.
+ */
+export function createSimulation(geometry: Geometry, position: number, night: number): Simulation {
+  const boatX = geometry.stopX[position] ?? 0
+  return {
+    time: 3,
+    boatX,
+    camera: boatX,
+    progress: clamp(boatX / Math.max(1, geometry.stopX.at(-1) ?? 1), 0, 1),
+    phases: [0, 40, 90, 150, 20],
+    gale: 0,
+    galeTarget: 0,
+    spin: 0,
+    move: null,
+    queue: [],
+    idle: 9,
+    velocity: 0,
+    night,
+    nightTarget: night,
+    darkness: night,
+    bigWave: 0,
+    bigWaveEased: 0,
+    bigWaveTarget: 0,
+    bigWaveDirection: 1,
+    bigWaveStrength: 1,
+    bigWaveX: 0,
+  }
+}
+
+/**
+ * Starts a queued gust: the boat leaves for its target, passing every stop in between.
+ * @param view The scene.
+ * @param queued The gust.
+ */
+export function beginMove(view: SceneView, queued: QueuedMove): void {
+  const { geometry, simulation } = view
+  const from = simulation.boatX
+  const to = geometry.stopX[queued.to]!
+  const direction = to >= from ? 1 : -1
+  const marks = geometry.stopX
+    .map((x, index) => ({ x, index }))
+    .filter(mark => direction * (mark.x - from) > 3 && direction * (to - mark.x) >= 0)
+  if (direction < 0) marks.reverse()
+  simulation.move = { from, to, elapsed: 0, duration: queued.duration, direction, marks, chained: queued.chained }
+  if (queued.chained) {
+    if (simulation.bigWaveDirection !== direction) simulation.bigWave = simulation.bigWaveEased = 0
+    simulation.bigWaveDirection = direction
+    simulation.bigWaveStrength = 0.6 + 0.4 * Math.min(1, (marks.length - 2) / 3)
+    simulation.bigWaveX = from - direction * geometry.boatLength * 0.8
+  }
+  simulation.galeTarget = 1
+}
+
+/**
+ * Advances the wind and the waves.
+ * @param simulation The simulation.
+ * @param geometry The geometry of the scene.
+ * @param seconds Time since the last frame.
+ */
+function updateWind(simulation: Simulation, geometry: Geometry, seconds: number): void {
+  simulation.time += seconds
+  simulation.galeTarget = Math.max(0, simulation.galeTarget - seconds * 0.5)
+  simulation.gale += (simulation.galeTarget - simulation.gale) * Math.min(1, seconds * 4)
+  simulation.spin += seconds * (0.5 + 2.4 * simulation.gale)
+  for (let row = 0; row < ROWS.count; row++) {
+    simulation.phases[row]! += ROWS.velocities[row]! * geometry.softScale * (1 + simulation.gale * 0.9) * seconds
+  }
+}
+
+/**
+ * Advances the crossing under way, or brings the resting boat back to its stop.
+ * @param view The scene.
+ * @param seconds Time since the last frame.
+ * @param voyage The engine's side of the voyage.
+ */
+function updateMove(view: SceneView, seconds: number, voyage: Voyage): void {
+  const { geometry, simulation } = view
+  const next = simulation.queue[0]
+  if (!simulation.move && next && simulation.time >= next.at) beginMove(view, simulation.queue.shift()!)
+  const move = simulation.move
+  let place = simulation.boatX
+  if (move) {
+    move.elapsed += seconds
+    const share = Math.min(1, move.elapsed / move.duration)
+    place = move.from + (move.to - move.from) * ease(share)
+    simulation.idle = 0
+    while (move.marks[0] && move.direction * (place - move.marks[0].x) >= -3) {
+      const mark = move.marks.shift()!
+      voyage.onReach(mark.index, move.marks.length > 0 && move.chained, move.direction)
+    }
+    if (share >= 1) {
+      simulation.move = null
+      place = move.to
+    }
+  }
+  else {
+    simulation.idle += seconds
+    const home = geometry.stopX[voyage.goal]!
+    if (!simulation.queue.length && place !== home) place = Math.abs(home - place) < 0.3 ? home : place + (home - place) * Math.min(1, seconds * 6)
+  }
+  simulation.velocity = seconds > 0 ? (place - simulation.boatX) / seconds : 0
+  simulation.boatX = place
+}
+
+/**
+ * The view follows the boat with a delay, then centres on the stop again: the landscape scrolls.
+ * @param simulation The simulation.
+ * @param geometry The geometry of the scene.
+ * @param seconds Time since the last frame.
+ */
+function updateCamera(simulation: Simulation, geometry: Geometry, seconds: number): void {
+  if (seconds > 0) {
+    simulation.camera += (simulation.boatX - simulation.camera) * (1 - Math.exp(-seconds * 3.4))
+    simulation.camera = clamp(simulation.camera, simulation.boatX - geometry.width * 0.15, simulation.boatX + geometry.width * 0.05)
+  }
+  simulation.progress = clamp(simulation.camera / Math.max(1, geometry.stopX.at(-1)!), 0, 1)
+}
+
+/**
+ * Day and night follow the theme. When it changes, night slides from 0 to 1 in a second and a half: the palette turns
+ * as the sun sets. Instant with reduced motion.
+ * @param simulation The simulation.
+ * @param seconds Time since the last frame.
+ * @param reduced The visitor asked for reduced motion.
+ */
+function updateNight(simulation: Simulation, seconds: number, reduced: boolean): void {
+  if (simulation.night === simulation.nightTarget) return
+  const step = reduced ? 1 : seconds / NIGHT_FALL_SECONDS
+  simulation.night = simulation.nightTarget > simulation.night
+    ? Math.min(simulation.nightTarget, simulation.night + step)
+    : Math.max(simulation.nightTarget, simulation.night - step)
+  simulation.darkness = smooth(simulation.night)
+}
+
+/**
+ * Advances the whole scene by one frame.
+ * @param view The scene.
+ * @param seconds Time since the last frame, 0 to only settle the state.
+ * @param voyage The engine's side of the voyage.
+ */
+export function updateSimulation(view: SceneView, seconds: number, voyage: Voyage): void {
+  updateWind(view.simulation, view.geometry, seconds)
+  updateMove(view, seconds, voyage)
+  updateBigWave(view, seconds)
+  updateCamera(view.simulation, view.geometry, seconds)
+  updateNight(view.simulation, seconds, voyage.reduced)
+}
+
+/**
+ * Whether nothing moves but the sea at rest: the loop then draws every other frame, about 30 per second (Spec 04).
+ * @param simulation The simulation.
+ * @returns True when the scene is calm.
+ */
+export function isCalm(simulation: Simulation): boolean {
+  return !simulation.move
+    && !simulation.queue.length
+    && simulation.gale < 0.05
+    && simulation.night === simulation.nightTarget
+    && Math.abs(simulation.boatX - simulation.camera) < 0.6
+    && !simulation.bigWave
+}

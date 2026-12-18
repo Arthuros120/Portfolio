@@ -87,6 +87,36 @@
   --scene-sail: #00a6f4;
   --scene-jib: #9dd4fc;
   --scene-win: #b1ddfd;
+  /* The boat scene's day and night palettes (mockup scene-source, Spec 04), both defined in every theme:
+     the canvas reads them once and mixes them while the theme changes (app/scene/palette.ts). */
+  --scene-day-sky-1: #f9fcff;
+  --scene-day-sky-2: #f0f8ff;
+  --scene-day-sky-3: #dcf0ff;
+  --scene-day-sea-1: #d8eefe;
+  --scene-day-sea-2: #c7e6fe;
+  --scene-day-sea-3: #b3defd;
+  --scene-day-sea-4: #9fd5fc;
+  --scene-day-sea-5: #88cbfb;
+  --scene-day-sea-low-1: #e6f4ff;
+  --scene-day-sea-low-2: #d8eefe;
+  --scene-day-sea-low-3: #c9e7fe;
+  --scene-day-sea-low-4: #b7dffd;
+  --scene-day-sea-low-5: #5fbbf8;
+  --scene-day-white-cap: #ffffff;
+  --scene-night-sky-1: #101b30;
+  --scene-night-sky-2: #122138;
+  --scene-night-sky-3: #152b45;
+  --scene-night-sea-1: #162e48;
+  --scene-night-sea-2: #183a58;
+  --scene-night-sea-3: #1b486a;
+  --scene-night-sea-4: #1c567c;
+  --scene-night-sea-5: #1d6590;
+  --scene-night-sea-low-1: #14263f;
+  --scene-night-sea-low-2: #162f4a;
+  --scene-night-sea-low-3: #183a58;
+  --scene-night-sea-low-4: #1a4466;
+  --scene-night-sea-low-5: #1a4364;
+  --scene-night-white-cap: #e2e8f0;
   /* One wave, repeated along a line (mockup v9). */
   --site-wave-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='12'%3E%3Cpath d='M0 7q12.5-6 25 0t25 0V0H0z'/%3E%3C/svg%3E");
 }
