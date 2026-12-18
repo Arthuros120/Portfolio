@@ -58,20 +58,43 @@ function parseColour(value: string): Rgb {
   return channels as Rgb
 }
 
+/** The values of the scene's tokens, by property name: read on the page, then sent to the scene wherever it runs. */
+export type SceneTokens = Record<string, string>
+
 /**
- * Reads one palette from the computed style of the page.
- * @param style The computed style of the root element.
+ * Every token name of one palette.
+ * @param time Day or night.
+ * @returns The property names, such as `--scene-day-sea-low-3`.
+ */
+function tokenNames(time: Time): string[] {
+  const lists = Object.entries(COLOUR_LISTS).flatMap(([name, length]) => [...Array(length).keys()].map(index => tokenName(time, name, index)))
+  return [...lists, ...COLOURS.map(name => tokenName(time, name))]
+}
+
+/**
+ * Reads both palettes' tokens from the page. A worker has no style sheet, so the page reads them for it.
+ * @param root The element whose computed style holds the tokens.
+ * @returns The tokens' values.
+ */
+export function readSceneTokens(root: Element): SceneTokens {
+  const style = getComputedStyle(root)
+  return Object.fromEntries([...tokenNames('day'), ...tokenNames('night')].map(name => [name, style.getPropertyValue(name)]))
+}
+
+/**
+ * Reads one palette from the tokens.
+ * @param tokens The tokens' values.
  * @param time Day or night.
  * @returns The palette's channels.
  */
-function readChannels(style: CSSStyleDeclaration, time: Time): Channels {
+function readChannels(tokens: SceneTokens, time: Time): Channels {
   /**
    * Reads one token.
    * @param name The colour's name.
    * @param index Its place in a list.
    * @returns Its channels.
    */
-  const read = (name: string, index?: number) => parseColour(style.getPropertyValue(tokenName(time, name, index)))
+  const read = (name: string, index?: number) => parseColour(tokens[tokenName(time, name, index)] ?? '')
   const lists = Object.fromEntries(Object.entries(COLOUR_LISTS)
     .map(([name, length]) => [name, [...Array(length).keys()].map(index => read(name, index))])) as Record<ListName, Rgb[]>
   const colours = Object.fromEntries(COLOURS.map(name => [name, read(name)])) as Record<ColourName, Rgb>
@@ -119,12 +142,11 @@ export class PaletteMixer {
 
   /**
    * Reads both palettes from the tokens of the page.
-   * @param root The element whose computed style holds the tokens.
+   * @param tokens The tokens' values, from readSceneTokens.
    */
-  constructor(root: Element) {
-    const style = getComputedStyle(root)
-    this.day = readChannels(style, 'day')
-    this.night = readChannels(style, 'night')
+  constructor(tokens: SceneTokens) {
+    this.day = readChannels(tokens, 'day')
+    this.night = readChannels(tokens, 'night')
   }
 
   /**
