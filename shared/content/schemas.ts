@@ -1,16 +1,8 @@
 import { z } from 'zod'
+import { pathSchema } from './path'
+import { httpsUrl, isoDate, localized, marker, text } from './base'
 
-/** Markers allowed while content is missing (Spec 14). */
-export const MARKERS = ['[PLACEHOLDER]', '[TO PROVIDE]'] as const
-
-const marker = z.enum(MARKERS)
-const text = z.string().trim().min(1)
-
-/** A text shown in both locales: a missing locale fails the build. */
-export const localized = z.strictObject({ fr: text, en: text })
-
-const isoDate = z.iso.date()
-const url = z.url({ protocol: /^https$/ })
+export { MARKERS, localized } from './base'
 
 export const profileSchema = z.strictObject({
   name: text,
@@ -31,9 +23,9 @@ export const availabilitySchema = z.strictObject({
 })
 
 export const socialSchema = z.strictObject({
-  github: url.nullable(),
-  linkedin: url.nullable(),
-  instagram: url.nullable(),
+  github: httpsUrl.nullable(),
+  linkedin: httpsUrl.nullable(),
+  instagram: httpsUrl.nullable(),
 })
 
 const postal = z.strictObject({ street: text, postcode: text, city: text, country: localized })
@@ -70,6 +62,7 @@ export const contentSchemas = {
   social: socialSchema,
   legal: legalSchema,
   cv: cvSchema,
+  path: pathSchema,
 }
 
 export type ContentSchemas = typeof contentSchemas

@@ -1,0 +1,27 @@
+# Placeholder entries only: Arthur provides the real steps (Spec 06).
+path:
+  - id: placeholder-education
+    kind: education
+    title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    organization:
+      name: "[TO PROVIDE]"
+    place:
+      city: "[TO PROVIDE]"
+      country: FR
+    start: "[TO PROVIDE]"
+    end: "[TO PROVIDE]"
+    summary: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+  - id: placeholder-job
+    kind: job
+    title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    organization:
+      name: "[TO PROVIDE]"
+    start: "[TO PROVIDE]"
+    end: present
+    scene: software
+    it: true
+    summary: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    recommendations:
+      - quote: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+        role: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+        consent: "[TO PROVIDE]"
