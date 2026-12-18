@@ -21,13 +21,6 @@ export default defineNuxtConfig({
       stylistic: true,
     },
   },
-  icon: {
-    // Icons are bundled at build, never fetched from the Iconify API (no CDN, Specs 07, 19).
-    provider: 'none',
-    fallbackToApi: false,
-    clientBundle: { scan: true },
-    serverBundle: 'local',
-  },
   fonts: {
     // Self-hosted, never loaded from a CDN (Specs 12, 17): files come from the @fontsource npm
     // package, so the build needs no font service. Chewy, Apache 2.0 licence.
@@ -52,5 +45,12 @@ export default defineNuxtConfig({
     experimental: { nitroContextDetection: false },
     // Smaller client runtime (Spec 18 JavaScript budget): no global components or directives.
     bundle: { fullInstall: false },
+  },
+  icon: {
+    // Icons are bundled at build, never fetched from the Iconify API (no CDN, Specs 07, 19).
+    provider: 'none',
+    fallbackToApi: false,
+    clientBundle: { scan: true },
+    serverBundle: 'local',
   },
 })
