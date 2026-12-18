@@ -2,7 +2,7 @@
 
 Personal portfolio of Arthur Hamelin, full-stack developer, built as a static Nuxt site and published at `https://arthurhamelin.fr`.
 
-Run `pnpm install`, then `pnpm dev` (development server) or `pnpm generate` (static output in `.output/public`).
+Install [mise](https://mise.jdx.dev), run `mise install` (Node and pnpm versions from `mise.toml`), then `pnpm install`, then `pnpm dev` (development server) or `pnpm generate` (static output in `.output/public`).
 
 ## Repository layout
 
