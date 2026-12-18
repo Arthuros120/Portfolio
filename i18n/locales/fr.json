@@ -45,7 +45,7 @@
     "source": "Code source",
     "sourceHint": "sur GitHub, nouvel onglet",
     "backToScene": "Retour à la scène",
-    "copyright": "© {year} Arthur Hamelin. Site statique, sans cookie."
+    "copyright": "© {year} Arthur Hamelin. Site statique, un seul cookie : votre langue."
   },
   "modal": {
     "close": "Fermer la fiche"
@@ -70,5 +70,11 @@
     "rmSystem": "Demandées par votre navigateur",
     "rmNote": "La scène reste fixe",
     "reset": "Réinitialiser les réglages"
+  },
+  "cookie": {
+    "title": "Un seul cookie à bord",
+    "text": "Il retient votre langue, rien d’autre : ni pistage, ni publicité.",
+    "ok": "Compris",
+    "more": "En savoir plus sur ce cookie"
   }
 }
