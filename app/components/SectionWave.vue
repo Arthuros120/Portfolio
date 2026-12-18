@@ -36,13 +36,50 @@ onBeforeUnmount(() => io?.disconnect())
   </div>
 </template>
 
-<style scoped>
-.sh { position: relative; height: 3rem; margin: 0 0 1.25rem; }
-.sh-l, .sh-d { position: absolute; left: 0; bottom: 0; height: 12px; }
-.sh-l { width: 100%; }
-.sh-d { width: var(--from); overflow: hidden; transition: width 1.5s var(--ease-sea); }
-.sh-d svg { display: block; width: 100vw; }
-.sh-b { position: absolute; bottom: 1px; left: var(--from); width: 2.1rem; margin-left: -1.05rem; transition: left 1.5s var(--ease-sea); }
-.sh.seen .sh-d { width: var(--to); }
-.sh.seen .sh-b { left: var(--to); }
+<style lang="scss" scoped>
+$wave: 12px;
+$sail: 1.5s var(--ease-sea);
+
+.sh {
+  position: relative;
+  height: 3rem;
+  margin: 0 0 1.25rem;
+
+  &.seen {
+    .sh-d { width: var(--to); }
+    .sh-b { left: var(--to); }
+  }
+}
+
+.sh-l,
+.sh-d {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: $wave;
+}
+
+.sh-l {
+  width: 100%;
+}
+
+.sh-d {
+  width: var(--from);
+  overflow: hidden;
+  transition: width $sail;
+
+  svg {
+    display: block;
+    width: 100vw;
+  }
+}
+
+.sh-b {
+  position: absolute;
+  bottom: 1px;
+  left: var(--from);
+  width: 2.1rem;
+  margin-left: -1.05rem;
+  transition: left $sail;
+}
 </style>

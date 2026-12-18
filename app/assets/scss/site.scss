@@ -1,0 +1,4 @@
+// The site's own styles (Arthur, 2026-12-18: custom CSS in SCSS). Tokens and Tailwind's entry stay in
+// assets/css/main.css, because Tailwind 4 does not run through Sass; components keep their scoped SCSS.
+@use "a11y";
+@use "sea";

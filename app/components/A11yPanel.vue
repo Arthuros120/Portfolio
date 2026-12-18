@@ -17,7 +17,7 @@ const systemReduced = computed(() => settings.value.rm === null && reduced.value
     <UButton
       variant="ghost"
       color="neutral"
-      icon="i-lucide-person-standing"
+      icon="i-site-universal-access"
       :aria-label="t('a11y.title')"
       :title="t('a11y.title')"
       aria-haspopup="dialog"
@@ -106,13 +106,25 @@ const systemReduced = computed(() => settings.value.rm === null && reduced.value
   </UPopover>
 </template>
 
-<style scoped>
-@reference "../assets/css/main.css";
-
+<style lang="scss" scoped>
 .a11y-row {
-  @apply flex min-h-14 items-center justify-between gap-4 border-b border-default text-sm font-medium text-highlighted;
-}
-.a11y-row small {
-  @apply block text-xs font-normal text-muted;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.5rem;
+  border-bottom: 1px solid var(--ui-border);
+  color: var(--ui-text-highlighted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+
+  small {
+    display: block;
+    color: var(--ui-text-muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1rem;
+  }
 }
 </style>
