@@ -1,4 +1,5 @@
 import { addTemplate, addTypeTemplate, defineNuxtModule, updateTemplates, useLogger } from '@nuxt/kit'
+import { MARKERS } from '../../shared/content/schemas'
 import { findMarkers, findMissingFiles, findMissingLetters } from './guard'
 import { loadContent } from './load'
 
@@ -54,6 +55,18 @@ declare module '#content/placeholders' {
   export default placeholders
 }`,
     })
+
+    // Output guard (Spec 14): no marker may reach search engines through derived data (HTML, meta tags, JSON-LD, sitemap).
+    if (strict) {
+      nuxt.hook('nitro:init', (nitro) => {
+        nitro.options.prerender.failOnError = true
+        nitro.hooks.hook('prerender:generate', (route) => {
+          const body = typeof route.contents === 'string' ? route.contents : ''
+          const left = MARKERS.filter(m => body.includes(m))
+          if (left.length) route.error = Object.assign(new Error(`Placeholder guard: ${left.join(', ')} in the generated ${route.route}`), { statusCode: 500, statusMessage: `placeholder guard: ${left.join(', ')} left in the output` })
+        })
+      })
+    }
 
     nuxt.hook('builder:watch', async (_event, path) => {
       if (path.startsWith('content/') || path.startsWith('i18n/locales/')) {
