@@ -259,6 +259,7 @@ function updateDemo(view: SceneView, crossing: Crossing): void {
   const elapsed = simulation.time - simulation.demo.start
   if (elapsed >= 0.9 && !simulation.demo.hit) {
     simulation.demo.hit = true
+    simulation.demoShown = true
     raiseGust(view, 1, [geometry.demoX, geometry.demoY])
     // Moored at the departure pier, the boat only heels under the gust.
     simulation.boat.angleVelocity += isQuay(crossing.stops[crossing.goal]) ? 0.95 : 0.5
