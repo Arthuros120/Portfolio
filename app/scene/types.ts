@@ -59,6 +59,8 @@ export interface Geometry {
   textRight: number
   /** How far the name reaches at the departure port, on wide screens; -1 elsewhere. */
   identityRight: number
+  /** Scale of the buoys: a little smaller in a low banner on wide screens. */
+  pinScale: number
   /** Where the demonstration clicks: behind the boat, half-way up its sails. */
   demoX: number
   demoY: number
@@ -255,6 +257,15 @@ export interface Simulation {
   demo: Demo | null
   demoNext: number | null
   used: boolean
+  /** When the boat last reached each stop: its marker pops. */
+  reached: number[]
+  /** The mooring lines, from 0 (cast off) to 1 (tied to the pier). */
+  moor: number
+  /** The crew of the pier the boat is tied to, and when it arrived; the pier it just left, and when. */
+  crewAt: number | null
+  crewTime: number
+  byeAt: number | null
+  byeTime: number
 }
 
 /** What the scene tells the page when it changes. */
@@ -276,4 +287,8 @@ export interface SceneView {
   reduced: boolean
   /** A touch screen: the demonstration shows a fingertip instead of a pointer. */
   coarse: boolean
+  stops: SceneStop[]
+  /** The stop the boat is at or has just passed, and the one it heads to. */
+  position: number
+  goal: number
 }
