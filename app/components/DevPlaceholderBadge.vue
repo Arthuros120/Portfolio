@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import placeholders from '#content/placeholders'
+import placeholders from '#content-placeholders'
 </script>
 
 <template>

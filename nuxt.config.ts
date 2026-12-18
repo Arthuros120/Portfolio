@@ -1,5 +1,5 @@
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint', '@nuxt/ui'],
+  modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content'],
   app: {
     head: {
       htmlAttrs: { lang: 'fr' },
@@ -7,6 +7,9 @@ export default defineNuxtConfig({
     },
   },
   css: ['~/assets/css/main.css'],
+  content: {
+    experimental: { sqliteConnector: 'native' },
+  },
   compatibilityDate: '2026-12-18',
   typescript: {
     strict: true,
