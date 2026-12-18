@@ -12,8 +12,9 @@
     "format": "eslint . --fix",
     "typecheck": "nuxt typecheck",
     "prepare": "husky",
-    "test": "vitest run",
-    "generate:preview": "ALLOW_PLACEHOLDERS=true nuxt generate"
+    "test": "vitest run --dir test/unit",
+    "generate:preview": "ALLOW_PLACEHOLDERS=true nuxt generate",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@nuxt/ui": "^4.13.3",
@@ -23,10 +24,12 @@
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/kit": "^4.7.1",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
+    "sirv-cli": "^3.0.1",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
     "vue-tsc": "^3.4.3",
