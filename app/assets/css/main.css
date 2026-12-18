@@ -103,6 +103,28 @@
   --scene-day-sea-low-4: #b7dffd;
   --scene-day-sea-low-5: #5fbbf8;
   --scene-day-white-cap: #ffffff;
+  /* What gives light takes the accent colour (Spec 04, mockup v5); the moon stays pale. */
+  --scene-day-star: #ffffff;
+  --scene-day-sun: var(--site-accent);
+  --scene-day-sun-ring: var(--site-accent);
+  --scene-day-coast: #bdd1e3;
+  --scene-day-isle: #97b0c9;
+  --scene-day-isle-shade: #667c94;
+  --scene-day-mill: #97aac0;
+  --scene-day-lighthouse: #506177;
+  --scene-day-lighthouse-band: #ffffff;
+  --scene-day-lighthouse-cap: #0f172b;
+  --scene-day-lighthouse-lamp: var(--site-accent);
+  --scene-day-lighthouse-off: #90a1b9;
+  --scene-day-beam: var(--site-accent);
+  --scene-day-cloud: #e3f1fd;
+  --scene-day-gull: #62748e;
+  --scene-day-far-sail: #ffffff;
+  --scene-day-far-jib: #e6eff8;
+  --scene-day-far-hull: #7b90a9;
+  --scene-day-marker-on: #00a6f4;
+  --scene-day-hatch: #0f172b;
+  --scene-day-haze: #ffffff;
   --scene-night-sky-1: #101b30;
   --scene-night-sky-2: #122138;
   --scene-night-sky-3: #152b45;
@@ -117,6 +139,27 @@
   --scene-night-sea-low-4: #1a4466;
   --scene-night-sea-low-5: #1a4364;
   --scene-night-white-cap: #e2e8f0;
+  --scene-night-star: #ffffff;
+  --scene-night-sun: #e2e8f0;
+  --scene-night-sun-ring: #275d81;
+  --scene-night-coast: #253a54;
+  --scene-night-isle: #375370;
+  --scene-night-isle-shade: #5c758d;
+  --scene-night-mill: #3c516b;
+  --scene-night-lighthouse: #cad5e2;
+  --scene-night-lighthouse-band: #45556c;
+  --scene-night-lighthouse-cap: #ffffff;
+  --scene-night-lighthouse-lamp: var(--site-accent);
+  --scene-night-lighthouse-off: #62748e;
+  --scene-night-beam: var(--site-accent);
+  --scene-night-cloud: #182d48;
+  --scene-night-gull: #90a1b9;
+  --scene-night-far-sail: #4d6a88;
+  --scene-night-far-jib: #35506e;
+  --scene-night-far-hull: #9fb1c6;
+  --scene-night-marker-on: #00bcff;
+  --scene-night-hatch: #e2ecf7;
+  --scene-night-haze: #8fb8d8;
   /* One wave, repeated along a line (mockup v9). */
   --site-wave-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='12'%3E%3Cpath d='M0 7q12.5-6 25 0t25 0V0H0z'/%3E%3C/svg%3E");
 }

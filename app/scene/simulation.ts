@@ -9,6 +9,8 @@ export interface Voyage {
   goal: number
   /** The visitor asked for reduced motion: every change is instant. */
   reduced: boolean
+  /** The stops abroad. */
+  abroadStops: number[]
   /**
    * Called when the boat passes or reaches a stop.
    * @param index The stop.
@@ -40,6 +42,10 @@ export function createSimulation(geometry: Geometry, position: number, night: nu
     queue: [],
     idle: 9,
     velocity: 0,
+    sunHeight: 0,
+    moonHeight: 0.3,
+    abroad: 0,
+    portPresence: position === 0 ? 1 : 0,
     night,
     nightTarget: night,
     darkness: night,
@@ -158,6 +164,24 @@ function updateNight(simulation: Simulation, seconds: number, reduced: boolean):
 }
 
 /**
+ * Sun and moon rise along the voyage; abroad, the home coast is left behind; the departure port's layer slides away
+ * with the pier and is gone by mid-crossing (Spec 03).
+ * @param view The scene.
+ * @param seconds Time since the last frame.
+ * @param voyage The engine's side of the voyage.
+ */
+function updateLandscape(view: SceneView, seconds: number, voyage: Voyage): void {
+  const { geometry, simulation } = view
+  const follow = voyage.reduced ? 1 : Math.min(1, seconds * 4)
+  simulation.sunHeight += (simulation.progress - simulation.sunHeight) * follow
+  simulation.moonHeight += (0.3 + 0.7 * simulation.progress - simulation.moonHeight) * follow
+  const stop = simulation.camera / geometry.spacing
+  simulation.abroad = smooth(Math.max(0, ...voyage.abroadStops.map(index => 1 - Math.abs(stop - index))))
+  const left = clamp((simulation.camera - geometry.stopX[0]!) / geometry.spacing, 0, 1)
+  simulation.portPresence = voyage.reduced ? (left >= 0.5 ? 0 : 1) : 1 - smooth((left - 0.08) / 0.42)
+}
+
+/**
  * Advances the whole scene by one frame.
  * @param view The scene.
  * @param seconds Time since the last frame, 0 to only settle the state.
@@ -169,6 +193,7 @@ export function updateSimulation(view: SceneView, seconds: number, voyage: Voyag
   updateBigWave(view, seconds)
   updateCamera(view.simulation, view.geometry, seconds)
   updateNight(view.simulation, seconds, voyage.reduced)
+  updateLandscape(view, seconds, voyage)
 }
 
 /**
