@@ -149,8 +149,46 @@ export function drawWaveRow(context: Context, view: SceneView, row: number): voi
   context.closePath()
   context.fillStyle = gradient
   context.fill()
-  // The row of the horizon is too far for white caps.
-  if (row > 0) drawWhiteCaps(context, view, row, curve)
+  // The row of the horizon is too far for foam.
+  if (row === 0) return
+  drawFoamLines(context, view, row, curve)
+  drawWhiteCaps(context, view, row, curve)
+}
+
+/**
+ * Draws the foam lines of the mockup v8: under each crest, on the falling side, a line that follows its wave; one
+ * wave in four carries a second, short one before the crest.
+ * @param context The canvas.
+ * @param view The scene.
+ * @param row The row of waves.
+ * @param curve The row's curve.
+ */
+function drawFoamLines(context: Context, view: SceneView, row: number, curve: ReturnType<typeof waveCurve>): void {
+  const night = view.simulation.night > 0.5
+  const drop = 3 + row * 1.1
+  /**
+   * Traces the surface between two angles, a little under it.
+   * @param from The first angle.
+   * @param to The last angle.
+   */
+  const trace = (from: number, to: number) => {
+    context.moveTo(curve.placeAt(from), curve.heightAt(from) + drop)
+    for (let theta = from + 0.16; theta <= to; theta += 0.16) context.lineTo(curve.placeAt(theta), curve.heightAt(theta) + drop)
+  }
+  context.save()
+  context.strokeStyle = view.palette.whiteCap
+  context.globalAlpha = (night ? 0.22 : 0.5) * (0.6 + row * 0.12)
+  context.lineWidth = 1 + row * 0.22
+  context.lineCap = 'round'
+  context.beginPath()
+  for (let crest = curve.first; crest <= curve.last; crest++) {
+    const centre = crest * TAU
+    const swell = crestSwell(view, row, crest)
+    trace(centre + 0.7 + 0.3 * (swell - 1), centre + 1.55 + 0.6 * (swell - 0.8))
+    if (((crest % 4) + 4) % 4 === 1) trace(centre - 2.1, centre - 1.4)
+  }
+  context.stroke()
+  context.restore()
 }
 
 /**
