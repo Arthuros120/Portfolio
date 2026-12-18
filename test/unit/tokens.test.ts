@@ -3,18 +3,39 @@ import { describe, expect, it } from 'vitest'
 
 // WCAG contrast of the text colours on every ground token of main.css (Spec 12: AA in both themes).
 const css = readFileSync('app/assets/css/main.css', 'utf8')
+/**
+ * The declarations of one rule of main.css.
+ * @param selector The rule's selector.
+ * @returns The text of its block.
+ */
 const block = (selector: string) => css.slice(css.indexOf(`${selector} {`), css.indexOf('}', css.indexOf(`${selector} {`)))
+/**
+ * The ground tokens of one theme.
+ * @param selector `:root` for light, `.dark` for dark.
+ * @returns Each ground's name with its colour.
+ */
 const grounds = (selector: string) =>
-  Object.fromEntries([...block(selector).matchAll(/--site-(wash|tint|stage|chip): (#[0-9a-f]{6})/g)].map(m => [m[1], m[2]]))
+  Object.fromEntries([...block(selector).matchAll(/--site-(wash|tint|stage|chip): (#[0-9a-f]{6})/g)].map(match => [match[1], match[2]]))
 
+/**
+ * WCAG relative luminance of a colour.
+ * @param hex The colour, as `#rrggbb`.
+ * @returns Its luminance, from 0 to 1.
+ */
 const luminance = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map(i => Number.parseInt(hex.slice(i, i + 2), 16) / 255)
-    .map(c => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
-  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+  const [red, green, blue] = [1, 3, 5].map(offset => Number.parseInt(hex.slice(offset, offset + 2), 16) / 255)
+    .map(channel => (channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * red! + 0.7152 * green! + 0.0722 * blue!
 }
-const contrast = (a: string, b: string) => {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
-  return (hi! + 0.05) / (lo! + 0.05)
+/**
+ * WCAG contrast ratio of two colours.
+ * @param first A colour, as `#rrggbb`.
+ * @param second Another colour.
+ * @returns The ratio, from 1 to 21.
+ */
+const contrast = (first: string, second: string) => {
+  const [lighter, darker] = [luminance(first), luminance(second)].sort((one, other) => other - one)
+  return (lighter! + 0.05) / (darker! + 0.05)
 }
 
 // Tailwind v4 slate and sky values used as text by the tokens.

@@ -6,7 +6,7 @@ test.use({ locale: 'fr-FR', viewport: { width: 1280, height: 800 } })
 
 test('settings apply, persist before first paint, reflow the header and reset', async ({ page }) => {
   const fontRequests: string[] = []
-  page.on('request', r => r.url().includes('.woff2') && fontRequests.push(r.url()))
+  page.on('request', request => request.url().includes('.woff2') && fontRequests.push(request.url()))
   await gotoHydrated(page, '/')
   await expect(page.getByRole('navigation', { name: 'Sections' })).toBeVisible()
   const fontsBefore = fontRequests.length
@@ -43,7 +43,7 @@ test('settings apply, persist before first paint, reflow the header and reset', 
 
 test('the dyslexia face is not downloaded by default', async ({ page }) => {
   const fonts: string[] = []
-  page.on('request', r => r.url().includes('.woff2') && fonts.push(r.url()))
+  page.on('request', request => request.url().includes('.woff2') && fonts.push(request.url()))
   await gotoHydrated(page, '/')
   await page.waitForLoadState('networkidle')
   expect(fonts.length).toBeLessThanOrEqual(1)

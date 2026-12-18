@@ -10,6 +10,11 @@ describe('section schemas', () => {
   })
 
   it('reject more than three pinned posts', () => {
+    /**
+     * A pinned post, for the test.
+     * @param id The post's id.
+     * @returns The raw post.
+     */
     const post = (id: string) => ({ id, url: 'https://example.org', date: '2026-01-01', title: { fr: 't', en: 't' }, excerpt: { fr: 'e', en: 'e' }, pinned: true })
     expect(postsSchema.safeParse({ posts: ['a', 'b', 'c', 'd'].map(post) }).success).toBe(false)
   })

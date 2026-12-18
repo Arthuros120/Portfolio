@@ -1,8 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import { orderedSteps, overlaps, parallelSteps, pathSchema, toMonth, type Step } from '../../shared/content/path'
 
+/**
+ * A valid job step, for the tests.
+ * @param id The step's id, also its title.
+ * @param start Its start date.
+ * @param end Its end date, if any.
+ * @param extra Other fields.
+ * @returns The parsed step.
+ */
 const step = (id: string, start: string, end?: string, extra: Partial<Step> = {}): Step =>
   stepOf({ id, kind: 'job', title: { fr: id, en: id }, start, ...(end ? { end } : {}), ...extra })
+/**
+ * Parses one raw step through the path schema, so defaults apply.
+ * @param raw The step as written in YAML.
+ * @returns The parsed step.
+ */
 const stepOf = (raw: object) => pathSchema.parse({ path: [raw] }).path[0]!
 
 describe('toMonth', () => {
@@ -26,7 +39,7 @@ describe('orderedSteps', () => {
       step('b', '2022-09', '2023-06'),
       step('gone', '2019', '2019', { hidden: true }),
     ]
-    expect(orderedSteps(path).map(s => s.id)).toEqual(['a', 'b', 'c', 'unknown'])
+    expect(orderedSteps(path).map(entry => entry.id)).toEqual(['a', 'b', 'c', 'unknown'])
   })
 })
 
@@ -37,7 +50,7 @@ describe('overlaps', () => {
     const before = step('before', '2020', '2022-08')
     expect(overlaps(school, job)).toBe(true)
     expect(overlaps(before, school)).toBe(false)
-    expect(parallelSteps([school, job, before], school).map(s => s.id)).toEqual(['job'])
+    expect(parallelSteps([school, job, before], school).map(entry => entry.id)).toEqual(['job'])
   })
   it('places a milestone on its own month', () => {
     const diploma = step('diploma', '2025-06')
@@ -51,7 +64,12 @@ describe('overlaps', () => {
 
 describe('pathSchema', () => {
   const base = { kind: 'job', title: { fr: 't', en: 't' }, start: '2020' }
-  const errors = (path: object[]) => pathSchema.safeParse({ path }).error?.issues.map(i => `${i.path.join('.')}: ${i.message}`)
+  /**
+   * Validation errors of a raw path.
+   * @param path The raw steps.
+   * @returns One `field: message` line per issue, or undefined when valid.
+   */
+  const errors = (path: object[]) => pathSchema.safeParse({ path }).error?.issues.map(issue => `${issue.path.join('.')}: ${issue.message}`)
   it('fails on a duplicate id, an unknown scene and an end before start', () => {
     expect(errors([{ id: 'a', ...base }, { id: 'a', ...base }])).toEqual(['path.1.id: duplicate id "a"'])
     expect(errors([{ id: 'a', ...base, scene: 'boat' }])?.[0]).toMatch(/^path\.0\.scene/)
