@@ -21,7 +21,3 @@ path:
     scene: software
     it: true
     summary: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
-    recommendations:
-      - quote: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
-        role: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
-        consent: "[TO PROVIDE]"

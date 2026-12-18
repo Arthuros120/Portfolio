@@ -12,7 +12,8 @@
     "format": "eslint . --fix",
     "typecheck": "nuxt typecheck",
     "prepare": "husky",
-    "test": "vitest run"
+    "test": "vitest run",
+    "generate:preview": "ALLOW_PLACEHOLDERS=true nuxt generate"
   },
   "dependencies": {
     "@nuxt/ui": "^4.13.3",
