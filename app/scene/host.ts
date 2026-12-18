@@ -61,8 +61,7 @@ export class SceneHost {
     this.canvas = canvas
     this.options = options
     const engineOptions: Omit<EngineOptions, 'onStatus'> = {
-      // The stops come from the page's reactive state: a plain copy, so the worker can receive them.
-      stops: JSON.parse(JSON.stringify(options.stops)) as SceneStop[],
+      stops: options.stops.map(plainStop),
       position: options.position,
       night: options.night,
       reduced: options.reduced,
@@ -183,6 +182,16 @@ export class SceneHost {
   private showVisibility(): void {
     this.call({ kind: 'call', method: 'setVisible', args: [this.inView && document.visibilityState !== 'hidden'] })
   }
+}
+
+/**
+ * A plain copy of a stop, so the worker can receive it: the page's stops are reactive proxies, which cannot be cloned
+ * for a worker, and a copy through JSON would turn the end of a running period (Infinity) into null.
+ * @param stop The stop.
+ * @returns Its copy.
+ */
+function plainStop(stop: SceneStop): SceneStop {
+  return { ...stop, months: stop.months ? [stop.months[0], stop.months[1]] : null }
 }
 
 /**
