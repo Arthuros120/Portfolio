@@ -71,21 +71,25 @@ export const contentSchemas = {
 }
 
 export type ContentSchemas = typeof contentSchemas
-export type Content = { [K in keyof ContentSchemas]: z.infer<ContentSchemas[K]> }
+export type Content = { [Name in keyof ContentSchemas]: z.infer<ContentSchemas[Name]> }
 
-/** Links between files: every referenced id must exist. Returns `file: field: message` lines. */
-export function checkReferences(c: Content): string[] {
+/**
+ * Links between files: every referenced id must exist.
+ * @param content The validated content.
+ * @returns One `file: field: message` line per broken link.
+ */
+export function checkReferences(content: Content): string[] {
   const problems: string[] = []
-  const steps = new Set(c.path.path.map(s => s.id))
-  const projects = new Set(c.projects.projects.map(p => p.id))
-  c.projects.projects.forEach((p, i) => {
-    if (p.step && !steps.has(p.step)) problems.push(`content/projects.yaml: projects.${i}.step: unknown step "${p.step}"`)
+  const steps = new Set(content.path.path.map(step => step.id))
+  const projects = new Set(content.projects.projects.map(project => project.id))
+  content.projects.projects.forEach((project, index) => {
+    if (project.step && !steps.has(project.step)) problems.push(`content/projects.yaml: projects.${index}.step: unknown step "${project.step}"`)
   })
-  c.skills.skills.forEach((s, i) => s.projects.forEach((id, j) => {
-    if (!projects.has(id)) problems.push(`content/skills.yaml: skills.${i}.projects.${j}: unknown project "${id}"`)
+  content.skills.skills.forEach((skill, index) => skill.projects.forEach((id, projectIndex) => {
+    if (!projects.has(id)) problems.push(`content/skills.yaml: skills.${index}.projects.${projectIndex}: unknown project "${id}"`)
   }))
-  c.interests.interests.forEach((it, i) => {
-    if (it.step && !steps.has(it.step)) problems.push(`content/interests.yaml: interests.${i}.step: unknown step "${it.step}"`)
+  content.interests.interests.forEach((interest, index) => {
+    if (interest.step && !steps.has(interest.step)) problems.push(`content/interests.yaml: interests.${index}.step: unknown step "${interest.step}"`)
   })
   return problems
 }
