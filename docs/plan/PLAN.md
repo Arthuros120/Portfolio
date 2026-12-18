@@ -1,18 +1,20 @@
 # Development plan
 
-Detailed plan of the portfolio, cut into 50 issues. **One issue = one branch = one pull request**, merged in the order of its dependencies. Specs are in `docs/specs/`, the validated mockup in `docs/mockup/`, the illustrations in `assets/illustrations/`.
+Detailed plan of the portfolio, cut into 51 issues (#1 to #50, then #78 for the code standards, numbered by GitHub). **One issue = one branch = one pull request**, merged in the order of its dependencies. Specs are in `docs/specs/`, the validated mockup in `docs/mockup/`, the illustrations in `assets/illustrations/`.
 
 Status: published on 2026-12-18 as GitHub issues #1 to #50 (same numbers as below), all in the milestone **Lot 1**, which is the first version of the site (v1).
 
 ## Rules
-- Definition of done of Spec 18 on every PR (lint, typecheck, placeholder guard, build, Playwright, Lighthouse budgets; fr/en, light/dark, keyboard, reduced motion, 320 px).
+- Definition of done of Spec 18 on every PR (lint, typecheck, placeholder guard, build, Playwright, Lighthouse budgets; fr/en, light/dark, keyboard, reduced motion, 320 px; code standards).
+- Code standards (root `AGENTS.md`, Spec 18) in every change; the code you touch is brought up to them.
+- PR titles in Conventional Commits, in English, ending with the issue number: `feat(scene): port the canvas engine (#23)`. PRs are squash-merged, so the title is the commit message.
 - Phase 0 can start now. UI work (phase 1 onwards) waits for Arthur's validation of the mockup v10 (`docs/specs/AGENTS.md`).
-- Copy and adapt the mockup's code (scene engine, illustrations) instead of rewriting it.
+- Copy and adapt the mockup's code (scene engine, illustrations) instead of rewriting it, and bring it up to the code standards while porting it: never paste it as is.
 - Nothing is published (image, deployment) without Arthur's explicit request.
 - A behaviour change updates its spec in the same PR and is recorded in `docs/specs/README.md`.
 
 ## Labels and milestones
-- Labels: `phase-0` … `phase-5`, and one type: `feature`, `chore`, `docs`.
+- Labels: `phase-0` … `phase-6`, and one type: `feature`, `chore`, `docs`.
 - One milestone for now: **Lot 1** = the first version of the site (v1), holding the 50 issues. **Lot 2** (no issues yet) will be the private area of Spec 21 (automatic CVs and cover letters), on the hybrid rendering of decision 32.
 
 
@@ -52,23 +54,31 @@ Design tokens, header, footer, themes, i18n, accessibility panel, anchors and th
 | 21 | [Modal system with readable URLs](issues/21-modal-system.md) | feature | 02 | #13, #15 | `feat/21-modal-system` |
 | 22 | [Section wave line with the docking boat](issues/22-wave-line.md) | feature | 12 | #13, #17 | `feat/22-wave-line` |
 
-## Phase 2 — Boat scene
+## Phase 2 — Code standards
+
+Bring the code of phases 0 and 1 up to the code standards (Spec 18, decision 34) and add the automatic guards, before any new feature. Pure refactor: no change of behaviour or rendering.
+
+| # | Issue | Type | Specs | Depends on | Branch |
+|---|---|---|---|---|---|
+| 78 | [Bring the code up to the code standards](issues/78-code-standards.md) | chore | 18 | — | `refactor/78-code-standards` |
+
+## Phase 3 — Boat scene
 
 The hero: the canvas scene of the path, its HTML layer and the step list (Specs 03, 04, 06).
 
 | # | Issue | Type | Specs | Depends on | Branch |
 |---|---|---|---|---|---|
-| 23 | [Port the canvas engine of the boat scene](issues/23-scene-engine.md) | feature | 04, 18 | #13, #21 | `feat/23-scene-engine` |
+| 23 | [Port the canvas engine of the boat scene](issues/23-scene-engine.md) | feature | 04, 18 | #13, #21, #78 | `feat/23-scene-engine` |
 | 24 | [Feed the scene from `path.yaml`](issues/24-scene-data.md) | feature | 04, 06 | #5, #23 | `feat/24-scene-data` |
 | 25 | [Hero HTML layer](issues/25-hero-layer.md) | feature | 03, 04 | #23, #15 | `feat/25-hero-layer` |
 | 26 | [Scene navigation and accessibility](issues/26-scene-navigation.md) | feature | 04, 13 | #24, #25 | `feat/26-scene-navigation` |
 | 27 | [Mini-map, legend and big wave](issues/27-minimap-legend.md) | feature | 04 | #26 | `feat/27-minimap-legend` |
-| 28 | [Step list under the scene](issues/28-step-list.md) | feature | 04, 06 | #5, #21 | `feat/28-step-list` |
+| 28 | [Step list under the scene](issues/28-step-list.md) | feature | 04, 06 | #5, #21, #78 | `feat/28-step-list` |
 | 29 | [Step details modal](issues/29-step-modal.md) | feature | 04, 06, 20 | #28 | `feat/29-step-modal` |
 | 30 | [Recommendation bubbles in the scene](issues/30-scene-bubbles.md) | feature | 04, 20 | #24, #29 | `feat/30-scene-bubbles` |
 | 31 | [Scene on narrow and short screens](issues/31-scene-narrow.md) | feature | 04, 13 | #26, #27 | `feat/31-scene-narrow` |
 
-## Phase 3 — Page sections
+## Phase 4 — Page sections
 
 Projects, tools, interests, recommendations, posts, contact, CV.
 
@@ -83,7 +93,7 @@ Projects, tools, interests, recommendations, posts, contact, CV.
 | 38 | [Contact port](issues/38-contact.md) | feature | 09, 16 | #4, #20, #22 | `feat/38-contact` |
 | 39 | [CV download](issues/39-cv-download.md) | feature | 16 | #4, #17, #25, #38 | `feat/39-cv-download` |
 
-## Phase 4 — Annex pages, SEO, privacy, security
+## Phase 5 — Annex pages, SEO, privacy, security
 
 Legal notice, error pages, SEO and structured data, Umami, CSP.
 
@@ -96,7 +106,7 @@ Legal notice, error pages, SEO and structured data, Umami, CSP.
 | 44 | [Umami Cloud analytics](issues/44-umami.md) | feature | 17 | #1 | `feat/44-umami` |
 | 45 | [CSP and security headers](issues/45-security-headers.md) | feature | 19 | #44 | `feat/45-security-headers` |
 
-## Phase 5 — Delivery
+## Phase 6 — Delivery
 
 Full test suite, container image, release workflow, real content.
 

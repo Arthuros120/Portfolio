@@ -6,6 +6,16 @@ The site is **fast, light, and simple**, and stays that way. Performance is a **
 ## Doctrine (Must)
 - **Simple code, no needless complexity.** Small readable components, explicit props, no generic frameworks-within-the-framework, no premature abstraction. Prefer deleting code to adding options.
 - **Do not reinvent the wheel.** Use, in this order: platform features (HTML, CSS), Nuxt / Nuxt UI built-ins, official Nuxt modules, then a well-maintained small library. Custom implementations of modals, tooltips, i18n, image optimisation, SEO tags, or history management are not accepted without a written reason.
+- **Code standards (Arthur, 2026-12-18, README decision 34).** Simple code is also documented code:
+  - names are real words, never a single letter (loop variables, arrow-function parameters and destructured values included);
+  - every function has a JSDoc block: purpose, parameters, return value;
+  - comments explain why (a constraint, a workaround, a spec rule), never what the next line does;
+  - in a class, public methods come before private ones;
+  - 500 lines at most per file, cyclomatic complexity of 15 at most per function;
+  - no hard-coded colour in components, pages or styles: design tokens or the Nuxt UI theme (tests asserting token values excepted);
+  - user-visible text through i18n keys, never written in a component;
+  - pull request titles in Conventional Commits, in English (`feat(scene): port the canvas engine (#23)`): PRs are squash-merged, so the title is the commit.
+  ESLint enforces names, file length and complexity (`id-length` with the only exceptions `t`, vue-i18n's translation function, and `x`, `y`, canvas coordinates; `max-lines`; `complexity`) and JSDoc on every named function (`jsdoc/require-jsdoc`, from `eslint-plugin-jsdoc` that `@nuxt/eslint` already ships; inline callbacks excepted); a Vitest test fails on a colour literal in `app/components` and `app/pages`.
 - **Every dependency is justified** (what it replaces, its weight). No animation library for what CSS can do.
 - **GreenIT:** minimise bytes, requests, DOM size, and CPU work. Static first, JavaScript only where interaction needs it. No autoplay media, no polling, no third-party scripts except Umami (Spec 17).
 
@@ -59,7 +69,7 @@ These are starting budgets: they may only be **tightened**, or loosened with Art
 - **Recommendation:** also a local script (`pnpm lighthouse`) for checking before pushing; not in a git hook (too slow).
 
 ## Definition of done (every feature)
-Lint, typecheck, placeholder guard, build, Playwright, and Lighthouse budgets pass; works in fr/en, light/dark, keyboard only, reduced motion, 320 px width.
+Lint, typecheck, placeholder guard, build, Playwright, and Lighthouse budgets pass; works in fr/en, light/dark, keyboard only, reduced motion, 320 px width; the code follows the code standards above (doctrine); the PR title is in Conventional Commits.
 
 ## Dependencies
 GLOBAL; applies to all specs; Specs 13, 14, 15, 17.

@@ -1,6 +1,6 @@
 ---
 title: "Step details modal"
-labels: [phase-2, feature]
+labels: [phase-3, feature]
 milestone: "Lot 1"
 depends_on: [28]
 branch: feat/29-step-modal
@@ -19,7 +19,7 @@ branch: feat/29-step-modal
 
 ## Acceptance criteria
 - [ ] Deep link `?step=<id>` opens it; Back closes it
-- [ ] Definition of done of Spec 18: lint, typecheck, placeholder guard, build, Playwright and Lighthouse budgets pass; checked in fr/en, light/dark, keyboard only, reduced motion, 320 px
+- [ ] Definition of done of Spec 18: lint, typecheck, placeholder guard, build, Playwright and Lighthouse budgets pass; checked in fr/en, light/dark, keyboard only, reduced motion, 320 px; code standards of Spec 18 (real-word names, JSDoc on every function, comments that say why, ≤ 500 lines per file, complexity ≤ 15, no hard-coded colour, texts in i18n)
 
 ## Pull request
-One PR from the branch above, titled like this issue, closing it.
+One PR from the branch above to `dev`, titled in Conventional Commits (e.g. `feat(step): step details modal (#29)`), closing it.
