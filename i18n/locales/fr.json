@@ -1,7 +1,6 @@
 {
   "hero": {
     "roleIn": "{role} à {city}"
-<<<<<<< HEAD
   },
   "theme": {
     "title": "Thème",
@@ -9,7 +8,5 @@
     "light": "Clair",
     "dark": "Sombre",
     "system": "Système"
-=======
->>>>>>> origin/dev
   }
 }

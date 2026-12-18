@@ -6,10 +6,7 @@ useHead(() => ({ htmlAttrs: { lang: locales.value.find(l => l.code === locale.va
 <template>
   <UApp>
     <LangSwitch />
-<<<<<<< HEAD
     <ThemeSwitch />
-=======
->>>>>>> origin/dev
     <NuxtPage />
     <DevPlaceholderBadge v-if="$nuxt.isDev" />
   </UApp>
