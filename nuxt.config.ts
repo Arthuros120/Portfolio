@@ -11,7 +11,11 @@ export default defineNuxtConfig({
   },
   compatibilityDate: '2026-12-18',
   nitro: {
-    prerender: { routes: ['/', '/en'] },
+    prerender: {
+      routes: ['/', '/en'],
+      // The legal notice page comes with issue #40: remove this line then.
+      ignore: ['/mentions-legales', '/en/legal-notice'],
+    },
   },
   typescript: {
     strict: true,
@@ -20,13 +24,6 @@ export default defineNuxtConfig({
     config: {
       stylistic: true,
     },
-  },
-  icon: {
-    // Icons are bundled at build, never fetched from the Iconify API (no CDN, Specs 07, 19).
-    provider: 'none',
-    fallbackToApi: false,
-    clientBundle: { scan: true },
-    serverBundle: 'local',
   },
   fonts: {
     // Self-hosted, never loaded from a CDN (Specs 12, 17): files come from the @fontsource npm
@@ -52,5 +49,12 @@ export default defineNuxtConfig({
     experimental: { nitroContextDetection: false },
     // Smaller client runtime (Spec 18 JavaScript budget): no global components or directives.
     bundle: { fullInstall: false },
+  },
+  icon: {
+    // Icons are bundled at build, never fetched from the Iconify API (no CDN, Specs 07, 19).
+    provider: 'none',
+    fallbackToApi: false,
+    clientBundle: { scan: true },
+    serverBundle: 'local',
   },
 })

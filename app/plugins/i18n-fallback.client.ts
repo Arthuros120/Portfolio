@@ -5,16 +5,16 @@
  * mounted, as a normal locale switch.
  * - On the root only: the stored choice wins; otherwise the first of the browser's languages that
  *   the site speaks; a browser in neither French nor English gets English (Arthur, 2026-12-10).
- * - Every switch is stored in a functional cookie (Spec 17: no consent needed).
+ * - Every switch is stored in localStorage, like the theme: the site sets no cookie (Spec 17).
  */
 export default defineNuxtPlugin((nuxtApp) => {
-  const stored = useCookie<'fr' | 'en' | null>('lang', { maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const key = 'lang'
   nuxtApp.hook('i18n:localeSwitched', ({ newLocale }) => {
-    stored.value = newLocale as 'fr' | 'en'
+    localStorage.setItem(key, newLocale)
   })
   nuxtApp.hook('app:mounted', () => {
     if (location.pathname !== '/') return
     const spoken = navigator.languages.map(l => l.slice(0, 2).toLowerCase()).find(l => l === 'fr' || l === 'en')
-    if ((stored.value ?? spoken ?? 'en') === 'en') nuxtApp.$i18n.setLocale('en')
+    if ((localStorage.getItem(key) ?? spoken ?? 'en') === 'en') nuxtApp.$i18n.setLocale('en')
   })
 })
