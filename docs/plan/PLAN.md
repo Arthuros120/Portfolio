@@ -13,7 +13,7 @@ Status: published on 2026-12-18 as GitHub issues #1 to #50 (same numbers as belo
 
 ## Labels and milestones
 - Labels: `phase-0` … `phase-5`, and one type: `feature`, `chore`, `docs`.
-- One milestone for now: **Lot 1** = the first version of the site (v1), holding the 50 issues.
+- One milestone for now: **Lot 1** = the first version of the site (v1), holding the 50 issues. **Lot 2** (no issues yet) will be the private area of Spec 21 (automatic CVs and cover letters), on the hybrid rendering of decision 32.
 
 
 ## Phase 0 — Foundation

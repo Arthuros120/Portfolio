@@ -8,12 +8,13 @@ branch: chore/47-container-image
 
 # Container image
 
-**Goal.** A minimal image serving the static output.
+**Goal.** A minimal image running the Nitro server (decision 32: hybrid rendering, public pages prerendered).
 
 **Specs:** 15, 19 (in `docs/specs/`). **Depends on:** #45 CSP and security headers.
 
 ## Scope
-- Smallest maintained official static server image
+- Nitro `node-server` output on the smallest maintained official Node image, non-root, read-only file system
+- Server-side language redirect of `/` (Spec 11), then remove the client plugin
 - Security and cache headers of Spec 19
 - Error pages wired
 
