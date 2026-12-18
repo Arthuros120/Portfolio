@@ -32,7 +32,7 @@ const moreOpen = ref(false)
       >~/</span>arthur-hamelin</a>
 
       <nav
-        class="hidden gap-1 min-[75rem]:flex"
+        class="hidden gap-1 nav-full:flex"
         :aria-label="t('nav.label')"
       >
         <a
@@ -73,7 +73,7 @@ const moreOpen = ref(false)
       </nav>
 
       <div class="flex flex-1 flex-wrap items-center justify-end gap-1 lg:gap-x-3">
-        <div class="hidden items-center gap-1 min-[75rem]:flex">
+        <div class="hidden items-center gap-1 nav-full:flex">
           <UButton
             to="#contact"
             variant="outline"
@@ -91,8 +91,9 @@ const moreOpen = ref(false)
             :label="t('header.cv')"
           />
         </div>
-        <LangSwitch class="hidden min-[75rem]:inline-flex" />
+        <LangSwitch class="hidden nav-full:inline-flex" />
         <ThemeSwitch />
+        <A11yPanel />
         <LazyMobileMenu hydrate-on-interaction />
       </div>
     </div>

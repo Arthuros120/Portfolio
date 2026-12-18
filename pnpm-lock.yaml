@@ -201,6 +201,9 @@ importers:
         specifier: ^4.3.5
         version: 4.3.5
     devDependencies:
+      '@fontsource/atkinson-hyperlegible':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/chewy':
         specifier: ^5.3.1
         version: 5.3.1
@@ -690,6 +693,9 @@ packages:
     resolution: {integrity: sha512-043dyEKD9TDSfz080YH2vobubgg+NIo/9Fw4RAl7sEMpD8Am1DNrrSTl/GpMBjyGHoD/FbJY2QLawY+HSQsEIA==}
     peerDependencies:
       vue: '>=3.3.0'
+
+  '@fontsource/atkinson-hyperlegible@5.3.1':
+    resolution: {integrity: sha512-esxZKkqE3WrZbMCaOnuFD4wJQZAfB53M2q9KRgAKrE1lQl6ZOyLwfK7sl6Jw/ZWwRnCOF65SY4NksVCAhRXA9Q==}
 
   '@fontsource/chewy@5.3.1':
     resolution: {integrity: sha512-F12FV6oefp5jfTgac9rYHjG6e1SvKdUMPNuKoKtCVswYQr1j75Bt56QQ3r3XFzOhuN3YaCRvLq0vLxSzVtQwUQ==}
@@ -7406,6 +7412,8 @@ snapshots:
       '@floating-ui/dom': 1.8.0
       '@floating-ui/utils': 0.2.12
       vue: 3.5.47(typescript@6.0.3)
+
+  '@fontsource/atkinson-hyperlegible@5.3.1': {}
 
   '@fontsource/chewy@5.3.1': {}
 

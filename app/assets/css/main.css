@@ -1,6 +1,26 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+/* Full header from 75rem, a breakpoint that follows the panel's text size (Spec 13: larger text
+   reflows like browser zoom; media queries ignore a root font size set by the page). */
+@custom-variant nav-full {
+  @media (min-width: 75rem) {
+    html:not(.fs1, .fs2) & {
+      @slot;
+    }
+  }
+  @media (min-width: 84.375rem) {
+    html.fs1 & {
+      @slot;
+    }
+  }
+  @media (min-width: 93.75rem) {
+    html.fs2 & {
+      @slot;
+    }
+  }
+}
+
 /*
  * Design tokens (Spec 12), taken from the mockup v10. Change a value here and the whole site follows.
  * Nuxt UI's own tokens (--ui-*) already give the mockup's slate text, borders and grounds; only the
@@ -102,6 +122,48 @@
     font-family: var(--font-title);
     font-weight: 400;
   }
+}
+
+/* Accessibility panel (Spec 13): classes set on <html> before first paint, tokens only. */
+html.fs1 {
+  font-size: 112.5%;
+}
+html.fs2 {
+  font-size: 125%;
+}
+/* Dyslexia-friendly face: the file is only downloaded once this class uses it. */
+html.dys {
+  --site-font-title: "Atkinson Hyperlegible", var(--site-font-text);
+  --site-font-text: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+}
+/* Stronger contrast: texts, borders and links change; the drawn scene keeps its palette. */
+html.hc {
+  --ui-text: var(--ui-color-neutral-900);
+  --ui-text-muted: var(--ui-color-neutral-700);
+  --ui-text-toned: var(--ui-color-neutral-800);
+  --ui-border: var(--ui-color-neutral-400);
+  --ui-border-accented: var(--ui-color-neutral-500);
+  --ui-primary: var(--ui-color-primary-800);
+}
+html.hc.dark {
+  --ui-text: var(--ui-color-neutral-50);
+  --ui-text-muted: var(--ui-color-neutral-300);
+  --ui-text-toned: var(--ui-color-neutral-200);
+  --ui-border: var(--ui-color-neutral-500);
+  --ui-border-accented: var(--ui-color-neutral-400);
+  --ui-primary: var(--ui-color-primary-300);
+}
+html.hc :is(nav a, main a, footer a) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+html.reduce-motion *,
+html.reduce-motion ::before,
+html.reduce-motion ::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
