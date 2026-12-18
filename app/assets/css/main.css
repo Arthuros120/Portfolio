@@ -18,6 +18,11 @@
   --color-sail: var(--site-sail);
   --color-accent: var(--site-accent);
 
+  /* Typefaces: titles in Chewy (Arthur, 2026-12-17), text in the system stack (mockup v3). The
+     accessibility panel swaps them through --site-font-* (Spec 13). */
+  --font-title: var(--site-font-title);
+  --font-sans: var(--site-font-text);
+
   /* Motion: short, calm, CSS only (Spec 12). */
   --ease-sea: cubic-bezier(0.3, 0.6, 0.2, 1);
   --default-transition-duration: 200ms;
@@ -25,6 +30,9 @@
 }
 
 :root {
+  --site-font-title: "Chewy", ui-rounded, system-ui, sans-serif;
+  --site-font-text: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
   /* Primary text and buttons in sky-700 (AA on every light ground); sky-500 stays for drawings (--site-sail). */
   --ui-primary: var(--ui-color-primary-700);
   /* Muted text one step darker than Nuxt UI's default, so it stays AA on the washed sections. */
@@ -56,6 +64,15 @@
   --site-sail: var(--ui-color-primary-400);
   --site-shadow: rgb(0 0 0 / 60%);
   --site-header: rgb(15 23 43 / 78%);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-title);
+    font-weight: 400;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
