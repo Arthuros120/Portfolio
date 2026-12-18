@@ -25,6 +25,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@iconify-json/lucide": "^1.2.167",
     "@lhci/cli": "^0.17.0",
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/kit": "^4.7.1",
