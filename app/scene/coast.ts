@@ -118,11 +118,11 @@ export function drawLighthouseHead(context: Context, view: SceneView): void {
  * @param foot Where its mast stands.
  * @param height Its height.
  * @param phase Where its blades start.
+ * @param width The scale of its strokes: the coast's by default, an island's own on an island.
  */
-export function drawMill(context: Context, view: SceneView, foot: [number, number], height: number, phase: number): void {
+export function drawMill(context: Context, view: SceneView, foot: [number, number], height: number, phase: number, width = view.geometry.softScale): void {
   const [x, y] = foot
   const hub = y - height
-  const width = view.geometry.softScale
   context.lineWidth = 1.8 * width
   context.beginPath()
   context.moveTo(x, y + 4)

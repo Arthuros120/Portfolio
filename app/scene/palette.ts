@@ -5,7 +5,7 @@
  */
 
 /** Lists of colours, by name, with their length. Token `--scene-day-sea-low-3` is `seaLow[2]` by day. */
-const COLOUR_LISTS = { sky: 3, sea: 5, seaLow: 5, crew: 4 } as const
+const COLOUR_LISTS = { sky: 3, sea: 5, seaLow: 5, crew: 4, city: 2 } as const
 
 /** Single colours. Token `--scene-night-white-cap` is `whiteCap` by night. */
 const COLOURS = [
@@ -13,11 +13,11 @@ const COLOURS = [
   'lighthouseLamp', 'lighthouseOff', 'beam', 'cloud', 'gull', 'farSail', 'farJib', 'farHull', 'markerOn', 'hatch', 'haze',
   'sail', 'jib', 'hull', 'window', 'flag', 'coat', 'head', 'hat', 'hatBand', 'mac', 'macBase', 'macScreen', 'macText', 'macDot',
   'shade', 'foam', 'wind', 'pointer', 'glow', 'buoy', 'buoyText', 'buoyOnText', 'band', 'lamp', 'pier', 'pierTop', 'pile', 'ghost',
-  'rope',
+  'rope', 'palm', 'sign',
 ] as const
 
-/** Opacities by day and by night: numbers, not colours, so they stay here. */
-const OPACITIES = { whiteCap: [0.95, 0.5], beam: [0.16, 0.22], hatch: [0.13, 0.1], haze: [0.7, 0.14], shade: [0.14, 0.3], wind: [0.7, 0.85], rope: [0.8, 0.8] } as const
+/** Opacities by day and by night: numbers, not colours, so they stay here. `distance`: how far an island of the wake melts into the sky. */
+const OPACITIES = { whiteCap: [0.95, 0.5], beam: [0.16, 0.22], hatch: [0.13, 0.1], haze: [0.7, 0.14], shade: [0.14, 0.3], wind: [0.7, 0.85], rope: [0.8, 0.8], distance: [0.44, 0.46] } as const
 
 type ListName = keyof typeof COLOUR_LISTS
 type ColourName = typeof COLOURS[number]

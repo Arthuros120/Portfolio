@@ -10,6 +10,7 @@ import { drawCoastHills, drawLighthouseHead } from './coast'
 import { drawBuoyRings, drawBuoys, isBuoy, pickStop } from './markers'
 import { drawPeriods } from './periods'
 import { drawMooring, drawPiers } from './piers'
+import { drawIslands } from './islands'
 import { drawIslets } from './islets'
 import { drawFarBoats, drawGulls } from './offing'
 import { drawHaze, drawSky } from './sky'
@@ -329,7 +330,9 @@ export class SceneEngine {
     context.setTransform(view.geometry.pixelRatio, 0, 0, view.geometry.pixelRatio, 0, 0)
     context.globalAlpha = 1
     drawSky(context, view)
+    drawIslands(context, view, true)
     drawCoastHills(context, view)
+    drawIslands(context, view, false)
     drawLighthouseHead(context, view)
     drawHaze(context, view)
     drawGulls(context, view)
