@@ -50,6 +50,14 @@
   --site-shadow: rgb(0 89 138 / 28%); /* only under what floats: modals, hovered card */
   --site-header: rgb(255 255 255 / 78%); /* liquid glass, header only */
   --site-sea: #d8eefe; /* the scene's nearest sea, under modal titles */
+  /* Scene colours (mockup board Main), shared by the scene and the boats drawn around the site. */
+  --scene-sea1: #d8eefe;
+  --scene-sea2: #b3defd;
+  --scene-sea3: #88cbfb;
+  --scene-hull: #0f172b;
+  --scene-sail: #00a6f4;
+  --scene-jib: #9dd4fc;
+  --scene-win: #b1ddfd;
   /* One wave, repeated along a line (mockup v9). */
   --site-wave-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='12'%3E%3Cpath d='M0 7q12.5-6 25 0t25 0V0H0z'/%3E%3C/svg%3E");
 }
@@ -68,9 +76,21 @@
   --site-shadow: rgb(0 0 0 / 60%);
   --site-header: rgb(15 23 43 / 78%);
   --site-sea: #162e48;
+  --scene-sea1: #162e48;
+  --scene-sea2: #1b486a;
+  --scene-sea3: #1d6590;
+  --scene-hull: #fff;
+  --scene-sail: #00bcff;
+  --scene-jib: #1d638d;
+  --scene-win: #00bcff;
 }
 
 @layer base {
+  /* Anchors land under the sticky header (Spec 02). */
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
   h1,
   h2,
   h3 {

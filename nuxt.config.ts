@@ -1,5 +1,8 @@
 import { fileURLToPath } from 'node:url'
 
+/** E2E fixture pages, test/fixtures/<Name>Fixture.vue served at /e2e/<name>. */
+const fixtures = ['modal', 'anchors']
+
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n'],
   app: {
@@ -14,7 +17,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-12-18',
   nitro: {
     prerender: {
-      routes: ['/', '/en', ...(process.env.E2E_FIXTURES === 'true' ? ['/e2e/modal'] : [])],
+      routes: ['/', '/en', ...(process.env.E2E_FIXTURES === 'true' ? fixtures.map(f => `/e2e/${f}`) : [])],
       // The legal notice page comes with issue #40: remove this line then.
       ignore: ['/mentions-legales', '/en/legal-notice'],
     },
@@ -26,7 +29,10 @@ export default defineNuxtConfig({
     // Test pages for the e2e suite, built only when E2E_FIXTURES=true (CI preview build), never in production.
     'pages:extend'(pages) {
       if (process.env.E2E_FIXTURES !== 'true') return
-      pages.push({ name: 'e2e-modal', path: '/e2e/modal', file: fileURLToPath(new URL('./test/fixtures/ModalFixture.vue', import.meta.url)) })
+      for (const f of fixtures) {
+        const file = `${f[0]!.toUpperCase()}${f.slice(1)}Fixture.vue`
+        pages.push({ name: `e2e-${f}`, path: `/e2e/${f}`, file: fileURLToPath(new URL(`./test/fixtures/${file}`, import.meta.url)) })
+      }
     },
   },
   eslint: {
