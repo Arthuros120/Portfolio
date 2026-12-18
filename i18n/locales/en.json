@@ -45,7 +45,7 @@
     "source": "Source code",
     "sourceHint": "on GitHub, new tab",
     "backToScene": "Back to the scene",
-    "copyright": "© {year} Arthur Hamelin. Static site, no tracking."
+    "copyright": "© {year} Arthur Hamelin. Static site, one cookie only: your language."
   },
   "modal": {
     "close": "Close"
@@ -70,5 +70,11 @@
     "rmSystem": "Requested by your browser",
     "rmNote": "The scene stays still",
     "reset": "Reset settings"
+  },
+  "cookie": {
+    "title": "Just one cookie on board",
+    "text": "It remembers your language, nothing else: no tracking, no ads.",
+    "ok": "Got it",
+    "more": "Learn more"
   }
 }
