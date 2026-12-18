@@ -1,7 +1,7 @@
 import { CROSSING_SECONDS, GUST_DELAY } from './constants'
 import { computeGeometry, type Frame } from './layout'
 import { clamp } from './math'
-import { PaletteMixer } from './palette'
+import { PaletteMixer, type SceneTokens } from './palette'
 import { drawBigWave, drawWaveRow, toScreen } from './sea'
 import { createSimulation, isCalm, updateSimulation, type Voyage } from './simulation'
 import { drawBoat, drawFoam, drawShade, drawSpray } from './boat'
@@ -21,8 +21,10 @@ export interface EngineOptions {
   position: number
   night: boolean
   reduced: boolean
-  /** Reads what the page puts on top of the canvas (text zone, mini-map), in pixels. */
-  measure: () => Pick<Frame, 'textZone' | 'minimapBottom'>
+  /** A touch screen: bigger targets. */
+  coarse: boolean
+  /** The scene's colour tokens, read on the page. */
+  tokens: SceneTokens
   /**
    * Called when the position, the target or the busy state changes.
    * @param status The new status.
@@ -30,13 +32,17 @@ export interface EngineOptions {
   onStatus: (status: SceneStatus) => void
 }
 
+/** The size of the canvas's box and what the page puts on top of it, measured by the page. */
+export type SceneSize = Frame
+
 /**
  * The boat scene on its canvas (Spec 04): one 2D canvas that only draws the picture, every piece of information
  * staying in the HTML. About 30 frames per second at rest, paused off-screen, behind a modal and in a hidden tab;
- * a still picture with reduced motion.
+ * a still picture with reduced motion. It touches no DOM, so it runs in a worker on an OffscreenCanvas: the page's
+ * SceneHost measures the box and watches visibility for it.
  */
 export class SceneEngine {
-  private readonly canvas: HTMLCanvasElement
+  private readonly canvas: HTMLCanvasElement | OffscreenCanvas
   private readonly context: CanvasRenderingContext2D
   private readonly options: EngineOptions
   private readonly palette: PaletteMixer
@@ -53,34 +59,23 @@ export class SceneEngine {
   private lastTime = 0
   private skippedFrame = false
   private destroyed = false
-  private readonly resizeObserver: ResizeObserver
-  private readonly intersectionObserver: IntersectionObserver
-  private readonly onVisibility = () => this.kick()
 
   /**
-   * Mounts the scene on its canvas and draws the first frame.
-   * @param canvas The canvas, sized by the style sheet.
+   * Mounts the scene on its canvas. The first frame comes with the first resize.
+   * @param canvas The canvas, or the OffscreenCanvas it handed to a worker.
    * @param options What the page gives the engine.
    */
-  constructor(canvas: HTMLCanvasElement, options: EngineOptions) {
+  constructor(canvas: HTMLCanvasElement | OffscreenCanvas, options: EngineOptions) {
     this.canvas = canvas
-    this.context = canvas.getContext('2d')!
+    // The drawings are typed for the page's context; an OffscreenCanvas context has every method they use.
+    this.context = canvas.getContext('2d') as CanvasRenderingContext2D
     this.options = options
-    this.palette = new PaletteMixer(document.documentElement)
-    this.coarse = window.matchMedia('(pointer: coarse)').matches
+    this.palette = new PaletteMixer(options.tokens)
+    this.coarse = options.coarse
     this.abroadStops = options.stops.flatMap((stop, index) => (stop.abroad ? [index] : []))
     this.goal = options.position
     this.reduced = options.reduced
     this.status = { position: options.position, target: options.position, busy: false }
-    this.resizeObserver = new ResizeObserver(() => this.resize())
-    this.resizeObserver.observe(canvas)
-    this.intersectionObserver = new IntersectionObserver((entries) => {
-      this.visible = entries.at(-1)!.isIntersecting
-      this.kick()
-    })
-    this.intersectionObserver.observe(canvas)
-    document.addEventListener('visibilitychange', this.onVisibility)
-    this.resize()
   }
 
   /**
@@ -185,13 +180,38 @@ export class SceneEngine {
     this.kick()
   }
 
-  /** Stops the loop and lets go of the page. */
+  /**
+   * The scene shows or hides: scrolled out of view, or the tab hidden. Hidden, it stops.
+   * @param visible True when the visitor can see it.
+   */
+  setVisible(visible: boolean): void {
+    this.visible = visible
+    this.kick()
+  }
+
+  /**
+   * Sizes the canvas and the world to the box. If only the height changed, a crossing under way goes on.
+   * @param size The box, measured by the page.
+   */
+  resize(size: SceneSize): void {
+    const { width, height, pixelRatio } = size
+    if (!width || !height) return
+    const pixels = [Math.round(width * pixelRatio), Math.round(height * pixelRatio)] as const
+    if (this.canvas.width !== pixels[0] || this.canvas.height !== pixels[1]) [this.canvas.width, this.canvas.height] = pixels
+    const old = this.geometry
+    this.geometry = computeGeometry(size, this.options.stops.length)
+    if (!this.simulation) this.simulation = createSimulation(this.geometry, this.goal, this.options.night ? 1 : 0)
+    else if (!old || old.width !== width || old.spacing !== this.geometry.spacing) this.place(this.goal)
+    // Settle the boat on the waves before the first picture.
+    this.update(0)
+    this.paint()
+    this.kick()
+  }
+
+  /** Stops the loop. */
   destroy(): void {
     this.destroyed = true
     cancelAnimationFrame(this.frame)
-    this.resizeObserver.disconnect()
-    this.intersectionObserver.disconnect()
-    document.removeEventListener('visibilitychange', this.onVisibility)
   }
 
   /**
@@ -208,25 +228,7 @@ export class SceneEngine {
    * @returns True when the scene animates.
    */
   private animated(): boolean {
-    return !this.reduced && this.visible && document.visibilityState !== 'hidden'
-  }
-
-  /** Sizes the canvas and the world to the box. If only the height changed, a crossing under way goes on. */
-  private resize(): void {
-    const width = this.canvas.clientWidth
-    const height = this.canvas.clientHeight
-    if (!width || !height) return
-    const pixelRatio = Math.min(2, window.devicePixelRatio || 1)
-    const pixels = [Math.round(width * pixelRatio), Math.round(height * pixelRatio)] as const
-    if (this.canvas.width !== pixels[0] || this.canvas.height !== pixels[1]) [this.canvas.width, this.canvas.height] = pixels
-    const old = this.geometry
-    this.geometry = computeGeometry({ width, height, pixelRatio, ...this.options.measure() }, this.options.stops.length)
-    if (!this.simulation) this.simulation = createSimulation(this.geometry, this.goal, this.options.night ? 1 : 0)
-    else if (!old || old.width !== width || old.spacing !== this.geometry.spacing) this.place(this.goal)
-    // Settle the boat on the waves before the first picture.
-    this.update(0)
-    this.paint()
-    this.kick()
+    return !this.reduced && this.visible
   }
 
   /**
