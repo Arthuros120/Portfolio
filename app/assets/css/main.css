@@ -1,2 +1,70 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+
+/*
+ * Design tokens (Spec 12), taken from the mockup v10. Change a value here and the whole site follows.
+ * Nuxt UI's own tokens (--ui-*) already give the mockup's slate text, borders and grounds; only the
+ * differences and the site's own tokens are set here. Light values on :root, dark values on .dark.
+ * No noise or grain anywhere: texture comes from drawn marks only.
+ */
+@theme {
+  /* Site colours, usable as Tailwind utilities: bg-wash, text-accent, bg-deep… */
+  --color-wash: var(--site-wash);
+  --color-tint: var(--site-tint);
+  --color-stage: var(--site-stage);
+  --color-stage-border: var(--site-stage-border);
+  --color-chip: var(--site-chip);
+  --color-deep: var(--site-deep);
+  --color-sail: var(--site-sail);
+  --color-accent: var(--site-accent);
+
+  /* Motion: short, calm, CSS only (Spec 12). */
+  --ease-sea: cubic-bezier(0.3, 0.6, 0.2, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: var(--ease-sea);
+}
+
+:root {
+  /* Primary text and buttons in sky-700 (AA on every light ground); sky-500 stays for drawings (--site-sail). */
+  --ui-primary: var(--ui-color-primary-700);
+  /* Muted text one step darker than Nuxt UI's default, so it stays AA on the washed sections. */
+  --ui-text-muted: var(--ui-color-neutral-600);
+
+  --site-wash: #e6f4ff; /* light band between sections: the palest sea of the scene */
+  --site-tint: #f3faff;
+  --site-stage: #f0f8ff;
+  --site-stage-border: #a3d0f3;
+  --site-chip: #e4f3ff;
+  --site-deep: #0069a8; /* the deep sea, at the footer */
+  --site-sail: var(--ui-color-primary-500);
+  /* Accent = the colour of light (scene lamps, availability dot…). Never a text colour on light grounds. */
+  --site-accent: #ffc233;
+  --site-shadow: rgb(0 89 138 / 28%); /* only under what floats: modals, hovered card */
+  --site-header: rgb(255 255 255 / 78%); /* liquid glass, header only */
+}
+
+.dark {
+  --ui-primary: var(--ui-color-primary-400);
+  --ui-text-muted: var(--ui-color-neutral-400);
+
+  --site-wash: #14263f;
+  --site-tint: #121f36;
+  --site-stage: #122138;
+  --site-stage-border: #275d81;
+  --site-chip: #152b45;
+  --site-deep: #0a1222;
+  --site-sail: var(--ui-color-primary-400);
+  --site-shadow: rgb(0 0 0 / 60%);
+  --site-header: rgb(15 23 43 / 78%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
