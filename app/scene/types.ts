@@ -1,4 +1,4 @@
-import type { KINDS } from '#shared/content/path'
+import type { KINDS, SCENES } from '#shared/content/path'
 import type { Palette } from './palette'
 import type { Timeline } from './timeline'
 
@@ -22,7 +22,12 @@ export interface SceneStop {
   /** The step's short name, and the end date written on the line of the current step ("05/2022", "today"). */
   label: string
   endLabel: string
+  /** The island of its sector (Spec 04), the city to come for the final port of call; none for the departure. */
+  island: IslandKind | null
 }
+
+/** The islands of the sectors: the closed list of `path.yaml` (Spec 04), and the city to come of the final port. */
+export type IslandKind = typeof SCENES[number] | 'call'
 
 /**
  * Sizes and places of the scene for the current box, computed on every resize (layout.ts). The world is a line with

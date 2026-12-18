@@ -37,6 +37,8 @@ function stopOf(step: Step, words: StopWords): SceneStop {
     point: step.end === undefined,
     label: (step.short ?? step.title)[words.locale],
     endLabel: endLabelOf(step, words.today),
+    // Education steps share one school (Spec 04), unless the step names another island.
+    island: step.scene ?? (step.kind === 'education' ? 'school' : null),
   }
 }
 
@@ -51,9 +53,9 @@ export function toSceneStops(path: Step[], words: StopWords): SceneStop[] {
   const steps = orderedSteps(path).filter(step => !step.hidden)
   const bare = { months: null, point: true, label: '', endLabel: '' }
   return [
-    { kind: 'start', it: false, abroad: false, ...bare },
+    { kind: 'start', it: false, abroad: false, ...bare, island: null },
     ...steps.map(step => stopOf(step, words)),
     // The final port of call is a job to come in IT (mockup scene-source).
-    { kind: 'call', it: true, abroad: false, ...bare },
+    { kind: 'call', it: true, abroad: false, ...bare, island: 'call' },
   ]
 }

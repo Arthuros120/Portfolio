@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { layersOf } from '../../app/scene/islands'
 import { computeGeometry } from '../../app/scene/layout'
 import { isBuoy } from '../../app/scene/markers'
 import { toSceneStops } from '../../app/scene/stops'
 import { computeTimeline } from '../../app/scene/timeline'
+import type { SceneView } from '../../app/scene/types'
 import type { Step } from '../../shared/content/path'
 
 // The boat scene's engine (#80): its layout, its stops and its palette tokens (Spec 04).
@@ -84,5 +86,34 @@ describe('scene palette', () => {
     const names = (time: string) => [...css.matchAll(new RegExp(`--scene-${time}-([a-z0-9-]+):`, 'g'))].map(match => match[1]).sort()
     expect(names('day').length).toBeGreaterThan(0)
     expect(names('night')).toEqual(names('day'))
+  })
+})
+
+describe('scene islands', () => {
+  const stops = toSceneStops([
+    step('food', '2020-09', { end: '2022-05', scene: 'food', kind: 'student-job' }),
+    step('school', '2021-09', { end: '2023-06', kind: 'education' }),
+    step('grid', '2023-09', { end: 'present', scene: 'grid' }),
+    step('club', '2025-01', { end: 'present', scene: 'club', kind: 'business' }),
+  ], words)
+  const timeline = computeTimeline(stops, isBuoy)
+  const geometry = computeGeometry({ width: 1280, height: 735, pixelRatio: 1, textZone: 0, minimapBottom: 0 }, stops.length)
+  /**
+   * The islands the view shows with the boat at a stop.
+   * @param index The stop.
+   * @returns Each island's kind and plane.
+   */
+  const at = (index: number) => layersOf({ geometry, stops, timeline, simulation: { camera: geometry.stopX[index]! } } as unknown as SceneView)
+    .map(layer => `${layer.island.kind}:${layer.plane}`)
+
+  it('give education the school, and the final port its city to come', () => {
+    expect(stops.map(stop => stop.island)).toEqual([null, 'food', 'school', 'grid', 'club', 'call'])
+  })
+
+  it('rise at their stop, and keep a running period in the wake', () => {
+    expect(at(1)).toEqual(['food:0'])
+    // The food job still runs at the school's stop: its island stays in the wake.
+    expect(at(2)).toEqual(['food:1', 'school:0'])
+    expect(at(4)).toEqual(['grid:1', 'club:0'])
   })
 })
