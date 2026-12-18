@@ -1,0 +1,31 @@
+import { expect, test } from '@playwright/test'
+import { gotoHydrated } from './hydrated'
+
+// French, as the visitors the site expects: the root page then needs no redirect.
+test.use({ locale: 'fr-FR' })
+
+// The step list under the scene (#28, Spec 04 and 06): one card per visible step, then the port to come.
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('every step is readable in the static HTML', async ({ page }) => {
+    await page.goto('/')
+    const cards = page.locator('ol[aria-labelledby="steps-title"] > li')
+    // Two placeholder steps in path.yaml, then the port to come.
+    await expect(cards).toHaveCount(3)
+    await expect(cards.first().locator('h3')).toHaveText('[PLACEHOLDER]')
+    await expect(cards.first()).toContainText('[TO PROVIDE]')
+    await expect(cards.last().locator('a[href="#contact"]')).toBeVisible()
+  })
+})
+
+test('a click anywhere on a card opens its step, and the boat stays at the port', async ({ page }) => {
+  await gotoHydrated(page, '/')
+  const card = page.locator('ol[aria-labelledby="steps-title"] > li').first()
+  await card.scrollIntoViewIfNeeded()
+  const box = (await card.boundingBox())!
+  // Lower left of the card, away from its title: the whole card takes the click.
+  await page.mouse.click(box.x + 12, box.y + box.height - 8)
+  await expect(page).toHaveURL(/[?&]step=placeholder-education\b/)
+  await expect(page.locator('.path-scene')).toHaveAttribute('data-position', '0')
+})

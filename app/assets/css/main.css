@@ -79,6 +79,11 @@
   --site-shadow: rgb(0 89 138 / 28%); /* only under what floats: modals, hovered card */
   --site-header: rgb(255 255 255 / 78%); /* liquid glass, header only */
   --site-sea: #d8eefe; /* the scene's nearest sea, under modal titles */
+  /* The bands of the step cards (mockup v9): a step to come, a passed step, the boat's stop, a hovered card. */
+  --site-band-1: #d8eefe;
+  --site-band-2: #b3defd;
+  --site-band-3: #88cbfb;
+  --site-band-hover: #5fbbf8;
   /* Scene colours (mockup board Main), shared by the scene and the boats drawn around the site. */
   --scene-sea1: #d8eefe;
   --scene-sea2: #b3defd;
@@ -258,6 +263,10 @@
   --site-shadow: rgb(0 0 0 / 60%);
   --site-header: rgb(15 23 43 / 78%);
   --site-sea: #162e48;
+  --site-band-1: #162e48;
+  --site-band-2: #1b486a;
+  --site-band-3: #1d6590;
+  --site-band-hover: #1f77a8;
   --scene-sea1: #162e48;
   --scene-sea2: #1b486a;
   --scene-sea3: #1d6590;

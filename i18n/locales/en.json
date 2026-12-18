@@ -104,5 +104,15 @@
   "legend": {
     "duration": "length of a step",
     "parallel": "alongside"
+  },
+  "steps": {
+    "title": "All the steps",
+    "lead": "Every port of call left something in the hold.",
+    "more": "Learn more",
+    "parallel": "Alongside: {list}",
+    "keywords": "Keywords",
+    "callKind": "Next port of call",
+    "callTitle": "What if my next port of call were yours?",
+    "callLine": "The rest of the voyage is yet to be written."
   }
 }

@@ -104,5 +104,15 @@
   "legend": {
     "duration": "durée d’une étape",
     "parallel": "en parallèle"
+  },
+  "steps": {
+    "title": "Toutes les étapes",
+    "lead": "Chaque escale a laissé quelque chose dans la cale.",
+    "more": "En savoir plus",
+    "parallel": "En parallèle : {list}",
+    "keywords": "Mots clés",
+    "callKind": "Prochaine escale",
+    "callTitle": "Et si je faisais escale chez vous ?",
+    "callLine": "La suite du voyage reste à écrire."
   }
 }

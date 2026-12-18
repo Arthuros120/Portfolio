@@ -65,7 +65,7 @@ These are starting budgets: they may only be **tightened**, or loosened with Art
 - Hooks must not be bypassed as a habit; CI runs the same checks anyway.
 
 ### Lighthouse CI
-- `@lhci/cli` (Lighthouse CI) in GitHub Actions against the static output, mobile preset, several runs median, **assertions on the budgets above**; a regression fails the pipeline.
+- `@lhci/cli` (Lighthouse CI) in GitHub Actions against the static output (its own build, without the e2e test pages), mobile preset, several runs median, **assertions on the budgets above**; a regression fails the pipeline.
 - **Recommendation:** also a local script (`pnpm lighthouse`) for checking before pushing; not in a git hook (too slow).
 
 ## Definition of done (every feature)
