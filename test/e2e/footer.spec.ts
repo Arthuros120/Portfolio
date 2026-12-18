@@ -14,5 +14,6 @@ test('footer holds the social links, the legal notice and the source code', asyn
 
   await page.getByRole('button', { name: 'Switch to English' }).click()
   await expect(page).toHaveURL(/\/en$/)
-  expect(await context.cookies()).toEqual([])
+  // Spec 17: the only cookie is the functional language one.
+  expect((await context.cookies()).map(c => [c.name, c.value])).toEqual([['lang', 'en']])
 })
