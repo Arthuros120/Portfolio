@@ -2,7 +2,7 @@
 
 Detailed plan of the portfolio, cut into 50 issues. **One issue = one branch = one pull request**, merged in the order of its dependencies. Specs are in `docs/specs/`, the validated mockup in `docs/mockup/`, the illustrations in `assets/illustrations/`.
 
-Status: published on 2026-12-18 as GitHub issues #1 to #50 (same numbers as below), all in the milestone **Lot 1**.
+Status: published on 2026-12-18 as GitHub issues #1 to #50 (same numbers as below), all in the milestone **Lot 1**, which is the first version of the site (v1).
 
 ## Rules
 - Definition of done of Spec 18 on every PR (lint, typecheck, placeholder guard, build, Playwright, Lighthouse budgets; fr/en, light/dark, keyboard, reduced motion, 320 px).
@@ -13,7 +13,7 @@ Status: published on 2026-12-18 as GitHub issues #1 to #50 (same numbers as belo
 
 ## Labels and milestones
 - Labels: `phase-0` … `phase-5`, and one type: `feature`, `chore`, `docs`.
-- One milestone for now: **Lot 1**, holding the 50 issues.
+- One milestone for now: **Lot 1** = the first version of the site (v1), holding the 50 issues.
 
 
 ## Phase 0 — Foundation
