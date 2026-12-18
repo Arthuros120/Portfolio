@@ -1,6 +1,6 @@
 # Development plan
 
-Detailed plan of the portfolio, cut into 51 issues (#1 to #50, then #78 for the code standards, numbered by GitHub). **One issue = one branch = one pull request**, merged in the order of its dependencies. Specs are in `docs/specs/`, the validated mockup in `docs/mockup/`, the illustrations in `assets/illustrations/`.
+Detailed plan of the portfolio, cut into 55 issues (#1 to #50, then #78 for the code standards and #80 to #83 for the scene engine, numbered by GitHub). **One issue = one branch = one pull request**, merged in the order of its dependencies. Specs are in `docs/specs/`, the validated mockup in `docs/mockup/`, the illustrations in `assets/illustrations/`.
 
 Status: published on 2026-12-18 as GitHub issues #1 to #50 (same numbers as below), all in the milestone **Lot 1**, which is the first version of the site (v1).
 
@@ -15,7 +15,7 @@ Status: published on 2026-12-18 as GitHub issues #1 to #50 (same numbers as belo
 
 ## Labels and milestones
 - Labels: `phase-0` … `phase-6`, and one type: `feature`, `chore`, `docs`.
-- One milestone for now: **Lot 1** = the first version of the site (v1), holding the 50 issues. **Lot 2** (no issues yet) will be the private area of Spec 21 (automatic CVs and cover letters), on the hybrid rendering of decision 32.
+- One milestone for now: **Lot 1** = the first version of the site (v1), holding all the issues of this plan. **Lot 2** (no issues yet) will be the private area of Spec 21 (automatic CVs and cover letters), on the hybrid rendering of decision 32.
 
 
 ## Phase 0 — Foundation
@@ -68,9 +68,13 @@ The hero: the canvas scene of the path, its HTML layer and the step list (Specs 
 
 | # | Issue | Type | Specs | Depends on | Branch |
 |---|---|---|---|---|---|
-| 23 | [Port the canvas engine of the boat scene](issues/23-scene-engine.md) | feature | 04, 18 | #13, #21, #78 | `feat/23-scene-engine` |
-| 24 | [Feed the scene from `path.yaml`](issues/24-scene-data.md) | feature | 04, 06 | #5, #23 | `feat/24-scene-data` |
-| 25 | [Hero HTML layer](issues/25-hero-layer.md) | feature | 03, 04 | #23, #15 | `feat/25-hero-layer` |
+| 23 | [Port the canvas engine of the boat scene](issues/23-scene-engine.md) (parent, no PR) | feature | 04, 18 | #80, #81, #82, #83 | — |
+| 80 | [Scene engine core and sea](issues/80-scene-core.md) | feature | 04, 18 | #13, #21, #78 | `feat/80-scene-core` |
+| 81 | [Sky, coast and far landscape of the scene](issues/81-scene-sky.md) | feature | 04, 18 | #80 | `feat/81-scene-sky` |
+| 82 | [Sailboat, sailor and wind of the scene](issues/82-scene-boat.md) | feature | 04, 18 | #80 | `feat/82-scene-boat` |
+| 83 | [Life in the sea of the scene](issues/83-scene-life.md) | feature | 04, 18 | #82, #24 | `feat/83-scene-life` |
+| 24 | [Feed the scene from `path.yaml`](issues/24-scene-data.md) | feature | 04, 06 | #5, #80, #81 | `feat/24-scene-data` |
+| 25 | [Hero HTML layer](issues/25-hero-layer.md) | feature | 03, 04 | #82, #15 | `feat/25-hero-layer` |
 | 26 | [Scene navigation and accessibility](issues/26-scene-navigation.md) | feature | 04, 13 | #24, #25 | `feat/26-scene-navigation` |
 | 27 | [Mini-map, legend and big wave](issues/27-minimap-legend.md) | feature | 04 | #26 | `feat/27-minimap-legend` |
 | 28 | [Step list under the scene](issues/28-step-list.md) | feature | 04, 06 | #5, #21, #78 | `feat/28-step-list` |
