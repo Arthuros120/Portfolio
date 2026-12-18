@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'yaml'
-import { contentSchemas, type Content } from '../../shared/content/schemas'
+import { checkReferences, contentSchemas, type Content } from '../../shared/content/schemas'
 
 /** Reads and validates every file of the content directory; throws one error listing every problem. */
 export function loadContent(dir: string): Content {
@@ -23,6 +23,7 @@ export function loadContent(dir: string): Content {
     else for (const issue of result.error.issues) problems.push(`${file}: ${issue.path.join('.') || '(root)'}: ${issue.message}`)
   }
 
+  if (!problems.length) problems.push(...checkReferences(content as Content))
   if (problems.length) throw new Error(`Invalid content:\n  ${problems.join('\n  ')}`)
   return content as Content
 }

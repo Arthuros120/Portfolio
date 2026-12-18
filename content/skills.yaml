@@ -1,0 +1,7 @@
+skills:
+  - id: typescript
+    category: languages
+    label: TypeScript
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: typescript
+    since: "[TO PROVIDE]"
