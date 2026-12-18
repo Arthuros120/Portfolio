@@ -6,9 +6,14 @@ test('the scene draws on its canvas, hidden from assistive technology', async ({
   await gotoHydrated(page, '/')
   const canvas = page.locator('.path-scene canvas')
   await expect(canvas).toHaveAttribute('aria-hidden', 'true')
+  // The worker owns the canvas's context: the page copies what it shows into a probe canvas to read a pixel.
   await expect.poll(() => canvas.evaluate((element: HTMLCanvasElement) => {
-    const pixel = element.getContext('2d')!.getImageData(element.width / 2, element.height - 4, 1, 1).data
-    return pixel[3]
+    const probe = document.createElement('canvas')
+    probe.width = element.width
+    probe.height = element.height
+    const context = probe.getContext('2d')!
+    context.drawImage(element, 0, 0)
+    return context.getImageData(element.width / 2, element.height - 4, 1, 1).data[3]
   })).toBe(255)
 })
 

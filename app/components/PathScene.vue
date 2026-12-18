@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SceneEngine } from '~/scene/engine'
+import type { SceneHost } from '~/scene/host'
 import type { SceneStatus, SceneStop } from '~/scene/types'
 
 // The boat scene (Spec 04): one canvas that only draws the picture, every fact stays in the HTML. The box is
@@ -12,15 +12,15 @@ const textZone = useTemplateRef<HTMLElement>('textZone')
 const colorMode = useColorMode()
 const { reduced } = useA11y()
 const modalOpen = useAnyModalOpen()
-let engine: SceneEngine | undefined
+let engine: SceneHost | undefined
 // Where the boat is, for the page and its tests; the HTML layers of #25 to #27 read it too.
 const status = ref<SceneStatus>({ position: 0, target: 0, busy: false })
 
-/** Loads the engine, its own chunk, and starts it on the canvas. */
+/** Loads the scene's host, its own chunk, which starts the engine in a worker or on the page. */
 async function startEngine() {
-  const { SceneEngine } = await import('~/scene/engine')
+  const { SceneHost } = await import('~/scene/host')
   if (!canvas.value) return
-  engine = new SceneEngine(canvas.value, {
+  engine = new SceneHost(canvas.value, {
     stops: props.stops,
     position: 0,
     night: colorMode.value === 'dark',
