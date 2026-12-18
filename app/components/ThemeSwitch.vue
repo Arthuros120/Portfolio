@@ -12,7 +12,12 @@ const modes = [
   { value: 'system', icon: 'i-lucide-monitor' },
 ] as const
 
-const current = computed(() => modes.find(m => m.value === colorMode.preference) ?? modes[2])
+// The prerendered page cannot know the stored choice: it renders System, and the real choice
+// shows once mounted (attributes are not patched during hydration).
+const mounted = ref(false)
+onMounted(() => (mounted.value = true))
+const preference = computed(() => (mounted.value ? colorMode.preference : 'system'))
+const current = computed(() => modes.find(m => m.value === preference.value) ?? modes[2])
 
 function pick(value: string) {
   colorMode.preference = value
@@ -41,9 +46,9 @@ function pick(value: string) {
           :key="m.value"
           :icon="m.icon"
           :label="t(`theme.${m.value}`)"
-          :aria-pressed="colorMode.preference === m.value"
-          :variant="colorMode.preference === m.value ? 'soft' : 'ghost'"
-          :color="colorMode.preference === m.value ? 'primary' : 'neutral'"
+          :aria-pressed="preference === m.value"
+          :variant="preference === m.value ? 'soft' : 'ghost'"
+          :color="preference === m.value ? 'primary' : 'neutral'"
           @click="pick(m.value)"
         />
       </div>

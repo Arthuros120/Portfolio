@@ -29,14 +29,8 @@ export default defineNuxtConfig({
       { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.json' },
       { code: 'en', language: 'en', name: 'English', file: 'en.json' },
     ],
-    // Detection on the root entry only, once: the choice is stored in a functional cookie and always wins.
-    // Any language other than French falls back to English (Arthur, 2026-12-10).
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: 'lang',
-      redirectOn: 'root',
-      fallbackLocale: 'en',
-    },
+    // Detection runs in app/plugins/i18n-fallback.client.ts, after hydration (Spec 11).
+    detectBrowserLanguage: false,
     // The site is static: no server-side redirect while prerendering, detection runs in the browser.
     experimental: { nitroContextDetection: false },
     // Smaller client runtime (Spec 18 JavaScript budget): no global components or directives.
