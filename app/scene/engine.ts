@@ -82,7 +82,7 @@ export class SceneEngine {
     this.abroadStops = options.stops.flatMap((stop, index) => (stop.abroad ? [index] : []))
     this.goal = options.position
     this.reduced = options.reduced
-    this.status = { position: options.position, target: options.position, busy: false, portShift: 0, portPresence: options.position === 0 ? 1 : 0, boatBottom: 0, used: false }
+    this.status = { position: options.position, target: options.position, busy: false, portShift: 0, portPresence: options.position === 0 ? 1 : 0, boatBottom: 0, used: false, progress: 0 }
   }
 
   /**
@@ -340,6 +340,7 @@ export class SceneEngine {
       // The hull reaches 12 units under the waterline (shapes.ts).
       boatBottom: Math.round(geometry.rowBase[ROWS.boat]! + 12 * geometry.scale),
       used: simulation.used,
+      progress: Math.round(simulation.progress * 10000) / 10000,
     })
   }
 

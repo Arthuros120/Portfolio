@@ -1,11 +1,18 @@
 <script setup lang="ts">
 // The host is small and joins the page's chunk: one request less (Spec 18); the engine itself loads in the worker.
 import { SceneHost } from '~/scene/host'
+import { isBuoy } from '~/scene/kinds'
+import type { MapEntry } from '~/scene/stops'
+import { computeTimeline } from '~/scene/timeline'
 import type { SceneStatus, SceneStop } from '~/scene/types'
 
 // The boat scene (Spec 04): one canvas that only draws the picture, every fact stays in the HTML. The box is
 // reserved by the style sheet and painted with the sky and the sea, so nothing shifts when the scene starts.
-const props = defineProps<{ stops: SceneStop[] }>()
+const props = defineProps<{
+  stops: SceneStop[]
+  /** The mini-map's words for each stop. */
+  entries: MapEntry[]
+}>()
 const emit = defineEmits<{ status: [status: SceneStatus] }>()
 
 const { t } = useI18n()
@@ -15,12 +22,14 @@ const sail = useTemplateRef<{ $el: HTMLElement }>('sail')
 const nextArrow = useTemplateRef<{ $el: HTMLElement }>('nextArrow')
 const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
 const textZone = useTemplateRef<HTMLElement>('textZone')
+const minimap = useTemplateRef<{ $el: HTMLElement }>('minimap')
+const timeline = computed(() => computeTimeline(props.stops, isBuoy))
 const colorMode = useColorMode()
 const { reduced } = useA11y()
 const modalOpen = useAnyModalOpen()
 let engine: SceneHost | undefined
 // Where the boat is, for the page and its tests; the HTML layers of #25 to #27 read it too.
-const status = ref<SceneStatus>({ position: 0, target: 0, busy: false, portShift: 0, portPresence: 1, boatBottom: 0, used: false })
+const status = ref<SceneStatus>({ position: 0, target: 0, busy: false, portShift: 0, portPresence: 1, boatBottom: 0, used: false, progress: 0 })
 // The departure port's layer slides with the pier and is gone by mid-crossing (Spec 03): gone, it leaves the tab order.
 const portGone = computed(() => status.value.portPresence <= 0.01)
 const portStyle = computed(() => ({
@@ -38,7 +47,7 @@ function startEngine() {
     position: 0,
     night: colorMode.value === 'dark',
     reduced: reduced.value,
-    measure: () => ({ textZone: textZone.value?.offsetHeight ?? 0, minimapBottom: 0 }),
+    measure: () => ({ textZone: textZone.value?.offsetHeight ?? 0, minimapBottom: mapBottom() }),
     onStatus: (next) => {
       status.value = next
       emit('status', next)
@@ -68,7 +77,7 @@ watch(portGone, (gone) => {
   if (gone && port.value?.contains(document.activeElement)) nextArrow.value?.$el.focus({ preventScroll: true })
 })
 watch(moored, (isMoored) => {
-  if (isMoored && root.value?.querySelector('.path-scene__arrows')?.contains(document.activeElement)) {
+  if (isMoored && root.value?.querySelector('.path-scene__chrome')?.contains(document.activeElement)) {
     // The layer was inert while away: the control can take the focus once Vue has rendered it back.
     void nextTick(() => sail.value?.$el.focus({ preventScroll: true }))
   }
@@ -82,6 +91,23 @@ const announcement = computed(() => {
   if (stop.kind === 'call') return t('scene.atCall')
   return t('scene.atStep', { index: status.value.position, total: last.value - 1, title: stop.label })
 })
+
+/**
+ * Where the mini-map ends, from the top of the scene: on wide screens the picture starts under it.
+ * @returns Its bottom, in pixels.
+ */
+function mapBottom(): number {
+  const element = minimap.value?.$el
+  return element ? element.offsetTop + element.offsetHeight : 0
+}
+
+/**
+ * A stop of the mini-map: the boat sails there, passing every stop on the way.
+ * @param index The stop.
+ */
+function sailTo(index: number) {
+  engine?.goTo(index)
+}
 
 /**
  * A gust from behind or a headwind: one step forward or back. The engine ignores it while the boat is under way.
@@ -101,88 +127,138 @@ function raiseWind(event: MouseEvent) {
 </script>
 
 <template>
-  <div
-    ref="root"
-    class="path-scene"
-    :style="portStyle"
-    :data-position="status.position"
-    :data-busy="status.busy"
-    tabindex="-1"
-  >
-    <canvas
-      ref="canvas"
-      class="path-scene__canvas"
-      aria-hidden="true"
-    />
+  <div class="path-scene-frame">
     <div
-      ref="textZone"
-      class="path-scene__text-zone"
-      aria-hidden="true"
-    />
-    <!-- The click raises the wind; keyboard visitors have the sail control and the arrows. -->
-    <button
-      type="button"
-      class="path-scene__wind"
+      ref="root"
+      class="path-scene"
+      :style="portStyle"
+      :data-position="status.position"
+      :data-busy="status.busy"
       tabindex="-1"
-      aria-hidden="true"
-      @click="raiseWind"
-    />
-    <!-- The identity layer of the departure port (Spec 03), server-rendered: the LCP of the page. -->
-    <div
-      ref="port"
-      class="path-scene__port"
-      :class="{ 'path-scene__port--gone': portGone }"
-      :inert="portGone"
     >
-      <div class="path-scene__identity">
-        <slot />
+      <canvas
+        ref="canvas"
+        class="path-scene__canvas"
+        aria-hidden="true"
+      />
+      <div
+        ref="textZone"
+        class="path-scene__text-zone"
+        aria-hidden="true"
+      />
+      <!-- The click raises the wind; keyboard visitors have the sail control and the arrows. -->
+      <button
+        type="button"
+        class="path-scene__wind"
+        tabindex="-1"
+        aria-hidden="true"
+        @click="raiseWind"
+      />
+      <!-- The identity layer of the departure port (Spec 03), server-rendered: the LCP of the page. -->
+      <div
+        ref="port"
+        class="path-scene__port"
+        :class="{ 'path-scene__port--gone': portGone }"
+        :inert="portGone"
+      >
+        <div class="path-scene__identity">
+          <slot />
+        </div>
+        <p class="path-scene__sail">
+          <UButton
+            ref="sail"
+            size="xl"
+            icon="i-lucide-sailboat"
+            :label="t('hero.sail')"
+            class="path-scene__sail-button"
+            :class="{ 'path-scene__sail-button--invite': !status.used && !reduced }"
+            @click="wind(1)"
+          />
+        </p>
       </div>
-      <p class="path-scene__sail">
+      <div
+        class="path-scene__chrome"
+        :class="{ 'path-scene__chrome--moored': moored }"
+        :inert="moored"
+      >
         <UButton
-          ref="sail"
-          size="xl"
-          icon="i-lucide-sailboat"
-          :label="t('hero.sail')"
-          class="path-scene__sail-button"
-          :class="{ 'path-scene__sail-button--invite': !status.used && !reduced }"
+          variant="outline"
+          icon="i-lucide-chevron-left"
+          class="path-scene__arrow path-scene__arrow--previous"
+          :aria-label="t('scene.previous')"
+          :title="t('scene.previous')"
+          :aria-disabled="status.position === 0"
+          @click="wind(-1)"
+        />
+        <UButton
+          ref="nextArrow"
+          icon="i-lucide-chevron-right"
+          class="path-scene__arrow path-scene__arrow--next"
+          :aria-label="t('scene.next')"
+          :title="t('scene.next')"
+          :aria-disabled="status.position === last"
           @click="wind(1)"
         />
+        <SceneMinimap
+          ref="minimap"
+          class="path-scene__map"
+          :stops="stops"
+          :entries="entries"
+          :timeline="timeline"
+          :position="status.position"
+          :progress="status.progress"
+          @pick="sailTo"
+        />
+      </div>
+      <p
+        class="path-scene__announcement"
+        aria-live="polite"
+      >
+        {{ announcement }}
       </p>
     </div>
-    <div
-      class="path-scene__arrows"
-      :class="{ 'path-scene__arrows--moored': moored }"
-      :inert="moored"
-    >
-      <UButton
-        variant="outline"
-        icon="i-lucide-chevron-left"
-        class="path-scene__arrow path-scene__arrow--previous"
-        :aria-label="t('scene.previous')"
-        :title="t('scene.previous')"
-        :aria-disabled="status.position === 0"
-        @click="wind(-1)"
-      />
-      <UButton
-        ref="nextArrow"
-        icon="i-lucide-chevron-right"
-        class="path-scene__arrow path-scene__arrow--next"
-        :aria-label="t('scene.next')"
-        :title="t('scene.next')"
-        :aria-disabled="status.position === last"
-        @click="wind(1)"
-      />
-    </div>
-    <p
-      class="path-scene__announcement"
-      aria-live="polite"
-    >
-      {{ announcement }}
-    </p>
+    <SceneLegend
+      class="path-scene-legend"
+      :class="{ 'path-scene-legend--moored': moored }"
+    />
   </div>
 </template>
 
 <style lang="scss" scoped>
+.path-scene-frame {
+  position: relative;
+}
+
+// Mockup `.mp`: across the content column, at the top of the scene.
+.path-scene__map {
+  position: absolute;
+  top: 0.5rem;
+  right: max(0.5rem, calc(50% - 39.5rem));
+  left: max(0.5rem, calc(50% - 39.5rem));
+  pointer-events: auto;
+}
+
+// Hidden while moored, like the rest of the chrome (Spec 04); from 75rem it sits in the sky, under the mini-map.
+.path-scene-legend {
+  transition: opacity 0.35s ease;
+
+  &--moored {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  @media (min-width: 75rem) {
+    position: absolute;
+    z-index: 2;
+    top: 6.7rem;
+    right: max(1rem, calc(50% - 39rem));
+    justify-content: flex-end;
+    width: auto;
+    margin: 0;
+    pointer-events: none;
+  }
+}
+
 .path-scene {
   // The text zone holds the step text above the scene on narrow screens (Spec 04, Placement).
   --text-zone: 18.75rem;
@@ -301,7 +377,7 @@ function raiseWind(event: MouseEvent) {
 }
 
 // The arrows (mockup `.arw`): three quarters down the scene, at the edges of the content column.
-.path-scene__arrows {
+.path-scene__chrome {
   position: absolute;
   z-index: 1;
   inset: 0;

@@ -7,6 +7,8 @@ test('the scene draws on its canvas, hidden from assistive technology', async ({
   const canvas = page.locator('.path-scene canvas')
   await expect(canvas).toHaveAttribute('aria-hidden', 'true')
   // The worker owns the canvas's context: the page copies what it shows into a probe canvas to read a pixel.
+  // The scene starts once the page is idle, and WebKit hands the worker's frame to the page a read late: a slow
+  // software-rendered browser in CI needs more than the default 5 s on the first, cold page of the run.
   await expect.poll(() => canvas.evaluate((element: HTMLCanvasElement) => {
     const probe = document.createElement('canvas')
     probe.width = element.width
@@ -14,7 +16,7 @@ test('the scene draws on its canvas, hidden from assistive technology', async ({
     const context = probe.getContext('2d')!
     context.drawImage(element, 0, 0)
     return context.getImageData(element.width / 2, element.height - 4, 1, 1).data[3]
-  })).toBe(255)
+  }), { timeout: 20000 }).toBe(255)
 })
 
 test('one click behind the boat sails exactly one step, however many clicks follow', async ({ page }) => {
@@ -74,4 +76,22 @@ test('the arrows move one step by keyboard, announce it, and hand the focus back
   await page.keyboard.press('Enter')
   await expect(scene).toHaveAttribute('data-position', '0', { timeout: 20000 })
   await expect(page.getByRole('button', { name: /^(Naviguer|Sail)$/ })).toBeFocused({ timeout: 20000 })
+})
+
+// The mini-map (#27, Spec 04): hidden while moored, every stop a named button, a long hop in one go.
+test('the mini-map sails straight to a stop, by keyboard', async ({ page }) => {
+  await gotoHydrated(page, '/')
+  const scene = page.locator('.path-scene')
+  await expect.poll(() => scene.locator('canvas').evaluate((element: HTMLCanvasElement) => element.width)).toBeGreaterThan(300)
+  const map = page.getByRole('navigation', { name: /^(Mini-carte du parcours|Mini-map of the path)$/ })
+  await expect(map).toBeHidden()
+  await page.getByRole('button', { name: /^(Naviguer|Sail)$/ }).click()
+  await expect(scene).toHaveAttribute('data-busy', 'false', { timeout: 20000 })
+  await expect(map).toBeVisible()
+  const stops = map.getByRole('button')
+  const last = (await stops.count()) - 1
+  await stops.nth(last).focus()
+  await page.keyboard.press('Enter')
+  await expect(scene).toHaveAttribute('data-position', String(last), { timeout: 30000 })
+  await expect(stops.nth(last)).toHaveAttribute('aria-current', 'step')
 })
