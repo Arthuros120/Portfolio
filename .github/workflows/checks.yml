@@ -1,0 +1,39 @@
+# Checks of every pull request and of dev and main. Never publishes anything (Spec 15).
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      # Content is still being written, so checks build in preview mode: the placeholder guard lists
+      # what is left instead of failing. The release workflow builds with `pnpm generate` (strict guard).
+      - name: Build (placeholder guard in report mode)
+        run: pnpm generate:preview
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: .output/public
+          retention-days: 7
