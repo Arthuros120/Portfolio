@@ -1,12 +1,10 @@
 <script setup lang="ts">
-import content from '#content'
-
-const { profile } = content
-useSeoMeta({ title: profile.name, description: profile.summary.fr })
+const { data: profile } = await useContentData('profile')
+useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?.summary.fr })
 </script>
 
 <template>
-  <main>
+  <main v-if="profile">
     <h1>{{ profile.name }}</h1>
     <p>{{ profile.role.fr }} à {{ profile.location.fr }}</p>
   </main>

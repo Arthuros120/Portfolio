@@ -9,7 +9,7 @@ Run `pnpm install`, then `pnpm dev` (development server) or `pnpm generate` (sta
 | Path | Content |
 |---|---|
 | `app/` | Nuxt application (pages, components, styles, app config) |
-| `content/` | Site content in YAML, validated at build time (`shared/content/schemas.ts`, `modules/content/`) |
+| `content/` | Site content in YAML, read with Nuxt Content (`content.config.ts`) and validated at build time (`shared/content/schemas.ts`, `modules/content-guard/`) |
 | `docs/specs/` | Specification pack (French notice `README.md`, `GLOBAL.md`, `AGENTS.md`, `specs/01` to `specs/20`) |
 | `docs/plan/` | Development plan (`PLAN.md`) and one file per issue (`issues/`) |
 | `docs/mockup/` | Site mockup v10: board files, canvas layout and the boat scene source |

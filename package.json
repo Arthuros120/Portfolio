@@ -18,6 +18,7 @@
     "lighthouse": "lhci autorun"
   },
   "dependencies": {
+    "@nuxt/content": "^3.17.0",
     "@nuxt/ui": "^4.13.3",
     "nuxt": "^4.7.1",
     "tailwindcss": "^4.3.5"

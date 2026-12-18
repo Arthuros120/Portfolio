@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Content } from '../../shared/content/schemas'
-import { findMarkers } from '../../modules/content/guard'
+import { findMarkers } from '../../modules/content-guard/guard'
 
 describe('findMarkers', () => {
   it('names each marker by file and field, and skips hidden steps', () => {

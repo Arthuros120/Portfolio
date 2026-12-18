@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { MARKERS, type Content } from '../../shared/content/schemas'
+import { parse } from 'yaml'
+import { contentSchemas, MARKERS, type Content } from '../../shared/content/schemas'
 
 /** Every marker left in content that would be rendered, as `file: field` (Spec 14). Hidden steps are skipped. */
 export function findMarkers(content: Content, rootDir: string): string[] {
@@ -46,4 +47,25 @@ export function findMissingFiles(content: Content, rootDir: string): string[] {
   return (['fr', 'en'] as const)
     .filter(locale => !existsSync(join(rootDir, 'public', content.cv[locale].file)))
     .map(locale => `content/cv.yaml: ${locale}.file: ${content.cv[locale].file} does not exist`)
+}
+
+/** Reads and validates every file of `content/` against its schema; `errors` names file and field. */
+export function readContent(rootDir: string): { content: Content, errors: string[] } {
+  const content: Record<string, unknown> = {}
+  const errors: string[] = []
+  for (const [name, schema] of Object.entries(contentSchemas)) {
+    const where = `content/${name}.yaml`
+    let raw: unknown
+    try {
+      raw = parse(readFileSync(join(rootDir, where), 'utf8'))
+    }
+    catch (error) {
+      errors.push(`${where}: ${(error as Error).message.split('\n')[0]}`)
+      continue
+    }
+    const result = schema.safeParse(raw)
+    if (result.success) content[name] = result.data
+    else errors.push(...result.error.issues.map(i => `${where}: ${i.path.join('.') || '(root)'}: ${i.message}`))
+  }
+  return { content: content as Content, errors }
 }
