@@ -5,8 +5,10 @@ module.exports = {
   ci: {
     collect: {
       staticDistDir: '.output/public',
-      // The landing only: error pages get their own checks with Spec 15.
-      url: ['http://localhost/index.html'],
+      // The landing in both languages; error pages get their own checks with Spec 15.
+      url: ['http://localhost/', 'http://localhost/en'],
+      // A French browser, so the root is measured without the language redirect.
+      settings: { chromeFlags: '--lang=fr-FR --accept-lang=fr-FR' },
       numberOfRuns: 3,
     },
     assert: {
