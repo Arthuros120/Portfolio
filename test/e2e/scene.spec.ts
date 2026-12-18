@@ -7,6 +7,8 @@ test('the scene draws on its canvas, hidden from assistive technology', async ({
   const canvas = page.locator('.path-scene canvas')
   await expect(canvas).toHaveAttribute('aria-hidden', 'true')
   // The worker owns the canvas's context: the page copies what it shows into a probe canvas to read a pixel.
+  // The scene starts once the page is idle, and WebKit hands the worker's frame to the page a read late: a slow
+  // software-rendered browser in CI needs more than the default 5 s on the first, cold page of the run.
   await expect.poll(() => canvas.evaluate((element: HTMLCanvasElement) => {
     const probe = document.createElement('canvas')
     probe.width = element.width
@@ -14,7 +16,7 @@ test('the scene draws on its canvas, hidden from assistive technology', async ({
     const context = probe.getContext('2d')!
     context.drawImage(element, 0, 0)
     return context.getImageData(element.width / 2, element.height - 4, 1, 1).data[3]
-  })).toBe(255)
+  }), { timeout: 20000 }).toBe(255)
 })
 
 test('one click behind the boat sails exactly one step, however many clicks follow', async ({ page }) => {
