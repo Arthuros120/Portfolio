@@ -28,6 +28,9 @@ jobs:
       # what is left instead of failing. The release workflow builds with `pnpm generate` (strict guard).
       - name: Build (placeholder guard in report mode)
         run: pnpm generate:preview
+        # Adds the e2e test pages (test/fixtures) to this build only.
+        env:
+          E2E_FIXTURES: 'true'
       - uses: actions/upload-artifact@v7
         with:
           name: site

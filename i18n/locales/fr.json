@@ -46,5 +46,8 @@
     "sourceHint": "sur GitHub, nouvel onglet",
     "backToScene": "Retour à la scène",
     "copyright": "© {year} Arthur Hamelin. Site statique, sans cookie."
+  },
+  "modal": {
+    "close": "Fermer la fiche"
   }
 }
