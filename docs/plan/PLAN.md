@@ -1,6 +1,6 @@
 # Development plan
 
-Detailed plan of the portfolio, cut into 55 issues (#1 to #50, then #78 for the code standards and #80 to #83 for the scene engine, numbered by GitHub). **One issue = one branch = one pull request**, merged in the order of its dependencies. Specs are in `docs/specs/`, the validated mockup in `docs/mockup/`, the illustrations in `assets/illustrations/`.
+Detailed plan of the portfolio, cut into 56 issues (#1 to #50, then #78 for the code standards and #80 to #83 and #91 for the scene engine, numbered by GitHub). **One issue = one branch = one pull request**, merged in the order of its dependencies. Specs are in `docs/specs/`, the validated mockup in `docs/mockup/`, the illustrations in `assets/illustrations/`.
 
 Status: published on 2026-12-18 as GitHub issues #1 to #50 (same numbers as below), all in the milestone **Lot 1**, which is the first version of the site (v1).
 
@@ -72,6 +72,7 @@ The hero: the canvas scene of the path, its HTML layer and the step list (Specs 
 | 80 | [Scene engine core and sea](issues/80-scene-core.md) | feature | 04, 18 | #13, #21, #78 | `feat/80-scene-core` |
 | 81 | [Sky, coast and far landscape of the scene](issues/81-scene-sky.md) | feature | 04, 18 | #80 | `feat/81-scene-sky` |
 | 82 | [Sailboat, sailor and wind of the scene](issues/82-scene-boat.md) | feature | 04, 18 | #80 | `feat/82-scene-boat` |
+| 91 | [Draw the scene in a worker](issues/91-scene-worker.md) | chore | 04, 18, 19 | #82 | `perf/91-scene-worker` |
 | 83 | [Life in the sea of the scene](issues/83-scene-life.md) | feature | 04, 18 | #82, #24 | `feat/83-scene-life` |
 | 24 | [Feed the scene from `path.yaml`](issues/24-scene-data.md) | feature | 04, 06 | #5, #80, #81 | `feat/24-scene-data` |
 | 25 | [Hero HTML layer](issues/25-hero-layer.md) | feature | 03, 04 | #82, #15 | `feat/25-hero-layer` |

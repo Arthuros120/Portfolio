@@ -28,6 +28,7 @@ style-src 'self' 'unsafe-inline';
 img-src 'self' data:;
 font-src 'self';
 connect-src 'self' https://gateway.umami.is;
+worker-src 'self';
 frame-src 'none';
 manifest-src 'self';
 base-uri 'none';
@@ -52,6 +53,7 @@ security: {
 | `img-src` | `'self' data:` | all images self-hosted (Nuxt Image static), `data:` for tiny placeholders |
 | `font-src` | `'self'` | fonts self-hosted at build (Nuxt Fonts), no Google Fonts runtime |
 | `connect-src` | `https://gateway.umami.is` | Umami Cloud collection endpoint |
+| `worker-src` | `'self'` | the boat scene draws in a worker of its own chunk (Spec 04, README decision 35) |
 | `frame-src` | `'none'` | no embed anywhere (LinkedIn = static cards, Spec 10) |
 | `form-action` | `'none'` | no form on the site; `mailto:` links are navigation, unaffected |
 

@@ -44,6 +44,18 @@ export default defineNuxtConfig({
         pages.push({ name: `e2e-${fixture}`, path: `/e2e/${fixture}`, file: fileURLToPath(new URL(`./test/fixtures/${file}`, import.meta.url)) })
       }
     },
+    /**
+     * Keeps the scene's worker out of the page's preloads: only the worker loads it, after the first paint, and a
+     * module preload would fetch and compile it on the main thread before the LCP (Specs 04, 18).
+     * @param manifest The client build's manifest.
+     */
+    'build:manifest'(manifest) {
+      for (const chunk of Object.values(manifest)) {
+        if (!chunk.file.includes('worker-')) continue
+        chunk.preload = false
+        chunk.prefetch = false
+      }
+    },
   },
   eslint: {
     config: {
