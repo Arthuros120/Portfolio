@@ -1,7 +1,7 @@
 ---
 title: "CV download"
 labels: [phase-3, feature]
-milestone: "Phase 3 — Page sections"
+milestone: "Lot 1"
 depends_on: [4, 17, 25, 38]
 branch: feat/39-cv-download
 ---

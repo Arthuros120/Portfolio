@@ -1,7 +1,7 @@
 ---
 title: "Placeholder guard on generated output"
 labels: [phase-0, feature]
-milestone: "Phase 0 — Foundation"
+milestone: "Lot 1"
 depends_on: [7]
 branch: feat/08-guard-output
 ---

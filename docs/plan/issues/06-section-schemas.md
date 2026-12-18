@@ -1,7 +1,7 @@
 ---
 title: "Schemas of projects, skills, interests and posts"
 labels: [phase-0, feature]
-milestone: "Phase 0 — Foundation"
+milestone: "Lot 1"
 depends_on: [4]
 branch: feat/06-section-schemas
 ---

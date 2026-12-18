@@ -1,7 +1,7 @@
 ---
 title: "Legal notice page"
 labels: [phase-4, feature]
-milestone: "Phase 4 — Annex pages, SEO, privacy, security"
+milestone: "Lot 1"
 depends_on: [4, 18]
 branch: feat/40-legal
 ---

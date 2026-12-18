@@ -1,7 +1,7 @@
 ---
 title: "Mini-map, legend and big wave"
 labels: [phase-2, feature]
-milestone: "Phase 2 — Boat scene"
+milestone: "Lot 1"
 depends_on: [26]
 branch: feat/27-minimap-legend
 ---

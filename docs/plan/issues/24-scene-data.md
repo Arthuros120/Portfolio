@@ -1,7 +1,7 @@
 ---
 title: "Feed the scene from `path.yaml`"
 labels: [phase-2, feature]
-milestone: "Phase 2 — Boat scene"
+milestone: "Lot 1"
 depends_on: [5, 23]
 branch: feat/24-scene-data
 ---

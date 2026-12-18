@@ -1,7 +1,7 @@
 ---
 title: "Hero HTML layer"
 labels: [phase-2, feature]
-milestone: "Phase 2 — Boat scene"
+milestone: "Lot 1"
 depends_on: [23, 15]
 branch: feat/25-hero-layer
 ---

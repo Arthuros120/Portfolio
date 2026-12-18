@@ -1,7 +1,7 @@
 ---
 title: "Add Husky hooks"
 labels: [phase-0, chore]
-milestone: "Phase 0 — Foundation"
+milestone: "Lot 1"
 depends_on: [2]
 branch: chore/03-git-hooks
 ---

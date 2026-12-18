@@ -1,7 +1,7 @@
 ---
 title: "Port the canvas engine of the boat scene"
 labels: [phase-2, feature]
-milestone: "Phase 2 — Boat scene"
+milestone: "Lot 1"
 depends_on: [13, 21]
 branch: feat/23-scene-engine
 ---

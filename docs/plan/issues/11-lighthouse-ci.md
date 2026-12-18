@@ -1,7 +1,7 @@
 ---
 title: "Lighthouse CI with the Spec 18 budgets"
 labels: [phase-0, chore]
-milestone: "Phase 0 — Foundation"
+milestone: "Lot 1"
 depends_on: [9]
 branch: chore/11-lighthouse-ci
 ---

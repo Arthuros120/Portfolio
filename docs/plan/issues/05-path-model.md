@@ -1,7 +1,7 @@
 ---
 title: "Path content model (`path.yaml`)"
 labels: [phase-0, feature]
-milestone: "Phase 0 — Foundation"
+milestone: "Lot 1"
 depends_on: [4]
 branch: feat/05-path-model
 ---

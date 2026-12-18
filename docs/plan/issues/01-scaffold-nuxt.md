@@ -1,7 +1,7 @@
 ---
 title: "Scaffold the Nuxt app"
 labels: [phase-0, chore]
-milestone: "Phase 0 — Foundation"
+milestone: "Lot 1"
 depends_on: []
 branch: chore/01-scaffold-nuxt
 ---

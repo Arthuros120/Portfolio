@@ -1,7 +1,7 @@
 ---
 title: "Container image"
 labels: [phase-5, chore]
-milestone: "Phase 5 — Delivery"
+milestone: "Lot 1"
 depends_on: [45]
 branch: chore/47-container-image
 ---

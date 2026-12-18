@@ -1,7 +1,7 @@
 ---
 title: "CSP and security headers"
 labels: [phase-4, feature]
-milestone: "Phase 4 — Annex pages, SEO, privacy, security"
+milestone: "Lot 1"
 depends_on: [44]
 branch: feat/45-security-headers
 ---

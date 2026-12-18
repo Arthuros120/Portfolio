@@ -1,7 +1,7 @@
 ---
 title: "Scene navigation and accessibility"
 labels: [phase-2, feature]
-milestone: "Phase 2 — Boat scene"
+milestone: "Lot 1"
 depends_on: [24, 25]
 branch: feat/26-scene-navigation
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Release workflow to GHCR"
 labels: [phase-5, chore]
-milestone: "Phase 5 — Delivery"
+milestone: "Lot 1"
 depends_on: [47]
 branch: chore/48-release-workflow
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Projects grid"
 labels: [phase-3, feature]
-milestone: "Phase 3 — Page sections"
+milestone: "Lot 1"
 depends_on: [6, 22]
 branch: feat/32-projects-grid
 ---

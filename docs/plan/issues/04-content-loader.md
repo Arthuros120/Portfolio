@@ -1,7 +1,7 @@
 ---
 title: "Content loader and base schemas"
 labels: [phase-0, feature]
-milestone: "Phase 0 — Foundation"
+milestone: "Lot 1"
 depends_on: [1]
 branch: feat/04-content-loader
 ---

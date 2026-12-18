@@ -1,7 +1,7 @@
 ---
 title: "Design tokens"
 labels: [phase-1, feature]
-milestone: "Phase 1 — Shell"
+milestone: "Lot 1"
 depends_on: [1]
 branch: feat/13-design-tokens
 ---

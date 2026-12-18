@@ -1,7 +1,7 @@
 ---
 title: "SEO tags, sitemap and robots"
 labels: [phase-4, feature]
-milestone: "Phase 4 — Annex pages, SEO, privacy, security"
+milestone: "Lot 1"
 depends_on: [15]
 branch: feat/42-seo-meta
 ---

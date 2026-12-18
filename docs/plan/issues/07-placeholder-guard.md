@@ -1,7 +1,7 @@
 ---
 title: "Placeholder guard on content"
 labels: [phase-0, feature]
-milestone: "Phase 0 — Foundation"
+milestone: "Lot 1"
 depends_on: [4]
 branch: feat/07-placeholder-guard
 ---

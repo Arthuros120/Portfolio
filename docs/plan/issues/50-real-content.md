@@ -1,7 +1,7 @@
 ---
 title: "Fill the real content"
 labels: [phase-5, docs]
-milestone: "Phase 5 — Delivery"
+milestone: "Lot 1"
 depends_on: [46]
 branch: docs/50-real-content
 ---

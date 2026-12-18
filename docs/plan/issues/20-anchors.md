@@ -1,7 +1,7 @@
 ---
 title: "Anchors and animated travel"
 labels: [phase-1, feature]
-milestone: "Phase 1 — Shell"
+milestone: "Lot 1"
 depends_on: [17]
 branch: feat/20-anchors
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Umami Cloud analytics"
 labels: [phase-4, feature]
-milestone: "Phase 4 — Annex pages, SEO, privacy, security"
+milestone: "Lot 1"
 depends_on: [1]
 branch: feat/44-umami
 ---

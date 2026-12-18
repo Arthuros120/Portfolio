@@ -1,7 +1,7 @@
 ---
 title: "Error pages"
 labels: [phase-4, feature]
-milestone: "Phase 4 — Annex pages, SEO, privacy, security"
+milestone: "Lot 1"
 depends_on: [13, 15]
 branch: feat/41-error-pages
 ---

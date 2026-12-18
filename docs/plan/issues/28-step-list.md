@@ -1,7 +1,7 @@
 ---
 title: "Step list under the scene"
 labels: [phase-2, feature]
-milestone: "Phase 2 — Boat scene"
+milestone: "Lot 1"
 depends_on: [5, 21]
 branch: feat/28-step-list
 ---

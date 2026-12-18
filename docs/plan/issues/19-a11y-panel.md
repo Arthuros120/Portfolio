@@ -1,7 +1,7 @@
 ---
 title: "Accessibility panel"
 labels: [phase-1, feature]
-milestone: "Phase 1 — Shell"
+milestone: "Lot 1"
 depends_on: [13, 14, 17]
 branch: feat/19-a11y-panel
 ---

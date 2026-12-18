@@ -1,7 +1,7 @@
 ---
 title: "Header and navigation"
 labels: [phase-1, feature]
-milestone: "Phase 1 — Shell"
+milestone: "Lot 1"
 depends_on: [13, 15]
 branch: feat/17-header
 ---

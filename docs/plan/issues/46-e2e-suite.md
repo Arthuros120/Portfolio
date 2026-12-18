@@ -1,7 +1,7 @@
 ---
 title: "Complete the smoke suite"
 labels: [phase-5, chore]
-milestone: "Phase 5 — Delivery"
+milestone: "Lot 1"
 depends_on: [10, 26, 33, 38, 39, 44]
 branch: chore/46-e2e-suite
 ---

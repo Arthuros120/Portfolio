@@ -1,7 +1,7 @@
 ---
 title: "Scene on narrow and short screens"
 labels: [phase-2, feature]
-milestone: "Phase 2 — Boat scene"
+milestone: "Lot 1"
 depends_on: [26, 27]
 branch: feat/31-scene-narrow
 ---

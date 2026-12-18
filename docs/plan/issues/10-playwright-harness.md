@@ -1,7 +1,7 @@
 ---
 title: "Playwright harness on the static output"
 labels: [phase-0, chore]
-milestone: "Phase 0 — Foundation"
+milestone: "Lot 1"
 depends_on: [9]
 branch: chore/10-playwright-harness
 ---

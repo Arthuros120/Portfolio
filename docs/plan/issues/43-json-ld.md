@@ -1,7 +1,7 @@
 ---
 title: "Structured data generated from content"
 labels: [phase-4, feature]
-milestone: "Phase 4 — Annex pages, SEO, privacy, security"
+milestone: "Lot 1"
 depends_on: [5, 6, 42]
 branch: feat/43-json-ld
 ---

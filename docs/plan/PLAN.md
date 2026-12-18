@@ -2,7 +2,7 @@
 
 Detailed plan of the portfolio, cut into 50 issues. **One issue = one branch = one pull request**, merged in the order of its dependencies. Specs are in `docs/specs/`, the validated mockup in `docs/mockup/`, the illustrations in `assets/illustrations/`.
 
-Status: **draft, to be reviewed by Arthur.** Nothing is published on GitHub (no push, no issue) before his review. Once he validates it, each file of `issues/` becomes a GitHub issue (labels and milestone from its front matter) and the numbers below become the GitHub numbers.
+Status: published on 2026-12-18 as GitHub issues #1 to #50 (same numbers as below), all in the milestone **Lot 1**.
 
 ## Rules
 - Definition of done of Spec 18 on every PR (lint, typecheck, placeholder guard, build, Playwright, Lighthouse budgets; fr/en, light/dark, keyboard, reduced motion, 320 px).
@@ -13,7 +13,7 @@ Status: **draft, to be reviewed by Arthur.** Nothing is published on GitHub (no 
 
 ## Labels and milestones
 - Labels: `phase-0` … `phase-5`, and one type: `feature`, `chore`, `docs`.
-- One milestone per phase.
+- One milestone for now: **Lot 1**, holding the 50 issues.
 
 
 ## Phase 0 — Foundation

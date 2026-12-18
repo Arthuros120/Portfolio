@@ -1,7 +1,7 @@
 ---
 title: "Add lint, formatting and typecheck"
 labels: [phase-0, chore]
-milestone: "Phase 0 — Foundation"
+milestone: "Lot 1"
 depends_on: [1]
 branch: chore/02-lint-typecheck
 ---

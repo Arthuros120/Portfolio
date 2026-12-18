@@ -1,7 +1,7 @@
 ---
 title: "Recommendation bubbles in the scene"
 labels: [phase-2, feature]
-milestone: "Phase 2 — Boat scene"
+milestone: "Lot 1"
 depends_on: [24, 29]
 branch: feat/30-scene-bubbles
 ---

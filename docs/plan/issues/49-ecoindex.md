@@ -1,7 +1,7 @@
 ---
 title: "EcoIndex and final performance audit"
 labels: [phase-5, chore]
-milestone: "Phase 5 — Delivery"
+milestone: "Lot 1"
 depends_on: [46]
 branch: chore/49-ecoindex
 ---
