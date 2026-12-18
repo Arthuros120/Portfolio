@@ -110,26 +110,93 @@ const moreOpen = ref(false)
   </header>
 </template>
 
-<style scoped>
-@reference "../assets/css/main.css";
+<style lang="scss" scoped>
+// The docked wave line (mockup v7 `.hp`), driven by useHeaderDock.
+$wave: 12px;
+$along: calc(4% + var(--hp-p, 0) * 92%);
 
-/* The docked wave line (mockup v7 \`.hp\`), driven by useHeaderDock. */
-.hp { display: none; position: fixed; left: 0; right: 0; top: 0; height: 31px; pointer-events: none; }
-.hp::before { content: ""; position: absolute; inset: 0; background: var(--ui-bg); opacity: var(--hp-o, 1); }
-.hp-in { position: absolute; left: var(--hp-x, 1rem); width: var(--hp-w, calc(100% - 2rem)); bottom: 0; height: 12px; transform: translateY(var(--hp-y, 0px)); }
-.hp-d { position: absolute; left: 0; bottom: 0; height: 12px; overflow: hidden; width: calc(4% + var(--hp-p, 0) * 92%); }
-.hp-d :deep(svg) { display: block; width: 100vw; }
-.hp-b { position: absolute; bottom: 1px; left: calc(4% + var(--hp-p, 0) * 92%); width: 2.1rem; margin-left: -1.05rem; transform-origin: 50% 100%; transform: scale(var(--hp-k, .55)); }
-@media (min-width: 40rem) {
-  .hp { position: absolute; top: auto; bottom: 0; height: 14px; }
-  .hp::before { display: none; }
-  .hp-in { transform: translateY(calc(var(--hp-y, 0px) + 13px * (1 - var(--hp-o, 1)))); }
+.hp {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 31px;
+  pointer-events: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ui-bg);
+    opacity: var(--hp-o, 1);
+  }
+
+  @media (min-width: 40rem) {
+    position: absolute;
+    top: auto;
+    bottom: 0;
+    height: 14px;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+.hp-in {
+  position: absolute;
+  bottom: 0;
+  left: var(--hp-x, 1rem);
+  width: var(--hp-w, calc(100% - 2rem));
+  height: $wave;
+  transform: translateY(var(--hp-y, 0px));
+
+  @media (min-width: 40rem) {
+    transform: translateY(calc(var(--hp-y, 0px) + 13px * (1 - var(--hp-o, 1))));
+  }
+}
+
+.hp-d {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: $along;
+  height: $wave;
+  overflow: hidden;
+
+  :deep(svg) {
+    display: block;
+    width: 100vw;
+  }
+}
+
+.hp-b {
+  position: absolute;
+  bottom: 1px;
+  left: $along;
+  width: 2.1rem;
+  margin-left: -1.05rem;
+  transform-origin: 50% 100%;
+  transform: scale(var(--hp-k, 0.55));
 }
 
 .nav-link {
-  @apply inline-flex min-h-11 cursor-pointer items-center rounded-md px-2.5 text-sm font-medium text-muted hover:bg-elevated hover:text-highlighted;
-}
-.nav-link.is-open {
-  @apply bg-elevated text-highlighted;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.625rem;
+  border-radius: var(--radius-md);
+  color: var(--ui-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  cursor: pointer;
+
+  &:hover,
+  &.is-open {
+    background: var(--ui-bg-elevated);
+    color: var(--ui-text-highlighted);
+  }
 }
 </style>

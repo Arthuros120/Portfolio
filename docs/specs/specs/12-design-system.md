@@ -45,6 +45,11 @@ Arthur’s words: keep the maritime art direction, less of an “AI”, very gen
 - Colours (including the accent, the band wash and the deep footer blue of the mockup v5), radii, spacing, font families (titles and text), and font scale are **CSS variables / Nuxt UI theme tokens**, so that theme modes and the accessibility panel (Spec 13: dyslexia font, text size, contrast) work by switching tokens, not by per-component overrides.
 - Sizes in `rem` so text scaling works everywhere.
 
+## Styles and icons (Must, Arthur 2026-12-18: “ressembler à la maquette dans les icônes mais aussi les couleurs ; CSS personnalisé en SCSS, propre”)
+- Colours: the tokens of `app/assets/css/main.css` are the mockup’s (`t-light`, `t-dark`, high contrast); one deliberate gap: muted text is slate-600 on light grounds (mockup slate-500) to stay AA on the washed sections.
+- Icons: the mockup’s, i.e. Lucide (stroke 2) everywhere, social links included (`lucide:linkedin`, `github`, `instagram`, not the filled brand logos); a drawing Lucide lacks lives in `app/assets/icons/` as the local `site` collection (the accessibility button: a person in a circle). Brand logos (`simple-icons`) only where the mockup shows logos (tools, Spec 07).
+- Custom CSS is SCSS: `app/assets/scss/` (partials) and `<style lang="scss" scoped>` in components, nested, with variables for repeated values. Tailwind 4 does not run through Sass, so its entry, `@theme` and the tokens stay in `main.css`, and SCSS blocks use the CSS variables (`--ui-*`, `--site-*`), never `@apply`.
+
 ## Interactions & states
 - Hover/focus/active states obvious but calm.
 - Modal and menu transitions short (≈150–250 ms) and tasteful, CSS-only where possible.

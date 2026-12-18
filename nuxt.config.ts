@@ -16,7 +16,7 @@ export default defineNuxtConfig({
       }],
     },
   },
-  css: ['~/assets/css/main.css'],
+  css: ['~/assets/css/main.css', '~/assets/scss/site.scss'],
   content: {
     experimental: { sqliteConnector: 'native' },
   },
@@ -81,5 +81,7 @@ export default defineNuxtConfig({
     fallbackToApi: false,
     clientBundle: { scan: true },
     serverBundle: 'local',
+    // Drawings of the mockup that Lucide lacks (the accessibility button).
+    customCollections: [{ prefix: 'site', dir: './app/assets/icons' }],
   },
 })

@@ -1,0 +1,64 @@
+// Accessibility panel (Spec 13): classes set on <html> before first paint, tokens only.
+
+$text-sizes: (fs1: 112.5%, fs2: 125%);
+
+html {
+  @each $class, $size in $text-sizes {
+    &.#{$class} {
+      font-size: $size;
+    }
+  }
+
+  // Dyslexia-friendly face: the file is only downloaded once this class uses it.
+  &.dys {
+    --site-font-title: "Atkinson Hyperlegible", var(--site-font-text);
+    --site-font-text: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  // Stronger contrast: texts, borders and links change; the drawn scene keeps its palette.
+  &.hc {
+    --ui-text: var(--ui-color-neutral-900);
+    --ui-text-muted: var(--ui-color-neutral-700);
+    --ui-text-toned: var(--ui-color-neutral-800);
+    --ui-border: var(--ui-color-neutral-400);
+    --ui-border-accented: var(--ui-color-neutral-500);
+    --ui-primary: var(--ui-color-primary-800);
+
+    &.dark {
+      --ui-text: var(--ui-color-neutral-50);
+      --ui-text-muted: var(--ui-color-neutral-300);
+      --ui-text-toned: var(--ui-color-neutral-200);
+      --ui-border: var(--ui-color-neutral-500);
+      --ui-border-accented: var(--ui-color-neutral-400);
+      --ui-primary: var(--ui-color-primary-300);
+    }
+
+    :is(nav a, main a, footer a) {
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+  }
+}
+
+@mixin no-motion {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.reduce-motion {
+  *,
+  ::before,
+  ::after {
+    @include no-motion;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    @include no-motion;
+  }
+}

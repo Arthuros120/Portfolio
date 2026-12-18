@@ -7,9 +7,9 @@ const { data: profile } = await useContentData('profile')
 const { data: social } = await useContentData('social')
 
 const networks = [
-  { key: 'linkedin', label: 'LinkedIn', icon: 'i-simple-icons-linkedin' },
-  { key: 'github', label: 'GitHub', icon: 'i-simple-icons-github' },
-  { key: 'instagram', label: 'Instagram', icon: 'i-simple-icons-instagram' },
+  { key: 'linkedin', label: 'LinkedIn', icon: 'i-lucide-linkedin' },
+  { key: 'github', label: 'GitHub', icon: 'i-lucide-github' },
+  { key: 'instagram', label: 'Instagram', icon: 'i-lucide-instagram' },
 ] as const
 const links = computed(() => networks.filter(n => social.value?.[n.key]).map(n => ({ ...n, href: social.value![n.key]! })))
 const repository = 'https://github.com/Arthuros120/Portfolio'
@@ -82,10 +82,20 @@ const year = new Date().getFullYear()
   </footer>
 </template>
 
-<style scoped>
-@reference "../assets/css/main.css";
-
+<style lang="scss" scoped>
 .footer-link {
-  @apply inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-white hover:underline hover:underline-offset-[.18em];
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  min-height: 2.75rem;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
 }
 </style>

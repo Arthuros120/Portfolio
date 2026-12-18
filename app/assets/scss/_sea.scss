@@ -1,0 +1,31 @@
+// A band of sea with a wavy lower edge, behind a modal's title (mockup v9).
+.sea-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--site-sea);
+  mask:
+    var(--site-wave-mask) 0 100% / 50px 12px repeat-x,
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 11px) no-repeat;
+  pointer-events: none;
+}
+
+// The first wave line docked under the header (useHeaderDock, mockup v7): only one line remains.
+html.hp-on {
+  .hp {
+    display: block;
+  }
+
+  .site-header {
+    border-bottom-color: transparent;
+
+    @media (min-width: 40rem) {
+      padding-bottom: calc(13px * var(--hp-o, 1));
+      margin-bottom: calc(-13px * var(--hp-o, 1));
+    }
+  }
+
+  .sh > * {
+    visibility: hidden;
+  }
+}
