@@ -36,5 +36,15 @@
       "fr": "Passer en français",
       "en": "Switch to English"
     }
+  },
+  "footer": {
+    "social": "Social",
+    "newTab": "new tab",
+    "legal": "Legal notice",
+    "legalPath": "/en/legal-notice",
+    "source": "Source code",
+    "sourceHint": "on GitHub, new tab",
+    "backToScene": "Back to the scene",
+    "copyright": "© {year} Arthur Hamelin. Static site, no cookies."
   }
 }

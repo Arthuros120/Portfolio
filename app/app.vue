@@ -11,6 +11,7 @@ const uiLocale = computed(() => (locale.value === 'en' ? en : fr))
   <UApp :locale="uiLocale">
     <AppHeader />
     <NuxtPage />
+    <AppFooter />
     <DevPlaceholderBadge v-if="$nuxt.isDev" />
   </UApp>
 </template>

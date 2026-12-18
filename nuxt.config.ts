@@ -11,7 +11,11 @@ export default defineNuxtConfig({
   },
   compatibilityDate: '2026-12-18',
   nitro: {
-    prerender: { routes: ['/', '/en'] },
+    prerender: {
+      routes: ['/', '/en'],
+      // The legal notice page comes with issue #40: remove this line then.
+      ignore: ['/mentions-legales', '/en/legal-notice'],
+    },
   },
   typescript: {
     strict: true,
