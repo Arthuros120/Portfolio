@@ -19,7 +19,7 @@ The site is **fast, light, and simple**, and stays that way. Performance is a **
 | Largest Contentful Paint | ≤ 1.8 s |
 | Cumulative Layout Shift | ≤ 0.05 |
 | Total Blocking Time | ≤ 150 ms |
-| JavaScript on first load (compressed) | ≤ 150 KB |
+| JavaScript on first load (compressed) | ≤ 220 KB (raised from 150 KB with Arthur’s agreement, 2026-12-18, README decision 30) |
 | Total first-load transfer (compressed, above the fold) | ≤ 500 KB |
 | Requests on first load | ≤ 30 |
 
