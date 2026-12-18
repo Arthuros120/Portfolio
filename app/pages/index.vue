@@ -6,7 +6,11 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
 </script>
 
 <template>
-  <main v-if="profile">
+  <main
+    v-if="profile"
+    id="content"
+    tabindex="-1"
+  >
     <h1>{{ profile.name }}</h1>
     <p>{{ t('hero.roleIn', { role: profile.role[lang], city: profile.location[lang] }) }}</p>
   </main>

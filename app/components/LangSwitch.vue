@@ -1,7 +1,7 @@
 <script setup lang="ts">
-// One button showing the other language by its full name (Spec 11, mockup v3).
+// One button for the other language (Spec 11, mockup board Main): its code, named in that language.
 // setLocale stores the choice in the cookie, so detection never runs again.
-const { locale, locales, setLocale } = useI18n()
+const { locale, locales, setLocale, t } = useI18n()
 const other = computed(() => locales.value.find(l => l.code !== locale.value)!)
 </script>
 
@@ -9,9 +9,12 @@ const other = computed(() => locales.value.find(l => l.code !== locale.value)!)
   <UButton
     variant="ghost"
     color="neutral"
+    class="min-w-11 justify-center text-[.8125rem] font-semibold tracking-wide uppercase"
     :lang="other.language"
+    :aria-label="t(`lang.to.${other.code}`)"
+    :title="other.name"
     @click="setLocale(other.code)"
   >
-    {{ other.name }}
+    {{ other.code }}
   </UButton>
 </template>

@@ -8,5 +8,33 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System"
+  },
+  "nav": {
+    "label": "Sections",
+    "path": "Path",
+    "projects": "Projects",
+    "skills": "Skills",
+    "more": "More",
+    "moreLabel": "Other sections",
+    "about": "About",
+    "recommendations": "Recommendations",
+    "posts": "Posts",
+    "contact": "Contact",
+    "menu": "Menu",
+    "openMenu": "Open the menu",
+    "language": "Language"
+  },
+  "header": {
+    "skip": "Skip to content",
+    "home": "Arthur Hamelin, back to the scene",
+    "cv": "CV",
+    "cvLabel": "Download the CV (PDF)",
+    "contactMe": "Contact me"
+  },
+  "lang": {
+    "to": {
+      "fr": "Passer en français",
+      "en": "Switch to English"
+    }
   }
 }

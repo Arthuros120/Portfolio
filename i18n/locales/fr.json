@@ -8,5 +8,33 @@
     "light": "Clair",
     "dark": "Sombre",
     "system": "Système"
+  },
+  "nav": {
+    "label": "Sections",
+    "path": "Parcours",
+    "projects": "Projets",
+    "skills": "Compétences",
+    "more": "Plus",
+    "moreLabel": "Autres sections",
+    "about": "À propos",
+    "recommendations": "Recommandations",
+    "posts": "Publications",
+    "contact": "Contact",
+    "menu": "Menu",
+    "openMenu": "Ouvrir le menu",
+    "language": "Langue"
+  },
+  "header": {
+    "skip": "Aller au contenu",
+    "home": "Arthur Hamelin, retour à la scène",
+    "cv": "CV",
+    "cvLabel": "Télécharger le CV (PDF)",
+    "contactMe": "Me contacter"
+  },
+  "lang": {
+    "to": {
+      "fr": "Passer en français",
+      "en": "Switch to English"
+    }
   }
 }

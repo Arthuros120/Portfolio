@@ -8,7 +8,7 @@ test.describe('English browser', () => {
     await page.goto('/')
     await expect(page).toHaveURL(/\/en$/)
 
-    await page.getByRole('button', { name: 'Français' }).click()
+    await page.getByRole('button', { name: 'Passer en français' }).click()
     await expect(page).toHaveURL(/\/$/)
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr-FR')
 
@@ -33,10 +33,10 @@ test.describe('French browser', () => {
 
   test('stays on French, and a switch to English sticks', async ({ page }) => {
     await page.goto('/')
-    await expect(page.getByRole('button', { name: 'English' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Switch to English' })).toBeVisible()
     await expect(page).toHaveURL(/\/$/)
 
-    await page.getByRole('button', { name: 'English' }).click()
+    await page.getByRole('button', { name: 'Switch to English' }).click()
     await expect(page).toHaveURL(/\/en$/)
     await page.goto('/')
     await expect(page).toHaveURL(/\/en$/)
