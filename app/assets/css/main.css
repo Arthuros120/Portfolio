@@ -49,6 +49,9 @@
   --site-accent: #ffc233;
   --site-shadow: rgb(0 89 138 / 28%); /* only under what floats: modals, hovered card */
   --site-header: rgb(255 255 255 / 78%); /* liquid glass, header only */
+  --site-sea: #d8eefe; /* the scene's nearest sea, under modal titles */
+  /* One wave, repeated along a line (mockup v9). */
+  --site-wave-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='12'%3E%3Cpath d='M0 7q12.5-6 25 0t25 0V0H0z'/%3E%3C/svg%3E");
 }
 
 .dark {
@@ -64,6 +67,7 @@
   --site-sail: var(--ui-color-primary-400);
   --site-shadow: rgb(0 0 0 / 60%);
   --site-header: rgb(15 23 43 / 78%);
+  --site-sea: #162e48;
 }
 
 @layer base {
@@ -84,4 +88,16 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* A band of sea with a wavy lower edge, behind a modal's title (mockup v9). */
+.sea-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--site-sea);
+  mask:
+    var(--site-wave-mask) 0 100% / 50px 12px repeat-x,
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 11px) no-repeat;
+  pointer-events: none;
 }

@@ -1,4 +1,4 @@
 pnpm test
 pnpm typecheck
-pnpm generate:preview
+E2E_FIXTURES=true pnpm generate:preview
 pnpm test:e2e

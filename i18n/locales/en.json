@@ -46,5 +46,8 @@
     "sourceHint": "on GitHub, new tab",
     "backToScene": "Back to the scene",
     "copyright": "© {year} Arthur Hamelin. Static site, no cookies."
+  },
+  "modal": {
+    "close": "Close"
   }
 }
