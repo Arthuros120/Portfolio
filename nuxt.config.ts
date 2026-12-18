@@ -21,6 +21,16 @@ export default defineNuxtConfig({
       stylistic: true,
     },
   },
+  fonts: {
+    // Self-hosted, never loaded from a CDN (Specs 12, 17): files come from the @fontsource npm
+    // package, so the build needs no font service. Chewy, Apache 2.0 licence.
+    // Text stays in the system stack until Arthur picks a text face: one web font only (Spec 18).
+    families: [{ name: 'Chewy', provider: 'npm', weights: [400], styles: ['normal'], subsets: ['latin'] }],
+    defaults: { weights: [400], subsets: ['latin'] },
+    // The font names live in CSS variables, so the accessibility panel can swap them.
+    processCSSVariables: true,
+    providers: { google: false, googleicons: false, bunny: false, fontshare: false, fontsource: false, adobe: false },
+  },
   i18n: {
     // French first, English second (Spec 11). Each locale is its own prerendered URL: / and /en.
     defaultLocale: 'fr',
@@ -29,14 +39,8 @@ export default defineNuxtConfig({
       { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.json' },
       { code: 'en', language: 'en', name: 'English', file: 'en.json' },
     ],
-    // Detection on the root entry only, once: the choice is stored in a functional cookie and always wins.
-    // Any language other than French falls back to English (Arthur, 2026-12-10).
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: 'lang',
-      redirectOn: 'root',
-      fallbackLocale: 'en',
-    },
+    // Detection runs in app/plugins/i18n-fallback.client.ts, after hydration (Spec 11).
+    detectBrowserLanguage: false,
     // The site is static: no server-side redirect while prerendering, detection runs in the browser.
     experimental: { nitroContextDetection: false },
     // Smaller client runtime (Spec 18 JavaScript budget): no global components or directives.
