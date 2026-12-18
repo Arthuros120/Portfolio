@@ -88,7 +88,12 @@
 @layer base {
   /* Anchors land under the sticky header (Spec 02). */
   html {
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 2.5rem; /* phones: the header scrolls away, the docked wave line stays */
+  }
+  @media (min-width: 40rem) {
+    html {
+      scroll-padding-top: 4.5rem;
+    }
   }
 
   h1,
@@ -120,4 +125,21 @@
     var(--site-wave-mask) 0 100% / 50px 12px repeat-x,
     linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 11px) no-repeat;
   pointer-events: none;
+}
+
+/* The first wave line docked under the header (useHeaderDock, mockup v7): only one line remains. */
+html.hp-on .hp {
+  display: block;
+}
+html.hp-on .site-header {
+  border-bottom-color: transparent;
+}
+html.hp-on .sh > * {
+  visibility: hidden;
+}
+@media (min-width: 40rem) {
+  html.hp-on .site-header {
+    padding-bottom: calc(13px * var(--hp-o, 1));
+    margin-bottom: calc(-13px * var(--hp-o, 1));
+  }
 }

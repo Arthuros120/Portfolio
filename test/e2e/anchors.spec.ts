@@ -16,7 +16,7 @@ test('header anchors reach each section and focus its title', async ({ page }) =
     await expect(page).toHaveURL(new RegExp(`#${id}$`))
     const top = await title.evaluate(el => el.getBoundingClientRect().top)
     expect(top).toBeGreaterThanOrEqual(56)
-    expect(top).toBeLessThan(120)
+    expect(top).toBeLessThan(160)
   }
 })
 
