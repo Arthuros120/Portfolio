@@ -1,5 +1,6 @@
 import { NIGHT_FALL_SECONDS, ROWS } from './constants'
 import { clamp, ease, smooth } from './math'
+import { updateFauna } from './fauna'
 import { createBoat, demoPush, growthAt, hitBoat, isQuay, updateBoat } from './motion'
 import { updateBigWave } from './sea'
 import type { Geometry, QueuedMove, SceneStop, SceneView, Simulation } from './types'
@@ -72,6 +73,12 @@ export function createSimulation(geometry: Geometry, position: number, night: nu
     crewTime: -99,
     byeAt: null,
     byeTime: -99,
+    demoShown: false,
+    fish: null,
+    fishNext: 9,
+    whale: null,
+    whaleNext: 9,
+    whaleCount: 0,
   }
 }
 
@@ -235,6 +242,7 @@ export function updateSimulation(view: SceneView, seconds: number, voyage: Voyag
   updateNight(view.simulation, seconds, voyage.reduced)
   updateLandscape(view, seconds, voyage)
   updateBoat(view, seconds, voyage)
+  updateFauna(view, seconds, voyage)
 }
 
 /**

@@ -279,6 +279,32 @@ export interface Simulation {
   crewTime: number
   byeAt: number | null
   byeTime: number
+  /** The demonstration has shown once: the whale may come at the departure too. */
+  demoShown: boolean
+  /** The fish leaping now, and when the next one may leap. */
+  fish: Leap | null
+  fishNext: number
+  /** The whale surfacing now, when the next one may come, and how many came: every other one brings her calf. */
+  whale: Whale | null
+  whaleNext: number
+  whaleCount: number
+}
+
+/** A fish leaping out of the water, away from the hull. */
+export interface Leap {
+  /** Its place on the screen, and the camera then: it stays in its place in the world. */
+  x: number
+  camera: number
+  start: number
+  /** 1 to the right, -1 to the left. */
+  direction: number
+}
+
+/** The whale: she blows, glides, then sounds showing her tail; every other time her calf follows her. */
+export interface Whale extends Leap {
+  calf: boolean
+  /** How fast she swims, in units per second: slower on a phone, for want of room. */
+  speed: number
 }
 
 /** What the scene tells the page when it changes. */

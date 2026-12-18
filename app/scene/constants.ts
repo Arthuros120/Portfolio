@@ -34,3 +34,9 @@ export const GUST_DELAY = 0.26
 
 /** Seconds of the sunset or sunrise when the theme changes. */
 export const NIGHT_FALL_SECONDS = 1.6
+
+/** Share of the camera's scroll the islets follow: faster than the coast, slower than the buoys. */
+export const ISLETS_PARALLAX = 0.8
+
+/** The islets stand half a step after these stops (islets.ts); the whale keeps clear of them. */
+export const ISLET_STOPS = [1, 2, 3, 5, 6] as const

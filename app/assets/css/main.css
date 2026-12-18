@@ -162,6 +162,9 @@
   --scene-day-city-2: #aabdd2;
   --scene-day-palm: #7f95ae;
   --scene-day-sign: #ffffff;
+  --scene-day-whale: #4d6583;
+  --scene-day-fish: #3d9be2;
+  --scene-day-fish-jump: #506177;
   --scene-night-sky-1: #101b30;
   --scene-night-sky-2: #122138;
   --scene-night-sky-3: #152b45;
@@ -234,6 +237,9 @@
   --scene-night-city-2: #2a425f;
   --scene-night-palm: #476180;
   --scene-night-sign: #74d4ff;
+  --scene-night-whale: #4a6482;
+  --scene-night-fish: #2f7fb0;
+  --scene-night-fish-jump: #cad5e2;
   /* One wave, repeated along a line (mockup v9). */
   --site-wave-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='12'%3E%3Cpath d='M0 7q12.5-6 25 0t25 0V0H0z'/%3E%3C/svg%3E");
 }

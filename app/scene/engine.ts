@@ -12,6 +12,8 @@ import { drawPeriods } from './periods'
 import { drawMooring, drawPiers } from './piers'
 import { drawIslands } from './islands'
 import { drawIslets } from './islets'
+import { drawBottle, drawDolphins, drawLeap, drawShoals, drawTurtle } from './fauna'
+import { drawWhale } from './whale'
 import { drawFarBoats, drawGulls } from './offing'
 import { drawHaze, drawSky } from './sky'
 import type { Geometry, SceneStatus, SceneStop, SceneView, Simulation } from './types'
@@ -246,6 +248,8 @@ export class SceneEngine {
     simulation.queue = []
     simulation.boatX = simulation.camera = this.geometry!.stopX[index]!
     simulation.bigWave = simulation.bigWaveEased = 0
+    // The whale keeps her place in the world: a jump or a new width would leave her stranded.
+    simulation.whale = null
     simulation.boat.face = simulation.boat.faceTarget = 1
   }
 
@@ -340,7 +344,9 @@ export class SceneEngine {
     drawWaveRow(context, view, 0)
     drawSplashes(context, view, 0)
     drawFarBoats(context, view, 1)
+    drawWhale(context, view, false)
     drawWaveRow(context, view, 1)
+    drawWhale(context, view, true)
     drawSplashes(context, view, 1)
     drawIslets(context, view)
     drawBigWave(context, view)
@@ -353,11 +359,16 @@ export class SceneEngine {
     drawFoam(context, view)
     drawPeriods(context, view, false)
     drawSplashes(context, view, 2)
+    drawLeap(context, view)
+    drawDolphins(context, view)
     drawWaveRow(context, view, 3)
+    drawBottle(context, view)
     drawSplashes(context, view, 3)
     drawBuoys(context, view)
     drawWaveRow(context, view, 4)
     drawBuoyRings(context, view)
+    drawShoals(context, view)
+    drawTurtle(context, view)
     drawPeriods(context, view, true)
     drawSplashes(context, view, 4)
     drawSpray(context, view)

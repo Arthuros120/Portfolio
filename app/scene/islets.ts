@@ -1,10 +1,9 @@
+import { ISLETS_PARALLAX } from './constants'
+import { drawCormorant, drawSeal } from './fauna'
 import { TAU } from './math'
 import type { SceneView } from './types'
 
 type Context = CanvasRenderingContext2D
-
-/** Share of the camera's scroll the islets follow: faster than the coast, slower than the buoys. */
-const ISLETS_PARALLAX = 0.8
 
 /** One islet to draw: its place on the screen, its base, its scale. */
 interface Islet {
@@ -203,11 +202,13 @@ export function drawIslets(context: Context, view: SceneView): void {
     context.fillStyle = palette.isle
     drawRock(context, rocks, [72, 22], -19)
     drawRock(context, rocks, [46, 12], 35)
-    // The seal naps on these rocks (#83).
+    drawSeal(context, view, [rocks.x + 31 * scale, base - 13.6 * scale], scale * 0.95)
   }
   const fishery = isletAfter(2)
   if (fishery) drawFishery(context, view, fishery)
   const beacon = isletAfter(6)
-  if (beacon) drawBeaconRock(context, view, beacon)
-  // The cormorant dries its wings by the beacon (#83).
+  if (beacon) {
+    drawBeaconRock(context, view, beacon)
+    drawCormorant(context, view, [beacon.x + 29 * scale, base - 11.4 * scale], scale * 0.95)
+  }
 }

@@ -66,7 +66,7 @@ The path timeline is a scene: a **sailboat pushed by the wind** across a lively 
 - Boat position, current step, mini-map and step list stay in sync.
 
 ## Life in the scene (Must, kept subtle)
-- Other boats in the background, animated; birds and fish; discreet larger fauna (in the prototype: a whale and its calf, dolphins on long hops, a seal, a cormorant).
+- Other boats in the background, animated; birds and fish; discreet larger fauna (in the prototype: a whale and its calf, dolphins on long hops, a seal, a cormorant, a turtle off the first stop abroad, a message in a bottle at the last port of call). With reduced motion there is no leaping fish, no dolphin and no whale, and the other animals stand still.
 - **One illustration per economic sector** of a step, placed on the sides and in the background (in the prototype, an island behind the marker: fast food, DIY store, software office, factory, an open-air stage for music, a city skyline abroad). For Enedis: **more wind turbines and a representation of the electricity grid**. Education steps share **one common background element** (a school in the prototype) and show a **graduate cap**.
 - Arthur asked to **leave the islands behind in the scene rather than make them disappear**. Reading used in the prototype (**Recommendation**): the landscape already there (coast, islets) never vanishes, illustrations are additions.
 - **Islands of periods that are still running stay visible in the background** (Arthur, 2026-12-12): smaller and paler, they sink only when their period ends.

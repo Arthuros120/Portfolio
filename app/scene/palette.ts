@@ -13,11 +13,11 @@ const COLOURS = [
   'lighthouseLamp', 'lighthouseOff', 'beam', 'cloud', 'gull', 'farSail', 'farJib', 'farHull', 'markerOn', 'hatch', 'haze',
   'sail', 'jib', 'hull', 'window', 'flag', 'coat', 'head', 'hat', 'hatBand', 'mac', 'macBase', 'macScreen', 'macText', 'macDot',
   'shade', 'foam', 'wind', 'pointer', 'glow', 'buoy', 'buoyText', 'buoyOnText', 'band', 'lamp', 'pier', 'pierTop', 'pile', 'ghost',
-  'rope', 'palm', 'sign',
+  'rope', 'palm', 'sign', 'whale', 'fish', 'fishJump',
 ] as const
 
-/** Opacities by day and by night: numbers, not colours, so they stay here. `distance`: how far an island of the wake melts into the sky. */
-const OPACITIES = { whiteCap: [0.95, 0.5], beam: [0.16, 0.22], hatch: [0.13, 0.1], haze: [0.7, 0.14], shade: [0.14, 0.3], wind: [0.7, 0.85], rope: [0.8, 0.8], distance: [0.44, 0.46] } as const
+/** Opacities by day and by night: numbers, not colours, so they stay here. `distance`: how far an island of the wake melts into the sky; `fish`: the shoals and the turtle, seen through the water. */
+const OPACITIES = { whiteCap: [0.95, 0.5], beam: [0.16, 0.22], hatch: [0.13, 0.1], haze: [0.7, 0.14], shade: [0.14, 0.3], wind: [0.7, 0.85], rope: [0.8, 0.8], distance: [0.44, 0.46], fish: [0.42, 0.5] } as const
 
 type ListName = keyof typeof COLOUR_LISTS
 type ColourName = typeof COLOURS[number]
