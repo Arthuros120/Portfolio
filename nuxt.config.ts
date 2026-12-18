@@ -46,4 +46,11 @@ export default defineNuxtConfig({
     // Smaller client runtime (Spec 18 JavaScript budget): no global components or directives.
     bundle: { fullInstall: false },
   },
+  icon: {
+    // Icons are bundled at build, never fetched from the Iconify API (no CDN, Specs 07, 19).
+    provider: 'none',
+    fallbackToApi: false,
+    clientBundle: { scan: true },
+    serverBundle: 'local',
+  },
 })
