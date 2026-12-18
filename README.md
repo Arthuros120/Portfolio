@@ -41,3 +41,9 @@ Content may hold `[PLACEHOLDER]` and `[TO PROVIDE]` while it is being written (S
 - `pnpm dev` and `pnpm generate:preview` (`ALLOW_PLACEHOLDERS=true`) list them in the build output; in dev a badge in the corner of the page counts them.
 - `pnpm generate` is the production build: it fails, naming the file and field of each marker left in rendered content (hidden path steps excepted) and each missing CV file. Never use `ALLOW_PLACEHOLDERS` for a release.
 - Every build fails on a public recommendation letter whose PDF is missing. A recommendation needs the date of its author's written agreement (`consent`), so none can be committed before it exists.
+
+## Security
+
+- Never commit a secret; the site needs none (no `.env`).
+- Dependabot (`.github/dependabot.yml`) opens weekly pull requests to `dev` for npm packages (minor and patch grouped) and GitHub Actions.
+- **Repository settings (owner):** in Settings → Code security, keep *Secret scanning* and *Push protection* enabled, and turn on *Dependabot alerts*. In Settings → Branches, require the `checks` status check on `dev` and `main`.
