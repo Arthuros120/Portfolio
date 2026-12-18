@@ -1,0 +1,9 @@
+# MonOrga (Enedis) is restricted public content: no internal screenshot, no employer logo (Spec 05).
+projects:
+  - id: monorga
+    restricted: true
+    title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    summary: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    description: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    stack: []
+    media: []

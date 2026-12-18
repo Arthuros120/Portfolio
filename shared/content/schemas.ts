@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { pathSchema } from './path'
+import { interestsSchema, postsSchema, projectsSchema, skillsSchema } from './sections'
 import { httpsUrl, isoDate, localized, marker, text } from './base'
 
 export { MARKERS, localized } from './base'
@@ -63,7 +64,28 @@ export const contentSchemas = {
   legal: legalSchema,
   cv: cvSchema,
   path: pathSchema,
+  projects: projectsSchema,
+  skills: skillsSchema,
+  interests: interestsSchema,
+  posts: postsSchema,
 }
 
 export type ContentSchemas = typeof contentSchemas
 export type Content = { [K in keyof ContentSchemas]: z.infer<ContentSchemas[K]> }
+
+/** Links between files: every referenced id must exist. Returns `file: field: message` lines. */
+export function checkReferences(c: Content): string[] {
+  const problems: string[] = []
+  const steps = new Set(c.path.path.map(s => s.id))
+  const projects = new Set(c.projects.projects.map(p => p.id))
+  c.projects.projects.forEach((p, i) => {
+    if (p.step && !steps.has(p.step)) problems.push(`content/projects.yaml: projects.${i}.step: unknown step "${p.step}"`)
+  })
+  c.skills.skills.forEach((s, i) => s.projects.forEach((id, j) => {
+    if (!projects.has(id)) problems.push(`content/skills.yaml: skills.${i}.projects.${j}: unknown project "${id}"`)
+  }))
+  c.interests.interests.forEach((it, i) => {
+    if (it.step && !steps.has(it.step)) problems.push(`content/interests.yaml: interests.${i}.step: unknown step "${it.step}"`)
+  })
+  return problems
+}

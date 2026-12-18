@@ -1,0 +1,23 @@
+# Five cards of Spec 08; texts to write.
+interests:
+  - id: sailing
+    title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    illustration: sailboat
+  - id: combat-sports
+    title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    illustration: boxing-glove
+  - id: climbing
+    title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    illustration: carabiner
+  - id: entrepreneurship
+    title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    illustration: shop
+  - id: dj
+    title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    illustration: turntable
+    club: Warehouse Nantes
