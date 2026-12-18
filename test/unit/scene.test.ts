@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { layersOf } from '../../app/scene/islands'
 import { computeGeometry } from '../../app/scene/layout'
 import { isBuoy } from '../../app/scene/markers'
-import { toSceneStops } from '../../app/scene/stops'
+import { mapLanes, sideStops } from '../../app/scene/minimap'
+import { toMapEntries, toSceneStops } from '../../app/scene/stops'
 import { computeTimeline } from '../../app/scene/timeline'
 import type { SceneView } from '../../app/scene/types'
 import type { Step } from '../../shared/content/path'
@@ -115,5 +116,32 @@ describe('scene islands', () => {
     // The food job still runs at the school's stop: its island stays in the wake.
     expect(at(2)).toEqual(['food:1', 'school:0'])
     expect(at(4)).toEqual(['grid:1', 'club:0'])
+  })
+})
+
+// The mini-map (#27, Spec 04): lanes under the names, the stops beside the one shown, the years.
+describe('scene mini-map', () => {
+  const path = [
+    step('food', '2020-09', { end: '2022-05', scene: 'food', kind: 'student-job' }),
+    step('school', '2021-09', { end: '2023-06', kind: 'education' }),
+    step('grid', '2023-09', { end: 'present', scene: 'grid' }),
+    step('club', '2025-01', { end: 'present', scene: 'club', kind: 'business' }),
+  ]
+  const stops = toSceneStops(path, words)
+  const timeline = computeTimeline(stops, isBuoy)
+
+  it('put overlapping periods on separate lanes, and keep running ones open', () => {
+    const lanes = mapLanes(stops, timeline)
+    expect(lanes.map(lane => [lane.index, lane.lane, lane.open])).toEqual([[1, 0, false], [2, 1, false], [3, 0, true], [4, 1, true]])
+  })
+
+  it('show what runs beside a stop, and every running period at the port to come', () => {
+    expect([...sideStops(2, stops, timeline)]).toEqual([1])
+    expect([...sideStops(5, stops, timeline)].sort()).toEqual([3, 4])
+  })
+
+  it('write each year at the stop that opens it', () => {
+    const entries = toMapEntries(path, { locale: 'en', start: 'Departure', call: 'Port of call' })
+    expect(entries.map(entry => entry.year)).toEqual(['', '2020', '2021', '2023', '2025', ''])
   })
 })

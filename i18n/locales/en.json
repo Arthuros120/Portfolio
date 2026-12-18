@@ -88,6 +88,21 @@
     "next": "Next step",
     "atPort": "Departure port",
     "atCall": "Port of call to come",
-    "atStep": "Step {index} of {total}: {title}"
+    "atStep": "Step {index} of {total}: {title}",
+    "map": "Mini-map of the path",
+    "beside": "alongside the step shown",
+    "start": "Departure",
+    "call": "Port of call"
+  },
+  "kind": {
+    "education": "education",
+    "student-job": "student job",
+    "internship": "internship",
+    "job": "job",
+    "business": "business"
+  },
+  "legend": {
+    "duration": "length of a step",
+    "parallel": "alongside"
   }
 }

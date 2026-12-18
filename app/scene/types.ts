@@ -325,6 +325,8 @@ export interface SceneStatus {
   boatBottom: number
   /** The visitor has used the scene: the sail control stops inviting the click. */
   used: boolean
+  /** How far the camera has gone, from 0 at the departure to 1 at the port to come: the mini-map's boat. */
+  progress: number
 }
 
 /** What a drawing needs: the sizes, the motion and the colours of this frame. */

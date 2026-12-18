@@ -88,6 +88,21 @@
     "next": "Étape suivante",
     "atPort": "Port de départ",
     "atCall": "Escale à venir",
-    "atStep": "Étape {index} sur {total} : {title}"
+    "atStep": "Étape {index} sur {total} : {title}",
+    "map": "Mini-carte du parcours",
+    "beside": "en parallèle de l’étape affichée",
+    "start": "Départ",
+    "call": "Escale"
+  },
+  "kind": {
+    "education": "formation",
+    "student-job": "job étudiant",
+    "internship": "stage",
+    "job": "emploi",
+    "business": "entreprise"
+  },
+  "legend": {
+    "duration": "durée d’une étape",
+    "parallel": "en parallèle"
   }
 }

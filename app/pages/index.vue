@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { toSceneStops } from '~/scene/stops'
+import { toMapEntries, toSceneStops } from '~/scene/stops'
 
 const { locale, t } = useI18n()
 const lang = computed(() => locale.value as 'fr' | 'en')
@@ -7,6 +7,7 @@ const { data: profile } = await useContentData('profile')
 const { data: path } = await useContentData('path')
 const { data: cv } = await useContentData('cv')
 const stops = computed(() => toSceneStops(path.value?.path ?? [], { locale: lang.value, today: t('scene.today') }))
+const entries = computed(() => toMapEntries(path.value?.path ?? [], { locale: lang.value, start: t('scene.start'), call: t('scene.call') }))
 useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?.summary[lang.value] })
 </script>
 
@@ -21,7 +22,10 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
       :aria-label="t('nav.path')"
     >
       <!-- The identity layer of the departure port (Spec 03); the sail control is the scene's own. -->
-      <PathScene :stops="stops">
+      <PathScene
+        :stops="stops"
+        :entries="entries"
+      >
         <p class="hero-role">
           {{ t('hero.roleIn', { role: profile.role[lang], city: profile.location[lang] }) }}
         </p>

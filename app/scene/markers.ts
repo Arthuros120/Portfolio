@@ -1,24 +1,19 @@
+import { isBuoy } from './kinds'
 import { ROWS } from './constants'
 import { clamp, smooth, TAU } from './math'
 import type { Palette } from './palette'
 import { pierGeometry } from './piers'
 import { surface, toScreen } from './sea'
 import { shape } from './shapes'
-import type { SceneStop, SceneView, StopKind } from './types'
+import type { SceneView, StopKind } from './types'
 
 type Context = CanvasRenderingContext2D
 
 /** The rays of a lit lamp: four short strokes around it. */
 const RAY_ANGLES = [-0.26, -0.87, -2.27, -2.88]
 
-/**
- * A step marked by a buoy rather than a pier: education, student job, internship, and the business's skiff.
- * @param stop The stop.
- * @returns True for a buoy.
- */
-export function isBuoy(stop: SceneStop | undefined): boolean {
-  return !!stop && stop.kind !== 'job' && stop.kind !== 'call' && stop.kind !== 'start'
-}
+// The page needs it without the drawings (the mini-map's timeline): it lives in kinds.ts.
+export { isBuoy }
 
 /**
  * Where a buoy floats, on the screen: buoys sit on the front row and scroll with it.

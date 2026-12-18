@@ -59,3 +59,36 @@ export function toSceneStops(path: Step[], words: StopWords): SceneStop[] {
     { kind: 'call', it: true, abroad: false, ...bare, island: 'call' },
   ]
 }
+
+/** What the mini-map writes for one stop: its short name, its full name for the tooltip, the year it opens. */
+export interface MapEntry {
+  short: string
+  title: string
+  year: string
+}
+
+/**
+ * The mini-map's words for each stop, in the order of the stops (Spec 04).
+ * @param path The steps of `path.yaml`.
+ * @param words The visitor's language, and the names of the departure and of the port to come.
+ * @param words.locale The visitor's language.
+ * @param words.start The departure's name.
+ * @param words.call The port to come's name.
+ * @returns One entry per stop.
+ */
+export function toMapEntries(path: Step[], words: { locale: 'fr' | 'en', start: string, call: string }): MapEntry[] {
+  const steps = orderedSteps(path).filter(step => !step.hidden)
+  return [
+    { short: words.start, title: words.start, year: '' },
+    ...steps.map((step) => {
+      const title = step.title[words.locale]
+      const organization = step.organization?.name
+      return {
+        short: (step.short ?? step.title)[words.locale],
+        title: organization ? `${title}, ${organization}` : title,
+        year: /^\d{4}/.exec(step.start)?.[0] ?? '',
+      }
+    }),
+    { short: words.call, title: words.call, year: '' },
+  ]
+}
