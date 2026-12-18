@@ -1,7 +1,9 @@
 import { NIGHT_FALL_SECONDS, ROWS } from './constants'
 import { clamp, ease, smooth } from './math'
+import { createBoat, demoPush, growthAt, hitBoat, isQuay, updateBoat } from './motion'
 import { updateBigWave } from './sea'
-import type { Geometry, QueuedMove, SceneView, Simulation } from './types'
+import type { Geometry, QueuedMove, SceneStop, SceneView, Simulation } from './types'
+import { raiseGust } from './wind'
 
 /** What the simulation asks of the engine while it runs. */
 export interface Voyage {
@@ -11,6 +13,8 @@ export interface Voyage {
   reduced: boolean
   /** The stops abroad. */
   abroadStops: number[]
+  /** Every stop of the voyage. */
+  stops: SceneStop[]
   /**
    * Called when the boat passes or reaches a stop.
    * @param index The stop.
@@ -55,6 +59,13 @@ export function createSimulation(geometry: Geometry, position: number, night: nu
     bigWaveDirection: 1,
     bigWaveStrength: 1,
     bigWaveX: 0,
+    boat: createBoat(growthAt(position, geometry.stopX.length)),
+    particles: [],
+    gusts: [],
+    splashes: [],
+    demo: null,
+    demoNext: null,
+    used: false,
   }
 }
 
@@ -80,6 +91,7 @@ export function beginMove(view: SceneView, queued: QueuedMove): void {
     simulation.bigWaveX = from - direction * geometry.boatLength * 0.8
   }
   simulation.galeTarget = 1
+  hitBoat(simulation.boat, direction)
 }
 
 /**
@@ -105,11 +117,11 @@ function updateWind(simulation: Simulation, geometry: Geometry, seconds: number)
  * @param voyage The engine's side of the voyage.
  */
 function updateMove(view: SceneView, seconds: number, voyage: Voyage): void {
-  const { geometry, simulation } = view
+  const { simulation } = view
   const next = simulation.queue[0]
   if (!simulation.move && next && simulation.time >= next.at) beginMove(view, simulation.queue.shift()!)
   const move = simulation.move
-  let place = simulation.boatX
+  let place: number
   if (move) {
     move.elapsed += seconds
     const share = Math.min(1, move.elapsed / move.duration)
@@ -117,20 +129,41 @@ function updateMove(view: SceneView, seconds: number, voyage: Voyage): void {
     simulation.idle = 0
     while (move.marks[0] && move.direction * (place - move.marks[0].x) >= -3) {
       const mark = move.marks.shift()!
-      voyage.onReach(mark.index, move.marks.length > 0 && move.chained, move.direction)
+      const more = move.marks.length > 0 && move.chained
+      // On a long move, each stop passed raises the next gust.
+      if (more) raiseGust(view, move.direction)
+      voyage.onReach(mark.index, more, move.direction)
     }
     if (share >= 1) {
       simulation.move = null
       place = move.to
+      // Arrived: the helmsman waves.
+      if (!simulation.queue.length) simulation.boat.hail = simulation.time + 0.15
     }
   }
   else {
     simulation.idle += seconds
-    const home = geometry.stopX[voyage.goal]!
-    if (!simulation.queue.length && place !== home) place = Math.abs(home - place) < 0.3 ? home : place + (home - place) * Math.min(1, seconds * 6)
+    place = restPlace(view, seconds, voyage)
   }
   simulation.velocity = seconds > 0 ? (place - simulation.boatX) / seconds : 0
   simulation.boatX = place
+}
+
+/**
+ * Between crossings the boat goes back to its stop; the demonstration's gust pushes it a few metres away first.
+ * @param view The scene.
+ * @param seconds Time since the last frame.
+ * @param voyage The engine's side of the voyage.
+ * @returns Where the boat is now.
+ */
+function restPlace(view: SceneView, seconds: number, voyage: Voyage): number {
+  const { geometry, simulation } = view
+  const place = simulation.boatX
+  const home = geometry.stopX[voyage.goal]!
+  const pushed = home + demoPush(simulation, geometry.spacing, isQuay(voyage.stops[voyage.goal]))
+  if (pushed !== home) return pushed
+  if (simulation.queue.length || place === home) return place
+  return Math.abs(home - place) < 0.3 ? home : place + (home - place) * Math.min(1, seconds * 6)
 }
 
 /**
@@ -194,6 +227,7 @@ export function updateSimulation(view: SceneView, seconds: number, voyage: Voyag
   updateCamera(view.simulation, view.geometry, seconds)
   updateNight(view.simulation, seconds, voyage.reduced)
   updateLandscape(view, seconds, voyage)
+  updateBoat(view, seconds, voyage)
 }
 
 /**
@@ -208,4 +242,11 @@ export function isCalm(simulation: Simulation): boolean {
     && simulation.night === simulation.nightTarget
     && Math.abs(simulation.boatX - simulation.camera) < 0.6
     && !simulation.bigWave
+    && !simulation.demo
+    && !simulation.gusts.length
+    && !simulation.particles.length
+    && !simulation.splashes.length
+    && simulation.boat.wave === 0
+    && Math.abs(simulation.boat.face - 1) < 0.001
+    && Math.abs(simulation.boat.angleVelocity) < 0.01
 }

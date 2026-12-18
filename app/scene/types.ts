@@ -59,6 +59,9 @@ export interface Geometry {
   textRight: number
   /** How far the name reaches at the departure port, on wide screens; -1 elsewhere. */
   identityRight: number
+  /** Where the demonstration clicks: behind the boat, half-way up its sails. */
+  demoX: number
+  demoY: number
   far: FarLayout
 }
 
@@ -115,6 +118,87 @@ export interface Move {
   chained: boolean
 }
 
+/** The sailboat and its helmsman: how they sit, lean and look, frame after frame. */
+export interface BoatState {
+  /** Height of the waterline on the screen. */
+  y: number
+  /** Heel under the gust, its speed, and the pitch that follows the slope of the wave. */
+  angle: number
+  angleVelocity: number
+  pitch: number
+  /** Which way the bow points, from -1 to 1 (the boat turns through 0), and where it is turning to. */
+  face: number
+  faceTarget: number
+  /** Squash when the gust hits, from 1 back to 0. */
+  squash: number
+  /** The helmsman: his lean against the heel, the tiller, where he looks (1 ahead, -1 behind) and his waving arm. */
+  lean: number
+  tiller: number
+  look: number
+  wave: number
+  /** When he last hailed. */
+  hail: number
+  /** His size, from the child of the departure (0) to the adult of the last step (1); the target, and the last spurt. */
+  growth: number
+  growthTarget: number
+  spurtTime: number
+  spurtDirection: number
+  /** The Mac on the cabin and the graduate cap, from 0 (stowed) to 1, and where they are heading. */
+  mac: number
+  macTarget: number
+  cap: number
+  capTarget: number
+  /** Fractions of a particle waiting to be thrown: bow and wake, then crest of the big wave. */
+  wakeClock: number
+  crestClock: number
+}
+
+/** A drop of spray (thrown, falling) or a patch of foam (lying on the water, drifting with the waves). */
+export interface Particle {
+  foam: boolean
+  x: number
+  y: number
+  speedX: number
+  speedY: number
+  radius: number
+  life: number
+  lifetime: number
+}
+
+/** One line of a gust: a curl drawn along its length, kept as points with their distance from the start. */
+export interface GustStroke {
+  points: [number, number][]
+  distances: number[]
+  total: number
+  offset: number
+  delay: number
+}
+
+/** The wind lines of a gust, where the visitor clicked. */
+export interface Gust {
+  x: number
+  y: number
+  direction: number
+  start: number
+  strokes: GustStroke[]
+}
+
+/** A pebble thrown in the water: rings on the row it fell in, which drift with that row. */
+export interface Splash {
+  x: number
+  row: number
+  camera: number
+  depth: number
+  start: number
+  size: number
+}
+
+/** The pointer of the demonstration, and whether it has clicked yet. */
+export interface Demo {
+  start: number
+  hit: boolean
+}
+
 /** A gust waiting for its moment. */
 export interface QueuedMove {
   to: number
@@ -163,6 +247,14 @@ export interface Simulation {
   bigWaveDirection: number
   bigWaveStrength: number
   bigWaveX: number
+  boat: BoatState
+  particles: Particle[]
+  gusts: Gust[]
+  splashes: Splash[]
+  /** The demonstration under way, and when the next one starts; none once the visitor has used the scene. */
+  demo: Demo | null
+  demoNext: number | null
+  used: boolean
 }
 
 /** What the scene tells the page when it changes. */
@@ -182,4 +274,6 @@ export interface SceneView {
   palette: Palette
   /** Reduced motion: lights stay steady, nothing swings. */
   reduced: boolean
+  /** A touch screen: the demonstration shows a fingertip instead of a pointer. */
+  coarse: boolean
 }
