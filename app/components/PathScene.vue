@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { SceneHost } from '~/scene/host'
+// The host is small and joins the page's chunk: one request less (Spec 18); the engine itself loads in the worker.
+import { SceneHost } from '~/scene/host'
 import type { SceneStatus, SceneStop } from '~/scene/types'
 
 // The boat scene (Spec 04): one canvas that only draws the picture, every fact stays in the HTML. The box is
@@ -16,9 +17,8 @@ let engine: SceneHost | undefined
 // Where the boat is, for the page and its tests; the HTML layers of #25 to #27 read it too.
 const status = ref<SceneStatus>({ position: 0, target: 0, busy: false })
 
-/** Loads the scene's host, its own chunk, which starts the engine in a worker or on the page. */
-async function startEngine() {
-  const { SceneHost } = await import('~/scene/host')
+/** Starts the engine in a worker, or on the page where the browser has no OffscreenCanvas. */
+function startEngine() {
   if (!canvas.value) return
   engine = new SceneHost(canvas.value, {
     stops: props.stops,
