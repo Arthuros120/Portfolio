@@ -7,7 +7,8 @@ export default <RouterConfig>{
   scrollBehavior(to, from, savedPosition) {
     if (to.path === from.path && to.hash === from.hash) return false
     if (savedPosition) return savedPosition
-    if (to.hash) return { el: to.hash }
+    // Anchors land under the sticky header: the offset is the html scroll-padding-top.
+    if (to.hash) return { el: to.hash, top: Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0 }
     return { top: 0 }
   },
 }
