@@ -234,5 +234,87 @@
       "en": "English"
     },
     "updated": "Updated on {date}"
+  },
+  "legal": {
+    "title": "Legal notice",
+    "lead": "The ship's papers: who publishes this site, who hosts it, and what it does with your data.",
+    "updated": "Last updated: {date}",
+    "facts": {
+      "cookie": "Just one cookie",
+      "cookieText": "It remembers your language. Everything else stays on your device.",
+      "form": "No form",
+      "formText": "“Write an e-mail” opens your own mail app.",
+      "tracking": "No tracking",
+      "trackingText": "Visits are counted without cookies or personal data."
+    },
+    "toc": "On this page",
+    "publisher": {
+      "title": "Publisher",
+      "name": "Name",
+      "individual": "{name}, sole trader (EI)",
+      "status": "Status",
+      "siret": "SIRET",
+      "address": "Address",
+      "email": "E-mail",
+      "phone": "Phone",
+      "director": "Publication",
+      "directorText": "{name}, director of publication"
+    },
+    "host": {
+      "title": "Host",
+      "company": "Company",
+      "address": "Address",
+      "phone": "Phone"
+    },
+    "rights": {
+      "title": "Intellectual property",
+      "code": "The site's code",
+      "codeTag": "MIT licence",
+      "codeText": "It is public: you may read and reuse it, keeping the licence notice.",
+      "works": "Texts, photos and illustrations",
+      "worksTag": "All rights reserved",
+      "worksText": "They remain Arthur Hamelin's property and may not be reused without his consent.",
+      "logos": "Logos",
+      "logosText": "Technology and employer logos belong to their owners."
+    },
+    "privacy": {
+      "title": "Personal data and cookies",
+      "intro": "This site sets a single cookie, to remember your language, and has no form. “Write an e-mail” opens your own mail app: nothing is sent from the site.",
+      "delete": "To delete it, use your browser's settings: the site will follow your browser's language on your next visit.",
+      "device": "What stays on your device",
+      "deviceTheme": "the theme",
+      "deviceA11y": "the accessibility settings",
+      "deviceNotice": "the cookie notice, once closed",
+      "deviceNote": "These settings never leave your device: they are not cookies.",
+      "counted": "What the site counts",
+      "countedViews": "page views",
+      "countedCv": "CV downloads",
+      "countedMail": "clicks on “Write an e-mail”",
+      "countedProject": "project openings",
+      "countedSocial": "clicks to a social network",
+      "countedNote": "With Umami, without cookies or personal data.",
+      "blocked": "The site works the same if this counting is blocked, and it respects your browser's “Do Not Track” setting."
+    },
+    "cookie": {
+      "name": "Name",
+      "role": "Purpose",
+      "roleText": "Remember the site's language, French or English.",
+      "lifetime": "Lifetime",
+      "lifetimeText": "One year.",
+      "consent": "Consent",
+      "consentText": "Not asked: the CNIL exempts cookies that keep an interface choice, such as the language.",
+      "recipient": "Recipient",
+      "recipientText": "This site only, no third party."
+    },
+    "recommendations": {
+      "title": "Recommendations",
+      "text": "The names, roles, quotes and letters of the people who recommend me are published with their written consent, in the form they chose. Each of them may withdraw it at any time: their recommendation and letter then leave the site within 30 days at most."
+    },
+    "question": {
+      "title": "A question?",
+      "text": "About your data, a recommendation or this site: write to {email}.",
+      "write": "Write an e-mail",
+      "home": "Back to home"
+    }
   }
 }

@@ -48,6 +48,8 @@ export const legalSchema = z.strictObject({
     address: z.union([postal, marker]),
     phone: text,
   }),
+  /** The date of the last change to the legal notice's text (Spec 17). */
+  updated: z.union([isoDate, marker]),
 })
 
 const cvFile = z.strictObject({
