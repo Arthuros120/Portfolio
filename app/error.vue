@@ -3,11 +3,11 @@ import type { NuxtError } from '#app'
 import { en, fr } from '@nuxt/ui/locale'
 import AppFooter from '~/components/AppFooter.vue'
 import AppHeader from '~/components/AppHeader.vue'
-import { canRetry, ERROR_BANDS, errorPageFor } from '~/utils/bands/errors'
+import { canRetry, errorPageFor } from '~/utils/bands/errors'
 
 // The in-app error page (Spec 15, mockup board Erreur): the 404 of an unknown address, in the active language, and any
 // error the app meets after loading. The 500, 403 and 503 pages the server sends are static files of their own
-// (scripts/error-pages.ts); this page draws the same bands and says the same words.
+// (shared/errors/staticPages.ts); this page draws the same bands and says the same words.
 const props = defineProps<{ error: NuxtError }>()
 
 const { t, locale, locales } = useI18n()
@@ -33,7 +33,8 @@ const uiLocale = computed(() => (locale.value === 'en' ? en : fr))
       tabindex="-1"
       aria-labelledby="error-title"
     >
-      <PageBand :art="ERROR_BANDS[code]" />
+      <!-- Lazy: the error page ships with the entry, its drawing only with an error. -->
+      <LazyErrorBand :code="code" />
       <div class="error-page__body">
         <p class="error-page__code">
           {{ t('error.code', { code }) }}

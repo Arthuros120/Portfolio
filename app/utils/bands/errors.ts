@@ -1,20 +1,6 @@
-import damageAboard from './damage-aboard'
-import dryDock from './dry-dock'
-import lostBearings from './lost-bearings'
-import restrictedWaters from './restricted-waters'
-import type { PageBandArt } from './types'
-
 /** The four error pages (Spec 15, mockup board Erreur): the codes that have their own drawing and words. */
 export const ERROR_CODES = [404, 500, 403, 503] as const
 export type ErrorCode = typeof ERROR_CODES[number]
-
-/** Each error's drawing: the compass gone mad, the storm, the floats across the way, the boat ashore. */
-export const ERROR_BANDS: Record<ErrorCode, PageBandArt> = {
-  404: lostBearings,
-  500: damageAboard,
-  403: restrictedWaters,
-  503: dryDock,
-}
 
 /**
  * The error page to show for a status code: its own when it has one, the 500 page for any other server error, the

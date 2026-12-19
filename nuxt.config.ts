@@ -3,7 +3,8 @@ import { measureCv, type CvEntry } from './shared/content/cv'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { parse } from 'yaml'
 import { boatMarkup, renderErrorPage, staticStyles } from './shared/errors/staticPages'
-import { ERROR_BANDS, ERROR_CODES } from './app/utils/bands/errors'
+import { ERROR_CODES } from './app/utils/bands/errors'
+import { ERROR_BANDS } from './app/utils/bands/error-bands'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -69,14 +70,14 @@ export default defineNuxtConfig({
     /**
      * Keeps the scene's worker out of the page's preloads: only the worker loads it, after the first paint, and a
      * module preload would fetch and compile it on the main thread before the LCP (Specs 04, 18). The step details
-     * and the project details (with the dialog frame they share) load with their first opening: prefetching them would
-     * spend requests of the phone budget on every visit.
+     * and the project details (with the dialog frame they share), and the drawings of the error and legal pages, load
+     * with their first opening: prefetching them would spend requests of the phone budget on every visit.
      * @param manifest The client build's manifest.
      */
     'build:manifest'(manifest) {
       for (const chunk of Object.values(manifest)) {
         if (chunk.file.includes('worker-')) chunk.preload = false
-        if (chunk.file.includes('worker-') || /StepModal|ProjectModal|ProjectLightbox|DetailModal|RecommendationFigure/.test(`${chunk.src} ${chunk.name} ${chunk.file}`)) chunk.prefetch = false
+        if (chunk.file.includes('worker-') || /StepModal|ProjectModal|ProjectLightbox|DetailModal|RecommendationFigure|ErrorBand|error-bands|PageBand/.test(`${chunk.src} ${chunk.name} ${chunk.file}`)) chunk.prefetch = false
       }
     },
     /**
