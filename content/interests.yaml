@@ -1,23 +1,26 @@
-# Five cards of Spec 08; texts to write.
+# Five cards of Spec 08 (mockup v10). Blurbs still in brackets are Arthur's to write.
 interests:
   - id: sailing
-    title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    title: { fr: "Voile", en: "Sailing" }
     blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
     illustration: sailboat
   - id: combat-sports
-    title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    title: { fr: "Sports de combat", en: "Combat sports" }
+    blurb: { fr: "Jiu-jitsu et boxe. [PLACEHOLDER]", en: "Jiu-jitsu and boxing. [PLACEHOLDER]" }
     illustration: boxing-glove
   - id: climbing
-    title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    title: { fr: "Escalade", en: "Climbing" }
     blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
     illustration: carabiner
   - id: entrepreneurship
-    title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    title: { fr: "Entrepreneuriat", en: "Entrepreneurship" }
     blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
     illustration: shop
   - id: dj
-    title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    title: { fr: "Aux platines", en: "Behind the decks" }
+    blurb:
+      fr: "DJ professionnel : j’en ai fait un métier, jusqu’à mixer au Warehouse, à Nantes."
+      en: "Professional DJ: I made it a trade, all the way to playing the Warehouse in Nantes."
     illustration: turntable
+    step: dj
     club: Warehouse Nantes

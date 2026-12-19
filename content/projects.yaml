@@ -1,8 +1,67 @@
 # MonOrga (Enedis) is restricted public content: no internal screenshot, no employer logo (Spec 05).
+# Texts from his CV and the mockup; CashBa and RunningMap wait for Arthur's texts and media.
 projects:
   - id: monorga
     restricted: true
-    title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    title: { fr: "MonOrga", en: "MonOrga" }
+    summary:
+      fr: "L’organisation et les contacts de près de 40 000 collaborateurs d’Enedis, dans une application que j’ai pilotée du besoin à la mise en production."
+      en: "The organisation and contacts of nearly 40,000 Enedis employees, in an application I led from the first need to production."
+    description:
+      fr: |
+        Application web interne d’accès à l’organisation et aux contacts de près de 40 000 collaborateurs, pilotée pendant mes trois ans d’alternance chez Enedis.
+
+        - Recueil et analyse des besoins métier, traduction en fonctionnalités et suivi jusqu’au déploiement en production.
+        - Coordination des contributeurs et encadrement de développeurs, suivi des priorités.
+        - Tests et recette : tests automatisés, validation avant mise en production.
+        - Accompagnement des utilisateurs et conduite du changement.
+        - Full-stack Nuxt, Vue.js, TypeScript, AdonisJS, PostgreSQL ; industrialisation Docker, GitLab CI/CD, AWS (ECS, ECR, RDS).
+      en: |
+        An internal web application giving access to the organisation and contacts of nearly 40,000 employees, which I led during my three years of work-study at Enedis.
+
+        - Gathering and analysing business needs, turning them into features and following them through to production.
+        - Coordinating contributors, supervising developers and keeping track of priorities.
+        - Testing and acceptance: automated tests, sign-off before each release.
+        - Supporting users and leading the change.
+        - Full-stack Nuxt, Vue.js, TypeScript, AdonisJS, PostgreSQL; industrialisation with Docker, GitLab CI/CD, AWS (ECS, ECR, RDS).
+    stack: [nuxt, vue, typescript, adonisjs, postgresql, docker, gitlab-ci, aws]
+    step: enedis-apprentice
+    media: []
+  - id: portfolio
+    title: { fr: "Ce portfolio", en: "This portfolio" }
+    summary:
+      fr: "Le site que vous parcourez : une page statique, rapide et accessible, ouverte par une scène de voile dessinée sur un canvas."
+      en: "The site you are browsing: a fast, accessible static page that opens on a sailing scene drawn on a canvas."
+    description: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    stack: [nuxt, typescript]
+    media: []
+  - id: lifespanning
+    title: { fr: "Lifespanning", en: "Lifespanning" }
+    summary:
+      fr: "Une marketplace de réservation de prestations bien-être. J’y ai travaillé en anglais pendant mon stage : analyse des besoins, fonctionnalités, correction d’anomalies et tests."
+      en: "A marketplace for booking wellness services. I worked on it in English during my internship: requirements analysis, features, bug fixing and testing."
+    description:
+      fr: |
+        Développement d’une marketplace de réservation de prestations bien-être, pendant trois mois de stage à Miami, en anglais.
+
+        - Analyse des besoins, développement de fonctionnalités, correction d’anomalies, tests.
+        - Mise en place de conventions de code pour améliorer la qualité et la maintenabilité.
+      en: |
+        Building a marketplace for booking wellness services, during a three-month internship in Miami, in English.
+
+        - Requirements analysis, feature development, bug fixing, testing.
+        - Introduced coding conventions to improve quality and maintainability.
+    stack: []
+    step: lifespanningrx
+    media: []
+  - id: cashba
+    title: { fr: "CashBa", en: "CashBa" }
+    summary: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    description: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    stack: []
+    media: []
+  - id: runningmap
+    title: { fr: "RunningMap", en: "RunningMap" }
     summary: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
     description: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
     stack: []

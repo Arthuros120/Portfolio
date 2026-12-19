@@ -3,10 +3,14 @@ publisher:
   status:
     fr: Micro-entrepreneur
     en: Micro-entrepreneur
-  siret: "[TO PROVIDE]"
-  email: "[TO PROVIDE]"
-  phone: "[TO PROVIDE]"
-  address: "[TO PROVIDE]"
+  siret: "93492816900010"
+  email: arthur.hamelin12@icloud.com
+  phone: "06 81 52 14 72"
+  address:
+    street: 190 boulevard Jules Verne
+    postcode: "44300"
+    city: Nantes
+    country: { fr: France, en: France }
 director: Arthur Hamelin
 host:
   name: "[TO PROVIDE]"

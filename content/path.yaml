@@ -1,23 +1,258 @@
-# Placeholder entries only: Arthur provides the real steps (Spec 06).
+# Arthur's path (Spec 06), taken from his CV and, for the DJ business, from his LinkedIn post.
+# Recommendations stay out until each author has given a written agreement (Spec 20).
 path:
-  - id: placeholder-education
-    kind: education
-    title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+  - id: jules-and-john
+    kind: student-job
+    title: { fr: "Emploi étudiant en restauration rapide", en: "Student job in fast food" }
+    short: { fr: "Jules & John", en: "Jules & John" }
     organization:
-      name: "[TO PROVIDE]"
+      name: Jules & John
     place:
-      city: "[TO PROVIDE]"
+      city: Pornic
       country: FR
-    start: "[TO PROVIDE]"
-    end: "[TO PROVIDE]"
-    summary: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
-  - id: placeholder-job
-    kind: job
-    title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    start: "2020-09"
+    end: "2022-05"
+    sector: { fr: "Restauration rapide", en: "Fast food" }
+    scene: food
+    keywords:
+      fr: ["Service", "Coordination d’équipe"]
+      en: ["Service", "Team coordination"]
+    summary:
+      fr: "Premier emploi, tenu en parallèle des études : en activité sans interruption depuis 2020."
+      en: "My first job, held alongside my studies: working without a break since 2020."
+    details:
+      fr: ["Service en restauration rapide.", "Coordination d’équipe en période d’affluence."]
+      en: ["Fast-food service.", "Team coordination at peak times."]
+
+  - id: baccalaureate
+    kind: education
+    title: { fr: "Baccalauréat, spécialité informatique", en: "Baccalaureate, computer science major" }
+    short: { fr: "Bac", en: "Baccalaureate" }
     organization:
-      name: "[TO PROVIDE]"
-    start: "[TO PROVIDE]"
-    end: present
+      name: Lycée La Colinière
+    place:
+      city: Nantes
+      country: FR
+    start: "2021"
+    it: true
+    awarded: true
+    summary:
+      fr: "Obtenu en 2021, avec la spécialité informatique."
+      en: "Obtained in 2021, with computer science as a major."
+
+  - id: iut-nantes
+    kind: education
+    title: { fr: "DUT Informatique", en: "Two-year technical degree in computer science (DUT)" }
+    short: { fr: "DUT", en: "DUT" }
+    organization:
+      name: IUT de Nantes
+    place:
+      city: Nantes
+      country: FR
+    start: "2021-09"
+    end: "2023-06"
+    it: true
+    awarded: true
+    keywords:
+      fr: ["Double cursus"]
+      en: ["Dual degree"]
+    summary:
+      fr: "Deux ans à l’IUT de Nantes, en double cursus avec le diplôme d’ingénieur de Polytech Nantes."
+      en: "Two years at IUT de Nantes, as a dual degree with the Polytech Nantes engineering degree."
+
+  - id: polytech-nantes
+    kind: education
+    title: { fr: "Diplôme d’ingénieur informatique, spécialité IDIA (Data & IA)", en: "Computer science engineering degree, IDIA major (Data & AI)" }
+    short: { fr: "Polytech", en: "Polytech" }
+    organization:
+      name: Polytech Nantes
+    place:
+      city: Nantes
+      country: FR
+    start: "2021-09"
+    end: "2026-10"
+    it: true
+    awarded: true
+    highlight: true
+    keywords:
+      fr: ["Spécialité IDIA", "Data", "IA", "Double cursus", "Alternance"]
+      en: ["IDIA major", "Data", "AI", "Dual degree", "Work-study"]
+    summary:
+      fr: "Cinq ans de formation d’ingénieur, spécialité IDIA (Data & IA) : en double cursus avec le DUT, puis en alternance chez Enedis."
+      en: "Five years of engineering school, IDIA major (Data & AI): as a dual degree with the DUT, then in work-study at Enedis."
+    details:
+      fr: ["De 2021 à 2023, double cursus avec le DUT Informatique.", "De 2023 à 2026, alternance chez Enedis."]
+      en: ["From 2021 to 2023, dual degree with the DUT in computer science.", "From 2023 to 2026, work-study at Enedis."]
+
+  - id: castorama
+    kind: student-job
+    title: { fr: "Emploi étudiant en magasin de bricolage", en: "Student job in a DIY store" }
+    short: { fr: "Castorama", en: "Castorama" }
+    organization:
+      name: Castorama La Beaujoire
+    place:
+      city: Nantes
+      country: FR
+    start: "2022-05"
+    end: "2023-08"
+    sector: { fr: "Grande distribution, bricolage", en: "Retail, DIY" }
+    scene: diy
+    keywords:
+      fr: ["Conseil client", "Identification des besoins"]
+      en: ["Customer advice", "Needs assessment"]
+    summary:
+      fr: "Seize mois en magasin de bricolage, toujours en parallèle des études."
+      en: "Sixteen months in a DIY store, still alongside my studies."
+    details:
+      fr: ["Conseil client.", "Identification des besoins et proposition de solutions adaptées."]
+      en: ["Customer advice.", "Understanding customers’ needs and suggesting the right solutions."]
+
+  - id: isilog
+    kind: internship
+    title: { fr: "Stagiaire Analyste-Programmeur", en: "Analyst-programmer intern" }
+    short: { fr: "Isilog", en: "Isilog" }
+    organization:
+      name: Isilog
+    place:
+      city: Nantes
+      country: FR
+    start: "2023-04"
+    end: "2023-06"
+    sector: { fr: "Édition de logiciels ITSM", en: "ITSM software publisher" }
     scene: software
     it: true
-    summary: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    keywords:
+      fr: ["Analyse des besoins", "Conception", "Tests", "Maintenance applicative"]
+      en: ["Requirements analysis", "Design", "Testing", "Application maintenance"]
+    summary:
+      fr: "Trois mois de stage chez un éditeur de logiciels ITSM, à concevoir et améliorer des fonctionnalités."
+      en: "A three-month internship at an ITSM software publisher, designing and improving features."
+    details:
+      fr: ["Analyse des besoins, conception et amélioration de fonctionnalités.", "Correction d’anomalies, tests et maintenance applicative."]
+      en: ["Requirements analysis, design and improvement of features.", "Bug fixing, testing and application maintenance."]
+
+  - id: warehouse-temp
+    kind: student-job
+    title: { fr: "Intérimaire magasinier en usine", en: "Temporary warehouse worker in a factory" }
+    short: { fr: "Intérim", en: "Temp work" }
+    start: "2023-09"
+    sector: { fr: "Industrie", en: "Manufacturing" }
+    scene: plant
+    keywords:
+      fr: ["Magasinier", "Industrie"]
+      en: ["Warehouse work", "Manufacturing"]
+    summary:
+      fr: "Un mois de mission comme magasinier en usine, juste avant le début de l’alternance chez Enedis."
+      en: "A one-month assignment as a warehouse worker in a factory, just before my work-study at Enedis began."
+
+  - id: enedis-apprentice
+    kind: job
+    title: { fr: "Apprenti Ingénieur Logiciel Data IA", en: "Apprentice software engineer, Data & AI" }
+    short: { fr: "Enedis", en: "Enedis" }
+    organization:
+      name: Enedis
+    place:
+      city: Nantes
+      country: FR
+    start: "2023-10"
+    end: "2026-09"
+    sector: { fr: "Énergie, distribution d’électricité (grand compte, groupe EDF)", en: "Energy, electricity distribution (major account, EDF group)" }
+    scene: grid
+    it: true
+    highlight: true
+    keywords:
+      fr: ["Alternance", "Pilotage de MonOrga", "Nuxt", "TypeScript", "AdonisJS", "PostgreSQL"]
+      en: ["Work-study", "Leading MonOrga", "Nuxt", "TypeScript", "AdonisJS", "PostgreSQL"]
+    summary:
+      fr: "Trois ans d’alternance, à piloter MonOrga : une application web interne d’accès à l’organisation et aux contacts de près de 40 000 collaborateurs."
+      en: "Three years of work-study, leading MonOrga: an internal web application giving access to the organisation and contacts of nearly 40,000 employees."
+    details:
+      fr:
+        - "Recueil et analyse des besoins métier, traduction en fonctionnalités et suivi jusqu’au déploiement en production."
+        - "Coordination des contributeurs et encadrement de développeurs, suivi des priorités."
+        - "Tests et recette : tests automatisés, validation avant mise en production."
+        - "Accompagnement des utilisateurs et conduite du changement."
+        - "Full-stack : Nuxt, Vue.js, TypeScript, AdonisJS, PostgreSQL, API."
+        - "Industrialisation : Docker, GitLab CI/CD, AWS (ECS, ECR, RDS)."
+      en:
+        - "Gathering and analysing business needs, turning them into features and following them through to production."
+        - "Coordinating contributors, supervising developers and keeping track of priorities."
+        - "Testing and acceptance: automated tests, sign-off before each release."
+        - "Supporting users and leading the change."
+        - "Full-stack: Nuxt, Vue.js, TypeScript, AdonisJS, PostgreSQL, APIs."
+        - "Industrialisation: Docker, GitLab CI/CD, AWS (ECS, ECR, RDS)."
+
+  - id: dj
+    kind: business
+    title: { fr: "DJ et entrepreneur", en: "DJ and entrepreneur" }
+    short: { fr: "DJ", en: "DJ" }
+    place:
+      city: Nantes
+      country: FR
+    start: "2025-01"
+    end: present
+    sector: { fr: "Musique, événementiel", en: "Music, events" }
+    scene: club
+    keywords:
+      fr: ["Prospection", "Négociation", "Gestion", "Communication"]
+      en: ["Prospecting", "Negotiation", "Management", "Communication"]
+    summary:
+      fr: "Derrière les platines, en parallèle de Polytech et de l’alternance chez Enedis : une activité de DJ menée comme une petite entreprise. Aujourd’hui, elle continue à un rythme très réduit."
+      en: "Behind the decks, alongside Polytech and my work-study at Enedis: a DJ activity run as a small business. Today it goes on at a much slower pace."
+    details:
+      fr:
+        - "Des scènes marquantes : le Warehouse à Nantes, le Prohibition pendant la Fête de la musique, l’after de Caballero & JeanJass."
+        - "Jusqu’à trois dates certaines semaines, en plus des 35 heures chez Enedis et des cours."
+        - "Côté entreprise : trouver des dates, démarcher, négocier les contrats, gérer les clients, la comptabilité et la communication."
+        - "Ce que j’en retiens : prioriser, convaincre, gérer la pression et les imprévus, décider et persévérer."
+      en:
+        - "Memorable stages: the Warehouse in Nantes, the Prohibition on Fête de la musique, the afterparty of Caballero & JeanJass."
+        - "Up to three gigs some weeks, on top of 35 hours at Enedis and my classes."
+        - "The business side: finding gigs, prospecting, negotiating contracts, managing clients, the accounts and the communication."
+        - "What I take from it: setting priorities, convincing, handling pressure and the unexpected, deciding and keeping going."
+
+  - id: lifespanningrx
+    kind: internship
+    title: { fr: "Software Engineer Intern", en: "Software Engineer Intern" }
+    short: { fr: "Miami", en: "Miami" }
+    organization:
+      name: LifespanningRx
+    place:
+      city: Miami
+      country: US
+    start: "2025-08"
+    end: "2025-10"
+    sector: { fr: "Santé et bien-être", en: "Health and wellness" }
+    scene: abroad-city
+    it: true
+    keywords:
+      fr: ["Stage en anglais", "Marketplace", "Conventions de code", "Tests"]
+      en: ["Internship in English", "Marketplace", "Coding conventions", "Testing"]
+    summary:
+      fr: "Trois mois en immersion à Miami, en anglais : développement d’une marketplace de réservation de prestations bien-être."
+      en: "Three months immersed in Miami, working in English: building a marketplace for booking wellness services."
+    details:
+      fr: ["Analyse des besoins, développement de fonctionnalités, correction d’anomalies, tests.", "Mise en place de conventions de code pour améliorer la qualité et la maintenabilité."]
+      en: ["Requirements analysis, feature development, bug fixing, testing.", "Introduced coding conventions to improve quality and maintainability."]
+
+  - id: enedis-project-manager
+    kind: job
+    title: { fr: "Chef de projet", en: "Project manager" }
+    short: { fr: "Chef de projet", en: "Project manager" }
+    organization:
+      name: Enedis
+    place:
+      city: Nantes
+      country: FR
+    start: "2026-11"
+    end: present
+    sector: { fr: "Énergie, distribution d’électricité (grand compte, groupe EDF)", en: "Energy, electricity distribution (major account, EDF group)" }
+    scene: grid
+    it: true
+    highlight: true
+    keywords:
+      fr: ["Pilotage de projets", "Applications web internes"]
+      en: ["Project management", "Internal web applications"]
+    summary:
+      fr: "Dans la continuité de mon alternance : je pilote des projets d’applications web internes."
+      en: "Following on from my work-study: I lead internal web application projects."
