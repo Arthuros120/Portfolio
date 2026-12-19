@@ -12,11 +12,15 @@ const props = defineProps<{
   total: number
   /** Every step of path.yaml, for the steps run alongside. */
   path: Step[]
+  /** Recommendations to reach by a link, when the scene has no room for their bubbles (Spec 20); 0 otherwise. */
+  voices?: number
 }>()
 
 const { locale, t } = useI18n()
 const route = useRoute()
 const lang = computed(() => locale.value as 'fr' | 'en')
+// The details open scrolled to the recommendations when the link below asks for them.
+const detailsAt = useState<string>('step-details-at', () => '')
 
 /** The dates, short, as on the card. */
 const dates = computed(() => props.step ? stepDates(props.step, { locale: lang.value, today: t('scene.today') }) : [])
@@ -98,6 +102,16 @@ const alongside = computed(() => {
           class="step-text__more"
         >
           {{ t('steps.more') }}<span class="sr-only">{{ t('scene.moreAbout', { title: step.title[lang] }) }}</span>
+        </NuxtLink>
+        <NuxtLink
+          v-if="voices"
+          :to="{ query: { ...route.query, step: step.id }, hash: route.hash }"
+          :prefetch="false"
+          aria-haspopup="dialog"
+          class="step-text__more"
+          @click="detailsAt = 'recommendations'"
+        >
+          {{ t('recs.count', { n: voices }, voices) }}
         </NuxtLink>
       </p>
     </template>
@@ -248,6 +262,9 @@ const alongside = computed(() => {
 }
 
 .step-text__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
   margin: 0.35rem 0 0;
 
   &--call {

@@ -94,7 +94,8 @@
     "start": "Departure",
     "call": "Port of call",
     "rank": "step {index} of {total}",
-    "moreAbout": " about “{title}”"
+    "moreAbout": " about “{title}”",
+    "voices": ", {n} recommendation | , {n} recommendations"
   },
   "kind": {
     "education": "education",
@@ -125,6 +126,11 @@
     "readLetter": "Read the letter (PDF)",
     "readLetterIn": "Read the letter (PDF, in {language})",
     "onRequest": "Letter on request",
-    "profile": "{name}'s profile"
+    "profile": "{name}'s profile",
+    "inviteQuote": "I have a word for you. Click!",
+    "inviteLetter": "I have a letter for you. Click!",
+    "speaker": "Recommendation from {name}",
+    "close": "Close the recommendation",
+    "count": "{n} recommendation | {n} recommendations"
   }
 }
