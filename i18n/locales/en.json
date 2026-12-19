@@ -119,6 +119,14 @@
     "callLine": "The rest of the voyage is yet to be written.",
     "sector": "Sector: {sector}"
   },
+  "projectGrid": {
+    "title": "What I brought safely to port… or not",
+    "lead": "Every project is a crossing: a heading, a crew and, sometimes, heavy weather.",
+    "open": "Open the project",
+    "restricted": "restricted audience",
+    "video": "Video",
+    "stack": "Technologies"
+  },
   "recs": {
     "title": "recommendation | recommendations",
     "quote": "“{quote}”",

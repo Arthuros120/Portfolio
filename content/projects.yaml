@@ -1,15 +1,17 @@
 # MonOrga (Enedis) is restricted public content: no internal screenshot, no employer logo (Spec 05).
-# Texts from his CV and the mockup; CashBa and RunningMap wait for Arthur's texts and media.
+# The first project is the wide card of the grid. Texts from his CV and the mockup; CashBa and RunningMap wait for Arthur's texts and media.
 projects:
   - id: monorga
     restricted: true
     title: { fr: "MonOrga", en: "MonOrga" }
+    kind: { fr: "Application web interne", en: "Internal web application" }
+    cover: directory
     summary:
-      fr: "L’organisation et les contacts de près de 40 000 collaborateurs d’Enedis, dans une application que j’ai pilotée du besoin à la mise en production."
+      fr: "L’organisation et les contacts de près de 40 000 collaborateurs d’Enedis, dans une application que j’ai pilotée du besoin à la mise en production."
       en: "The organisation and contacts of nearly 40,000 Enedis employees, in an application I led from the first need to production."
     description:
       fr: |
-        Application web interne d’accès à l’organisation et aux contacts de près de 40 000 collaborateurs, pilotée pendant mes trois ans d’alternance chez Enedis.
+        Application web interne d’accès à l’organisation et aux contacts de près de 40 000 collaborateurs, pilotée pendant mes trois ans d’alternance chez Enedis.
 
         - Recueil et analyse des besoins métier, traduction en fonctionnalités et suivi jusqu’au déploiement en production.
         - Coordination des contributeurs et encadrement de développeurs, suivi des priorités.
@@ -29,6 +31,9 @@ projects:
     media: []
   - id: portfolio
     title: { fr: "Ce portfolio", en: "This portfolio" }
+    kind: { fr: "Site web", en: "Website" }
+    frame: { fr: "code public", en: "public code" }
+    cover: sailboat
     summary:
       fr: "Le site que vous parcourez : une page statique, rapide et accessible, ouverte par une scène de voile dessinée sur un canvas."
       en: "The site you are browsing: a fast, accessible static page that opens on a sailing scene drawn on a canvas."
@@ -37,6 +42,9 @@ projects:
     media: []
   - id: lifespanning
     title: { fr: "Lifespanning", en: "Lifespanning" }
+    kind: { fr: "Marketplace de réservation", en: "Booking marketplace" }
+    frame: { fr: "stage à Miami", en: "internship in Miami" }
+    cover: booking
     summary:
       fr: "Une marketplace de réservation de prestations bien-être. J’y ai travaillé en anglais pendant mon stage : analyse des besoins, fonctionnalités, correction d’anomalies et tests."
       en: "A marketplace for booking wellness services. I worked on it in English during my internship: requirements analysis, features, bug fixing and testing."

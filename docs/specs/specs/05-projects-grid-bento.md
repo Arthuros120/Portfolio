@@ -6,7 +6,7 @@ Projects appear as a responsive card grid. A card opens a **detail modal** with 
 ## Visual result
 - **Section title (Arthur, 2026-12-17):** it must say that not everything reached port. Mockup v4: “Ce que j’ai mené à bon port… ou pas” (he asked for “ou non” or something like it; exact wording his). The sentence under it presents the theme and does not explain the cards (Spec 12).
 - Cards: thumbnail, title, short description, optional stack badges, affordance to open. **Recommendation (mockups v3 to v10):** above the title, the kind of project (“Application web interne”, “Site web”) and a short chip for its frame (“public restreint”, “code public”, “stage à Miami”); a “Vidéo” mark in the accent colour on a project that has one; the stack as small tags; an “Ouvrir le projet” pill.
-- The grid wraps on several rows. Arthur asked to see five projects in it (2026-12-16). **Recommendation (mockup v3):** up to three columns on wide screens, one featured project on a wider card.
+- The grid wraps on several rows. Arthur asked to see five projects in it (2026-12-16). **Recommendation (mockup v3):** up to three columns on wide screens, one featured project on a wider card. **Built (#32):** the first project of `projects.yaml` is that wide card (two columns from 40rem, drawing beside the text from 64rem); the card shows its `cover` drawing, painted with the theme tokens, until real visuals exist.
 - Detail modal: long description + bento of mixed-size media.
 - **Rich description (Must, Arthur 2026-12-16):** the long description takes **headings and styled text** (paragraphs, lists, emphasis, links), not one flat paragraph. **Recommendation:** Markdown in the content, turned into static HTML at build, no Markdown parser shipped to the browser (Specs 14, 18).
 - **Video (Must, Arthur 2026-12-16):** a project can embed a video showing the app or the project (his words: probably generated with Remotion). It is one item of the bento, marked as a video on its tile and on the card of a project that has one.
@@ -53,6 +53,9 @@ projects:
     restricted: true
     title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
     summary: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    kind: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }    # optional: what it is, above the title
+    frame: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }   # optional chip; a restricted project shows its lock instead
+    cover: waiting   # card drawing until real visuals: directory, sailboat, booking or waiting
     description: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }   # rich text (Markdown)
     stack: []
     step: null   # optional: id of the path step it belongs to (Spec 06)

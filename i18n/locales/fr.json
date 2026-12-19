@@ -119,6 +119,14 @@
     "callLine": "La suite du voyage reste à écrire.",
     "sector": "Secteur : {sector}"
   },
+  "projectGrid": {
+    "title": "Ce que j’ai mené à bon port… ou pas",
+    "lead": "Chaque projet est une traversée : un cap, un équipage et, parfois, du gros temps.",
+    "open": "Ouvrir le projet",
+    "restricted": "public restreint",
+    "video": "Vidéo",
+    "stack": "Technologies"
+  },
   "recs": {
     "title": "recommandation | recommandations",
     "quote": "« {quote} »",
