@@ -1,6 +1,6 @@
 # Development plan
 
-Detailed plan of the portfolio, cut into 60 issues (#1 to #50, then #78 for the code standards, #80 to #83 and #91 for the scene engine, #87 to #89 for the scene's content and #102 for the first load, numbered by GitHub). **One issue = one branch = one pull request**, merged in the order of its dependencies. Specs are in `docs/specs/`, the validated mockup in `docs/mockup/`, the illustrations in `assets/illustrations/`.
+Detailed plan of the portfolio, cut into 61 issues (#1 to #50, then #78 for the code standards, #80 to #83 and #91 for the scene engine, #87 to #89 for the scene's content, #101 for the step text beside the boat and #102 for the first load, numbered by GitHub). **One issue = one branch = one pull request**, merged in the order of its dependencies. Specs are in `docs/specs/`, the validated mockup in `docs/mockup/`, the illustrations in `assets/illustrations/`.
 
 Status: published on 2026-12-18 as GitHub issues #1 to #50 (same numbers as below), all in the milestone **Lot 1**, which is the first version of the site (v1).
 
@@ -84,6 +84,7 @@ The hero: the canvas scene of the path, its HTML layer and the step list (Specs 
 | 27 | [Mini-map, legend and big wave](issues/27-minimap-legend.md) | feature | 04 | #26 | `feat/27-minimap-legend` |
 | 28 | [Step list under the scene](issues/28-step-list.md) | feature | 04, 06 | #5, #21, #78 | `feat/28-step-list` |
 | 29 | [Step details modal](issues/29-step-modal.md) | feature | 04, 06, 20 | #28 | `feat/29-step-modal` |
+| 101 | [Step text beside the boat](issues/101-scene-step-text.md) | feature | 04, 13 | #26, #27, #29 | `feat/101-scene-step-text` |
 | 30 | [Recommendation bubbles in the scene](issues/30-scene-bubbles.md) | feature | 04, 20 | #24, #29 | `feat/30-scene-bubbles` |
 | 31 | [Scene on narrow and short screens](issues/31-scene-narrow.md) | feature | 04, 13 | #26, #27 | `feat/31-scene-narrow` |
 

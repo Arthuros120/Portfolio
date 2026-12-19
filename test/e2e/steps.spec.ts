@@ -52,3 +52,17 @@ test('an unknown step opens nothing', async ({ page }) => {
   await expect(page).not.toHaveURL(/step=/)
   await expect(page.getByRole('dialog')).toHaveCount(0)
 })
+
+// The step text beside the boat (#101, Spec 04): it names the step the boat has reached and opens its details.
+test('the step text follows the boat and opens the step details', async ({ page }) => {
+  await gotoHydrated(page, '/')
+  const scene = page.locator('.path-scene')
+  await expect.poll(() => scene.locator('canvas').evaluate((element: HTMLCanvasElement) => element.width), { timeout: 20000 }).toBeGreaterThan(300)
+  await page.getByRole('button', { name: 'Naviguer' }).click()
+  await expect(scene).toHaveAttribute('data-position', '1', { timeout: 20000 })
+  const text = scene.locator('.step-text')
+  await expect(text).toContainText('étape 1 sur 11')
+  await text.getByRole('link', { name: /En savoir plus/ }).click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await expect(page).toHaveURL(/step=jules-and-john\b/)
+})

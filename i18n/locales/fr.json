@@ -92,7 +92,9 @@
     "map": "Mini-carte du parcours",
     "beside": "en parallèle de l’étape affichée",
     "start": "Départ",
-    "call": "Escale"
+    "call": "Escale",
+    "rank": "étape {index} sur {total}",
+    "moreAbout": " sur « {title} »"
   },
   "kind": {
     "education": "formation",
