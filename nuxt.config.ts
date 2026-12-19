@@ -1,7 +1,8 @@
+import { micromark } from 'micromark'
 import { fileURLToPath } from 'node:url'
 
 /** E2E fixture pages, test/fixtures/<Name>Fixture.vue served at /e2e/<name>. */
-const fixtures = ['modal', 'anchors', 'bubbles']
+const fixtures = ['modal', 'anchors', 'bubbles', 'projects']
 
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n'],
@@ -50,13 +51,25 @@ export default defineNuxtConfig({
     /**
      * Keeps the scene's worker out of the page's preloads: only the worker loads it, after the first paint, and a
      * module preload would fetch and compile it on the main thread before the LCP (Specs 04, 18). The step details
-     * load with their first opening: prefetching them would spend requests of the phone budget on every visit.
+     * and the project details (with the dialog frame they share) load with their first opening: prefetching them would
+     * spend requests of the phone budget on every visit.
      * @param manifest The client build's manifest.
      */
     'build:manifest'(manifest) {
       for (const chunk of Object.values(manifest)) {
         if (chunk.file.includes('worker-')) chunk.preload = false
-        if (chunk.file.includes('worker-') || /StepModal|RecommendationFigure/.test(`${chunk.src} ${chunk.file}`)) chunk.prefetch = false
+        if (chunk.file.includes('worker-') || /StepModal|ProjectModal|ProjectLightbox|DetailModal|RecommendationFigure/.test(`${chunk.src} ${chunk.name} ${chunk.file}`)) chunk.prefetch = false
+      }
+    },
+    /**
+     * Turns the Markdown of the project descriptions into HTML at build (Spec 05: headings and styled text, no Markdown
+     * parser shipped to the browser). micromark escapes raw HTML, so the YAML cannot inject markup.
+     * @param context The parsed file of Nuxt Content.
+     */
+    'content:file:afterParse'(context) {
+      if (context.collection.name !== 'projects') return
+      for (const project of (context.content as { projects?: { description: Record<string, string> }[] }).projects ?? []) {
+        project.description = Object.fromEntries(Object.entries(project.description).map(([locale, text]) => [locale, micromark(text)]))
       }
     },
   },

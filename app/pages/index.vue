@@ -20,9 +20,12 @@ const position = ref(0)
 const visibleSteps = computed(() => orderedSteps(path.value?.path ?? []))
 // The step details load with their first opening, never with the page (Spec 18 budgets), and stay for Back.
 const { id: openStep } = useDetailModal('step')
+const { id: openProject } = useDetailModal('project')
 const detailsWanted = ref(false)
+const projectWanted = ref(false)
 watchEffect(() => {
   if (openStep.value) detailsWanted.value = true
+  if (openProject.value) projectWanted.value = true
 })
 const entries = computed(() => toMapEntries(path.value?.path ?? [], { locale: lang.value, start: t('scene.start'), call: t('scene.call') }))
 useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?.summary[lang.value] })
@@ -93,6 +96,11 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
     </section>
     <LazyStepModal
       v-if="detailsWanted"
+      :path="path?.path ?? []"
+    />
+    <LazyProjectModal
+      v-if="projectWanted"
+      :projects="projects?.projects ?? []"
       :path="path?.path ?? []"
     />
   </main>

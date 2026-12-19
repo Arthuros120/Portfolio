@@ -127,6 +127,21 @@
     "video": "Video",
     "stack": "Technologies"
   },
+  "projectModal": {
+    "step": "See the “{name}” step in the path",
+    "media": "Images and video of the project",
+    "openImage": "Enlarge the image: {alt}",
+    "openVideo": "Play the video: {alt}",
+    "restrictedNote": "Internal company project: no screenshot, illustrations only."
+  },
+  "lightbox": {
+    "label": "Viewer",
+    "close": "Close the viewer",
+    "previous": "Previous",
+    "next": "Next",
+    "count": "{index} of {total}",
+    "captions": "Captions"
+  },
   "recs": {
     "title": "recommendation | recommendations",
     "quote": "“{quote}”",

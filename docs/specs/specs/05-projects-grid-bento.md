@@ -8,7 +8,7 @@ Projects appear as a responsive card grid. A card opens a **detail modal** with 
 - Cards: thumbnail, title, short description, optional stack badges, affordance to open. **Recommendation (mockups v3 to v10):** above the title, the kind of project (“Application web interne”, “Site web”) and a short chip for its frame (“public restreint”, “code public”, “stage à Miami”); a “Vidéo” mark in the accent colour on a project that has one; the stack as small tags; an “Ouvrir le projet” pill.
 - The grid wraps on several rows. Arthur asked to see five projects in it (2026-12-16). **Recommendation (mockup v3):** up to three columns on wide screens, one featured project on a wider card. **Built (#32):** the first project of `projects.yaml` is that wide card (two columns from 40rem, drawing beside the text from 64rem); the card shows its `cover` drawing, painted with the theme tokens, until real visuals exist.
 - Detail modal: long description + bento of mixed-size media.
-- **Rich description (Must, Arthur 2026-12-16):** the long description takes **headings and styled text** (paragraphs, lists, emphasis, links), not one flat paragraph. **Recommendation:** Markdown in the content, turned into static HTML at build, no Markdown parser shipped to the browser (Specs 14, 18).
+- **Rich description (Must, Arthur 2026-12-16):** the long description takes **headings and styled text** (paragraphs, lists, emphasis, links), not one flat paragraph. **Recommendation:** Markdown in the content, turned into static HTML at build, no Markdown parser shipped to the browser (Specs 14, 18). **Built (#33):** a Nuxt Content hook turns the Markdown into HTML with micromark at build; raw HTML in the YAML is escaped.
 - **Video (Must, Arthur 2026-12-16):** a project can embed a video showing the app or the project (his words: probably generated with Remotion). It is one item of the bento, marked as a video on its tile and on the card of a project that has one.
 - **Link to the path:** a project tied to a step names it: “Voir l’étape « Enedis » dans le parcours” / “See the “Enedis” step in the path” (wording reviewed on 2026-12-16 after Arthur’s comment).
 - Hover/focus on bento images enlarges subtly; activating opens a fullscreen lightbox (also modal-layered).
@@ -35,7 +35,8 @@ Projects appear as a responsive card grid. A card opens a **detail modal** with 
 ## Interactions & states
 - Card activate → project modal, URL becomes `?project=<id>` (Spec 02).
 - Image activate → lightbox above, URL becomes `?project=<id>&image=<n>` (1-based position in the bento); Esc/Back closes top layer first.
-- Empty media: graceful neutral tiles, not broken images.
+- Empty media: graceful neutral tiles, not broken images. **Built (#33):** a project without media shows its card drawing in place of the bento.
+- **Built (#33):** the lightbox is a dialog nested in the project's, on the dark theme; its arrows (buttons and ←/→) change `image` without adding history entries, so Back closes the lightbox, then the project.
 - Images are optimised at build (modern formats, explicit dimensions, lazy-loaded below the fold; Spec 18).
 
 ## Mobile / touch / keyboard

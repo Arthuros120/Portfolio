@@ -127,6 +127,21 @@
     "video": "Vidéo",
     "stack": "Technologies"
   },
+  "projectModal": {
+    "step": "Voir l’étape « {name} » dans le parcours",
+    "media": "Images et vidéo du projet",
+    "openImage": "Agrandir l’image : {alt}",
+    "openVideo": "Lire la vidéo : {alt}",
+    "restrictedNote": "Projet interne à l’entreprise : aucune capture d’écran, uniquement des illustrations."
+  },
+  "lightbox": {
+    "label": "Visionneuse",
+    "close": "Fermer la visionneuse",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "count": "{index} sur {total}",
+    "captions": "Sous-titres"
+  },
   "recs": {
     "title": "recommandation | recommandations",
     "quote": "« {quote} »",
