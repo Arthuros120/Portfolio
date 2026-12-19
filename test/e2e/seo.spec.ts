@@ -89,3 +89,35 @@ test('the sitemap lists both locales with alternates and lastmod, and not the le
   expect(all).toContain('hreflang="x-default"')
   expect(all).not.toMatch(/mentions-legales|legal-notice|e2e/)
 })
+
+/**
+ * Reads the JSON-LD graphs of a page's generated HTML.
+ * @param html The page's HTML.
+ * @returns Each graph's nodes.
+ */
+function graphs(html: string) {
+  return [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1]!) as { '@context': string, '@graph': Array<Record<string, unknown>> })
+}
+
+for (const page of pages) {
+  test(`${page.path} carries one JSON-LD graph of the person, from the content`, async ({ request }) => {
+    const found = graphs(await generated(request, page.path))
+    expect(found).toHaveLength(1)
+    const [{ '@context': context, '@graph': nodes }] = found as [ReturnType<typeof graphs>[number]]
+    expect(context).toBe('https://schema.org')
+    expect(nodes.every(node => typeof node['@type'] === 'string')).toBe(true)
+    expect(nodes.filter(node => node['@type'] === 'WebSite')).toMatchObject([{ '@id': `${base}/#website` }])
+    expect(nodes.filter(node => node['@type'] === 'ProfilePage')).toMatchObject([{ url: page.canonical, mainEntity: { '@id': `${base}/#person` } }])
+    const person = nodes.find(node => node['@type'] === 'Person')!
+    expect(person).toMatchObject({ '@id': `${base}/#person`, 'name': 'Arthur Hamelin', 'knowsLanguage': ['fr', 'en'] })
+    for (const property of ['alumniOf', 'worksFor', 'hasOccupation', 'knowsAbout', 'sameAs']) expect((person[property] as unknown[]).length).toBeGreaterThan(0)
+    expect(person.telephone).toBeUndefined()
+    expect(nodes.some(node => node['@type'] === 'CreativeWork')).toBe(true)
+    expect(JSON.stringify(nodes)).not.toMatch(/\[(TO PROVIDE|PLACEHOLDER)\]/)
+  })
+}
+
+test('the legal notice carries no structured data', async ({ request }) => {
+  expect(graphs(await generated(request, '/mentions-legales'))).toHaveLength(0)
+})

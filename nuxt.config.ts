@@ -14,7 +14,7 @@ import { SITE_URL } from './shared/seo'
 const fixtures = ['modal', 'anchors', 'bubbles', 'projects', 'recommendations', 'posts']
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap'],
+  modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org'],
   app: {
     head: {
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
@@ -163,6 +163,8 @@ export default defineNuxtConfig({
     // The static error pages and the e2e fixtures are never indexed (Spec 15).
     disallow: ['/errors/', '/e2e/'],
   },
+  // Only the nodes of shared/content/jsonLd.ts, with the identifiers of Spec 06, and on the home pages only.
+  schemaOrg: { defaults: false },
   // One sitemap per locale, with hreflang alternates, listed in sitemap.xml.
   sitemap: { exclude: [/^\/(en\/)?e2e\//] },
 })

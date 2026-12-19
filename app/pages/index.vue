@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { orderedSteps } from '#shared/content/steps'
+import { homeGraph } from '#shared/content/jsonLd'
 import { toMapEntries, toSceneStops } from '~/scene/stops'
 import StepList from '~/components/StepList.vue'
 import ProjectGrid from '~/components/ProjectGrid.vue'
@@ -58,6 +59,12 @@ watchEffect(() => {
 })
 const entries = computed(() => toMapEntries(path.value?.path ?? [], { locale: lang.value, start: t('scene.start'), call: t('scene.call') }))
 useHomeSeo(profile, social)
+const { data: contact } = await useContentData('contact')
+const { data: legal } = await useContentData('legal')
+// The page's JSON-LD, read from the content files (Specs 06, 15); rendered once at build, no client code.
+useSchemaOrg(computed(() => profile.value && contact.value && social.value && legal.value && path.value && projects.value && skills.value
+  ? homeGraph({ profile: profile.value, contact: contact.value, social: social.value, legal: legal.value, path: path.value, projects: projects.value, skills: skills.value }, lang.value)
+  : []))
 </script>
 
 <template>
