@@ -64,6 +64,8 @@ security: {
 
 **As built (#45, decision 52):** `nuxt-security` with `ssg.meta` and `ssg.nitroHeaders`: one policy per page, the same in the `<meta>` and in the Nitro server's header (which adds `frame-ancestors 'none'`), so the two layers above became one. Added from the tests: `media-src 'self'` for the project videos. Removed: `upgrade-insecure-requests`, redundant with HSTS and relative addresses, and applied by WebKit to `http://localhost`, where it broke every test page. Umami goes through `nuxt-umami` (decision 51), which posts to `gateway.umami.is` with no tracker script, so `script-src` needs no Umami origin either. `test/e2e/csp.spec.ts` fails on any `securitypolicyviolation` on the homes, a step, a project, the lightbox, the legal notice, the 404 and the CV link, light and dark.
 
+**As built (#47, decision 53):** pages rendered on request (the 404 of an unknown address) have no hashes, so `nuxt-security` gives them a nonce (`'nonce-…'` in `script-src`, the same value on each `<script>`); prerendered pages keep their hashes and carry no nonce. `scripts/check-image.sh` checks both on the running image, with HSTS and the cache rules.
+
 ## Other HTTP headers (Must)
 ```
 Strict-Transport-Security: max-age=63072000; includeSubDomains

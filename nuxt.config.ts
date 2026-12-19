@@ -42,6 +42,14 @@ export default defineNuxtConfig({
     '/en': { sitemap: { lastmod: contentLastChange() } },
     '/mentions-legales': { robots: false },
     '/en/legal-notice': { robots: false },
+    // Cache rules of the node server (Spec 15, decision 53): hashed build files never change; pages, robots and
+    // sitemaps change with each release, so they are checked again on every visit; media for a day.
+    '/**': { headers: { 'cache-control': 'no-cache' } },
+    '/_nuxt/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+    '/cv/**': { headers: { 'cache-control': 'public, max-age=86400' } },
+    '/projects/**': { headers: { 'cache-control': 'public, max-age=86400' } },
+    '/about/**': { headers: { 'cache-control': 'public, max-age=86400' } },
+    '/og/**': { headers: { 'cache-control': 'public, max-age=86400' } },
   },
   compatibilityDate: '2026-12-18',
   nitro: {
@@ -53,6 +61,15 @@ export default defineNuxtConfig({
     strict: true,
   },
   hooks: {
+    /**
+     * Puts the static error pages' handler before Nuxt's own (server/error-pages.ts): Nuxt sets its handler before
+     * this hook runs, and Nitro tries the handlers in order.
+     * @param config The Nitro config being built.
+     */
+    'nitro:config'(config) {
+      const handler = fileURLToPath(new URL('./server/error-pages.ts', import.meta.url))
+      config.errorHandler = [handler, ...[config.errorHandler ?? []].flat()]
+    },
     // Test pages for the e2e suite, built only when E2E_FIXTURES=true (CI preview build), never in production.
     /**
      * Adds the fixture pages of the e2e suite.
@@ -169,7 +186,8 @@ export default defineNuxtConfig({
   // <meta> (for any static host) and, through Nitro's route rules, sent as a header by the server (#47), which adds the
   // directives a <meta> cannot carry (frame-ancestors). Every origin here has a reason in Spec 19.
   security: {
-    nonce: false,
+    // Pages rendered on request (the 404) carry a nonce; prerendered pages keep their hashes (decision 53).
+    nonce: true,
     sri: true,
     ssg: { meta: true, hashScripts: true, hashStyles: false, nitroHeaders: true, exportToPresets: false },
     // A static site with no form and no API: the request middlewares have nothing to guard.
@@ -182,7 +200,7 @@ export default defineNuxtConfig({
     headers: {
       contentSecurityPolicy: {
         'default-src': ['\'none\''],
-        'script-src': ['\'self\'', '\'strict-dynamic\''],
+        'script-src': ['\'self\'', '\'strict-dynamic\'', '\'nonce-{{nonce}}\''],
         'script-src-attr': ['\'none\''],
         // Trade-off accepted by Arthur (Spec 19): Vue and Nuxt UI set inline styles.
         'style-src': ['\'self\'', '\'unsafe-inline\''],
