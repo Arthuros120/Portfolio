@@ -19,6 +19,7 @@ Production-ready static output, solid SEO, friendly errors, and CI that builds, 
 - `sitemap.xml` carries `lastmod` from the content’s last change; `robots.txt` points to it and allows everything except error and preview pages.
 - `sitemap.xml` (both locales, with alternates) and `robots.txt` generated at build. Prefer the official Nuxt SEO modules over custom code.
 - Semantic headings (one `h1`), descriptive link texts, `alt` on images.
+- **As built (#42, decision 49):** `@nuxtjs/robots` and `@nuxtjs/sitemap` with `site.url` from `shared/seo.ts`; `hreflang` and canonical from Nuxt i18n's `useLocaleHead` (the canonical drops every query); one sitemap per locale under `sitemap.xml` / `sitemap_index.xml`, `lastmod` from the last commit touching `content/`, the legal notice left out by a `robots: false` route rule; title, description, Open Graph, Twitter and `rel="me"` tags in `app/composables/useHomeSeo.ts`; OG images at `public/og/og-<locale>.png`, required by the production guard. `test/e2e/seo.spec.ts` checks the generated HTML of both locales, `robots.txt` and the sitemaps.
 - Legal notice page and error pages: `noindex`.
 - **Recommendation:** once the domain is live, verify it in Google Search Console and Bing Webmaster Tools by DNS record (no verification file or meta tag in the repo) and submit the sitemap. That is Arthur’s action, outside CI.
 - Performance budgets of Spec 18 are part of SEO (Core Web Vitals). **Lighthouse SEO = 100.**

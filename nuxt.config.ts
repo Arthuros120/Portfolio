@@ -7,12 +7,14 @@ import { ERROR_CODES } from './app/utils/bands/errors'
 import { ERROR_BANDS } from './app/utils/bands/error-bands'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { execSync } from 'node:child_process'
+import { SITE_URL } from './shared/seo'
 
 /** E2E fixture pages, test/fixtures/<Name>Fixture.vue served at /e2e/<name>. */
 const fixtures = ['modal', 'anchors', 'bubbles', 'projects', 'recommendations', 'posts']
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n'],
+  modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap'],
   app: {
     head: {
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
@@ -25,12 +27,22 @@ export default defineNuxtConfig({
     },
   },
   css: ['~/assets/css/main.css', '~/assets/scss/site.scss'],
+  // One base URL for canonical, hreflang, Open Graph and the sitemap (Spec 15), read by the Nuxt SEO modules.
+  site: { url: SITE_URL, name: 'Arthur Hamelin' },
   content: {
     experimental: { sqliteConnector: 'native' },
   },
   // CSS only for the Nuxt UI components the app uses, and no prose theme (content is YAML, nothing renders Markdown):
   // the full theme made a 260 KB stylesheet that the first style pass paid for (issue 102).
   ui: { prose: false, experimental: { componentDetection: true } },
+  // The legal notice is noindex (Spec 15): the robots module tags it and the sitemap leaves it out.
+  routeRules: {
+    // lastmod is the content's last change (Spec 15). With one sitemap per locale, a route rule is what reaches both.
+    '/': { sitemap: { lastmod: contentLastChange() } },
+    '/en': { sitemap: { lastmod: contentLastChange() } },
+    '/mentions-legales': { robots: false },
+    '/en/legal-notice': { robots: false },
+  },
   compatibilityDate: '2026-12-18',
   nitro: {
     prerender: {
@@ -124,6 +136,8 @@ export default defineNuxtConfig({
   i18n: {
     // French first, English second (Spec 11). Each locale is its own prerendered URL: / and /en.
     defaultLocale: 'fr',
+    // Absolute hreflang and canonical links (Spec 15).
+    baseUrl: SITE_URL,
     strategy: 'prefix_except_default',
     locales: [
       { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.json' },
@@ -145,6 +159,12 @@ export default defineNuxtConfig({
     // Drawings of the mockup that Lucide lacks (the accessibility button).
     customCollections: [{ prefix: 'site', dir: './app/assets/icons' }],
   },
+  robots: {
+    // The static error pages and the e2e fixtures are never indexed (Spec 15).
+    disallow: ['/errors/', '/e2e/'],
+  },
+  // One sitemap per locale, with hreflang alternates, listed in sitemap.xml.
+  sitemap: { exclude: [/^\/(en\/)?e2e\//] },
 })
 
 /**
@@ -170,5 +190,18 @@ function writeErrorPages(publicDir: string) {
       mkdirSync(dirname(file), { recursive: true })
       writeFileSync(file, renderErrorPage({ code, lang, words, art: ERROR_BANDS[code], home: lang === 'fr' ? '/' : '/en', styles, boat }))
     }
+  }
+}
+
+/**
+ * The date of the content's last change, for the sitemap's lastmod (Spec 15).
+ * @returns The ISO date of the last commit that touched `content/`, or today outside a git checkout.
+ */
+function contentLastChange() {
+  try {
+    return execSync('git log -1 --format=%cs -- content', { encoding: 'utf8' }).trim() || new Date().toISOString().slice(0, 10)
+  }
+  catch {
+    return new Date().toISOString().slice(0, 10)
   }
 }

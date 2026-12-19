@@ -8,8 +8,10 @@ import AppHeader from '~/components/AppHeader.vue'
 const IdleFooter = hydrateWhenIdle(AppFooter)
 const IdleHeader = hydrateWhenIdle(AppHeader)
 
-const { locale, locales } = useI18n()
-useHead(() => ({ htmlAttrs: { lang: locales.value.find(language => language.code === locale.value)?.language } }))
+const { locale } = useI18n()
+// lang on <html>, hreflang fr / en / x-default and a canonical without the modal parameters (Spec 15).
+const localeHead = useLocaleHead({ seo: true })
+useHead(() => ({ htmlAttrs: localeHead.value.htmlAttrs, link: localeHead.value.link, meta: localeHead.value.meta }))
 // Nuxt UI's own strings (close buttons…) follow the site language.
 const uiLocale = computed(() => (locale.value === 'en' ? en : fr))
 // Language cookie notice, on a first visit only (Spec 17); loaded after mount, so it costs no first-load JS.

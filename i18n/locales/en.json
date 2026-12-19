@@ -338,5 +338,9 @@
       "text": "The site is under maintenance, usually for a few minutes. Try again a little later.",
       "action": "Try again"
     }
+  },
+  "seo": {
+    "description": "{name}, {role} in {location}. {summary}",
+    "imageAlt": "Arthur Hamelin, his boat and the voyage of his path"
   }
 }

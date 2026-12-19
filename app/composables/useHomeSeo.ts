@@ -1,0 +1,43 @@
+import type { Ref } from 'vue'
+import type { Content } from '#shared/content/schemas'
+import { OG_IMAGE, SITE_URL } from '#shared/seo'
+
+/**
+ * Sets the home page's search and sharing tags (Spec 15): title `Arthur Hamelin — <role>`, a description built from the
+ * profile, Open Graph and Twitter card tags with the locale's 1200×630 image, and a `rel="me"` link per social profile.
+ * Canonical and `hreflang` come from the app's locale head, for every page.
+ * @param profile The profile content.
+ * @param social The social profile links.
+ */
+export function useHomeSeo(profile: Ref<Content['profile'] | null | undefined>, social: Ref<Content['social'] | null | undefined>) {
+  const { locale, t } = useI18n()
+  const lang = computed(() => locale.value as 'fr' | 'en')
+  const title = computed(() => profile.value && `${profile.value.name} — ${profile.value.role[lang.value]}`)
+  const description = computed(() => profile.value && t('seo.description', {
+    name: profile.value.name,
+    // Mid-sentence, the role loses the capital it has as a title, an acronym keeps its own.
+    role: profile.value.role[lang.value].replace(/^\p{Lu}(?=\p{Ll})/u, letter => letter.toLowerCase()),
+    location: profile.value.location[lang.value],
+    summary: profile.value.summary[lang.value],
+  }))
+  const image = computed(() => `${SITE_URL}${OG_IMAGE[lang.value]}`)
+
+  useSeoMeta({
+    title,
+    description,
+    ogType: 'website',
+    ogSiteName: () => profile.value?.name,
+    ogTitle: title,
+    ogDescription: description,
+    ogImage: image,
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageAlt: () => t('seo.imageAlt'),
+    twitterCard: 'summary_large_image',
+    twitterTitle: title,
+    twitterDescription: description,
+    twitterImage: image,
+  })
+  const profiles = computed(() => [social.value?.github, social.value?.linkedin, social.value?.instagram].filter(href => href != null))
+  useHead(() => ({ link: profiles.value.map(href => ({ rel: 'me', href })) }))
+}
