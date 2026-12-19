@@ -34,9 +34,11 @@ function close() {
           :label="t('cookie.ok')"
           @click="close"
         />
+        <!-- No prefetch: the legal page's chunk and payload would spend two requests of the phone budget on every first visit (Spec 18). -->
         <NuxtLink
           class="cookie-notice__more"
           :to="`${t('footer.legalPath')}#cookies`"
+          :prefetch="false"
         >
           {{ t('cookie.more') }}
         </NuxtLink>
