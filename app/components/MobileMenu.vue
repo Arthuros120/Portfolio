@@ -2,8 +2,8 @@
 // Phone menu (Spec 01, mockup board MobileMenu): a Nuxt UI modal that traps focus, Esc closes,
 // focus returns to the button. Hydrated on first interaction (Spec 18 blocking time budget).
 const { t, locale, locales, setLocale } = useI18n()
-const lang = computed(() => locale.value as 'fr' | 'en')
-const { data: cv } = await useContentData('cv')
+await useContentData('cv')
+const cvLink = useCv()
 
 const sections = useShownSections(['path', 'projects', 'skills', 'about', 'recommendations', 'posts', 'contact'] as const)
 const menuOpen = ref(false)
@@ -62,14 +62,15 @@ const menuOpen = ref(false)
           @click="menuOpen = false"
         />
         <UButton
-          v-if="cv"
-          :to="cv[lang].file"
+          v-if="cvLink"
+          :to="cvLink.file"
           external
+          :download="cvLink.fileName"
           variant="outline"
           color="neutral"
           class="flex-[1_1_9rem] justify-center"
           icon="i-lucide-download"
-          :label="t('header.cvLabel')"
+          :label="cvLink.label"
         />
       </p>
     </template>

@@ -24,7 +24,8 @@ const { locale, t } = useI18n()
 const lang = computed(() => locale.value as 'fr' | 'en')
 const { data: profile } = await useContentData('profile')
 const { data: path } = await useContentData('path')
-const { data: cv } = await useContentData('cv')
+await useContentData('cv')
+const cvLink = useCv()
 const { data: projects } = await useContentData('projects')
 const { data: skills } = await useContentData('skills')
 const { data: interests } = await useContentData('interests')
@@ -103,12 +104,13 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
             :label="t('hero.contact')"
           />
           <UButton
-            v-if="cv"
-            :to="cv[lang].file"
+            v-if="cvLink"
+            :to="cvLink.file"
             external
+            :download="cvLink.fileName"
             variant="outline"
             color="neutral"
-            :aria-label="t('hero.cvLabel')"
+            :aria-label="cvLink.label"
             :label="t('hero.cv')"
           />
         </p>

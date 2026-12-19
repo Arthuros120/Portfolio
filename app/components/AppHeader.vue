@@ -2,9 +2,8 @@
 // Site header (Spec 01, mockup boards Main and MobileMenu): wordmark, three direct links,
 // the others under "Plus", then the controls. Below 75rem a menu button opens a panel
 // that traps focus; the "Plus" disclosure and the theme panel do not.
-const { t, locale } = useI18n()
-const lang = computed(() => locale.value as 'fr' | 'en')
-const { data: cv } = useContentData('cv')
+const { t } = useI18n()
+const cvLink = useCv()
 
 const direct = ['path', 'projects', 'skills'] as const
 const more = useShownSections(['about', 'recommendations', 'posts'] as const)
@@ -81,14 +80,15 @@ const moreOpen = ref(false)
             :label="t('nav.contact')"
           />
           <UButton
-            v-if="cv"
-            :to="cv[lang].file"
+            v-if="cvLink"
+            :to="cvLink.file"
             external
+            :download="cvLink.fileName"
             variant="ghost"
             color="neutral"
             icon="i-lucide-download"
-            :title="t('header.cvLabel')"
-            :aria-label="t('header.cvLabel')"
+            :title="cvLink.label"
+            :aria-label="cvLink.label"
             :label="t('header.cv')"
           />
         </div>

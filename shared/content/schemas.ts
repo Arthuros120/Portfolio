@@ -53,6 +53,10 @@ export const legalSchema = z.strictObject({
 const cvFile = z.strictObject({
   file: z.string().regex(/^\/cv\/[\w-]+\.pdf$/),
   updated: z.union([isoDate, marker]),
+  /** Added at build from the file (shared/content/cv.ts), never written in the YAML. */
+  size: z.number().int().positive().nullable().optional(),
+  /** The file's language, added at build: the other locale's when this one has no file of its own. */
+  language: z.enum(['fr', 'en']).optional(),
 })
 
 export const cvSchema = z.strictObject({ fr: cvFile, en: cvFile })
