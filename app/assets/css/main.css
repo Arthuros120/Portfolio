@@ -67,6 +67,7 @@
   --site-stage: #f0f8ff;
   --site-stage-border: #a3d0f3;
   --site-chip: #e4f3ff;
+  --site-cloud: var(--scene-day-cloud); /* the clouds of the project drawings, like the scene's */
   --site-deep: #0069a8; /* the deep sea, at the footer */
   /* Texts and lines on the deep sea, the same in both themes (mockup `.ft`). */
   --site-on-deep: #e8f4ff;
@@ -258,6 +259,7 @@
   --site-stage: #122138;
   --site-stage-border: #275d81;
   --site-chip: #152b45;
+  --site-cloud: var(--scene-night-cloud);
   --site-deep: #0a1222;
   --site-sail: var(--ui-color-primary-400);
   --site-shadow: rgb(0 0 0 / 60%);

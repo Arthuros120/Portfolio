@@ -22,12 +22,21 @@ const video = z.strictObject({
   alt: localized,
 })
 
+/** The waiting drawings of the project cards (Spec 05, mockup), until real visuals arrive. */
+export const PROJECT_COVERS = ['directory', 'sailboat', 'booking', 'waiting'] as const
+
 export const projectsSchema = z.strictObject({
   projects: z.array(z.strictObject({
     id: slug,
     restricted: z.boolean().default(false),
     title: localized,
     summary: localized,
+    /** What the project is, above its title (“Application web interne”). */
+    kind: localized.optional(),
+    /** Its frame, as a short chip (“stage à Miami”); a restricted project shows the lock instead. */
+    frame: localized.optional(),
+    /** The card's drawing when the media hold no image. */
+    cover: z.enum(PROJECT_COVERS).default('waiting'),
     /** Rich text in Markdown. */
     description: localized,
     stack: z.array(slug).default([]),

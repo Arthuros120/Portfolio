@@ -85,6 +85,10 @@ export function checkReferences(content: Content): string[] {
   content.projects.projects.forEach((project, index) => {
     if (project.step && !steps.has(project.step)) problems.push(`content/projects.yaml: projects.${index}.step: unknown step "${project.step}"`)
   })
+  const skills = new Set(content.skills.skills.map(skill => skill.id))
+  content.projects.projects.forEach((project, index) => project.stack.forEach((id, stackIndex) => {
+    if (!skills.has(id)) problems.push(`content/projects.yaml: projects.${index}.stack.${stackIndex}: unknown skill "${id}"`)
+  }))
   content.skills.skills.forEach((skill, index) => skill.projects.forEach((id, projectIndex) => {
     if (!projects.has(id)) problems.push(`content/skills.yaml: skills.${index}.projects.${projectIndex}: unknown project "${id}"`)
   }))
