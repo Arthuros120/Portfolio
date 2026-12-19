@@ -1,5 +1,12 @@
 <script setup lang="ts">
 import { en, fr } from '@nuxt/ui/locale'
+import AppFooter from '~/components/AppFooter.vue'
+import AppHeader from '~/components/AppHeader.vue'
+
+// Header and footer hydrate after the page, each in a task of its own, so the first hydration stays short (issue 102).
+// The header is already rendered; it answers clicks once the browser is idle, a few milliseconds after load.
+const IdleFooter = hydrateWhenIdle(AppFooter)
+const IdleHeader = hydrateWhenIdle(AppHeader)
 
 const { locale, locales } = useI18n()
 useHead(() => ({ htmlAttrs: { lang: locales.value.find(language => language.code === locale.value)?.language } }))
@@ -13,10 +20,13 @@ onMounted(() => {
 </script>
 
 <template>
-  <UApp :locale="uiLocale">
-    <AppHeader />
+  <UApp
+    :locale="uiLocale"
+    :toaster="null"
+  >
+    <IdleHeader />
     <NuxtPage />
-    <AppFooter />
+    <IdleFooter />
     <TripLayer />
     <LazyCookieNotice
       v-if="cookieNotice"

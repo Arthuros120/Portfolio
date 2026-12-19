@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import { toMapEntries, toSceneStops } from '~/scene/stops'
+import StepList from '~/components/StepList.vue'
+
+// Below the scene: hydrated after the scene, in a task of its own (issue 102).
+const IdleStepList = hydrateWhenIdle(StepList)
 
 const { locale, t } = useI18n()
 const lang = computed(() => locale.value as 'fr' | 'en')
@@ -68,7 +72,7 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
           />
         </p>
       </PathScene>
-      <StepList
+      <IdleStepList
         :path="path?.path ?? []"
         :position="position"
       />

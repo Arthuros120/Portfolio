@@ -4,7 +4,7 @@
 // that traps focus; the "Plus" disclosure and the theme panel do not.
 const { t, locale } = useI18n()
 const lang = computed(() => locale.value as 'fr' | 'en')
-const { data: cv } = await useContentData('cv')
+const { data: cv } = useContentData('cv')
 
 const direct = ['path', 'projects', 'skills'] as const
 const more = ['about', 'recommendations', 'posts'] as const
