@@ -4,12 +4,14 @@ import { toMapEntries, toSceneStops } from '~/scene/stops'
 import StepList from '~/components/StepList.vue'
 import ProjectGrid from '~/components/ProjectGrid.vue'
 import SkillsSection from '~/components/SkillsSection.vue'
+import AboutSection from '~/components/AboutSection.vue'
 
 // Below the scene: hydrated after the scene, in a task of its own (issue 102).
 const IdleStepList = hydrateWhenIdle(StepList)
 const IdleProjectGrid = hydrateWhenIdle(ProjectGrid)
 // Nothing to do there before a pointer or the focus reaches it: hydrated at first use only (issue 34).
 const IdleSkillsSection = hydrateWhenUsed(SkillsSection)
+const IdleAboutSection = hydrateWhenUsed(AboutSection)
 
 const { locale, t } = useI18n()
 const lang = computed(() => locale.value as 'fr' | 'en')
@@ -18,6 +20,8 @@ const { data: path } = await useContentData('path')
 const { data: cv } = await useContentData('cv')
 const { data: projects } = await useContentData('projects')
 const { data: skills } = await useContentData('skills')
+const { data: interests } = await useContentData('interests')
+const { data: social } = await useContentData('social')
 const stops = computed(() => toSceneStops(path.value?.path ?? [], { locale: lang.value, today: t('scene.today') }))
 // The scene's stop, so the step list shows where the boat is (Spec 04: boat, mini-map and list stay in sync).
 const position = ref(0)
@@ -107,6 +111,16 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
         :projects="projects?.projects ?? []"
       />
     </section>
+    <section
+      id="about"
+      class="page-band"
+      aria-labelledby="about-title"
+    >
+      <IdleAboutSection
+        :interests="interests"
+        :instagram="social?.instagram ?? undefined"
+      />
+    </section>
     <LazyStepModal
       v-if="detailsWanted"
       :path="path?.path ?? []"
@@ -123,6 +137,14 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
 // A section on the pale sea between sections (mockup `.bd-wash`).
 .page-band {
   background: var(--site-wash);
+}
+
+// The sections far below the scene are not laid out or painted before they near the screen: less work during the load
+// (Spec 18 TBT budget). The browser keeps their last size, so anchors and the scroll do not jump.
+#skills,
+#about {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60rem;
 }
 
 // Identity layer of the mockup (`.idk`, `.idn`, Spec 03).

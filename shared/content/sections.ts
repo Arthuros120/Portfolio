@@ -63,7 +63,17 @@ export const skillsSchema = z.strictObject({
 /** Drawn objects of the interest cards (Spec 08, mockup v10). */
 export const INTEREST_ILLUSTRATIONS = ['sailboat', 'boxing-glove', 'carabiner', 'shop', 'turntable'] as const
 
+/** A photo of Arthur in the about carousel (Spec 08); its text alternative is required. */
+const photo = z.strictObject({
+  image: publicFile('about', 'avif|webp|png|jpg'),
+  alt: localized,
+})
+
 export const interestsSchema = z.strictObject({
+  /** The few lines of the about section, written by Arthur. */
+  about: localized.optional(),
+  /** The carousel's photos, or a marker while they are missing. */
+  photos: z.union([z.array(photo).min(1), marker]).optional(),
   interests: z.array(z.strictObject({
     id: slug,
     title: localized,

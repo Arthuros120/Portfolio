@@ -1,4 +1,6 @@
 # Five cards of Spec 08 (mockup v10). Blurbs still in brackets are Arthur's to write.
+about: { fr: "[TO PROVIDE]", en: "[TO PROVIDE]" }
+photos: "[TO PROVIDE]"
 interests:
   - id: sailing
     title: { fr: "Voile", en: "Sailing" }

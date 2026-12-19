@@ -172,5 +172,18 @@
     "speaker": "Recommandation de {name}",
     "close": "Fermer la recommandation",
     "count": "{n} recommandation | {n} recommandations"
+  },
+  "about": {
+    "title": "En dehors du code et de la gestion de projet",
+    "interests": "Centres d’intérêt",
+    "photos": "Photos d’Arthur",
+    "carousel": "carrousel",
+    "photo": "Photo",
+    "count": "{current} / {total}",
+    "previous": "Photo précédente",
+    "next": "Photo suivante",
+    "photoToProvide": "Photo {number} à venir",
+    "seeStep": "Voir cette étape dans le parcours",
+    "instagram": "Instagram : {handle}"
   }
 }
