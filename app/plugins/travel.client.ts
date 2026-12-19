@@ -9,6 +9,7 @@
 export default defineNuxtPlugin(() => {
   const router = useRouter()
   const trip = useTrip()
+  const dock = useDock()
   let frame = 0
   let timer: ReturnType<typeof setTimeout> | undefined
   let finish: (() => void) | null = null
@@ -48,9 +49,23 @@ export default defineNuxtPlugin(() => {
       if (!landing.matches('a, button, input, select, textarea, [tabindex]')) landing.setAttribute('tabindex', '-1')
       landing.focus({ preventScroll: true })
     }
+    if (id === 'contact') moor()
     const route = router.currentRoute.value
     const hash = id === 'top' ? '' : `#${id}`
     if (route.hash !== hash) router.push({ query: route.query, hash })
+  }
+
+  /**
+   * At the contact, the boat sails into the port and moors (Spec 09); with reduced motion it is already there.
+   */
+  function moor() {
+    if (reduced()) {
+      dock.value = 'moored'
+      return
+    }
+    dock.value = 'away'
+    // Two frames: the port must paint the boat gone before the arrival starts, or the animation does not restart.
+    requestAnimationFrame(() => requestAnimationFrame(() => (dock.value = 'arriving')))
   }
 
   /**
@@ -62,8 +77,13 @@ export default defineNuxtPlugin(() => {
     frame = 0
     const done = finish
     finish = null
-    if (complete && done) done()
-    else if (trip.value) trip.value = null
+    if (complete && done) {
+      done()
+      return
+    }
+    if (trip.value) trip.value = null
+    // A travel to the contact handed back halfway: the boat waits at its pontoon.
+    if (dock.value === 'away') dock.value = 'moored'
   }
 
   /**
@@ -93,6 +113,8 @@ export default defineNuxtPlugin(() => {
     const ease = (progress: number) => (progress < 0.5 ? 4 * progress ** 3 : 1 - Math.pow(-2 * progress + 2, 3) / 2)
     const start = performance.now()
     if (big) trip.value = { direction, duration }
+    // The boat leaves the port while the page sails to it, and comes in when the travel lands.
+    if (id === 'contact') dock.value = 'away'
     /** Jumps to the end, lands, and lowers the sea of a big travel. */
     finish = () => {
       scrollTo({ top: to, behavior: 'instant' })

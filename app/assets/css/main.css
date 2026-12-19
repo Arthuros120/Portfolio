@@ -81,6 +81,7 @@
   --site-sail: var(--ui-color-primary-500);
   /* Accent = the colour of light (scene lamps, availability dot…). Never a text colour on light grounds. */
   --site-accent: #ffc233;
+  --site-on-accent: #0f172b; /* text on the accent, in both themes (mockup `--acTx`) */
   --site-shadow: rgb(0 89 138 / 28%); /* only under what floats: modals, hovered card */
   --site-header: rgb(255 255 255 / 78%); /* liquid glass, header only */
   --site-sea: #d8eefe; /* the scene's nearest sea, under modal titles */
@@ -97,6 +98,26 @@
   --scene-sail: #00a6f4;
   --scene-jib: #9dd4fc;
   --scene-win: #b1ddfd;
+  /* The contact port (mockup `.port`, Spec 09): the same sea as the scene, its own sky and shore. */
+  --port-sky: #f6fbff;
+  --port-sky-low: #dcf0ff;
+  --port-foam: #fff;
+  --port-pile: #62748e;
+  --port-lighthouse: #506177;
+  --port-lighthouse-band: #fff;
+  --port-lighthouse-cap: #0f172b;
+  --port-isle: #97b0c9;
+  --port-coast: #bdd1e3;
+  --port-cloud: #e3f1fd;
+  --port-sun: var(--site-accent);
+  --port-gull: #62748e;
+  --port-ghost: #0084d1;
+  --port-hatch: rgb(15 23 43 / 13%);
+  --port-haze: #fff;
+  --port-haze-opacity: 0.7;
+  --port-foam-opacity: 0.5;
+  --port-beam-opacity: 0; /* as in the scene, the lighthouse beam shows at night only */
+  --port-text: #1b2a44;
   /* The boat scene's day and night palettes (mockup scene-source, Spec 04), both defined in every theme:
      the canvas reads them once and mixes them while the theme changes (app/scene/palette.ts). */
   --scene-day-sky-1: #f9fcff;
@@ -284,6 +305,25 @@
   --scene-sail: #00bcff;
   --scene-jib: #1d638d;
   --scene-win: #00bcff;
+  --port-sky: #101b30;
+  --port-sky-low: #152b45;
+  --port-foam: #e2e8f0;
+  --port-pile: #3b4d66;
+  --port-lighthouse: #cad5e2;
+  --port-lighthouse-band: #45556c;
+  --port-lighthouse-cap: #fff;
+  --port-isle: #375370;
+  --port-coast: #253a54;
+  --port-cloud: #182d48;
+  --port-sun: #e2e8f0;
+  --port-gull: #90a1b9;
+  --port-ghost: #00bcff;
+  --port-hatch: rgb(226 236 247 / 10%);
+  --port-haze: #8fb8d8;
+  --port-haze-opacity: 0.14;
+  --port-foam-opacity: 0.22;
+  --port-beam-opacity: 0.22;
+  --port-text: #fff;
 }
 
 @layer base {

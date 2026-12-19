@@ -1,4 +1,6 @@
 email: arthur.hamelin12@icloud.com
+# Under the title "Prochaine escale : chez vous ?": what he looks for, what he brings (Spec 09), to write.
+intro: { fr: "[TO PROVIDE]", en: "[TO PROVIDE]" }
 # The draft the visitor's mail app opens with (mockup, contact section); brackets are for the visitor to fill.
 subject:
   fr: "Prise de contact depuis votre portfolio"

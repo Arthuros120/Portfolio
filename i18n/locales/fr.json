@@ -207,5 +207,25 @@
     "pinned": "Épinglé",
     "read": "Lire sur LinkedIn",
     "readHint": "lire sur LinkedIn, nouvel onglet"
+  },
+  "contact": {
+    "title": "Prochaine escale : chez vous ?",
+    "mission": "En mission jusqu’au {date}.",
+    "countdown": "Disponible dans {n} jour. | Disponible dans {n} jours.",
+    "now": "Disponible dès maintenant.",
+    "kinds": "Types de contrat",
+    "kind": {
+      "interim": "Intérim",
+      "freelance": "Freelance",
+      "cdd": "CDD",
+      "cdi": "CDI"
+    },
+    "writeTo": "Écrivez-moi",
+    "write": "Écrire un e-mail",
+    "copy": "Copier l’adresse",
+    "copied": "Adresse copiée",
+    "draft": "Votre messagerie s’ouvre sur ce brouillon",
+    "to": "À",
+    "subject": "Objet"
   }
 }

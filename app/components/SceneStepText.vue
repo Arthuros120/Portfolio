@@ -121,6 +121,7 @@ const alongside = computed(() => {
       </p>
       <p class="step-text__actions step-text__actions--call">
         <UButton
+          class="step-text__contact"
           to="#contact"
           :prefetch="false"
           :label="t('hero.contact')"
@@ -276,6 +277,25 @@ const alongside = computed(() => {
   &--call {
     margin: 0.8rem 0 0.5rem;
   }
+}
+
+// At the final port of call, the way to the contact port calls softly (Spec 09); still with reduced motion.
+.step-text__contact {
+  animation: step-text-call 2.4s ease-in-out infinite;
+}
+
+@keyframes step-text-call {
+  0%,
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--site-accent) 55%, transparent); }
+  50% { box-shadow: 0 0 0 0.45rem color-mix(in srgb, var(--site-accent) 0%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-text__contact { animation: none; }
+}
+
+:global(html.reduce-motion) .step-text__contact {
+  animation: none;
 }
 
 .step-text__more {
