@@ -35,6 +35,8 @@ The site is **fast, light, and simple**, and stays that way. Performance is a **
 
 These are starting budgets: they may only be **tightened**, or loosened with Arthur’s explicit agreement.
 
+The first hydration is kept short: the header, the step list and the footer are server-rendered as usual but hydrate in tasks of their own, once the browser is idle or at the first interaction with them (`app/utils/hydrateWhenIdle.ts`, README decision 37). Nuxt UI generates CSS only for the components the app uses, without its prose theme.
+
 ## GreenIT target
 - **EcoIndex grade A target, B minimum** on the landing page (measured with the EcoIndex CLI or GreenIT-Analysis).
 - Images: AVIF/WebP via build-time optimisation, responsive sizes, explicit width/height, lazy below the fold.
