@@ -5,6 +5,7 @@ import { isBuoy } from '~/scene/kinds'
 import type { MapEntry } from '~/scene/stops'
 import { computeTimeline } from '~/scene/timeline'
 import type { SceneStatus, SceneStop } from '~/scene/types'
+import type { Step } from '#shared/content/path'
 
 // The boat scene (Spec 04): one canvas that only draws the picture, every fact stays in the HTML. The box is
 // reserved by the style sheet and painted with the sky and the sea, so nothing shifts when the scene starts.
@@ -12,6 +13,10 @@ const props = defineProps<{
   stops: SceneStop[]
   /** The mini-map's words for each stop. */
   entries: MapEntry[]
+  /** The visible steps of path.yaml in the order of the voyage, for the step text beside the boat. */
+  steps: Step[]
+  /** Every step of path.yaml, for the steps run alongside. */
+  path: Step[]
 }>()
 const emit = defineEmits<{ status: [status: SceneStatus] }>()
 
@@ -83,6 +88,10 @@ watch(moored, (isMoored) => {
   }
 })
 
+// The step text shows where the boat is, and leaves the sky to the name on the way back to the port (mockup).
+const textShown = computed(() => status.value.position > 0 && !(status.value.busy && status.value.target === 0))
+const textStep = computed(() => props.steps[status.value.position - 1] ?? null)
+
 // Step changes are announced once the boat has arrived (Spec 04): a polite live region, never the canvas.
 const announcement = computed(() => {
   if (status.value.busy) return ''
@@ -98,7 +107,8 @@ const announcement = computed(() => {
  */
 function mapBottom(): number {
   const element = minimap.value?.$el
-  return element ? element.offsetTop + element.offsetHeight : 0
+  if (!element || !root.value) return 0
+  return Math.round(element.getBoundingClientRect().bottom - root.value.getBoundingClientRect().top)
 }
 
 /**
@@ -199,16 +209,28 @@ function raiseWind(event: MouseEvent) {
           :aria-disabled="status.position === last"
           @click="wind(1)"
         />
-        <SceneMinimap
-          ref="minimap"
-          class="path-scene__map"
-          :stops="stops"
-          :entries="entries"
-          :timeline="timeline"
-          :position="status.position"
-          :progress="status.progress"
-          @pick="sailTo"
-        />
+        <!-- The sky's column: the mini-map, then the step text under it. -->
+        <div class="path-scene__sky">
+          <SceneMinimap
+            ref="minimap"
+            class="path-scene__map"
+            :stops="stops"
+            :entries="entries"
+            :timeline="timeline"
+            :position="status.position"
+            :progress="status.progress"
+            @pick="sailTo"
+          />
+          <SceneStepText
+            v-if="textShown"
+            :key="status.position"
+            class="path-scene__step"
+            :step="textStep"
+            :number="status.position"
+            :total="steps.length"
+            :path="path"
+          />
+        </div>
       </div>
       <p
         class="path-scene__announcement"
@@ -229,13 +251,30 @@ function raiseWind(event: MouseEvent) {
   position: relative;
 }
 
-// Mockup `.mp`: across the content column, at the top of the scene.
-.path-scene__map {
+// Mockup `.mp`: across the content column, at the top of the scene; the step text follows under it.
+.path-scene__sky {
   position: absolute;
   top: 0.5rem;
   right: max(0.5rem, calc(50% - 39.5rem));
   left: max(0.5rem, calc(50% - 39.5rem));
+}
+
+.path-scene__map {
   pointer-events: auto;
+}
+
+// Mockup `.now`: within the text zone on narrow screens, in the sky left of the boat from 75rem.
+.path-scene__step {
+  max-height: calc(var(--text-zone) - 5rem);
+  margin: 0.15rem 0.5rem 0;
+  overflow: hidden;
+
+  @media (min-width: 75rem) {
+    width: min(25rem, 31vw);
+    max-height: none;
+    margin: 0.85rem 0.5rem 0;
+    overflow: visible;
+  }
 }
 
 // Hidden while moored, like the rest of the chrome (Spec 04); from 75rem it sits in the sky, under the mini-map.

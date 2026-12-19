@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { orderedSteps } from '#shared/content/steps'
 import { toMapEntries, toSceneStops } from '~/scene/stops'
 import StepList from '~/components/StepList.vue'
 
@@ -13,6 +14,7 @@ const { data: cv } = await useContentData('cv')
 const stops = computed(() => toSceneStops(path.value?.path ?? [], { locale: lang.value, today: t('scene.today') }))
 // The scene's stop, so the step list shows where the boat is (Spec 04: boat, mini-map and list stay in sync).
 const position = ref(0)
+const visibleSteps = computed(() => orderedSteps(path.value?.path ?? []))
 // The step details load with their first opening, never with the page (Spec 18 budgets), and stay for Back.
 const { id: openStep } = useDetailModal('step')
 const detailsWanted = ref(false)
@@ -37,6 +39,8 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
       <PathScene
         :stops="stops"
         :entries="entries"
+        :steps="visibleSteps"
+        :path="path?.path ?? []"
         @status="status => position = status.position"
       >
         <p class="hero-role">

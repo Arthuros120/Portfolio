@@ -92,7 +92,9 @@
     "map": "Mini-map of the path",
     "beside": "alongside the step shown",
     "start": "Departure",
-    "call": "Port of call"
+    "call": "Port of call",
+    "rank": "step {index} of {total}",
+    "moreAbout": " about “{title}”"
   },
   "kind": {
     "education": "education",
