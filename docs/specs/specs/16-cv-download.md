@@ -14,6 +14,8 @@ Recruiters can download Arthur’s CV in one click, in the visitor’s language.
 - File metadata (path, size, update date) declared in YAML; size **Should** be computed at build rather than typed by hand.
 - **Optional:** Umami event on download (Spec 17).
 
+- **As built (#39, decision 46):** size read from `public/` at build and shown as “PDF, N ko”; a locale without its own file uses the other one and the label says “PDF en anglais” / “PDF in French”; the contact card shows “Mis à jour le {date}” once `updated` is a date. The e2e build writes a stand-in PDF for the link test; production keeps requiring the real files.
+
 ## Content rules (Must)
 - **Arthur, 2026-12-16:** he will produce the CV himself later, in the site’s art direction. Until then the CV stays a `[TO PROVIDE]` file.
 - The public CV **must not** contain a private postal address or personal phone number; e-mail = the public contact e-mail.

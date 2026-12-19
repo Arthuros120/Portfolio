@@ -4,7 +4,6 @@
     "projects": "View projects",
     "contact": "Contact me",
     "cv": "Download the CV",
-    "cvLabel": "Download the CV (PDF)",
     "sail": "Sail"
   },
   "theme": {
@@ -33,7 +32,6 @@
     "skip": "Skip to content",
     "home": "Arthur Hamelin, back to the scene",
     "cv": "CV",
-    "cvLabel": "Download the CV (PDF)",
     "contactMe": "Contact me"
   },
   "lang": {
@@ -227,5 +225,14 @@
     "draft": "Your mail app opens on this draft",
     "to": "To",
     "subject": "Subject"
+  },
+  "cv": {
+    "label": "Download the CV ({details})",
+    "pdfIn": "PDF in {language}",
+    "language": {
+      "fr": "French",
+      "en": "English"
+    },
+    "updated": "Updated on {date}"
   }
 }

@@ -17,14 +17,15 @@ const IdleSkillsSection = hydrateWhenUsed(SkillsSection)
 const IdleAboutSection = hydrateWhenUsed(AboutSection)
 const IdleRecommendationsSection = hydrateWhenUsed(RecommendationsSection)
 const IdlePostsSection = hydrateWhenUsed(PostsSection)
-// Idle, not on use: the travel to the contact moves its boat without touching the section (Spec 09).
-const IdleContactSection = hydrateWhenIdle(ContactSection)
+// The travel to the contact moves its boat on the page itself, so the section waits for its first use too.
+const IdleContactSection = hydrateWhenUsed(ContactSection)
 
 const { locale, t } = useI18n()
 const lang = computed(() => locale.value as 'fr' | 'en')
 const { data: profile } = await useContentData('profile')
 const { data: path } = await useContentData('path')
-const { data: cv } = await useContentData('cv')
+await useContentData('cv')
+const cvLink = useCv()
 const { data: projects } = await useContentData('projects')
 const { data: skills } = await useContentData('skills')
 const { data: interests } = await useContentData('interests')
@@ -103,12 +104,13 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
             :label="t('hero.contact')"
           />
           <UButton
-            v-if="cv"
-            :to="cv[lang].file"
+            v-if="cvLink"
+            :to="cvLink.file"
             external
+            :download="cvLink.fileName"
             variant="outline"
             color="neutral"
-            :aria-label="t('hero.cvLabel')"
+            :aria-label="cvLink.label"
             :label="t('hero.cv')"
           />
         </p>

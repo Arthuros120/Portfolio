@@ -6,7 +6,7 @@ const lang = computed(() => locale.value as 'fr' | 'en')
 const { data: contact } = useContentData('contact')
 const { data: availability } = useContentData('availability')
 const { data: social } = useContentData('social')
-const dock = useDock()
+const cvLink = useCv()
 
 const networks = [
   { key: 'linkedin', label: 'LinkedIn', icon: 'i-lucide-linkedin' },
@@ -72,10 +72,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
 
 <template>
   <div class="contact">
-    <ContactPort
-      :boat="dock"
-      :sent="drafting"
-    />
+    <ContactPort :sent="drafting" />
     <div class="contact__inner">
       <div class="contact__about">
         <h2
@@ -168,6 +165,26 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
             {{ paragraph }}
           </p>
         </div>
+        <p
+          v-if="cvLink"
+          class="contact__cv"
+        >
+          <a
+            :href="cvLink.file"
+            :download="cvLink.fileName"
+          >
+            <UIcon
+              name="i-lucide-download"
+              aria-hidden="true"
+            />{{ t('hero.cv') }} <span class="contact__cv-details">({{ cvLink.details }})</span>
+          </a>
+          <span
+            v-if="cvLink.updated"
+            class="contact__cv-date"
+          >
+            {{ t('cv.updated', { date: cvLink.updated }) }}
+          </span>
+        </p>
         <ul
           v-if="links.length"
           class="contact__social"
@@ -323,6 +340,49 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
   &:hover {
     background: color-mix(in srgb, var(--site-accent) 86%, var(--site-on-deep-strong));
   }
+}
+
+// Mockup `.ct-cv`: the CV under a line, its format and size, its update date (Spec 16).
+.contact__cv {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  margin: 1.1rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--ui-border);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    color: var(--ui-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+  }
+
+  :deep(.iconify) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}
+
+.contact__cv-details {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.contact__cv-date {
+  color: var(--ui-text-muted);
+  font-size: 0.8125rem;
 }
 
 // What the mail app opens on (mockup `.ct-dr`): a dashed page, the address, the subject, the first lines.

@@ -1,4 +1,7 @@
 import { micromark } from 'micromark'
+import { measureCv, type CvEntry } from './shared/content/cv'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 /** E2E fixture pages, test/fixtures/<Name>Fixture.vue served at /e2e/<name>. */
@@ -49,6 +52,19 @@ export default defineNuxtConfig({
       }
     },
     /**
+     * Gives the e2e build a stand-in CV where `cv.yaml` points, so the smoke test can follow the link (Spec 16). Never in
+     * production: there the content guard requires Arthur's real files.
+     * @param nitro The Nitro instance, which knows the output folder.
+     */
+    'nitro:build:public-assets'(nitro) {
+      if (process.env.E2E_FIXTURES !== 'true') return
+      for (const locale of ['fr', 'en']) {
+        const file = join(nitro.options.output.publicDir, 'cv', `arthur-hamelin-cv-${locale}.pdf`)
+        mkdirSync(dirname(file), { recursive: true })
+        writeFileSync(file, '%PDF-1.4\n% E2E stand-in, not a CV\n%%EOF\n')
+      }
+    },
+    /**
      * Keeps the scene's worker out of the page's preloads: only the worker loads it, after the first paint, and a
      * module preload would fetch and compile it on the main thread before the LCP (Specs 04, 18). The step details
      * and the project details (with the dialog frame they share) load with their first opening: prefetching them would
@@ -65,9 +81,11 @@ export default defineNuxtConfig({
      * Turns the Markdown of the project descriptions into HTML at build (Spec 05: headings and styled text, no Markdown
      * parser shipped to the browser). micromark escapes raw HTML, so the YAML cannot inject markup. Drops the consent
      * date of every recommendation: it proves the author's agreement to Arthur and never reaches a page (Spec 20).
+     * Measures the CV files for their download label (Spec 16).
      * @param context The parsed file of Nuxt Content.
      */
     'content:file:afterParse'(context) {
+      if (context.collection.name === 'cv') measureCv(context.content as unknown as Record<'fr' | 'en', CvEntry>, fileURLToPath(new URL('./public', import.meta.url)))
       if (context.collection.name === 'path') {
         for (const step of (context.content as { path?: { recommendations?: { consent?: string }[] }[] }).path ?? []) {
           for (const recommendation of step.recommendations ?? []) delete recommendation.consent

@@ -80,6 +80,10 @@ test('the arrows move one step by keyboard, announce it, and hand the focus back
 
 // The mini-map (#27, Spec 04): hidden while moored, every stop a named button, a long hop in one go.
 test('the mini-map sails straight to a stop, by keyboard', async ({ page }) => {
+  // The hop passes twelve stops. A slow frame counts 100 ms at most (app/scene/engine.ts), so on the CI's WebKit,
+  // which draws a few frames a second, the crossing takes several times its real duration: the CI logs show the boat
+  // still passing stop after stop when the default 30 s ran out.
+  test.setTimeout(90_000)
   await gotoHydrated(page, '/')
   const scene = page.locator('.path-scene')
   await expect.poll(() => scene.locator('canvas').evaluate((element: HTMLCanvasElement) => element.width)).toBeGreaterThan(300)
@@ -92,7 +96,7 @@ test('the mini-map sails straight to a stop, by keyboard', async ({ page }) => {
   const last = (await stops.count()) - 1
   await stops.nth(last).focus()
   await page.keyboard.press('Enter')
-  await expect(scene).toHaveAttribute('data-position', String(last), { timeout: 30000 })
+  await expect(scene).toHaveAttribute('data-position', String(last), { timeout: 60_000 })
   await expect(stops.nth(last)).toHaveAttribute('aria-current', 'step')
 })
 

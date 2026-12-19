@@ -4,7 +4,6 @@
     "projects": "Voir les projets",
     "contact": "Me contacter",
     "cv": "Télécharger le CV",
-    "cvLabel": "Télécharger le CV (PDF)",
     "sail": "Naviguer"
   },
   "theme": {
@@ -33,7 +32,6 @@
     "skip": "Aller au contenu",
     "home": "Arthur Hamelin, retour à la scène",
     "cv": "CV",
-    "cvLabel": "Télécharger le CV (PDF)",
     "contactMe": "Me contacter"
   },
   "lang": {
@@ -227,5 +225,14 @@
     "draft": "Votre messagerie s’ouvre sur ce brouillon",
     "to": "À",
     "subject": "Objet"
+  },
+  "cv": {
+    "label": "Télécharger le CV ({details})",
+    "pdfIn": "PDF en {language}",
+    "language": {
+      "fr": "français",
+      "en": "anglais"
+    },
+    "updated": "Mis à jour le {date}"
   }
 }
