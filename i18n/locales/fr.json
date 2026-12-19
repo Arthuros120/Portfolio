@@ -113,6 +113,16 @@
     "keywords": "Mots clés",
     "callKind": "Prochaine escale",
     "callTitle": "Et si je faisais escale chez vous ?",
-    "callLine": "La suite du voyage reste à écrire."
+    "callLine": "La suite du voyage reste à écrire.",
+    "sector": "Secteur : {sector}"
+  },
+  "recs": {
+    "title": "recommandation | recommandations",
+    "quote": "« {quote} »",
+    "letterOnly": "Lettre de recommandation",
+    "readLetter": "Lire la lettre (PDF)",
+    "readLetterIn": "Lire la lettre (PDF, en {language})",
+    "onRequest": "Lettre sur demande",
+    "profile": "Profil de {name}"
   }
 }

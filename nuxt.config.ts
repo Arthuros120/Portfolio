@@ -49,14 +49,14 @@ export default defineNuxtConfig({
     },
     /**
      * Keeps the scene's worker out of the page's preloads: only the worker loads it, after the first paint, and a
-     * module preload would fetch and compile it on the main thread before the LCP (Specs 04, 18).
+     * module preload would fetch and compile it on the main thread before the LCP (Specs 04, 18). The step details
+     * load with their first opening: prefetching them would spend requests of the phone budget on every visit.
      * @param manifest The client build's manifest.
      */
     'build:manifest'(manifest) {
       for (const chunk of Object.values(manifest)) {
-        if (!chunk.file.includes('worker-')) continue
-        chunk.preload = false
-        chunk.prefetch = false
+        if (chunk.file.includes('worker-')) chunk.preload = false
+        if (chunk.file.includes('worker-') || /StepModal|RecommendationFigure/.test(`${chunk.src} ${chunk.file}`)) chunk.prefetch = false
       }
     },
   },

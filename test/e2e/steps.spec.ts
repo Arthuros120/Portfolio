@@ -29,3 +29,26 @@ test('a click anywhere on a card opens its step, and the boat stays at the port'
   await expect(page).toHaveURL(/[?&]step=jules-and-john\b/)
   await expect(page.locator('.path-scene')).toHaveAttribute('data-position', '0')
 })
+
+// The step details (#29, Spec 02 and 04): a readable URL opens them, Back closes them.
+test('a deep link opens the step details, and Back after a card closes them', async ({ page }) => {
+  await gotoHydrated(page, '/?step=enedis-apprentice')
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeVisible()
+  await expect(dialog).toContainText('Recueil et analyse des besoins')
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(page).not.toHaveURL(/step=/)
+  await page.locator('ol[aria-labelledby="steps-title"] > li').first().locator('h3 a').click()
+  await expect(dialog).toBeVisible()
+  await page.goBack()
+  await expect(dialog).toBeHidden()
+  await expect(page).not.toHaveURL(/step=/)
+})
+
+test('an unknown step opens nothing', async ({ page }) => {
+  await gotoHydrated(page, '/?step=nowhere')
+  await expect(page.locator('ol[aria-labelledby="steps-title"]')).toBeVisible()
+  await expect(page).not.toHaveURL(/step=/)
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+})

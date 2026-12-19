@@ -17,33 +17,6 @@ const lang = computed(() => locale.value as 'fr' | 'en')
 const steps = computed(() => orderedSteps(props.path).filter(step => !step.hidden))
 const callNumber = computed(() => steps.value.length + 1)
 
-/** One end of a step as the card writes it, with its machine-readable date when there is one. */
-interface DateEdge {
-  text: string
-  datetime?: string
-}
-
-/**
- * Writes a date of `path.yaml` as the scene's lines do: `MM/YYYY`, or the year alone.
- * @param value A date, `present` or a placeholder.
- * @returns The text and, for a real date, its `datetime`.
- */
-function edgeOf(value: string): DateEdge {
-  if (value === 'present') return { text: t('scene.today') }
-  const match = /^(\d{4})(?:-(\d{2}))?$/.exec(value)
-  if (!match) return { text: value }
-  return { text: match[2] ? `${match[2]}/${match[1]}` : match[1]!, datetime: value }
-}
-
-/**
- * The dates of a step: its start, then its end unless it is a milestone.
- * @param step The step.
- * @returns One or two ends.
- */
-function datesOf(step: Step): DateEdge[] {
-  return step.end === undefined ? [edgeOf(step.start)] : [edgeOf(step.start), edgeOf(step.end)]
-}
-
 /**
  * Where the card stands in the voyage: passed, the boat's stop, or to come (mockup v9, the band's depth).
  * @param number The step's stop in the scene.
@@ -137,7 +110,7 @@ function alongside(step: Step): string {
           </p>
           <p class="step-card__meta">
             <template
-              v-for="(edge, edgeIndex) in datesOf(step)"
+              v-for="(edge, edgeIndex) in stepDates(step, { locale: lang, today: t('scene.today') })"
               :key="edgeIndex"
             >
               {{ edgeIndex ? ' – ' : '' }}<time

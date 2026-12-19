@@ -13,6 +13,12 @@ const { data: cv } = await useContentData('cv')
 const stops = computed(() => toSceneStops(path.value?.path ?? [], { locale: lang.value, today: t('scene.today') }))
 // The scene's stop, so the step list shows where the boat is (Spec 04: boat, mini-map and list stay in sync).
 const position = ref(0)
+// The step details load with their first opening, never with the page (Spec 18 budgets), and stay for Back.
+const { id: openStep } = useDetailModal('step')
+const detailsWanted = ref(false)
+watchEffect(() => {
+  if (openStep.value) detailsWanted.value = true
+})
 const entries = computed(() => toMapEntries(path.value?.path ?? [], { locale: lang.value, start: t('scene.start'), call: t('scene.call') }))
 useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?.summary[lang.value] })
 </script>
@@ -71,6 +77,10 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
         :position="position"
       />
     </section>
+    <LazyStepModal
+      v-if="detailsWanted"
+      :path="path?.path ?? []"
+    />
   </main>
 </template>
 
