@@ -200,6 +200,25 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
   contain-intrinsic-size: auto 60rem;
 }
 
+// Until a section is first drawn it takes this estimate. WebKit has no scroll anchoring, so a wrong one moves what is
+// on screen when the section above is drawn, and a click lands beside its target. Content heights (the padding
+// adds to them) measured at 1280 and 390 px wide.
+#skills > * {
+  contain-intrinsic-size: auto 51rem;
+
+  @media (width < 48rem) {
+    contain-intrinsic-size: auto 200rem;
+  }
+}
+
+#about > * {
+  contain-intrinsic-size: auto 40rem;
+
+  @media (width < 48rem) {
+    contain-intrinsic-size: auto 95rem;
+  }
+}
+
 // Identity layer of the mockup (`.idk`, `.idn`, Spec 03).
 .hero-role {
   margin: 0 0 0.4rem;
