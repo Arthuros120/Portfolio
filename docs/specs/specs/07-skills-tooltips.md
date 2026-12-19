@@ -18,6 +18,7 @@ A sober skills area: technology logos grouped by category. Hover/focus reveals w
 - **More on demand (Must, Arthur 2026-12-16):** each skill can say **how Arthur used it and for how long**. **Recommendation (mockup v3):** a click, tap or Enter pins a small panel with the usage note, the duration and the projects that use it (links to their modal); it closes with Esc or a click outside. Every field is optional: an empty one is not shown.
 - Touch: first tap can reveal tooltip; second tap follows any link if present (**Recommendation**), or use a details pattern on small screens.
 - No fake numeric “skill bars”.
+- **Built (#34):** one tooltip and one panel serve every tile (placed on the tile at hand); the section hydrates at the first pointer, focus or key on it, never during the load. The marks are inline SVG written at build from the bundled Iconify sets (`scripts/skill-marks.mjs`) and sent in the page's state, not in its JavaScript (Spec 18).
 
 ## Mobile / touch / keyboard
 - Tooltips must not be hover-only.
