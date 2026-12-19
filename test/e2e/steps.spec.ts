@@ -11,10 +11,10 @@ test.describe('without JavaScript', () => {
   test('every step is readable in the static HTML', async ({ page }) => {
     await page.goto('/')
     const cards = page.locator('ol[aria-labelledby="steps-title"] > li')
-    // Two placeholder steps in path.yaml, then the port to come.
-    await expect(cards).toHaveCount(3)
-    await expect(cards.first().locator('h3')).toHaveText('[PLACEHOLDER]')
-    await expect(cards.first()).toContainText('[TO PROVIDE]')
+    // The eleven steps of path.yaml, then the port to come.
+    await expect(cards).toHaveCount(12)
+    await expect(cards.first().locator('h3')).toHaveText('Emploi étudiant en restauration rapide')
+    await expect(cards.first()).toContainText('Jules & John')
     await expect(cards.last().locator('a[href="#contact"]')).toBeVisible()
   })
 })
@@ -26,7 +26,7 @@ test('a click anywhere on a card opens its step, and the boat stays at the port'
   const box = (await card.boundingBox())!
   // Lower left of the card, away from its title: the whole card takes the click.
   await page.mouse.click(box.x + 12, box.y + box.height - 8)
-  await expect(page).toHaveURL(/[?&]step=placeholder-education\b/)
+  await expect(page).toHaveURL(/[?&]step=jules-and-john\b/)
   await expect(page.locator('.path-scene')).toHaveAttribute('data-position', '0')
 })
 
