@@ -35,6 +35,7 @@ Because Arthur offers services as a micro-entrepreneur, the site is treated as a
 - Tracked: page views per locale; **optional** custom events kept minimal: CV download, mailto click, project modal opened, outbound social click. No event per scroll or per hover (GreenIT).
 - Umami script bundled/self-hosted; data sent directly to Umami Cloud (`https://gateway.umami.is`), allowed in `connect-src` (Spec 19).
 - Mentioned in the legal notice’s privacy section.
+- **As built (#44, decision 51):** `nuxt-umami` (no script download: the module posts to `https://gateway.umami.is/api/send` itself), enabled only by a production build given `UMAMI_WEBSITE_ID`; `app/plugins/analytics.client.ts` sends page views and the events `cv-download`, `mail` (the contact's button), `project` (with its id) and `social`, with query parameters stripped, and nothing under Do Not Track or Global Privacy Control. `test/e2e/privacy.spec.ts` checks that a preview visit calls no other origin and leaves only the `lang` cookie.
 
 ## Acceptance criteria
 - Legal notice reachable from every page’s footer in both locales; production build fails if required legal fields are placeholders.
