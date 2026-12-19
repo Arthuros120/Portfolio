@@ -15,8 +15,7 @@ const links = computed(() => networks.filter(network => social.value?.[network.k
 const repository = 'https://github.com/Arthuros120/Portfolio'
 const year = new Date().getFullYear()
 // "Back to the scene" only where the scene is: the annex pages have their own way home (Spec 17).
-const route = useRoute()
-const onHome = computed(() => !route.meta.annex)
+const annex = useAnnexPage()
 </script>
 
 <template>
@@ -71,7 +70,7 @@ const onHome = computed(() => !route.meta.annex)
             rel="noopener noreferrer"
           >{{ t('footer.source') }}<span class="sr-only">, {{ t('footer.sourceHint') }}</span></a>
         </li>
-        <li v-if="onHome">
+        <li v-if="!annex">
           <a
             class="footer-link"
             href="#top"

@@ -316,5 +316,27 @@
       "write": "Write an e-mail",
       "home": "Back to home"
     }
+  },
+  "error": {
+    "code": "Error {code}",
+    "home": "Back to home",
+    "404": {
+      "title": "Lost bearings",
+      "text": "This page is on no chart: its address has changed, or it never existed."
+    },
+    "500": {
+      "title": "Damage aboard",
+      "text": "The site ran into an error on its side. Reload the page; if the error comes back, write to me at {email}.",
+      "action": "Reload the page"
+    },
+    "403": {
+      "title": "Restricted waters",
+      "text": "This page is not open to the public."
+    },
+    "503": {
+      "title": "In dry dock",
+      "text": "The site is under maintenance, usually for a few minutes. Try again a little later.",
+      "action": "Try again"
+    }
   }
 }

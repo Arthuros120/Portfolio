@@ -316,5 +316,27 @@
       "write": "Écrire un e-mail",
       "home": "Retour à l’accueil"
     }
+  },
+  "error": {
+    "code": "Erreur {code}",
+    "home": "Retour à l’accueil",
+    "404": {
+      "title": "Cap perdu",
+      "text": "Cette page n’est sur aucune carte : son adresse a changé, ou elle n’a jamais existé."
+    },
+    "500": {
+      "title": "Avarie à bord",
+      "text": "Le site a rencontré une erreur de son côté. Rechargez la page ; si l’erreur revient, écrivez-moi à {email}.",
+      "action": "Recharger la page"
+    },
+    "403": {
+      "title": "Eaux réservées",
+      "text": "Cette page n’est pas ouverte au public."
+    },
+    "503": {
+      "title": "En cale sèche",
+      "text": "Le site est en maintenance, en principe pour quelques minutes. Réessayez un peu plus tard.",
+      "action": "Réessayer"
+    }
   }
 }

@@ -1,6 +1,6 @@
-/** Where the moored sailing boat sits in a band, and how it moves (PageBand.vue draws it with SceneBoat). */
+/** Where the moored sailing boat sits in a band, and how it moves and leans, and the mask that tears its sails (PageBand.vue draws it with SceneBoat). */
 export interface PageBandBoat {
-  boat: { transform: string, motion: string }
+  boat: { transform: string, motion: string, tilt: string, mask?: string }
 }
 
 /**

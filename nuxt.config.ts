@@ -1,6 +1,10 @@
 import { micromark } from 'micromark'
 import { measureCv, type CvEntry } from './shared/content/cv'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { parse } from 'yaml'
+import { boatMarkup, renderErrorPage, staticStyles } from './shared/errors/staticPages'
+import { ERROR_CODES } from './app/utils/bands/errors'
+import { ERROR_BANDS } from './app/utils/bands/error-bands'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -55,6 +59,7 @@ export default defineNuxtConfig({
      * @param nitro The Nitro instance, which knows the output folder.
      */
     'nitro:build:public-assets'(nitro) {
+      writeErrorPages(nitro.options.output.publicDir)
       if (process.env.E2E_FIXTURES !== 'true') return
       for (const locale of ['fr', 'en']) {
         const file = join(nitro.options.output.publicDir, 'cv', `arthur-hamelin-cv-${locale}.pdf`)
@@ -65,14 +70,14 @@ export default defineNuxtConfig({
     /**
      * Keeps the scene's worker out of the page's preloads: only the worker loads it, after the first paint, and a
      * module preload would fetch and compile it on the main thread before the LCP (Specs 04, 18). The step details
-     * and the project details (with the dialog frame they share) load with their first opening: prefetching them would
-     * spend requests of the phone budget on every visit.
+     * and the project details (with the dialog frame they share), and the drawings of the error and legal pages, load
+     * with their first opening: prefetching them would spend requests of the phone budget on every visit.
      * @param manifest The client build's manifest.
      */
     'build:manifest'(manifest) {
       for (const chunk of Object.values(manifest)) {
         if (chunk.file.includes('worker-')) chunk.preload = false
-        if (chunk.file.includes('worker-') || /StepModal|ProjectModal|ProjectLightbox|DetailModal|RecommendationFigure/.test(`${chunk.src} ${chunk.name} ${chunk.file}`)) chunk.prefetch = false
+        if (chunk.file.includes('worker-') || /StepModal|ProjectModal|ProjectLightbox|DetailModal|RecommendationFigure|ErrorBand|error-bands|PageBand/.test(`${chunk.src} ${chunk.name} ${chunk.file}`)) chunk.prefetch = false
       }
     },
     /**
@@ -141,3 +146,29 @@ export default defineNuxtConfig({
     customCollections: [{ prefix: 'site', dir: './app/assets/icons' }],
   },
 })
+
+/**
+ * Writes the static error pages the server sends by itself (Spec 15, issue 41): `errors/<lang>/<code>.html` for 404,
+ * 500, 403 and 503 in both languages, self-contained, from the in-app page's drawings, tokens and words.
+ * @param publicDir The output folder of the public files.
+ */
+function writeErrorPages(publicDir: string) {
+  /**
+   * Reads a file of the repository.
+   * @param path The file's path from the repository's root.
+   * @returns Its text.
+   */
+  const read = (path: string) => readFileSync(fileURLToPath(new URL(path, import.meta.url)), 'utf8')
+  const styles = staticStyles(read('./app/assets/css/main.css'), read('./app/assets/css/bands.css'))
+  const boat = boatMarkup(read('./app/components/SceneBoat.vue'))
+  const email = parse(read('./content/legal.yaml')).publisher.email as string
+  for (const lang of ['fr', 'en'] as const) {
+    const { error } = JSON.parse(read(`./i18n/locales/${lang}.json`))
+    for (const code of ERROR_CODES) {
+      const words = { code: error.code.replace('{code}', code), title: error[code].title, text: error[code].text.replace('{email}', email), action: error[code].action, home: error.home }
+      const file = join(publicDir, 'errors', lang, `${code}.html`)
+      mkdirSync(dirname(file), { recursive: true })
+      writeFileSync(file, renderErrorPage({ code, lang, words, art: ERROR_BANDS[code], home: lang === 'fr' ? '/' : '/en', styles, boat }))
+    }
+  }
+}

@@ -6,8 +6,14 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 
 // One entry per band: the board, the text that opens the band's section, and the file name to write.
+// The error board draws its four bands one after the other: 404, 500, 403, 503.
+const errorSection = '<section class="section pg er"'
 const bands = [
-  { name: 'harbour-office', board: 'Legal', section: '<section class="section pg ml"' },
+  { name: 'harbour-office', board: 'Legal', section: '<section class="section pg ml"', index: 0 },
+  { name: 'lost-bearings', board: 'Erreur', section: errorSection, index: 0 },
+  { name: 'damage-aboard', board: 'Erreur', section: errorSection, index: 1 },
+  { name: 'restricted-waters', board: 'Erreur', section: errorSection, index: 2 },
+  { name: 'dry-dock', board: 'Erreur', section: errorSection, index: 3 },
 ]
 
 // The mockup's classes and the art-* names they get (PageBand.vue paints them).
@@ -21,6 +27,12 @@ const classes = {
   'il-bob': 'art-bob', 'il-bo': 'art-buoy-rock', 'il-spin': 'art-spin', 'il-blink': 'art-blink', 'il-flash': 'art-flash',
   'il-beam': 'art-beam', 'il-a': 'art-moving', 'il-mk': 'art-wake', 'il-hx': 'art-hatch', 'il-halo': 'art-halo',
   'il-h2': 'art-halo-outer', 'm-head': 'art-head', 'm-leg': 'art-leg',
+  'il-dial': 'art-dial', 'il-ndl': 'art-needle', 'il-ndl-n': 'art-needle-north', 'il-ndl-s': 'art-needle-south',
+  'il-heel': 'art-heel', 'il-roll': 'art-roll', 'il-ghost': 'art-ghost', 'il-ln2': 'art-pile-line', 'il-st1': 'art-storm-1',
+  'il-st2': 'art-storm-2', 'il-sail': 'art-sail', 'il-skf': 'art-sky-flash', 'il-zap': 'art-zap', 'il-rn': 'art-rain',
+  'il-spl': 'art-splash', 'il-z': 'art-bolt', 'il-zc': 'art-bolt-core', 'il-zf': 'art-bolt-foam', 'il-zs': 'art-bolt-spray',
+  'il-zr': 'art-bolt-ray', 'b-boom': 'art-boom', 'b-flag': 'art-flag', 'b-hull': 'art-hull', 'b-jib': 'art-jib',
+  'b-win': 'art-window',
 }
 // The mockup's variables and the ones PageBand.vue defines, or the site's tokens.
 const variables = {
@@ -29,19 +41,23 @@ const variables = {
   '--il-lo0': '--art-sea-low-1', '--il-lo1': '--art-sea-low-2', '--il-lo2': '--art-sea-low-3', '--il-lo3': '--art-sea-low-4', '--il-lo4': '--art-sea-low-5',
   '--il-hz': '--art-haze', '--il-hzA': '--art-haze-opacity', '--il-band': '--art-band',
   '--s-c2': '--site-crew-2', '--s-c3': '--site-crew-3', '--ac': '--site-accent',
-  '--L': '--drift', '--d': '--duration', '--k': '--depth',
+  '--L': '--drift', '--d': '--duration', '--k': '--depth', '--fx': '--fall-x', '--fy': '--fall-y',
+  '--il-st2': '--art-storm-2', '--s-c1': '--site-crew-1', '--s-foam': '--art-foam', '--s-pile': '--art-pile',
+  '--s-sail': '--art-sail', '--s-sun': '--art-sun',
 }
 
 /**
  * Finds the band's drawing: the first `<svg>` after the section's opening tag.
  * @param board The board's HTML.
  * @param section The text that opens the band's section.
+ * @param index Which drawing of the section, from 0.
  * @returns The drawing's markup.
  */
-function bandSvg(board, section) {
+function bandSvg(board, section, index) {
   const start = board.indexOf(section)
   if (start < 0) throw new Error(`section not found: ${section}`)
-  const open = board.indexOf('<svg', start)
+  let open = board.indexOf('<svg', start)
+  for (let skipped = 0; skipped < index; skipped++) open = board.indexOf('<svg', board.indexOf('</svg>', open))
   return board.slice(open, board.indexOf('</svg>', open) + '</svg>'.length)
 }
 
@@ -102,12 +118,14 @@ function toPart(part) {
   if (!part.includes('href="#s-boat"')) return quoted(part)
   const [, transform] = part.match(/^<g transform="([^"]+)">/)
   const [, motion] = part.match(/<g class="([^"]+)"/)
-  return `{ boat: { transform: ${quoted(transform)}, motion: ${quoted(motion)} } }`
+  const [, tilt, mask] = part.match(/<g class="[^"]+"><g transform="([^"]+)"><g(?: mask="([^"]+)")?>/)
+  const extra = mask ? `, mask: ${quoted(mask)}` : ''
+  return `{ boat: { transform: ${quoted(transform)}, motion: ${quoted(motion)}, tilt: ${quoted(tilt)}${extra} } }`
 }
 
 for (const band of bands) {
   const board = readFileSync(new URL(`../docs/mockup/boards/${band.board}.dc.html`, import.meta.url), 'utf8')
-  const svg = rename(bandSvg(board, band.section), band.name)
+  const svg = rename(bandSvg(board, band.section, band.index), band.name)
   const viewBox = svg.match(/viewBox="([^"]+)"/)[1]
   const inner = svg.slice(svg.indexOf('>') + 1, -'</svg>'.length)
   const parts = topLevel(inner).map(toPart)
