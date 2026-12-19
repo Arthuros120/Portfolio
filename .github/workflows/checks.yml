@@ -37,6 +37,8 @@ jobs:
         with:
           name: site
           path: .output
+          # The folder's name starts with a dot: without this the upload is empty.
+          include-hidden-files: true
           retention-days: 7
 
   e2e:
