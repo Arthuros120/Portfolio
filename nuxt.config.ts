@@ -1,6 +1,6 @@
 import { micromark } from 'micromark'
 import { measureCv, type CvEntry } from './shared/content/cv'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { parse } from 'yaml'
 import { boatMarkup, renderErrorPage, staticStyles } from './shared/errors/staticPages'
 import { ERROR_CODES } from './app/utils/bands/errors'
@@ -8,7 +8,7 @@ import { ERROR_BANDS } from './app/utils/bands/error-bands'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execSync } from 'node:child_process'
-import { SITE_URL } from './shared/seo'
+import { OG_IMAGE, SITE_URL } from './shared/seo'
 
 /** E2E fixture pages, test/fixtures/<Name>Fixture.vue served at /e2e/<name>. */
 const fixtures = ['modal', 'anchors', 'bubbles', 'projects', 'recommendations', 'posts']
@@ -35,6 +35,10 @@ export default defineNuxtConfig({
   // CSS only for the Nuxt UI components the app uses, and no prose theme (content is YAML, nothing renders Markdown):
   // the full theme made a 260 KB stylesheet that the first style pass paid for (issue 102).
   ui: { prose: false, experimental: { componentDetection: true } },
+  runtimeConfig: {
+    // Whether the sharing images exist (Spec 15): optional until Arthur provides them (decision 54).
+    public: { ogImages: Object.values(OG_IMAGE).every(image => existsSync(fileURLToPath(new URL(`./public${image}`, import.meta.url)))) },
+  },
   // The legal notice is noindex (Spec 15): the robots module tags it and the sitemap leaves it out.
   routeRules: {
     // lastmod is the content's last change (Spec 15). With one sitemap per locale, a route rule is what reaches both.
