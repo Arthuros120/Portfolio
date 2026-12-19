@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { httpsUrl, isoDate, localized, marker, text } from './base'
+import { repeatedPost } from './posts'
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'expected a lowercase slug')
 /**
@@ -95,5 +96,9 @@ export const postsSchema = z.strictObject({
     excerpt: localized,
     image: publicFile('posts', 'avif|webp|png|jpg').nullable().default(null),
     pinned: z.boolean().default(false),
-  })).refine(posts => posts.filter(post => post.pinned).length <= 3, 'at most three pinned posts'),
+  })).refine(posts => posts.filter(post => post.pinned).length <= 3, 'at most three pinned posts')
+    .superRefine((posts, context) => {
+      const repeated = repeatedPost(posts)
+      if (repeated) context.addIssue({ code: 'custom', message: `a post appears twice: ${repeated}` })
+    }),
 })

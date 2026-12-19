@@ -6,6 +6,7 @@ import ProjectGrid from '~/components/ProjectGrid.vue'
 import SkillsSection from '~/components/SkillsSection.vue'
 import AboutSection from '~/components/AboutSection.vue'
 import RecommendationsSection from '~/components/RecommendationsSection.vue'
+import PostsSection from '~/components/PostsSection.vue'
 
 // Below the scene: hydrated after the scene, in a task of its own (issue 102).
 const IdleStepList = hydrateWhenIdle(StepList)
@@ -14,6 +15,7 @@ const IdleProjectGrid = hydrateWhenIdle(ProjectGrid)
 const IdleSkillsSection = hydrateWhenUsed(SkillsSection)
 const IdleAboutSection = hydrateWhenUsed(AboutSection)
 const IdleRecommendationsSection = hydrateWhenUsed(RecommendationsSection)
+const IdlePostsSection = hydrateWhenUsed(PostsSection)
 
 const { locale, t } = useI18n()
 const lang = computed(() => locale.value as 'fr' | 'en')
@@ -24,6 +26,7 @@ const { data: projects } = await useContentData('projects')
 const { data: skills } = await useContentData('skills')
 const { data: interests } = await useContentData('interests')
 const { data: social } = await useContentData('social')
+const { data: posts } = await useContentData('posts')
 const { data: availability } = await useContentData('availability')
 // The hero's availability line (Spec 03, same data as the contact, Spec 09): from its date, or now once it has passed.
 const availabilityLine = computed(() => {
@@ -153,6 +156,14 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
     >
       <IdleRecommendationsSection :path="path?.path ?? []" />
     </section>
+    <section
+      v-if="posts?.posts.length"
+      id="posts"
+      class="page-section page-band"
+      aria-labelledby="posts-title"
+    >
+      <IdlePostsSection :posts="posts.posts" />
+    </section>
     <LazyStepModal
       v-if="detailsWanted"
       :path="path?.path ?? []"
@@ -195,7 +206,8 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
 // the section: that containment clips, and would cut the section's wave crest.
 #skills > *,
 #about > *,
-#recommendations > * {
+#recommendations > *,
+#posts > * {
   content-visibility: auto;
   contain-intrinsic-size: auto 60rem;
 }
