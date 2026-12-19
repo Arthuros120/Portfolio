@@ -7,6 +7,7 @@ import SkillsSection from '~/components/SkillsSection.vue'
 import AboutSection from '~/components/AboutSection.vue'
 import RecommendationsSection from '~/components/RecommendationsSection.vue'
 import PostsSection from '~/components/PostsSection.vue'
+import ContactSection from '~/components/ContactSection.vue'
 
 // Below the scene: hydrated after the scene, in a task of its own (issue 102).
 const IdleStepList = hydrateWhenIdle(StepList)
@@ -16,6 +17,8 @@ const IdleSkillsSection = hydrateWhenUsed(SkillsSection)
 const IdleAboutSection = hydrateWhenUsed(AboutSection)
 const IdleRecommendationsSection = hydrateWhenUsed(RecommendationsSection)
 const IdlePostsSection = hydrateWhenUsed(PostsSection)
+// Idle, not on use: the travel to the contact moves its boat without touching the section (Spec 09).
+const IdleContactSection = hydrateWhenIdle(ContactSection)
 
 const { locale, t } = useI18n()
 const lang = computed(() => locale.value as 'fr' | 'en')
@@ -164,6 +167,13 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
     >
       <IdlePostsSection :posts="posts.posts" />
     </section>
+    <section
+      id="contact"
+      class="page-section contact-section"
+      aria-labelledby="contact-title"
+    >
+      <IdleContactSection />
+    </section>
     <LazyStepModal
       v-if="detailsWanted"
       :path="path?.path ?? []"
@@ -193,6 +203,15 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
     content: '';
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='16' viewBox='0 0 80 16'%3E%3Cpath d='M0 16V9q20-12 40 0t40 0v7z'/%3E%3C/svg%3E") repeat-x left bottom / 80px 16px;
     pointer-events: none;
+  }
+}
+
+// The last section is the port: the near sea under the text, and its crest the colour of the port's sky.
+.contact-section {
+  background: var(--scene-sea3);
+
+  &::before {
+    background: var(--port-sky);
   }
 }
 

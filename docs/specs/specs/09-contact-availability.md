@@ -15,6 +15,8 @@ Make contact effortless and state availability clearly, with a light-hearted cou
 - **Recommendation (mockup v3):** “Écrire un e-mail” opens the `mailto` and shows the pre-filled draft (subject and body) in the page; a **copy the address** button serves visitors without a mail client; a message in a bottle leaves the port as the answer to the click.
 - Countdown wording and behaviour **validated by Arthur (2026-12-16)**: “Disponible dans N jours”, then “Disponible dès maintenant” after the date.
 
+- **As built (#38, decision 45):** the section is as tall as its content; the two sentences are `contact.intro`; “Écrire un e-mail” is a real `mailto` link that also shows the draft and sends the bottle; the boat leaves the port when the travel to the contact starts and sails in when it lands (moored without JavaScript and with reduced motion); the Contact button of the final port of call pulses softly.
+
 ## Interactions & states
 - **No hydration mismatch:** the statically generated HTML shows the **date** (“available from 2 April 2027”); the day count is computed client-side after hydration and replaces or complements it. No build-time day count baked into HTML.
 - Day count computed in **Europe/Paris** time zone, whole days, no seconds ticking.

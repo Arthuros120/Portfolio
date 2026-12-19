@@ -207,5 +207,25 @@
     "pinned": "Pinned",
     "read": "Read on LinkedIn",
     "readHint": "read on LinkedIn, new tab"
+  },
+  "contact": {
+    "title": "Next port of call: yours?",
+    "mission": "On assignment until {date}.",
+    "countdown": "Available in {n} day. | Available in {n} days.",
+    "now": "Available now.",
+    "kinds": "Contract types",
+    "kind": {
+      "interim": "Temping",
+      "freelance": "Freelance",
+      "cdd": "Fixed-term",
+      "cdi": "Permanent"
+    },
+    "writeTo": "Write to me",
+    "write": "Write an e-mail",
+    "copy": "Copy the address",
+    "copied": "Address copied",
+    "draft": "Your mail app opens on this draft",
+    "to": "To",
+    "subject": "Subject"
   }
 }

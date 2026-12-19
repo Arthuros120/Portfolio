@@ -14,6 +14,8 @@ export const profileSchema = z.strictObject({
 
 export const contactSchema = z.strictObject({
   email: z.union([z.email(), marker]),
+  /** The two sentences under the contact title: what he looks for, what he brings (Spec 09). */
+  intro: localized,
   subject: localized,
   body: localized,
 })
