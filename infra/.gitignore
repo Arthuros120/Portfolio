@@ -1,0 +1,9 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+.terraform.tfstate.lock.info
+# Modules are not roots: only the configurations under bootstrap/ and environments/ keep a lock file.
+modules/**/.terraform.lock.hcl
