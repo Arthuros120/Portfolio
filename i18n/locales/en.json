@@ -172,5 +172,18 @@
     "speaker": "Recommendation from {name}",
     "close": "Close the recommendation",
     "count": "{n} recommendation | {n} recommendations"
+  },
+  "about": {
+    "title": "Beyond code and project management",
+    "interests": "Interests",
+    "photos": "Photos of Arthur",
+    "carousel": "carousel",
+    "photo": "Photo",
+    "count": "{current} / {total}",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "photoToProvide": "Photo {number} to come",
+    "seeStep": "See this step in the path",
+    "instagram": "Instagram: {handle}"
   }
 }

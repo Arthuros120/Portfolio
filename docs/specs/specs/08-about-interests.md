@@ -12,6 +12,8 @@ Humanize the profile: sailing and other interests, plus professional DJ identity
 - DJ presented as **professional** (Arthur has made it a profession; the club is **Warehouse Nantes**, given by Arthur on 2026-12-16). The DJ activity appears twice, as an interest card here and as a step of the path, the card linking to the step: **kept (Arthur, 2026-12-16)**. **Recommendation (mockups v4 to v10):** the DJ card spans the grid, with its sentence (“DJ professionnel : j’en ai fait un métier, jusqu’à mixer au Warehouse, à Nantes.”, to validate), a link to its step and a link to the Instagram account.
 - Optional future media (posters, night photos) as `[TO PROVIDE]` assets — not required to ship the section shell.
 
+- **Built (#35):** the about text and the photos are fields of `content/interests.yaml` (`about`, `photos`: a list of `{ image: /about/…, alt }`, or `[TO PROVIDE]`, then three dashed frames stand in). The carousel is a scroll-snapped strip with two buttons (focusable at either end, `aria-disabled`) and a live “1 / 3” counter; photos load lazily. The DJ card is the one with a `step`: its step link opens the step's details. The section hydrates at the first pointer, focus or key on it (Spec 18).
+
 ## Interactions & states
 - Mostly static; cards may open a short modal if longer stories are added later.
 
