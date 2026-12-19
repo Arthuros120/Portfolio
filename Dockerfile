@@ -3,12 +3,16 @@
 # Node project maintains), with only .output, as the unprivileged `node` user. Run it with --read-only: the server
 # writes nothing but in /tmp (a tmpfs).
 ARG NODE_VERSION=26
+# Same pnpm as mise.toml; Node no longer ships corepack.
+ARG PNPM_VERSION=12.30.1
 
 FROM node:${NODE_VERSION}-alpine AS build
 WORKDIR /app
-RUN corepack enable
+ARG PNPM_VERSION
+# Optional secret `ca`: an extra root certificate for builds behind a TLS-inspecting proxy. Never stored in a layer.
+RUN --mount=type=secret,id=ca,required=false NODE_EXTRA_CA_CERTS=/run/secrets/ca npm install -g pnpm@${PNPM_VERSION}
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml* .npmrc* ./
-RUN pnpm install --frozen-lockfile
+RUN --mount=type=secret,id=ca,required=false NODE_EXTRA_CA_CERTS=/run/secrets/ca pnpm install --frozen-lockfile
 COPY . .
 # Preview images (CI) build with ALLOW_PLACEHOLDERS=true; the release workflow builds without it (strict guard).
 ARG ALLOW_PLACEHOLDERS=false
