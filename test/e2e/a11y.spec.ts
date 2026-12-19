@@ -1,15 +1,23 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { gotoHydrated } from './hydrated'
 
 // Spec 13 / #19: accessibility panel, persisted, applied before first paint, reset.
 test.use({ locale: 'fr-FR', viewport: { width: 1280, height: 800 } })
 
+/**
+ * Reads the load status of the dyslexia face's regular weight, the one the setting uses.
+ * @param page The page under test.
+ * @returns The FontFace status: unloaded, loading, loaded or error.
+ */
+function dyslexiaFaceStatus(page: Page) {
+  return page.evaluate(() => [...document.fonts]
+    .find(face => face.family.replace(/"/g, '') === 'Atkinson Hyperlegible' && face.weight === '400')?.status ?? 'missing')
+}
+
 test('settings apply, persist before first paint, reflow the header and reset', async ({ page }) => {
-  const fontRequests: string[] = []
-  page.on('request', request => request.url().includes('.woff2') && fontRequests.push(request.url()))
   await gotoHydrated(page, '/')
   await expect(page.getByRole('navigation', { name: 'Sections' })).toBeVisible()
-  const fontsBefore = fontRequests.length
+  expect(await dyslexiaFaceStatus(page)).toBe('unloaded')
 
   await page.getByRole('button', { name: 'Accessibilité' }).click()
   const panel = page.getByRole('dialog', { name: 'Accessibilité' })
@@ -22,8 +30,10 @@ test('settings apply, persist before first paint, reflow the header and reset', 
   await expect(html).toHaveClass(/\bfs2\b/)
   await expect(html).toHaveClass(/\bhc\b/)
   await expect(html).toHaveClass(/\breduce-motion\b/)
-  // The dyslexia face is downloaded only now; at 125 % the header folds into its menu.
-  await expect.poll(() => fontRequests.length).toBeGreaterThan(fontsBefore)
+  // The dyslexia face loads only now: from the bundled file, or from the system where it is installed (the
+  // @font-face lists local() first), so the check reads the face's status, not the network (issue 126).
+  // At 125 % the header folds into its menu.
+  await expect.poll(() => dyslexiaFaceStatus(page)).toBe('loaded')
   await page.keyboard.press('Escape')
   await expect(page.getByRole('navigation', { name: 'Sections' })).toBeHidden()
 
