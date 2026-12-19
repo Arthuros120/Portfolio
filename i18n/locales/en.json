@@ -198,5 +198,14 @@
     "freelance": "freelance",
     "cdd": "fixed-term",
     "cdi": "permanent"
+  },
+  "posts": {
+    "title": "Logbook",
+    "lead": "What I note along the way, to read on LinkedIn.",
+    "pinnedHeading": "Pinned",
+    "recentHeading": "Latest posts",
+    "pinned": "Pinned",
+    "read": "Read on LinkedIn",
+    "readHint": "read on LinkedIn, new tab"
   }
 }

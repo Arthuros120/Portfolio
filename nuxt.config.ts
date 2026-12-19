@@ -2,7 +2,7 @@ import { micromark } from 'micromark'
 import { fileURLToPath } from 'node:url'
 
 /** E2E fixture pages, test/fixtures/<Name>Fixture.vue served at /e2e/<name>. */
-const fixtures = ['modal', 'anchors', 'bubbles', 'projects', 'recommendations']
+const fixtures = ['modal', 'anchors', 'bubbles', 'projects', 'recommendations', 'posts']
 
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n'],

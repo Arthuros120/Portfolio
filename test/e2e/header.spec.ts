@@ -10,7 +10,7 @@ test('"Plus" opens by keyboard, looks open and closes with Esc', async ({ page }
   await more.focus()
   await page.keyboard.press('Enter')
   await expect(more).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.getByRole('link', { name: 'Publications' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'À propos' })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(more).toHaveAttribute('aria-expanded', 'false')
 })

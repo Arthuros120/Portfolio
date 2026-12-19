@@ -198,5 +198,14 @@
     "freelance": "en freelance",
     "cdd": "en CDD",
     "cdi": "en CDI"
+  },
+  "posts": {
+    "title": "Carnet de bord",
+    "lead": "Ce que je note en cours de route, à lire sur LinkedIn.",
+    "pinnedHeading": "Épinglés",
+    "recentHeading": "Derniers posts",
+    "pinned": "Épinglé",
+    "read": "Lire sur LinkedIn",
+    "readHint": "lire sur LinkedIn, nouvel onglet"
   }
 }

@@ -8,6 +8,7 @@ Show GitHub, LinkedIn, Instagram (professional DJ), and a curated area of select
 - LinkedIn posts area: **static cards** built from YAML: title, short excerpt, date, optional thumbnail, “Read on LinkedIn” link.
 - **Three pinned and three recent (Must, Arthur 2026-12-16).** Pinned: his two latest posts at launch and the post announcing this portfolio. Recent: the three latest posts that are not pinned. **A post never appears twice.** A pinned card carries the word “Épinglé” / “Pinned” for assistive technology: a pin icon alone is not enough.
 - Section hidden entirely when the list is empty (no empty shell in production).
+- **As built (#37, decision 44):** section title “Carnet de bord” / “Logbook”, headings “Épinglés” / “Derniers posts”; pinned posts as cards (thumbnail beside the title when there is one), recent posts as rows (date, title, excerpt). Both lists newest first; a post whose date is still a marker goes last. The menu link to the section is hidden with it.
 
 ## Privacy rules (Must)
 - **No LinkedIn iframe / official embed, no Instagram embed, no third-party script.** These set cookies or trackers and would require a consent banner under GDPR / CNIL rules.
