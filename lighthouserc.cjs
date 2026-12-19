@@ -1,4 +1,5 @@
-// Lighthouse CI on the static output, mobile (Lighthouse default), median of 3 runs.
+// Lighthouse CI on the static output, mobile (Lighthouse default), median of 5 runs: with 3, the shared CI runners'
+// noise put the blocking time's median on either side of its budget for the same code (issue 49).
 // The budgets are Spec 18's acceptance criteria: they may only be tightened.
 // Loosening any of them needs Arthur's explicit agreement, recorded in docs/specs/README.md.
 module.exports = {
@@ -9,7 +10,7 @@ module.exports = {
       url: ['http://localhost/', 'http://localhost/en'],
       // A French browser, so the root is measured without the language redirect.
       settings: { chromeFlags: '--lang=fr-FR --accept-lang=fr-FR' },
-      numberOfRuns: 3,
+      numberOfRuns: 5,
     },
     assert: {
       assertions: {
