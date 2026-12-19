@@ -62,7 +62,7 @@ No dedicated “freelance services” section. Instead, a clear statement of ope
 - Analytics: **Umami Cloud, Hobby plan**, cookieless (Spec 17)
 - Public GitHub repository; no secrets in repo
 - CI builds the site, runs quality gates (lint, typecheck, Playwright, Lighthouse) and publishes a versioned container image to GHCR (Nitro `node-server` output, Spec 15)
-- **Out of scope:** deployment orchestration and reverse-proxy configuration, which live in a separate deployment repository
+- **Hosting (Arthur, 2026-12-19, decision 38):** Scaleway in Paris, described as Terraform code in `infra/` of this repository (issue #106): Serverless Container running the GHCR image, DNS delegated from OVHcloud to Scaleway, and for lot 2 a Serverless SQL Database and Transactional Email. Nothing is applied without Arthur's explicit request
 
 **Versions:** inspect the live repository and keep current compatible versions; do not copy pinned versions from documents.
 

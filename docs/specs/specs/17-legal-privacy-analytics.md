@@ -10,7 +10,7 @@ Because Arthur offers services as a micro-entrepreneur, the site is treated as a
   - Publisher: full name, status (**micro-entrepreneur**, confirmed by Arthur on 2026-12-16), **SIRET** (given by Arthur on 2026-12-16: a content value, not repeated in this pack), contact e-mail (his usual address, Spec 09), **phone number** (Arthur, 2026-12-17: he gave the number to show; a content value, `legal.publisher.phone`, not repeated in this pack)
   - Postal address: **required for a professional publisher**. Decided by Arthur (2026-12-10): it is provided as the `legal.publisher.address` content value (YAML), shown in the legal notice and, since 2026-12-14 (Arthur), also in the structured data of Spec 06; nowhere else on the visible site and not in the CV. It is not repeated in this spec pack.
   - Publication director (Arthur)
-  - Host: company name, address, phone of the hosting provider `[TO PROVIDE]` (not chosen yet, Arthur 2026-12-16)
+  - Host: **Scaleway SAS** (chosen by Arthur on 2026-12-19, decision 38); its address and phone go in the content, copied from Scaleway's own legal notice `[TO PROVIDE]`
   - Intellectual property: site content and code licence. The repository **is public** (Arthur, 2026-12-16), and he asked for help with the licence. **Recommendation (mockup v3, to be confirmed by Arthur):** the code under the **MIT** licence (a `LICENSE` file in the repository); texts, photos, illustrations, the CV and the recommendation letters **all rights reserved**; third-party marks stay their owners’ and fonts keep their own licences.
   - Personal data & cookies section (below)
 - **Recommendation:** have the final text checked against the official service-public.fr guidance for professional websites before launch.

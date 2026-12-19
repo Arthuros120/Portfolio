@@ -1,6 +1,6 @@
 # Development plan
 
-Detailed plan of the portfolio, cut into 60 issues (#1 to #50, then #78 for the code standards, #80 to #83 and #91 for the scene engine, #87 to #89 for the scene's content and #102 for the first load, numbered by GitHub). **One issue = one branch = one pull request**, merged in the order of its dependencies. Specs are in `docs/specs/`, the validated mockup in `docs/mockup/`, the illustrations in `assets/illustrations/`.
+Detailed plan of the portfolio, cut into 61 issues (#1 to #50, then #78 for the code standards, #80 to #83 and #91 for the scene engine, #87 to #89 for the scene's content, #102 for the first load and #106 for the infrastructure, numbered by GitHub). **One issue = one branch = one pull request**, merged in the order of its dependencies. Specs are in `docs/specs/`, the validated mockup in `docs/mockup/`, the illustrations in `assets/illustrations/`.
 
 Status: published on 2026-12-18 as GitHub issues #1 to #50 (same numbers as below), all in the milestone **Lot 1**, which is the first version of the site (v1).
 
@@ -117,13 +117,14 @@ Legal notice, error pages, SEO and structured data, Umami, CSP.
 
 ## Phase 6 — Delivery
 
-Full test suite, container image, release workflow, real content.
+Full test suite, container image, release workflow, infrastructure, real content.
 
 | # | Issue | Type | Specs | Depends on | Branch |
 |---|---|---|---|---|---|
 | 46 | [Complete the smoke suite](issues/46-e2e-suite.md) | chore | 18 | #10, #26, #33, #38, #39, #44 | `chore/46-e2e-suite` |
 | 47 | [Container image](issues/47-container-image.md) | chore | 15, 19 | #45 | `chore/47-container-image` |
 | 48 | [Release workflow to GHCR](issues/48-release-workflow.md) | chore | 15 | #47 | `chore/48-release-workflow` |
+| 106 | [Infrastructure as code on Scaleway](issues/106-infrastructure.md) | chore | GLOBAL, 15, 17 | none (applying needs #47, #48) | `chore/106-infrastructure` |
 | 49 | [EcoIndex and final performance audit](issues/49-ecoindex.md) | chore | 18 | #46 | `chore/49-ecoindex` |
 | 50 | [Fill the real content](issues/50-real-content.md) | docs | 14, 20 | #46 | `docs/50-real-content` |
 
@@ -132,6 +133,6 @@ Full test suite, container image, release workflow, real content.
 |---|---|
 | Mockup v10 validated by Arthur | every issue of phase 1 and after |
 | Title and text typefaces, accent colour | #13, #14 |
-| Legal notice: host, “EI” mention, phone in the JSON-LD | #40, #43 |
+| Legal notice: host's address and phone (host chosen: Scaleway SAS), “EI” mention, phone in the JSON-LD | #40, #43 |
 | Withdrawn recommendation and the repository history | #36 |
 | Real content (texts, photos, media, CV, posts, recommendations with consent) | #50 |
