@@ -12,7 +12,15 @@ publisher:
     city: Nantes
     country: { fr: France, en: France }
 director: Arthur Hamelin
+# Scaleway's own legal notice (scaleway.com/fr/mentions-legales, read 2026-12-19) gives its registered office but no
+# phone number: to find before launch.
 host:
-  name: "[TO PROVIDE]"
-  address: "[TO PROVIDE]"
+  name: Scaleway SAS
+  address:
+    street: 8 rue de la Ville l'Evêque
+    postcode: "75008"
+    city: Paris
+    country: { fr: France, en: France }
   phone: "[TO PROVIDE]"
+# The date of the last change to the legal notice's text, shown at its top.
+updated: "2026-12-19"

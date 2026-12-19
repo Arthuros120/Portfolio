@@ -17,73 +17,7 @@ function close() {
     aria-labelledby="cookie-notice-title"
   >
     <span class="cookie-notice__art">
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 64 64"
-      >
-        <g transform="rotate(-8 32 33)">
-          <rect
-            class="o"
-            x="6"
-            y="8"
-            width="50"
-            height="50"
-            rx="11"
-          />
-          <rect
-            class="i"
-            x="11.5"
-            y="13.5"
-            width="39"
-            height="39"
-            rx="8"
-          />
-          <circle
-            v-for="([x, y], index) in holes"
-            :key="index"
-            class="h"
-            :cx="x"
-            :cy="y"
-            r="1.7"
-          />
-          <circle
-            class="bite"
-            cx="55"
-            cy="10"
-            r="12.5"
-          />
-          <circle
-            class="bite"
-            cx="43"
-            cy="3"
-            r="8"
-          />
-          <circle
-            class="bite"
-            cx="61.5"
-            cy="22"
-            r="7"
-          />
-        </g>
-        <rect
-          class="o"
-          x="56"
-          y="32"
-          width="4.6"
-          height="4.6"
-          rx="1.3"
-          transform="rotate(20 58.3 34.3)"
-        />
-        <rect
-          class="o"
-          x="58.4"
-          y="40.5"
-          width="3.2"
-          height="3.2"
-          rx="1"
-          transform="rotate(-15 60 42.1)"
-        />
-      </svg>
+      <CookieArt />
     </span>
     <div>
       <h2
@@ -100,9 +34,11 @@ function close() {
           :label="t('cookie.ok')"
           @click="close"
         />
+        <!-- No prefetch: the legal page's chunk and payload would spend two requests of the phone budget on every first visit (Spec 18). -->
         <NuxtLink
           class="cookie-notice__more"
           :to="`${t('footer.legalPath')}#cookies`"
+          :prefetch="false"
         >
           {{ t('cookie.more') }}
         </NuxtLink>
@@ -110,11 +46,6 @@ function close() {
     </div>
   </section>
 </template>
-
-<script lang="ts">
-// The biscuit's holes, drawn like the mockup's sea biscuit.
-const holes = [[19, 21], [26.5, 21], [19, 28.5], [26.5, 28.5], [34, 28.5], [19, 36], [26.5, 36], [34, 36], [41.5, 36], [19, 43.5], [26.5, 43.5], [34, 43.5], [41.5, 43.5]]
-</script>
 
 <style lang="scss" scoped>
 $art: 4.75rem;
@@ -162,11 +93,6 @@ $art-phone: 3.75rem;
         height: 3.6rem;
       }
     }
-
-    .o { fill: var(--scene-sail); }
-    .i { fill: var(--scene-jib); }
-    .h { fill: var(--scene-hull); }
-    .bite { fill: var(--site-wash); }
 
     @media (min-width: 40rem) {
       height: $art;

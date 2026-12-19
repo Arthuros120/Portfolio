@@ -4,6 +4,7 @@
 const { t, locale, locales, setLocale } = useI18n()
 await useContentData('cv')
 const cvLink = useCv()
+const anchor = useHomeAnchor()
 
 const sections = useShownSections(['path', 'projects', 'skills', 'about', 'recommendations', 'posts', 'contact'] as const)
 const menuOpen = ref(false)
@@ -30,7 +31,7 @@ const menuOpen = ref(false)
           :key="id"
         >
           <a
-            :href="`#${id}`"
+            :href="anchor(id)"
             class="flex min-h-13 items-center border-b border-default text-[1.0625rem] font-medium text-highlighted"
             @click="menuOpen = false"
           >{{ t(`nav.${id}`) }}</a>

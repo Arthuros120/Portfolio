@@ -30,9 +30,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-12-18',
   nitro: {
     prerender: {
-      routes: ['/', '/en', ...(process.env.E2E_FIXTURES === 'true' ? fixtures.map(fixture => `/e2e/${fixture}`) : [])],
-      // The legal notice page comes with issue #40: remove this line then.
-      ignore: ['/mentions-legales', '/en/legal-notice'],
+      routes: ['/', '/en', '/mentions-legales', '/en/legal-notice', ...(process.env.E2E_FIXTURES === 'true' ? fixtures.map(fixture => `/e2e/${fixture}`) : [])],
     },
   },
   typescript: {

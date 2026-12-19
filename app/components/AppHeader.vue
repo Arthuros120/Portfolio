@@ -4,6 +4,7 @@
 // that traps focus; the "Plus" disclosure and the theme panel do not.
 const { t } = useI18n()
 const cvLink = useCv()
+const anchor = useHomeAnchor()
 
 const direct = ['path', 'projects', 'skills'] as const
 const more = useShownSections(['about', 'recommendations', 'posts'] as const)
@@ -22,7 +23,7 @@ const moreOpen = ref(false)
   >
     <div class="mx-auto flex min-h-14 w-full max-w-7xl flex-wrap items-center gap-x-2 gap-y-1 px-3 py-0.5 lg:min-h-16 lg:gap-x-6 lg:px-4">
       <a
-        href="#top"
+        :href="anchor('top')"
         class="inline-flex min-h-11 items-center font-mono text-[1.0625rem] font-semibold tracking-tight whitespace-nowrap text-highlighted"
         :aria-label="t('header.home')"
       ><span
@@ -37,7 +38,7 @@ const moreOpen = ref(false)
         <a
           v-for="id in direct"
           :key="id"
-          :href="`#${id}`"
+          :href="anchor(id)"
           class="nav-link"
         >{{ t(`nav.${id}`) }}</a>
         <UPopover v-model:open="moreOpen">
@@ -62,7 +63,7 @@ const moreOpen = ref(false)
               <a
                 v-for="id in more"
                 :key="id"
-                :href="`#${id}`"
+                :href="anchor(id)"
                 class="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium hover:bg-elevated hover:text-highlighted"
                 @click="moreOpen = false"
               >{{ t(`nav.${id}`) }}</a>
