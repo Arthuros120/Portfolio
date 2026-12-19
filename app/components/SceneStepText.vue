@@ -212,10 +212,16 @@ const alongside = computed(() => {
   font-size: 0.8125rem;
   line-height: 1.4;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  // One line on phones, two on tablets: with a title on two lines the text still ends inside the text zone (#31).
+  -webkit-line-clamp: 1;
 
+  @media (min-width: 40rem) {
+    -webkit-line-clamp: 2;
+  }
+
+  // Three lines at most in the sky: a long list would run into the sea; the details give it whole.
   @media (min-width: 75rem) {
-    display: block;
+    -webkit-line-clamp: 3;
   }
 }
 

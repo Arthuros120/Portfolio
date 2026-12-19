@@ -95,3 +95,24 @@ test('the mini-map sails straight to a stop, by keyboard', async ({ page }) => {
   await expect(scene).toHaveAttribute('data-position', String(last), { timeout: 30000 })
   await expect(stops.nth(last)).toHaveAttribute('aria-current', 'step')
 })
+
+// Same metaphor on every width (#31, Spec 04): at 320 px the scene and its text fit, nothing scrolls sideways, and the
+// step text stays above the scene.
+test.describe('on a 320 px phone', () => {
+  test.use({ viewport: { width: 320, height: 640 }, locale: 'fr-FR' })
+
+  test('the scene fits the width, its step text above the picture', async ({ page }) => {
+    await gotoHydrated(page, '/')
+    const scene = page.locator('.path-scene')
+    await expect.poll(() => scene.locator('canvas').evaluate((element: HTMLCanvasElement) => element.width), { timeout: 20000 }).toBeGreaterThan(300)
+    await page.getByRole('button', { name: 'Naviguer' }).click()
+    await expect(scene).toHaveAttribute('data-position', '1', { timeout: 20000 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+    // The text slides in by half a rem as it arrives: measure once it has settled.
+    await expect.poll(() => scene.evaluate((element) => {
+      const text = element.querySelector('.step-text')!.getBoundingClientRect()
+      const zone = element.querySelector('.path-scene__text-zone')!.getBoundingClientRect()
+      return Math.round(zone.bottom - text.bottom)
+    })).toBeGreaterThanOrEqual(0)
+  })
+})
