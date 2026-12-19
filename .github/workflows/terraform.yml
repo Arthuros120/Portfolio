@@ -4,7 +4,7 @@ name: Terraform
 
 on:
   pull_request:
-    paths: ['infra/**', '.github/workflows/terraform.yml']
+    paths: ['infra/**', 'mise.toml', '.github/workflows/terraform.yml']
   push:
     branches: [main]
     paths: ['infra/**', '.github/workflows/terraform.yml']
@@ -32,8 +32,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
-        with:
-          working_directory: infra
       - name: Format
         run: terraform fmt -recursive -check -diff
       - name: Validate every configuration
@@ -77,8 +75,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
-        with:
-          working_directory: infra
       - run: terraform -chdir=environments/production init
       - name: Plan
         run: |
@@ -103,7 +99,5 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
-        with:
-          working_directory: infra
       - run: terraform -chdir=environments/production init
       - run: terraform -chdir=environments/production apply -auto-approve -lock-timeout=5m

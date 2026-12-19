@@ -1,6 +1,6 @@
 # Portfolio infrastructure
 
-Terraform code that runs [arthurhamelin.fr](https://arthurhamelin.fr) on Scaleway, in Paris. The site is the Nuxt app at the root of this repository: its public pages are prerendered and served by a Nitro server, published as a container image on GHCR (#47, #48). Tool versions are in `mise.toml` (`mise install` in this folder).
+Terraform code that runs [arthurhamelin.fr](https://arthurhamelin.fr) on Scaleway, in Paris. The site is the Nuxt app at the root of this repository: its public pages are prerendered and served by a Nitro server, published as a container image on GHCR (#47, #48). Tool versions are in the root `mise.toml` (`mise install` at the root of the repository).
 
 ## Architecture
 
