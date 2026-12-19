@@ -54,9 +54,11 @@ function move(delta: number) {
     :aria-roledescription="t('about.carousel')"
     :aria-label="t('about.photos')"
   >
+    <!-- Focusable: the strip scrolls, and the keyboard must reach it like a pointer does (WCAG 2.1.1). -->
     <ul
       ref="track"
       class="carousel__track"
+      tabindex="0"
       @scroll.passive="follow"
     >
       <li
