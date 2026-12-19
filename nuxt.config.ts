@@ -14,7 +14,7 @@ import { SITE_URL } from './shared/seo'
 const fixtures = ['modal', 'anchors', 'bubbles', 'projects', 'recommendations', 'posts']
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org'],
+  modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org', 'nuxt-umami'],
   app: {
     head: {
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
@@ -167,6 +167,16 @@ export default defineNuxtConfig({
   schemaOrg: { defaults: false },
   // One sitemap per locale, with hreflang alternates, listed in sitemap.xml.
   sitemap: { exclude: [/^\/(en\/)?e2e\//] },
+  // Umami Cloud, cookieless (Spec 17): on in a production build given UMAMI_WEBSITE_ID (a public value) only, never in
+  // dev or preview. No script is downloaded: the module sends to Umami Cloud's endpoint itself.
+  umami: {
+    enabled: !!process.env.UMAMI_WEBSITE_ID && process.env.ALLOW_PLACEHOLDERS !== 'true' && process.env.NODE_ENV === 'production',
+    id: process.env.UMAMI_WEBSITE_ID ?? '',
+    host: 'https://gateway.umami.is',
+    // Views and events are sent by app/plugins/analytics.client.ts, which honours Do Not Track.
+    autoTrack: false,
+    excludeQueryParams: true,
+  },
 })
 
 /**
