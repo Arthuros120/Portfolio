@@ -52,6 +52,7 @@ path:
     start: "2021-09"
     end: "2023-06"
     it: true
+    awarded: true
     keywords:
       fr: ["Double cursus"]
       en: ["Dual degree"]
