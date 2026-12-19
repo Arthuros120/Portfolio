@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
 
-/** Smoke suite against the static output (Spec 18). Build it first: `pnpm generate:preview`. */
+/** Smoke suite against the site's Nitro server, as the image runs it (Spec 18). Build it first: `pnpm build:preview`. */
 export default defineConfig({
   testDir: 'test/e2e',
   forbidOnly: !!process.env.CI,
@@ -13,7 +13,7 @@ export default defineConfig({
     ...(process.env.CI ? [{ name: 'webkit', use: devices['Desktop Safari'] }] : []),
   ],
   webServer: {
-    command: 'pnpm exec sirv .output/public --port 4173 --quiet',
+    command: 'PORT=4173 node .output/server/index.mjs',
     url: 'http://localhost:4173',
     reuseExistingServer: !process.env.CI,
   },

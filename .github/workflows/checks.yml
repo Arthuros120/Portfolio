@@ -29,14 +29,16 @@ jobs:
       # Content is still being written, so checks build in preview mode: the placeholder guard lists
       # what is left instead of failing. The release workflow builds with `pnpm generate` (strict guard).
       - name: Build (placeholder guard in report mode)
-        run: pnpm generate:preview
+        run: pnpm build:preview
         # Adds the e2e test pages (test/fixtures) to this build only.
         env:
           E2E_FIXTURES: 'true'
       - uses: actions/upload-artifact@v7
         with:
           name: site
-          path: .output/public
+          path: .output
+          # The folder's name starts with a dot: without this the upload is empty.
+          include-hidden-files: true
           retention-days: 7
 
   e2e:
@@ -52,7 +54,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: site
-          path: .output/public
+          path: .output
       - run: pnpm exec playwright install --with-deps chromium webkit
       - run: pnpm test:e2e
 
