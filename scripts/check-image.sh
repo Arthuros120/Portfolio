@@ -19,7 +19,7 @@ done
 failed=0
 # Checks that a response header of a path matches a pattern.
 expect() {
-  headers=$(curl -s -o /dev/null -D - -H 'accept: text/html' "http://127.0.0.1:$port$1")
+  headers=$(curl -s -o /dev/null -D - -H 'accept: text/html' -H 'accept-encoding: br, gzip' "http://127.0.0.1:$port$1")
   if printf '%s' "$headers" | grep -qiE "$2"; then echo "ok   $1  $2"; else echo "FAIL $1  $2"; failed=1; fi
 }
 
@@ -28,6 +28,7 @@ expect / '^HTTP/1.1 200'
 expect / '^cache-control: no-cache'
 expect / "^content-security-policy: .*script-src 'self' 'strict-dynamic' 'sha256-"
 expect / '^strict-transport-security: max-age=63072000'
+expect / '^content-encoding: br'
 expect /en/legal-notice '^HTTP/1.1 200'
 expect "/_nuxt/$asset" '^cache-control: public, max-age=31536000, immutable'
 expect /nope '^HTTP/1.1 404'

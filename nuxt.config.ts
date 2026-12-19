@@ -57,6 +57,9 @@ export default defineNuxtConfig({
   },
   compatibilityDate: '2026-12-18',
   nitro: {
+    // Pages, scripts and styles also written as .br and .gz at build; the server sends the one the browser accepts
+    // (GreenIT, issue 49): nothing compresses in front of the container.
+    compressPublicAssets: { gzip: true, brotli: true },
     prerender: {
       routes: ['/', '/en', '/mentions-legales', '/en/legal-notice', ...(process.env.E2E_FIXTURES === 'true' ? fixtures.map(fixture => `/e2e/${fixture}`) : [])],
     },
