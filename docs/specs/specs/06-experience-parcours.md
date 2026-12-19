@@ -91,6 +91,7 @@ Search engines must read Arthur’s profile and path without anyone typing it tw
 - **Projects** (Spec 05): each project is a `CreativeWork` (or `SoftwareSourceCode` when its code is public) with `creator` = the person; restricted projects only carry what the page shows.
 - Structured data states **only what the page shows** in that locale. LinkedIn posts carry none. **Recommendations carry none either** (Spec 20): schema.org review types are meant for products and businesses, and a person’s praise of themselves is not eligible for review results; the quotes stay plain HTML (`blockquote` + `cite`).
 - **Recommendation:** the official Nuxt SEO schema module, fed by the content files, rather than a custom builder.
+- **As built (#43, decision 50):** `shared/content/jsonLd.ts` builds the graph from `profile`, `contact`, `social`, `legal`, `path`, `projects` and `skills`; `nuxt-schema-org` renders it on the two home pages only (`defaults: false`, not reactive, so no client code). Values still holding a marker are left out. Checked by `test/unit/jsonLd.test.ts` and `test/e2e/seo.spec.ts`.
 
 ## Interactions & states
 - Step selection syncs with the boat (Spec 04).

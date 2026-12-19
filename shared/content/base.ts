@@ -1,7 +1,8 @@
 import { z } from 'zod'
 
-/** Markers allowed while content is missing (Spec 14). */
-export const MARKERS = ['[PLACEHOLDER]', '[TO PROVIDE]'] as const
+import { MARKERS } from './markers'
+
+export { MARKERS }
 
 export const marker = z.enum(MARKERS)
 export const text = z.string().trim().min(1)
