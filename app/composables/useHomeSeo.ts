@@ -5,7 +5,8 @@ import { OG_IMAGE, SITE_URL } from '#shared/seo'
 /**
  * Sets the home page's search and sharing tags (Spec 15): title `Arthur Hamelin — <role>`, a description built from the
  * profile, Open Graph and Twitter card tags with the locale's 1200×630 image, and a `rel="me"` link per social profile.
- * Canonical and `hreflang` come from the app's locale head, for every page.
+ * Canonical and `hreflang` come from the app's locale head, for every page. Without the images (not provided yet,
+ * decision 54), no image tag points to a missing file and the Twitter card is the small one.
  * @param profile The profile content.
  * @param social The social profile links.
  */
@@ -20,7 +21,8 @@ export function useHomeSeo(profile: Ref<Content['profile'] | null | undefined>, 
     location: profile.value.location[lang.value],
     summary: profile.value.summary[lang.value],
   }))
-  const image = computed(() => `${SITE_URL}${OG_IMAGE[lang.value]}`)
+  const withImage = useRuntimeConfig().public.ogImages
+  const image = computed(() => withImage ? `${SITE_URL}${OG_IMAGE[lang.value]}` : undefined)
 
   useSeoMeta({
     title,
@@ -30,10 +32,10 @@ export function useHomeSeo(profile: Ref<Content['profile'] | null | undefined>, 
     ogTitle: title,
     ogDescription: description,
     ogImage: image,
-    ogImageWidth: 1200,
-    ogImageHeight: 630,
-    ogImageAlt: () => t('seo.imageAlt'),
-    twitterCard: 'summary_large_image',
+    ogImageWidth: withImage ? 1200 : undefined,
+    ogImageHeight: withImage ? 630 : undefined,
+    ogImageAlt: () => withImage ? t('seo.imageAlt') : undefined,
+    twitterCard: withImage ? 'summary_large_image' : 'summary',
     twitterTitle: title,
     twitterDescription: description,
     twitterImage: image,
