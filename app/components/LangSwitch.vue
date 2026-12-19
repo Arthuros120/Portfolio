@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// One button for the other language (Spec 11, mockup board Main): its code, named in that language.
+// One button for the other language (Spec 11, mockup board Main): its code, named in that language. The name starts
+// with the code it shows, so voice control users can say what they see (WCAG 2.5.3).
 // setLocale stores the choice in the cookie, so detection never runs again.
 const { locale, locales, setLocale, t } = useI18n()
 const other = computed(() => locales.value.find(language => language.code !== locale.value)!)
