@@ -60,6 +60,7 @@ The first hydration is kept short: the header, the step list and the footer are 
   9. No request to third-party domains except Umami in production mode; no non-functional cookie.
   10. Accessibility scan with `@axe-core/playwright`: no violations on the landing, both themes.
 - Tests are short, readable, and avoid brittle selectors (use roles and labels, which also validates accessibility).
+- **As built (#46):** 1 `landing.spec.ts`, 2 `anchors.spec.ts`, 3 `projects.spec.ts`, 4 `scene.spec.ts`, 5 `theme.spec.ts`, 6 `i18n.spec.ts`, 7 `contact.spec.ts`, 8 `cv.spec.ts`, 9 `privacy.spec.ts` (Umami is off in the preview build CI tests, so no third-party request at all), 10 `axe.spec.ts` (WCAG 2.2 AA tags, both themes, both languages). The other specs cover the sections, the legal notice, the errors, SEO and the CSP.
 
 ### Husky git hooks
 - **pre-commit:** `lint-staged` (ESLint + formatter on staged files only). Must stay fast (a few seconds).
