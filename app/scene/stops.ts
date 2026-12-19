@@ -39,6 +39,7 @@ function stopOf(step: Step, words: StopWords): SceneStop {
     endLabel: endLabelOf(step, words.today),
     // Education steps share one school (Spec 04), unless the step names another island.
     island: step.scene ?? (step.kind === 'education' ? 'school' : null),
+    voices: step.recommendations?.length ?? 0,
   }
 }
 
@@ -51,7 +52,7 @@ function stopOf(step: Step, words: StopWords): SceneStop {
  */
 export function toSceneStops(path: Step[], words: StopWords): SceneStop[] {
   const steps = orderedSteps(path).filter(step => !step.hidden)
-  const bare = { months: null, point: true, label: '', endLabel: '' }
+  const bare = { months: null, point: true, label: '', endLabel: '', voices: 0 }
   return [
     { kind: 'start', it: false, abroad: false, ...bare, island: null },
     ...steps.map(step => stopOf(step, words)),

@@ -24,6 +24,8 @@ export interface SceneStop {
   endLabel: string
   /** The island of its sector (Spec 04), the city to come for the final port of call; none for the departure. */
   island: IslandKind | null
+  /** How many recommendations its people speak (Spec 20): crew members at a port, one character at a buoy. */
+  voices: number
 }
 
 /** The islands of the sectors: the closed list of `path.yaml` (Spec 04), and the city to come of the final port. */
@@ -327,6 +329,12 @@ export interface SceneStatus {
   used: boolean
   /** How far the camera has gone, from 0 at the departure to 1 at the port to come: the mini-map's boat. */
   progress: number
+  /**
+   * The heads of the people who speak at the current stop, once the boat is there (Spec 20): `x,y,side` in pixels
+   * from the top left of the canvas, side -1 left of the boat, joined by `;`. A string, so an unchanged list sends
+   * nothing. Empty under way and where nobody speaks.
+   */
+  speakers: string
 }
 
 /** What a drawing needs: the sizes, the motion and the colours of this frame. */

@@ -372,6 +372,34 @@ function envelope(elapsed: number, duration: number): number {
 }
 
 /**
+ * Where the colleagues stand on the pier of a job, as shares of its length: the one by the harbour office first, then
+ * the others across the pier. The first job has one colleague less.
+ * @param view The scene.
+ * @param index The stop.
+ * @returns Their places.
+ */
+function crewShares(view: SceneView, index: number): number[] {
+  const first = view.stops.findIndex(stop => stop.kind === 'job') === index
+  return first ? [-0.7, 0.66, 0.87] : [-0.7, 0.635, 0.79, 0.925]
+}
+
+/**
+ * The heads of the colleagues who speak at a job (Spec 20), one per recommendation in the data's order, at rest: the
+ * page lays its speech bubbles over them.
+ * @param view The scene.
+ * @param index The stop.
+ * @returns The top of each head, in pixels.
+ */
+export function crewHeads(view: SceneView, index: number): [number, number][] {
+  const { geometry } = view
+  const pier = pierGeometry(view)
+  const pierX = toScreen(view, geometry.stopX[index]!)
+  // A person stands 30.3 units tall to the top of the head (drawMate), at 0.6 of the boat's scale.
+  const top = geometry.rowBase[ROWS.boat]! + 2 + pier.top - 30.3 * geometry.boatScale * 0.6
+  return crewShares(view, index).slice(0, view.stops[index]!.voices).map(share => [pierX + pier.length * share, top])
+}
+
+/**
  * The colleagues on the pier of a job: they wave when the boat moors at their pier, take turns now and then while it
  * stays, and wave again when it leaves. The port to come holds the reader, who waves when the helmsman hails.
  * @param context The canvas.
@@ -395,7 +423,7 @@ function drawCrew(context: Context, view: SceneView, index: number): void {
     return
   }
   const first = view.stops.findIndex(stop => stop.kind === 'job') === index
-  const places = first ? [-0.7, 0.66, 0.87] : [-0.7, 0.635, 0.79, 0.925]
+  const places = crewShares(view, index)
   const crew = view.palette.crew
   places.forEach((share, member) => {
     const x = pierX + pier.length * share

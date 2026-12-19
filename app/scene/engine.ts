@@ -16,6 +16,7 @@ import { drawBottle, drawDolphins, drawLeap, drawShoals, drawTurtle } from './fa
 import { drawWhale } from './whale'
 import { drawFarBoats, drawGulls } from './offing'
 import { drawHaze, drawSky } from './sky'
+import { speakersOf } from './speakers'
 import type { Geometry, SceneStatus, SceneStop, SceneView, Simulation } from './types'
 import { drawDemo, drawGusts, drawSplashes, raiseGust, throwPebble } from './wind'
 
@@ -82,7 +83,7 @@ export class SceneEngine {
     this.abroadStops = options.stops.flatMap((stop, index) => (stop.abroad ? [index] : []))
     this.goal = options.position
     this.reduced = options.reduced
-    this.status = { position: options.position, target: options.position, busy: false, portShift: 0, portPresence: options.position === 0 ? 1 : 0, boatBottom: 0, used: false, progress: 0 }
+    this.status = { position: options.position, target: options.position, busy: false, portShift: 0, portPresence: options.position === 0 ? 1 : 0, boatBottom: 0, used: false, progress: 0, speakers: '' }
   }
 
   /**
@@ -341,6 +342,7 @@ export class SceneEngine {
       boatBottom: Math.round(geometry.rowBase[ROWS.boat]! + 12 * geometry.scale),
       used: simulation.used,
       progress: Math.round(simulation.progress * 10000) / 10000,
+      speakers: speakersOf(view, this.status.busy),
     })
   }
 

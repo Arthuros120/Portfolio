@@ -66,3 +66,32 @@ test('the step text follows the boat and opens the step details', async ({ page 
   await expect(page.getByRole('dialog')).toBeVisible()
   await expect(page).toHaveURL(/step=jules-and-john\b/)
 })
+
+// The recommendation bubbles (#30, Spec 20), on a fixture path: two speakers at a port, one at a buoy.
+test('the people of a step speak in bubbles, by keyboard too', async ({ page }) => {
+  // Two crossings: WebKit on a CI runner takes up to 20 s for one, more than the default 30 s for the whole test.
+  test.setTimeout(75000)
+  await gotoHydrated(page, '/e2e/bubbles')
+  const scene = page.locator('.path-scene')
+  await expect.poll(() => scene.locator('canvas').evaluate((element: HTMLCanvasElement) => element.width), { timeout: 20000 }).toBeGreaterThan(300)
+  await page.getByRole('button', { name: 'Naviguer' }).click()
+  await expect(scene).toHaveAttribute('data-position', '1', { timeout: 20000 })
+  await expect(scene.locator('[aria-live]')).toContainText('2 recommandations')
+  const bubbles = page.getByRole('button', { name: /^Recommandation de/ })
+  await expect(bubbles).toHaveCount(2, { timeout: 10000 })
+  await bubbles.first().hover()
+  await expect(bubbles.first()).toContainText('Cliquez')
+  await bubbles.first().focus()
+  await page.keyboard.press('Enter')
+  await expect(scene.locator('blockquote')).toContainText('Première citation de test.')
+  // The open bubble replaces its speaker's small one; Escape gives the focus back to it.
+  await expect(bubbles).toHaveCount(1)
+  await page.keyboard.press('Escape')
+  await expect(scene.locator('blockquote')).toHaveCount(0)
+  await expect(bubbles).toHaveCount(2)
+  await expect(bubbles.first()).toBeFocused()
+  // The buoy that follows: one character clinging to it.
+  await page.getByRole('button', { name: 'Étape suivante' }).click()
+  await expect(scene).toHaveAttribute('data-position', '2', { timeout: 20000 })
+  await expect(bubbles).toHaveCount(1, { timeout: 10000 })
+})

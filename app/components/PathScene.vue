@@ -34,7 +34,7 @@ const { reduced } = useA11y()
 const modalOpen = useAnyModalOpen()
 let engine: SceneHost | undefined
 // Where the boat is, for the page and its tests; the HTML layers of #25 to #27 read it too.
-const status = ref<SceneStatus>({ position: 0, target: 0, busy: false, portShift: 0, portPresence: 1, boatBottom: 0, used: false, progress: 0 })
+const status = ref<SceneStatus>({ position: 0, target: 0, busy: false, portShift: 0, portPresence: 1, boatBottom: 0, used: false, progress: 0, speakers: '' })
 // The departure port's layer slides with the pier and is gone by mid-crossing (Spec 03): gone, it leaves the tab order.
 const portGone = computed(() => status.value.portPresence <= 0.01)
 const portStyle = computed(() => ({
@@ -91,6 +91,11 @@ watch(moored, (isMoored) => {
 // The step text shows where the boat is, and leaves the sky to the name on the way back to the port (mockup).
 const textShown = computed(() => status.value.position > 0 && !(status.value.busy && status.value.target === 0))
 const textStep = computed(() => props.steps[status.value.position - 1] ?? null)
+// Recommendations speak in bubbles (Spec 20), under the text zone and the mini-map; without room, a link of the step
+// text opens them in the details. The ceiling is read again whenever the speakers change.
+const stepText = useTemplateRef<{ $el: HTMLElement }>('stepText')
+const bubblesRoom = ref(true)
+const ceiling = computed(() => (status.value.speakers ? Math.max(textZone.value?.offsetHeight ?? 0, mapBottom()) + 8 : 0))
 
 // Step changes are announced once the boat has arrived (Spec 04): a polite live region, never the canvas.
 const announcement = computed(() => {
@@ -98,7 +103,8 @@ const announcement = computed(() => {
   const stop = props.stops[status.value.position]
   if (!stop || stop.kind === 'start') return t('scene.atPort')
   if (stop.kind === 'call') return t('scene.atCall')
-  return t('scene.atStep', { index: status.value.position, total: last.value - 1, title: stop.label })
+  const voices = stop.voices ? t('scene.voices', { n: stop.voices }, stop.voices) : ''
+  return t('scene.atStep', { index: status.value.position, total: last.value - 1, title: stop.label }) + voices
 })
 
 /**
@@ -224,16 +230,25 @@ function raiseWind(event: MouseEvent) {
           <SceneStepText
             v-if="textShown"
             :key="status.position"
+            ref="stepText"
             class="path-scene__step"
             :step="textStep"
             :number="status.position"
             :total="steps.length"
             :path="path"
+            :voices="bubblesRoom ? 0 : textStep?.recommendations?.length ?? 0"
           />
         </div>
+        <SceneBubbles
+          :step="textStep"
+          :speakers="status.speakers"
+          :ceiling="ceiling"
+          :avoid="stepText?.$el ?? null"
+          @room="room => bubblesRoom = room"
+        />
       </div>
       <p
-        class="path-scene__announcement"
+        class="sr-only"
         aria-live="polite"
       >
         {{ announcement }}
@@ -468,15 +483,6 @@ function raiseWind(event: MouseEvent) {
       right: max(0.75rem, calc(50% - 39.25rem));
     }
   }
-}
-
-.path-scene__announcement {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 .path-scene__wind {

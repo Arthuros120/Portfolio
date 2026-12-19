@@ -20,6 +20,15 @@ watchEffect(() => {
   else close()
 })
 
+// Opened from the scene's recommendation link (Spec 20, no room for bubbles): the window shows them first. The
+// section exists once the window has drawn its content, a frame or two after opening.
+const detailsAt = useState<string>('step-details-at', () => '')
+watch([shown, detailsAt], () => {
+  if (detailsAt.value !== 'recommendations' || !shown.value) return
+  detailsAt.value = ''
+  setTimeout(() => document.getElementById('step-recommendations')?.scrollIntoView({ block: 'start' }), 250)
+})
+
 /** The dates with their precision, the month by its name. */
 const dates = computed(() => shown.value ? stepDates(shown.value, { locale: lang.value, today: t('scene.today'), long: true }) : [])
 

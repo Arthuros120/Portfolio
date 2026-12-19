@@ -5,6 +5,7 @@ import type { Palette } from './palette'
 import { pierGeometry } from './piers'
 import { surface, toScreen } from './sea'
 import { shape } from './shapes'
+import { drawSwimmer } from './swimmer'
 import type { SceneView, StopKind } from './types'
 
 type Context = CanvasRenderingContext2D
@@ -21,7 +22,7 @@ export { isBuoy }
  * @param index The stop.
  * @returns Its place.
  */
-function buoyX(view: SceneView, index: number): number {
+export function buoyX(view: SceneView, index: number): number {
   return toScreen(view, view.geometry.stopX[index]!, ROWS.parallax[ROWS.buoys])
 }
 
@@ -283,6 +284,7 @@ function drawBuoy(context: Context, view: SceneView, index: number): void {
   context.fillStyle = palette.hull
   if (kind !== 'business') context.fill(shape('float'))
   const { textY, lamp, rayRadius } = drawBuoyShape(context, view, index, colours)
+  drawSwimmer(context, view, index, size)
   if (state === 2 && lamp && colours.lit > 0.02) {
     context.strokeStyle = palette.glow
     context.lineWidth = 1.8
