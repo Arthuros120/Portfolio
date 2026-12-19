@@ -2,7 +2,7 @@ import { micromark } from 'micromark'
 import { fileURLToPath } from 'node:url'
 
 /** E2E fixture pages, test/fixtures/<Name>Fixture.vue served at /e2e/<name>. */
-const fixtures = ['modal', 'anchors', 'bubbles', 'projects']
+const fixtures = ['modal', 'anchors', 'bubbles', 'projects', 'recommendations']
 
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n'],
@@ -63,10 +63,16 @@ export default defineNuxtConfig({
     },
     /**
      * Turns the Markdown of the project descriptions into HTML at build (Spec 05: headings and styled text, no Markdown
-     * parser shipped to the browser). micromark escapes raw HTML, so the YAML cannot inject markup.
+     * parser shipped to the browser). micromark escapes raw HTML, so the YAML cannot inject markup. Drops the consent
+     * date of every recommendation: it proves the author's agreement to Arthur and never reaches a page (Spec 20).
      * @param context The parsed file of Nuxt Content.
      */
     'content:file:afterParse'(context) {
+      if (context.collection.name === 'path') {
+        for (const step of (context.content as { path?: { recommendations?: { consent?: string }[] }[] }).path ?? []) {
+          for (const recommendation of step.recommendations ?? []) delete recommendation.consent
+        }
+      }
       if (context.collection.name !== 'projects') return
       for (const project of (context.content as { projects?: { description: Record<string, string> }[] }).projects ?? []) {
         project.description = Object.fromEntries(Object.entries(project.description).map(([locale, text]) => [locale, micromark(text)]))

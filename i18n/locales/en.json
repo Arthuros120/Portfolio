@@ -185,5 +185,10 @@
     "photoToProvide": "Photo {number} to come",
     "seeStep": "See this step in the path",
     "instagram": "Instagram: {handle}"
+  },
+  "recsSection": {
+    "title": "Words from the crew",
+    "lead": "A sailor is judged at sea: over to the people who sailed with me.",
+    "step": "See the “{name}” step"
   }
 }

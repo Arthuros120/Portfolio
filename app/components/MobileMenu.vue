@@ -5,7 +5,7 @@ const { t, locale, locales, setLocale } = useI18n()
 const lang = computed(() => locale.value as 'fr' | 'en')
 const { data: cv } = await useContentData('cv')
 
-const sections = ['path', 'projects', 'skills', 'about', 'recommendations', 'posts', 'contact'] as const
+const sections = useShownSections(['path', 'projects', 'skills', 'about', 'recommendations', 'posts', 'contact'] as const)
 const menuOpen = ref(false)
 </script>
 

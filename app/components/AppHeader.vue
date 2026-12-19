@@ -7,7 +7,7 @@ const lang = computed(() => locale.value as 'fr' | 'en')
 const { data: cv } = useContentData('cv')
 
 const direct = ['path', 'projects', 'skills'] as const
-const more = ['about', 'recommendations', 'posts'] as const
+const more = useShownSections(['about', 'recommendations', 'posts'] as const)
 useHeaderDock(useTemplateRef<HTMLElement>('header'))
 const moreOpen = ref(false)
 </script>

@@ -90,3 +90,12 @@ export const hasCrew = (step: Step) => step.kind === 'job'
  * @returns The illustration, or undefined when the step has none.
  */
 export const sceneOf = (step: Step) => step.scene ?? (step.kind === 'education' ? 'school' : undefined)
+
+/**
+ * Every recommendation of the path with its step, in the order of the steps, then of the data (Spec 20).
+ * @param path Every step of `path.yaml`.
+ * @returns The recommendations; an empty list hides the section and its menu link.
+ */
+export function recommendationsOf(path: Step[]) {
+  return orderedSteps(path).flatMap(step => (step.recommendations ?? []).map(recommendation => ({ step, recommendation })))
+}

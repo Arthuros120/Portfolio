@@ -3,9 +3,11 @@ import type { z } from 'zod'
 import type { recommendationSchema } from '#shared/content/path'
 
 // One recommendation as HTML (Spec 20): the quote, who signs it, then the letter. The step details use it, and the
-// section and the bubbles of the scene will too. Nothing here is a drawing.
+// section and the bubbles of the scene will too. In the section, a crew member of the scene says it (mockup v3, no
+// cap: the cap is Arthur's alone) and the default slot adds actions, such as the link back to the step.
 type Recommendation = z.infer<typeof recommendationSchema>
-const props = defineProps<{ recommendation: Recommendation }>()
+const props = defineProps<{ recommendation: Recommendation, crew?: 1 | 2 | 3 | 4 }>()
+const slots = useSlots()
 
 const { locale, t } = useI18n()
 const lang = computed(() => locale.value as 'fr' | 'en')
@@ -31,7 +33,10 @@ const letterText = computed(() => {
 </script>
 
 <template>
-  <figure class="recommendation">
+  <figure
+    class="recommendation"
+    :class="{ 'recommendation--crew': crew }"
+  >
     <blockquote
       v-if="quote"
       class="recommendation__words"
@@ -46,12 +51,38 @@ const letterText = computed(() => {
       {{ t('recs.letterOnly') }}
     </p>
     <figcaption class="recommendation__by">
+      <svg
+        v-if="crew"
+        class="recommendation__crew"
+        :style="{ color: `var(--site-crew-${crew})` }"
+        viewBox="-9 -33 18 34"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          class="recommendation__legs"
+          d="M-1.9 -0.9 L-1.9 -7 M1.9 -0.9 L1.9 -7"
+        />
+        <path
+          fill="currentColor"
+          d="M-5.1 -6.4 L-4.3 -18.2 Q-4 -21.6 0 -21.6 Q4 -21.6 4.3 -18.2 L5.1 -6.4 Z"
+        />
+        <circle
+          class="recommendation__head"
+          cx="0"
+          cy="-26"
+          r="4.5"
+        />
+      </svg>
       <span class="recommendation__name">{{ name }}</span>
-      <span v-if="recommendation.author">{{ recommendation.role[lang] }}</span>
+      <span
+        v-if="recommendation.author"
+        class="recommendation__role"
+      >{{ recommendation.role[lang] }}</span>
     </figcaption>
   </figure>
   <p
-    v-if="recommendation.letter || recommendation.profile"
+    v-if="recommendation.letter || recommendation.profile || slots.default"
     class="recommendation__actions"
   >
     <a
@@ -71,6 +102,7 @@ const letterText = computed(() => {
       :href="recommendation.profile"
       rel="noopener"
     >{{ t('recs.profile', { name }) }}</a>
+    <slot />
   </p>
 </template>
 
@@ -115,13 +147,78 @@ const letterText = computed(() => {
   font-weight: 600;
 }
 
+// Mockup `.rcard`: a larger bubble, and under it the crew member, the name and the role beside them.
+.recommendation--crew {
+  .recommendation__words {
+    position: relative;
+    padding: 1rem 1.1rem;
+    font-size: 1.1875rem;
+    line-height: 1.4;
+
+    // The bubble's tail, pointing down at who says it.
+    &::after {
+      position: absolute;
+      top: 100%;
+      left: 0.85rem;
+      width: 0.75rem;
+      height: 0.75rem;
+      margin-top: -0.4rem;
+      border: solid var(--ui-border-accented);
+      border-width: 0 1px 1px 0;
+      background: var(--ui-bg);
+      content: '';
+      transform: rotate(45deg);
+    }
+
+    &--letter {
+      font-size: 1rem;
+    }
+  }
+
+  .recommendation__by {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    column-gap: 0.7rem;
+    margin: 0.85rem 0 0 0.45rem;
+  }
+
+  .recommendation__name {
+    align-self: end;
+  }
+
+  .recommendation__role {
+    align-self: start;
+    font-size: 0.8125rem;
+  }
+}
+
+.recommendation__crew {
+  grid-row: 1 / span 2;
+  width: 1.5rem;
+  height: 2.85rem;
+}
+
+.recommendation__legs {
+  fill: none;
+  stroke: var(--scene-hull);
+  stroke-width: 2.7;
+  stroke-linecap: round;
+}
+
+.recommendation__head {
+  fill: var(--scene-hull);
+}
+
 .recommendation__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1rem;
   margin: 0 0 0 0.3rem;
 
-  a {
+  // The slot's links come from the parent, so they need :slotted to get the same look.
+  a,
+  :slotted(a) {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;

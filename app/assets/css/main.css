@@ -68,6 +68,10 @@
   --site-stage-border: #a3d0f3;
   --site-chip: #e4f3ff;
   --site-cloud: var(--scene-day-cloud); /* the clouds of the project drawings, like the scene's */
+  --site-crew-1: var(--scene-day-crew-1); /* the crew holding the recommendations, like the scene's */
+  --site-crew-2: var(--scene-day-crew-2);
+  --site-crew-3: var(--scene-day-crew-3);
+  --site-crew-4: var(--scene-day-crew-4);
   --site-deep: #0069a8; /* the deep sea, at the footer */
   /* Texts and lines on the deep sea, the same in both themes (mockup `.ft`). */
   --site-on-deep: #e8f4ff;
@@ -260,6 +264,10 @@
   --site-stage-border: #275d81;
   --site-chip: #152b45;
   --site-cloud: var(--scene-night-cloud);
+  --site-crew-1: var(--scene-night-crew-1);
+  --site-crew-2: var(--scene-night-crew-2);
+  --site-crew-3: var(--scene-night-crew-3);
+  --site-crew-4: var(--scene-night-crew-4);
   --site-deep: #0a1222;
   --site-sail: var(--ui-color-primary-400);
   --site-shadow: rgb(0 0 0 / 60%);
