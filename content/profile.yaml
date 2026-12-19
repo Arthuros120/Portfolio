@@ -5,6 +5,7 @@ role:
 location:
   fr: Nantes
   en: Nantes
+# The hero's short sentence (Spec 03): the mockup's wording, for Arthur to validate or rewrite.
 summary:
-  fr: "[PLACEHOLDER]"
-  en: "[PLACEHOLDER]"
+  fr: "Mon parcours est une traversée : naviguez d’étape en étape pour la suivre."
+  en: "My path is a voyage: sail from step to step to follow it."

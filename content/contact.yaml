@@ -1,7 +1,8 @@
-email: "[TO PROVIDE]"
+email: arthur.hamelin12@icloud.com
+# The draft the visitor's mail app opens with (mockup, contact section); brackets are for the visitor to fill.
 subject:
-  fr: "[PLACEHOLDER]"
-  en: "[PLACEHOLDER]"
+  fr: "Prise de contact depuis votre portfolio"
+  en: "Getting in touch from your portfolio"
 body:
-  fr: "[PLACEHOLDER]"
-  en: "[PLACEHOLDER]"
+  fr: "Bonjour Arthur,\n\nJe vous écris au sujet de [poste, mission ou projet].\n\n"
+  en: "Hello Arthur,\n\nI am writing to you about [role, assignment or project].\n\n"

@@ -1,7 +1,186 @@
+# Tools of Spec 07, grouped as in the mockup (v8). Labels and links to MonOrga come from his CV;
+# blurbs and durations still in brackets are Arthur's to give.
 skills:
   - id: typescript
     category: languages
-    label: TypeScript
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    label: "TypeScript"
+    blurb: { fr: "Le langage de MonOrga, du navigateur au serveur.", en: "The language of MonOrga, from the browser to the server." }
     icon: typescript
+    since: "2023-10"
+    projects: [monorga, portfolio]
+  - id: javascript
+    category: languages
+    label: "JavaScript"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: javascript
+    since: "[TO PROVIDE]"
+  - id: php
+    category: languages
+    label: "PHP"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: php
+    since: "[TO PROVIDE]"
+  - id: nuxt
+    category: frameworks
+    label: "Nuxt"
+    blurb: { fr: "L’interface de MonOrga.", en: "The interface of MonOrga." }
+    icon: nuxt
+    since: "2023-10"
+    projects: [monorga, portfolio]
+  - id: vue
+    category: frameworks
+    label: "Vue.js"
+    blurb: { fr: "Les composants de l’interface de MonOrga.", en: "The interface components of MonOrga." }
+    icon: vue
+    since: "2023-10"
+    projects: [monorga]
+  - id: adonisjs
+    category: frameworks
+    label: "AdonisJS"
+    blurb: { fr: "L’API de MonOrga.", en: "The API of MonOrga." }
+    icon: adonisjs
+    since: "2023-10"
+    projects: [monorga]
+  - id: nodejs
+    category: frameworks
+    label: "Node.js"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: nodejs
+    since: "[TO PROVIDE]"
+  - id: symfony
+    category: frameworks
+    label: "Symfony"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: symfony
+    since: "[TO PROVIDE]"
+  - id: postgresql
+    category: data
+    label: "PostgreSQL"
+    blurb: { fr: "La base de données de MonOrga.", en: "The database of MonOrga." }
+    icon: postgresql
+    since: "2023-10"
+    projects: [monorga]
+  - id: docker
+    category: devops
+    label: "Docker"
+    blurb: { fr: "Les images qui partent en production.", en: "The images that go to production." }
+    icon: docker
+    since: "2023-10"
+    projects: [monorga]
+  - id: git
+    category: devops
+    label: "Git"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: git
+    since: "[TO PROVIDE]"
+  - id: gitlab-ci
+    category: devops
+    label: "GitLab CI/CD"
+    blurb: { fr: "Tests et déploiements automatisés à chaque livraison.", en: "Automated tests and deployments at every release." }
+    icon: gitlab-ci
+    since: "2023-10"
+    projects: [monorga]
+  - id: aws
+    category: devops
+    label: "AWS"
+    blurb: { fr: "L’hébergement de MonOrga : ECS, ECR, RDS.", en: "Where MonOrga runs: ECS, ECR, RDS." }
+    icon: aws
+    since: "2023-10"
+    projects: [monorga]
+  - id: github-actions
+    category: devops
+    label: "GitHub Actions"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: github-actions
+    since: "[TO PROVIDE]"
+  - id: terraform
+    category: devops
+    label: "Terraform"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: terraform
+    since: "[TO PROVIDE]"
+  - id: azure
+    category: devops
+    label: "Azure"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: azure
+    since: "[TO PROVIDE]"
+  - id: azure-devops
+    category: devops
+    label: "Azure DevOps"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: azure-devops
+    since: "[TO PROVIDE]"
+  - id: sonarqube
+    category: quality
+    label: "SonarQube"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: sonarqube
+    since: "[TO PROVIDE]"
+  - id: checkmarx
+    category: quality
+    label: "Checkmarx"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: checkmarx
+    since: "[TO PROVIDE]"
+  - id: jira
+    category: project-management
+    label: "Jira"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: jira
+    since: "[TO PROVIDE]"
+  - id: confluence
+    category: project-management
+    label: "Confluence"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: confluence
+    since: "[TO PROVIDE]"
+  - id: claude
+    category: ai
+    label: "Claude"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: claude
+    since: "[TO PROVIDE]"
+  - id: codex
+    category: ai
+    label: "Codex"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: codex
+    since: "[TO PROVIDE]"
+  - id: grok-build
+    category: ai
+    label: "Grok Build"
+    blurb: { fr: "Remplace Cursor : c’est le nouveau Cursor.", en: "Replaces Cursor: it is the new Cursor." }
+    icon: grok-build
+    since: "[TO PROVIDE]"
+  - id: n8n
+    category: ai
+    label: "n8n"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: n8n
+    since: "[TO PROVIDE]"
+  - id: crewai
+    category: ai
+    label: "CrewAI"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: crewai
+    since: "[TO PROVIDE]"
+  - id: pytorch
+    category: ai
+    label: "PyTorch"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: pytorch
+    since: "[TO PROVIDE]"
+    status: learning
+  - id: rag
+    category: ai
+    label: "RAG"
+    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    icon: rag
+    since: "[TO PROVIDE]"
+  - id: ub-mode
+    category: ai
+    label: "ub-mode"
+    blurb: { fr: "Une compétence d’agent qui impose une discipline d’ingénierie logicielle à l’IA quand elle écrit ou modifie du code.", en: "An agent skill that makes AI follow software engineering discipline when it writes or changes code." }
+    icon: ub-mode
     since: "[TO PROVIDE]"
