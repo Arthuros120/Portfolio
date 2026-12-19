@@ -160,9 +160,10 @@ export default defineNuxtConfig({
       { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.json' },
       { code: 'en', language: 'en', name: 'English', file: 'en.json' },
     ],
-    // Detection and the `lang` cookie live in app/plugins/i18n-fallback.client.ts, after hydration (Spec 11).
+    // The server sends `/` to the visitor's language (server/language.ts) and the browser stores each switch in the
+    // `lang` cookie (app/plugins/lang-cookie.client.ts): the module's own detection would redirect after the
+    // prerendered French page had loaded (Spec 11, decision 55).
     detectBrowserLanguage: false,
-    // The site is static: no server-side redirect while prerendering, detection runs in the browser.
     experimental: { nitroContextDetection: false },
     // Smaller client runtime (Spec 18 JavaScript budget): no global components or directives.
     bundle: { fullInstall: false },
