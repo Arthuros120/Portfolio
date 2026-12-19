@@ -14,7 +14,7 @@ branch: chore/47-container-image
 
 ## Scope
 - Nitro `node-server` output on the smallest maintained official Node image, non-root, read-only file system
-- Server-side language redirect of `/` (Spec 11), then remove the client plugin
+- Server-side language redirect of `/` (Spec 11): moved to issue 137 (decision 53)
 - Security and cache headers of Spec 19
 - Error pages wired
 
