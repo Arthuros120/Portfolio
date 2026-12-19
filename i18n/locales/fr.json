@@ -112,6 +112,7 @@
     "more": "En savoir plus",
     "parallel": "En parallèle : {list}",
     "keywords": "Mots clés",
+    "keywordList": "Mots clés : {list}",
     "callKind": "Prochaine escale",
     "callTitle": "Et si je faisais escale chez vous ?",
     "callLine": "La suite du voyage reste à écrire.",

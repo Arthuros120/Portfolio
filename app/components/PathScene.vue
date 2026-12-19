@@ -75,6 +75,10 @@ watch(reduced, value => engine?.setReduced(value))
 watch(modalOpen, open => engine?.setPaused(open))
 // Moored at the departure port, the arrows are hidden; they fade in as the port's layer leaves (Spec 04).
 const moored = computed(() => status.value.portPresence >= 0.99)
+// Arrows, mini-map, bubbles and legend are created when the boat starts to leave, still faded by `moored`: hidden at
+// the port, they were a seventh of the first HTML and of its hydration (issue 146).
+const leftPort = ref(false)
+watch(() => status.value.portPresence < 1, leaving => leftPort.value ||= leaving, { immediate: true })
 const last = computed(() => props.stops.length - 1)
 // Focus is never lost when the port's layer leaves or returns (Specs 04, 13): it passes from the sail control to the
 // next arrow, and back on return.
@@ -193,6 +197,7 @@ function raiseWind(event: MouseEvent) {
         </p>
       </div>
       <div
+        v-if="leftPort"
         class="path-scene__chrome"
         :class="{ 'path-scene__chrome--moored': moored }"
         :inert="moored"
@@ -255,6 +260,7 @@ function raiseWind(event: MouseEvent) {
       </p>
     </div>
     <SceneLegend
+      v-if="leftPort"
       class="path-scene-legend"
       :class="{ 'path-scene-legend--moored': moored }"
     />
