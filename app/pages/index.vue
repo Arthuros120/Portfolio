@@ -139,6 +139,14 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
   background: var(--site-wash);
 }
 
+// The sections far below the scene are not laid out or painted before they near the screen: less work during the load
+// (Spec 18 TBT budget). The browser keeps their last size, so anchors and the scroll do not jump.
+#skills,
+#about {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60rem;
+}
+
 // Identity layer of the mockup (`.idk`, `.idn`, Spec 03).
 .hero-role {
   margin: 0 0 0.4rem;
