@@ -72,9 +72,6 @@ jobs:
       # The S3 backend reads AWS variable names; they hold the same Scaleway key.
       AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
-      OVH_APPLICATION_KEY: ${{ secrets.OVH_APPLICATION_KEY }}
-      OVH_APPLICATION_SECRET: ${{ secrets.OVH_APPLICATION_SECRET }}
-      OVH_CONSUMER_KEY: ${{ secrets.OVH_CONSUMER_KEY }}
       TF_VAR_image: ${{ vars.PRODUCTION_IMAGE }}
       TF_VAR_enable_private_area: ${{ vars.ENABLE_PRIVATE_AREA || 'false' }}
     steps:

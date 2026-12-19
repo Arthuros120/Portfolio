@@ -7,18 +7,14 @@ Terraform code that runs [arthurhamelin.fr](https://arthurhamelin.fr) on Scalewa
 ```mermaid
 flowchart LR
   visitor((Visitor)) -->|HTTPS| dns
-  subgraph ovh[OVHcloud]
-    registrar[Registrar<br/>arthurhamelin.fr]
-  end
   subgraph scw[Scaleway, fr-par]
-    dns[Domains and DNS<br/>ALIAS @, CNAME www]
+    dns[Domains and DNS<br/>arthurhamelin.fr<br/>ALIAS @, CNAME www]
     container[Serverless Container<br/>Nitro server, scales to zero]
     sql[(Serverless SQL Database<br/>PostgreSQL)]
     tem[Transactional Email<br/>SPF, DKIM, DMARC]
     state[(Object Storage<br/>Terraform state, versioned)]
   end
   ghcr[GHCR image<br/>released by the site repo] -->|pulled at deploy| container
-  registrar -->|NS delegation| dns
   dns --> container
   container -->|IAM key, lot 2| sql
   container -->|sign-in links, lot 2| tem
@@ -27,7 +23,7 @@ flowchart LR
 | Piece | Why |
 | --- | --- |
 | Serverless Container | Runs the image of the site, sleeps when nobody visits, costs nothing inside the free tier. |
-| DNS at Scaleway, domain at OVHcloud | The canonical host is the bare domain; it needs an `ALIAS` record, which the OVHcloud zone does not offer. |
+| Domain and DNS at Scaleway | The canonical host is the bare domain, which needs an `ALIAS` record; DNS hosting is free for domains registered at Scaleway. |
 | Serverless SQL Database | PostgreSQL billed per second of query, for the private area (lot 2). Off until `enable_private_area = true`. |
 | Transactional Email | Mails of the private area. Off until `enable_private_area = true`. |
 | Object Storage | Remote state, versioned, locked with a lock file. |
@@ -37,9 +33,9 @@ Security headers are set by the Nitro server inside the image, not here.
 ## Layout
 
 ```
-bootstrap/                 one-off: state bucket, domain ownership record
+bootstrap/                 one-off: state bucket
 modules/site/              namespace + container
-modules/dns/               registrar delegation, web records
+modules/dns/               web records (ALIAS @, CNAME www)
 modules/database/          Serverless SQL Database + IAM application and key
 modules/email/             TEM domain + SPF, DKIM, DMARC, MX records
 environments/production/   arthurhamelin.fr and www
@@ -48,13 +44,13 @@ environments/staging/      staging.arthurhamelin.fr, same module, not indexed
 
 ## First setup
 
-1. Create a Scaleway project and an API key; create OVHcloud API credentials limited to `/domain/arthurhamelin.fr/*`.
-2. In the Scaleway console, add `arthurhamelin.fr` to Domains and DNS with **Manage as external** and copy the challenge token.
-3. `cd infra/bootstrap && terraform init && terraform apply -var project_id=… -var scaleway_challenge=…`: creates the state bucket and the `_scaleway-challenge` TXT record at OVHcloud.
-4. Once Scaleway shows the domain as validated: `cd infra/environments/production`, copy `terraform.tfvars.example` to `terraform.tfvars`, then `terraform init && terraform plan`.
-5. `terraform apply`: delegates the zone to Scaleway, creates the container and binds the domains.
+1. Create a Scaleway project and an API key.
+2. Transfer `arthurhamelin.fr` to Scaleway Domains and DNS (auth code from the previous registrar), then set its name servers to Scaleway's.
+3. `cd infra/bootstrap && terraform init && terraform apply -var project_id=…`: creates the state bucket.
+4. Once the transfer is done: `cd infra/environments/production`, copy `terraform.tfvars.example` to `terraform.tfvars`, then `terraform init && terraform plan`.
+5. `terraform apply`: creates the container, the DNS records, and binds the domains.
 
-Credentials come from the environment: `SCW_ACCESS_KEY`, `SCW_SECRET_KEY`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` (the same Scaleway key, for the S3 backend), `OVH_APPLICATION_KEY`, `OVH_APPLICATION_SECRET`, `OVH_CONSUMER_KEY`.
+Credentials come from the environment: `SCW_ACCESS_KEY`, `SCW_SECRET_KEY`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` (the same Scaleway key, for the S3 backend).
 
 ## Continuous integration
 

@@ -2,7 +2,6 @@ terraform {
   required_version = ">= 1.10"
   required_providers {
     scaleway = { source = "scaleway/scaleway", version = "~> 2.95" }
-    ovh      = { source = "ovh/ovh", version = "~> 2.27" }
   }
 
   # Credentials come from AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY (a Scaleway
@@ -25,8 +24,4 @@ provider "scaleway" {
   region     = "fr-par"
   zone       = "fr-par-1"
   project_id = var.project_id
-}
-
-provider "ovh" {
-  endpoint = "ovh-eu"
 }

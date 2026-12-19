@@ -1,17 +1,6 @@
-# The domain stays registered at OVHcloud, but its zone is served by Scaleway:
-# the apex must point to a container hostname, which needs an ALIAS record,
-# and the OVHcloud zone has no ALIAS type.
-resource "ovh_domain_name_servers" "this" {
-  domain = var.domain
-
-  dynamic "servers" {
-    for_each = var.scaleway_nameservers
-    content {
-      host = servers.value
-    }
-  }
-}
-
+# The domain is registered at Scaleway, whose DNS is free for its own domains.
+# The apex points to the container through an ALIAS record (a CNAME cannot
+# sit at the apex).
 resource "scaleway_domain_record" "apex" {
   dns_zone = var.domain
   name     = ""

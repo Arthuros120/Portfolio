@@ -1,12 +1,6 @@
 variable "domain" {
-  description = "Domain registered at OVHcloud whose DNS is delegated to Scaleway (arthurhamelin.fr)."
+  description = "Domain registered at Scaleway (arthurhamelin.fr)."
   type        = string
-}
-
-variable "scaleway_nameservers" {
-  description = "Scaleway Domains and DNS nameservers set at the OVHcloud registrar."
-  type        = list(string)
-  default     = ["ns0.dom.scw.cloud", "ns1.dom.scw.cloud"]
 }
 
 variable "container_hostname" {

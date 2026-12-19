@@ -13,8 +13,8 @@ branch: chore/106-infrastructure
 **Specs:** GLOBAL, 15, 17 (in `docs/specs/`). **Depends on:** none to write it; applying it needs #47 and #48.
 
 ## Scope
-- `infra/bootstrap`: state bucket (Scaleway Object Storage, versioned) and the ownership record of the domain
-- `infra/modules`: `site` (Serverless Container from the GHCR image), `dns` (zone delegated from OVHcloud to Scaleway, ALIAS on the apex), `database` (Serverless SQL Database + IAM key, lot 2), `email` (Transactional Email + SPF, DKIM, DMARC, lot 2)
+- `infra/bootstrap`: state bucket (Scaleway Object Storage, versioned)
+- `infra/modules`: `site` (Serverless Container from the GHCR image), `dns` (domain transferred to Scaleway, ALIAS on the apex), `database` (Serverless SQL Database + IAM key, lot 2), `email` (Transactional Email + SPF, DKIM, DMARC, lot 2)
 - `infra/environments`: `production` (arthurhamelin.fr, www) and `staging` (staging.arthurhamelin.fr, not indexed)
 - Workflow `terraform.yml`, only on changes under `infra/`: fmt, validate, TFLint, Trivy; plan commented on PRs; apply only on `main`, behind the `production` environment approval
 - Specs: GLOBAL and 15 no longer send deployment to a separate repository; 17 names the host
