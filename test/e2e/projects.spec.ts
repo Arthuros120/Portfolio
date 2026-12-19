@@ -11,8 +11,9 @@ test.describe('without JavaScript', () => {
   test('every project is readable in the static HTML', async ({ page }) => {
     await page.goto('/')
     const cards = page.locator('ul[aria-labelledby="projects-title"] > li')
-    await expect(cards).toHaveCount(5)
-    await expect(cards.locator('h3')).toHaveText(['MonOrga', 'Ce portfolio', 'Lifespanning', 'CashBa', 'RunningMap'])
+    await expect(cards.locator('h3')).toHaveText([
+      'MonOrga', 'Ce portfolio', 'Lifespanning', 'CashBah', 'RunningMap', 'SetAi', 'Kiosque visio', 'Études', 'Personnel',
+    ])
     await expect(cards.first()).toContainText('public restreint')
     await expect(cards.first()).toContainText('40\u202F000 collaborateurs')
   })
