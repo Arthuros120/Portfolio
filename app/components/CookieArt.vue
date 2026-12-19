@@ -1,5 +1,10 @@
 <!-- The sea biscuit of the language cookie (mockup v11, boards EtatCookie and Legal), decorative. Its bites take the
      colour of the ground it sits on: set --cookie-ground there. -->
+<script setup lang="ts">
+// The biscuit's holes, drawn like the mockup's sea biscuit.
+const holes = [[19, 21], [26.5, 21], [19, 28.5], [26.5, 28.5], [34, 28.5], [19, 36], [26.5, 36], [34, 36], [41.5, 36], [19, 43.5], [26.5, 43.5], [34, 43.5], [41.5, 43.5]]
+</script>
+
 <template>
   <svg
     class="cookie-art"
@@ -70,11 +75,6 @@
     />
   </svg>
 </template>
-
-<script lang="ts">
-// The biscuit's holes, drawn like the mockup's sea biscuit.
-const holes = [[19, 21], [26.5, 21], [19, 28.5], [26.5, 28.5], [34, 28.5], [19, 36], [26.5, 36], [34, 36], [41.5, 36], [19, 43.5], [26.5, 43.5], [34, 43.5], [41.5, 43.5]]
-</script>
 
 <style lang="scss" scoped>
 .outer { fill: var(--scene-sail); }

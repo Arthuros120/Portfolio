@@ -16,7 +16,7 @@ const repository = 'https://github.com/Arthuros120/Portfolio'
 const year = new Date().getFullYear()
 // "Back to the scene" only where the scene is: the annex pages have their own way home (Spec 17).
 const route = useRoute()
-const onHome = computed(() => String(route.name ?? '').startsWith('index'))
+const onHome = computed(() => !route.meta.annex)
 </script>
 
 <template>

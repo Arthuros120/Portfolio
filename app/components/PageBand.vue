@@ -29,11 +29,13 @@ const size = computed(() => {
         v-for="(part, index) in art.parts"
         :key="index"
       >
-        <!-- eslint-disable-next-line vue/no-v-html -- markup generated from the mockup by scripts/page-bands.mjs, never from content -->
+        <!-- The markup is generated from the mockup by scripts/page-bands.mjs, never from content. -->
+        <!-- eslint-disable vue/no-v-html -->
         <g
           v-if="typeof part === 'string'"
           v-html="part"
         />
+        <!-- eslint-enable vue/no-v-html -->
         <g
           v-else
           :transform="part.boat.transform"
