@@ -24,6 +24,16 @@ const { data: projects } = await useContentData('projects')
 const { data: skills } = await useContentData('skills')
 const { data: interests } = await useContentData('interests')
 const { data: social } = await useContentData('social')
+const { data: availability } = await useContentData('availability')
+// The hero's availability line (Spec 03, same data as the contact, Spec 09): from its date, or now once it has passed.
+const availabilityLine = computed(() => {
+  const until = availability.value?.until
+  if (!availability.value || !until || until.startsWith('[')) return null
+  const kinds = new Intl.ListFormat(lang.value, { type: 'disjunction' }).format(availability.value.openTo.map(kind => t(`availability.${kind}`)))
+  if (new Date(until) <= new Date()) return t('availability.now', { kinds })
+  const date = new Intl.DateTimeFormat(lang.value, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(until))
+  return t('availability.from', { date, kinds })
+})
 const stops = computed(() => toSceneStops(path.value?.path ?? [], { locale: lang.value, today: t('scene.today') }))
 // The scene's stop, so the step list shows where the boat is (Spec 04: boat, mini-map and list stay in sync).
 const position = ref(0)
@@ -76,12 +86,14 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
             to="#projects"
             :prefetch="false"
             variant="outline"
+            color="neutral"
             :label="t('hero.projects')"
           />
           <UButton
             to="#contact"
             :prefetch="false"
             variant="outline"
+            color="neutral"
             :label="t('hero.contact')"
           />
           <UButton
@@ -89,9 +101,16 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
             :to="cv[lang].file"
             external
             variant="outline"
+            color="neutral"
             :aria-label="t('hero.cvLabel')"
             :label="t('hero.cv')"
           />
+        </p>
+        <p
+          v-if="availabilityLine"
+          class="hero-availability"
+        >
+          {{ availabilityLine }}
         </p>
       </PathScene>
       <IdleStepList
@@ -101,13 +120,14 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
     </section>
     <section
       id="projects"
-      class="page-band"
+      class="page-section page-band"
       aria-labelledby="projects-title"
     >
       <IdleProjectGrid :projects="projects?.projects ?? []" />
     </section>
     <section
       id="skills"
+      class="page-section"
       aria-labelledby="skills-title"
     >
       <IdleSkillsSection
@@ -117,7 +137,7 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
     </section>
     <section
       id="about"
-      class="page-band"
+      class="page-section page-band"
       aria-labelledby="about-title"
     >
       <IdleAboutSection
@@ -128,6 +148,7 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
     <section
       v-if="spoken"
       id="recommendations"
+      class="page-section"
       aria-labelledby="recommendations-title"
     >
       <IdleRecommendationsSection :path="path?.path ?? []" />
@@ -145,16 +166,36 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
 </template>
 
 <style lang="scss" scoped>
+// The sections under the scene (mockup `.section`): each one rises over the one before with a wave crest of its
+// own colour (`.section::before`), so the page reads as layers of sea.
+.page-section {
+  position: relative;
+  background: var(--ui-bg);
+
+  &::before {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% - 1px);
+    left: 0;
+    height: 16px;
+    background: inherit;
+    content: '';
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='16' viewBox='0 0 80 16'%3E%3Cpath d='M0 16V9q20-12 40 0t40 0v7z'/%3E%3C/svg%3E") repeat-x left bottom / 80px 16px;
+    pointer-events: none;
+  }
+}
+
 // A section on the pale sea between sections (mockup `.bd-wash`).
 .page-band {
   background: var(--site-wash);
 }
 
 // The sections far below the scene are not laid out or painted before they near the screen: less work during the load
-// (Spec 18 TBT budget). The browser keeps their last size, so anchors and the scroll do not jump.
-#skills,
-#about,
-#recommendations {
+// (Spec 18 TBT budget). The browser keeps their last size, so anchors and the scroll do not jump. On the content, not
+// the section: that containment clips, and would cut the section's wave crest.
+#skills > *,
+#about > *,
+#recommendations > * {
   content-visibility: auto;
   contain-intrinsic-size: auto 60rem;
 }
@@ -185,6 +226,30 @@ useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?
   @media (min-width: 75rem) {
     font-size: 1.125rem;
     line-height: 1.55;
+  }
+}
+
+// Mockup `.idv`: one line under the CTAs, the accent dot as the light of availability; phones read it at Contact.
+.hero-availability {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.95rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+
+  &::before {
+    flex: none;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 9999px;
+    background: var(--site-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--site-accent) 35%, transparent);
+    content: '';
+  }
+
+  @media (min-width: 75rem) {
+    display: flex;
   }
 }
 

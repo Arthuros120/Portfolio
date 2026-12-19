@@ -87,6 +87,7 @@ function move(delta: number) {
     >
       <UButton
         variant="outline"
+        color="neutral"
         icon="i-lucide-chevron-left"
         :aria-label="t('about.previous')"
         :aria-disabled="atStart"
@@ -100,6 +101,7 @@ function move(delta: number) {
       </p>
       <UButton
         variant="outline"
+        color="neutral"
         icon="i-lucide-chevron-right"
         :aria-label="t('about.next')"
         :aria-disabled="atEnd"

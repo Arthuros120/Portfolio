@@ -190,5 +190,13 @@
     "title": "Words from the crew",
     "lead": "A sailor is judged at sea: over to the people who sailed with me.",
     "step": "See the “{name}” step"
+  },
+  "availability": {
+    "from": "Available from {date}: {kinds}",
+    "now": "Available now: {kinds}",
+    "interim": "temping",
+    "freelance": "freelance",
+    "cdd": "fixed-term",
+    "cdi": "permanent"
   }
 }

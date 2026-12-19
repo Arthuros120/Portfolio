@@ -77,6 +77,7 @@ const moreOpen = ref(false)
           <UButton
             to="#contact"
             variant="outline"
+            color="neutral"
             :label="t('nav.contact')"
           />
           <UButton

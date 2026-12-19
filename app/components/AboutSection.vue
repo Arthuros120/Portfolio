@@ -195,6 +195,8 @@ $radius: 0.5rem;
 
 .interest-card__title {
   margin: 0;
+  // Mockup `.ab-t`: the text face, not the titles' Chewy.
+  font-family: var(--font-sans);
   padding-inline: 0.3rem;
   color: var(--ui-text-highlighted);
   font-size: 1.0625rem;

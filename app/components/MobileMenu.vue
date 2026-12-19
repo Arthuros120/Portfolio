@@ -66,6 +66,7 @@ const menuOpen = ref(false)
           :to="cv[lang].file"
           external
           variant="outline"
+          color="neutral"
           class="flex-[1_1_9rem] justify-center"
           icon="i-lucide-download"
           :label="t('header.cvLabel')"
