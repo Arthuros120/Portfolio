@@ -42,6 +42,19 @@ Content may hold `[PLACEHOLDER]` and `[TO PROVIDE]` while it is being written (S
 - `pnpm generate` is the production build: it fails, naming the file and field of each marker left in rendered content (hidden path steps excepted) and each missing CV file. Never use `ALLOW_PLACEHOLDERS` for a release.
 - Every build fails on a public recommendation letter whose PDF is missing. A recommendation needs the date of its author's written agreement (`consent`), so none can be committed before it exists.
 
+## Release
+
+Only Arthur releases (Spec 15). Merge `dev` into `main`, then tag `main` with a version and push the tag:
+
+```sh
+git tag v1.0.0 && git push origin v1.0.0
+```
+
+`.github/workflows/release.yml` checks the code, builds the image with the strict placeholder guard, checks it running
+(`scripts/check-image.sh`) and pushes `ghcr.io/arthuros120/portfolio:<version>` and `:sha-<commit>`. To publish an
+existing tag again, run the workflow by hand with that tag. The repository variable `UMAMI_WEBSITE_ID` turns analytics
+on; without it the site ships without them. Pull requests and branch pushes build the image but never push it.
+
 ## Security
 
 - Never commit a secret; the site needs none (no `.env`).

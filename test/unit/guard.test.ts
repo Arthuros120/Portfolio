@@ -17,13 +17,11 @@ describe('findMarkers', () => {
 })
 
 describe('findMissingFiles', () => {
-  it('names the missing CV and sharing image of each locale', () => {
+  it('names the missing CV of each locale, not the optional sharing images', () => {
     const content = { cv: { fr: { file: '/cv/fr.pdf' }, en: { file: '/cv/en.pdf' } } } as unknown as Content
     expect(findMissingFiles(content, '/nowhere')).toEqual([
       'content/cv.yaml: fr.file: /cv/fr.pdf does not exist',
       'content/cv.yaml: en.file: /cv/en.pdf does not exist',
-      'public/og/og-fr.png (sharing image, 1200×630) does not exist',
-      'public/og/og-en.png (sharing image, 1200×630) does not exist',
     ])
   })
 })
