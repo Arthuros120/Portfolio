@@ -198,7 +198,9 @@ export default defineNuxtConfig({
         'object-src': ['\'none\''],
         'form-action': ['\'none\''],
         'frame-ancestors': ['\'none\''],
-        'upgrade-insecure-requests': true,
+        // No upgrade-insecure-requests: every address is relative and HSTS already keeps the site on HTTPS, while
+        // WebKit applies it to http://localhost too, which broke every test page in Safari.
+        'upgrade-insecure-requests': false,
       },
       strictTransportSecurity: { maxAge: 63072000, includeSubdomains: true },
       xContentTypeOptions: 'nosniff',

@@ -62,7 +62,7 @@ security: {
 - Only `connect-src https://gateway.umami.is` is needed.
 - **Decision:** data is sent **directly** to Umami Cloud. No proxy through the site's own server.
 
-**As built (#45, decision 52):** `nuxt-security` with `ssg.meta` and `ssg.nitroHeaders`: one policy per page, the same in the `<meta>` and in the Nitro server's header (which adds `frame-ancestors 'none'`), so the two layers above became one. Added from the tests: `media-src 'self'` for the project videos. Umami goes through `nuxt-umami` (decision 51), which posts to `gateway.umami.is` with no tracker script, so `script-src` needs no Umami origin either. `test/e2e/csp.spec.ts` fails on any `securitypolicyviolation` on the homes, a step, a project, the lightbox, the legal notice, the 404 and the CV link, light and dark.
+**As built (#45, decision 52):** `nuxt-security` with `ssg.meta` and `ssg.nitroHeaders`: one policy per page, the same in the `<meta>` and in the Nitro server's header (which adds `frame-ancestors 'none'`), so the two layers above became one. Added from the tests: `media-src 'self'` for the project videos. Removed: `upgrade-insecure-requests`, redundant with HSTS and relative addresses, and applied by WebKit to `http://localhost`, where it broke every test page. Umami goes through `nuxt-umami` (decision 51), which posts to `gateway.umami.is` with no tracker script, so `script-src` needs no Umami origin either. `test/e2e/csp.spec.ts` fails on any `securitypolicyviolation` on the homes, a step, a project, the lightbox, the legal notice, the 404 and the CV link, light and dark.
 
 ## Other HTTP headers (Must)
 ```
