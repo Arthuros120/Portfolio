@@ -3,8 +3,8 @@
 // an empty optional link is hidden.
 const { t, locale } = useI18n()
 const lang = computed(() => locale.value as 'fr' | 'en')
-const { data: profile } = await useContentData('profile')
-const { data: social } = await useContentData('social')
+const { data: profile } = useContentData('profile')
+const { data: social } = useContentData('social')
 
 const networks = [
   { key: 'linkedin', label: 'LinkedIn', icon: 'i-lucide-linkedin' },

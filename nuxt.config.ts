@@ -20,6 +20,9 @@ export default defineNuxtConfig({
   content: {
     experimental: { sqliteConnector: 'native' },
   },
+  // CSS only for the Nuxt UI components the app uses, and no prose theme (content is YAML, nothing renders Markdown):
+  // the full theme made a 260 KB stylesheet that the first style pass paid for (issue 102).
+  ui: { prose: false, experimental: { componentDetection: true } },
   compatibilityDate: '2026-12-18',
   nitro: {
     prerender: {
