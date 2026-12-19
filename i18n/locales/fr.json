@@ -142,6 +142,23 @@
     "count": "{index} sur {total}",
     "captions": "Sous-titres"
   },
+  "skillSection": {
+    "title": "Mes outils de bord",
+    "lead": "La caisse à outils que j’embarque à chaque traversée.",
+    "learning": "en cours",
+    "since": "Depuis {date}",
+    "duration": "Durée",
+    "projects": "Projets",
+    "groups": {
+      "languages": "Langages",
+      "frameworks": "Frameworks",
+      "data": "Données",
+      "devops": "DevOps et outils",
+      "quality": "Qualité et sécurité",
+      "project-management": "Gestion de projet",
+      "ai": "IA"
+    }
+  },
   "recs": {
     "title": "recommandation | recommandations",
     "quote": "« {quote} »",
