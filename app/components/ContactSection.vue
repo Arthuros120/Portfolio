@@ -6,7 +6,6 @@ const lang = computed(() => locale.value as 'fr' | 'en')
 const { data: contact } = useContentData('contact')
 const { data: availability } = useContentData('availability')
 const { data: social } = useContentData('social')
-const dock = useDock()
 const cvLink = useCv()
 
 const networks = [
@@ -73,10 +72,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
 
 <template>
   <div class="contact">
-    <ContactPort
-      :boat="dock"
-      :sent="drafting"
-    />
+    <ContactPort :sent="drafting" />
     <div class="contact__inner">
       <div class="contact__about">
         <h2

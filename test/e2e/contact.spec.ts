@@ -26,6 +26,8 @@ test.describe('without JavaScript', () => {
 test('after hydration: the countdown, then the draft and the bottle on “Écrire un e-mail”', async ({ page }) => {
   await gotoHydrated(page, '/')
   const section = page.locator('#contact')
+  // The section hydrates at its first use (Spec 18 TBT budget): the pointer over it is enough.
+  await section.getByRole('heading', { level: 2 }).hover()
   await expect(section).toContainText(/Disponible (dans \d+ jours?|dès maintenant)\./)
   // The mail app is not opened during the test: the draft in the page is what is checked.
   await page.evaluate(() => document.addEventListener('click', (event) => {

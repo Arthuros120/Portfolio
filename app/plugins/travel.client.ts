@@ -9,7 +9,6 @@
 export default defineNuxtPlugin(() => {
   const router = useRouter()
   const trip = useTrip()
-  const dock = useDock()
   let frame = 0
   let timer: ReturnType<typeof setTimeout> | undefined
   let finish: (() => void) | null = null
@@ -56,16 +55,27 @@ export default defineNuxtPlugin(() => {
   }
 
   /**
-   * At the contact, the boat sails into the port and moors (Spec 09); with reduced motion it is already there.
+   * Moves the contact port's boat (Spec 09). On the page, not through Vue: the contact section hydrates only when it is
+   * used (Spec 18 TBT budget), and the travel must move its boat before that.
+   * @param state Gone while the travel runs, sailing in when it lands, or back at its pontoon.
+   */
+  function dock(state: 'away' | 'arriving' | 'moored') {
+    const port = document.querySelector('#contact .port')
+    port?.classList.toggle('port--away', state === 'away')
+    port?.classList.toggle('port--arriving', state === 'arriving')
+  }
+
+  /**
+   * At the contact, the boat sails into the port and moors; with reduced motion it is already there.
    */
   function moor() {
     if (reduced()) {
-      dock.value = 'moored'
+      dock('moored')
       return
     }
-    dock.value = 'away'
+    dock('away')
     // Two frames: the port must paint the boat gone before the arrival starts, or the animation does not restart.
-    requestAnimationFrame(() => requestAnimationFrame(() => (dock.value = 'arriving')))
+    requestAnimationFrame(() => requestAnimationFrame(() => dock('arriving')))
   }
 
   /**
@@ -83,7 +93,7 @@ export default defineNuxtPlugin(() => {
     }
     if (trip.value) trip.value = null
     // A travel to the contact handed back halfway: the boat waits at its pontoon.
-    if (dock.value === 'away') dock.value = 'moored'
+    if (document.querySelector('#contact .port--away')) dock('moored')
   }
 
   /**
@@ -114,7 +124,7 @@ export default defineNuxtPlugin(() => {
     const start = performance.now()
     if (big) trip.value = { direction, duration }
     // The boat leaves the port while the page sails to it, and comes in when the travel lands.
-    if (id === 'contact') dock.value = 'away'
+    if (id === 'contact') dock('away')
     /** Jumps to the end, lands, and lowers the sea of a big travel. */
     finish = () => {
       scrollTo({ top: to, behavior: 'instant' })

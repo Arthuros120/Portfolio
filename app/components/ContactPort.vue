@@ -2,9 +2,8 @@
 // The contact port (Spec 09, mockup `.port`): the port still to be built, drawn in dashes, where the boat moors at the
 // end of the page. Decorative: hidden from assistive technology. The boat is moored without JavaScript and with
 // reduced motion; after the travel to the contact it sails in (`arriving`), and a bottle leaves when the visitor writes.
+// The travel (app/plugins/travel.client.ts) adds `port--away` then `port--arriving` to move the boat.
 defineProps<{
-  /** Moored, gone (the travel is on its way) or sailing in. */
-  boat: 'moored' | 'away' | 'arriving'
   /** Whether the message in a bottle has left. */
   sent: boolean
 }>()
@@ -13,7 +12,7 @@ defineProps<{
 <template>
   <div
     class="port"
-    :class="{ 'port--away': boat === 'away', 'port--arriving': boat === 'arriving', 'port--sent': sent }"
+    :class="{ 'port--sent': sent }"
     aria-hidden="true"
   >
     <svg

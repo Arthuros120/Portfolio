@@ -17,8 +17,8 @@ const IdleSkillsSection = hydrateWhenUsed(SkillsSection)
 const IdleAboutSection = hydrateWhenUsed(AboutSection)
 const IdleRecommendationsSection = hydrateWhenUsed(RecommendationsSection)
 const IdlePostsSection = hydrateWhenUsed(PostsSection)
-// Idle, not on use: the travel to the contact moves its boat without touching the section (Spec 09).
-const IdleContactSection = hydrateWhenIdle(ContactSection)
+// The travel to the contact moves its boat on the page itself, so the section waits for its first use too.
+const IdleContactSection = hydrateWhenUsed(ContactSection)
 
 const { locale, t } = useI18n()
 const lang = computed(() => locale.value as 'fr' | 'en')
