@@ -62,12 +62,14 @@ security: {
 - Only `connect-src https://gateway.umami.is` is needed.
 - **Decision:** data is sent **directly** to Umami Cloud. No proxy through the site's own server.
 
+**As built (#45, decision 52):** `nuxt-security` with `ssg.meta` and `ssg.nitroHeaders`: one policy per page, the same in the `<meta>` and in the Nitro server's header (which adds `frame-ancestors 'none'`), so the two layers above became one. Added from the tests: `media-src 'self'` for the project videos. Umami goes through `nuxt-umami` (decision 51), which posts to `gateway.umami.is` with no tracker script, so `script-src` needs no Umami origin either. `test/e2e/csp.spec.ts` fails on any `securitypolicyviolation` on the homes, a step, a project, the lightbox, the legal notice, the 404 and the CV link, light and dark.
+
 ## Other HTTP headers (Must)
 ```
 Strict-Transport-Security: max-age=63072000; includeSubDomains
 X-Content-Type-Options: nosniff
 Referrer-Policy: strict-origin-when-cross-origin
-Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=(), interest-cohort=()
+Permissions-Policy: fullscreen=(self), camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=(), display-capture=()
 Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Resource-Policy: same-origin
 X-Frame-Options: DENY
