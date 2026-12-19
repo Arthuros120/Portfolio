@@ -21,6 +21,8 @@
     "@nuxt/content": "^3.17.0",
     "@nuxt/ui": "^4.13.3",
     "@nuxtjs/i18n": "^10.8.0",
+    "@nuxtjs/robots": "7.3.1",
+    "@nuxtjs/sitemap": "9.4.1",
     "micromark": "^4.0.3",
     "nuxt": "^4.7.1",
     "tailwindcss": "^4.3.5"

@@ -338,5 +338,9 @@
       "text": "Le site est en maintenance, en principe pour quelques minutes. Réessayez un peu plus tard.",
       "action": "Réessayer"
     }
+  },
+  "seo": {
+    "description": "{name}, {role} à {location}. {summary}",
+    "imageAlt": "Arthur Hamelin, son bateau et la traversée de son parcours"
   }
 }

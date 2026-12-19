@@ -57,7 +57,7 @@ watchEffect(() => {
   if (openProject.value) projectWanted.value = true
 })
 const entries = computed(() => toMapEntries(path.value?.path ?? [], { locale: lang.value, start: t('scene.start'), call: t('scene.call') }))
-useSeoMeta({ title: () => profile.value?.name, description: () => profile.value?.summary[lang.value] })
+useHomeSeo(profile, social)
 </script>
 
 <template>
