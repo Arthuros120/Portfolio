@@ -196,6 +196,10 @@
   --scene-day-whale: #4d6583;
   --scene-day-fish: #3d9be2;
   --scene-day-fish-jump: #506177;
+  /* The storm of the 500 page (mockup board Erreur): its clouds and the bolt's core. */
+  --scene-day-storm-1: #a9bdd2;
+  --scene-day-storm-2: #7f95ae;
+  --scene-day-bolt-core: #fff1bf;
   --scene-night-sky-1: #101b30;
   --scene-night-sky-2: #122138;
   --scene-night-sky-3: #152b45;
@@ -271,6 +275,9 @@
   --scene-night-whale: #4a6482;
   --scene-night-fish: #2f7fb0;
   --scene-night-fish-jump: #cad5e2;
+  --scene-night-storm-1: #2c4460;
+  --scene-night-storm-2: #3b5674;
+  --scene-night-bolt-core: #ffffff;
   /* One wave, repeated along a line (mockup v9). */
   --site-wave-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='12'%3E%3Cpath d='M0 7q12.5-6 25 0t25 0V0H0z'/%3E%3C/svg%3E");
 }
