@@ -17,7 +17,7 @@ const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="bg-deep text-on-deep">
+  <footer class="site-footer bg-deep text-on-deep">
     <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-1 px-4 pt-7 pb-6">
       <div>
         <p class="font-mono text-[1.0625rem] font-semibold tracking-tight text-on-deep-strong">
@@ -83,6 +83,23 @@ const year = new Date().getFullYear()
 </template>
 
 <style lang="scss" scoped>
+// The deep sea rises over the last section with the same wave crest as the sections (mockup `.ft::before`).
+.site-footer {
+  position: relative;
+
+  &::before {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% - 1px);
+    left: 0;
+    height: 16px;
+    background: inherit;
+    content: '';
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='16' viewBox='0 0 80 16'%3E%3Cpath d='M0 16V9q20-12 40 0t40 0v7z'/%3E%3C/svg%3E") repeat-x left bottom / 80px 16px;
+    pointer-events: none;
+  }
+}
+
 .footer-link {
   display: inline-flex;
   gap: 0.375rem;

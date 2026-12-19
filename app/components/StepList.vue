@@ -307,6 +307,8 @@ $radius: 0.85rem;
   margin: 0 0 1.45rem;
   padding-right: 7.6rem;
   color: var(--ui-text-highlighted);
+  // Mockup `.num` and `.cat`: the labels of a card are set like a logbook, in monospace.
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   text-transform: lowercase;
 
@@ -370,6 +372,7 @@ $radius: 0.85rem;
 
 .step-card__meta {
   margin: 0 0 0.3rem;
+  font-family: var(--font-mono); // mockup `.smeta`
   font-size: 0.8125rem;
   line-height: 1.35;
   overflow-wrap: anywhere;

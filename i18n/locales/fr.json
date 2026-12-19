@@ -190,5 +190,13 @@
     "title": "Paroles d’équipage",
     "lead": "Un marin se juge en mer : la parole est à celles et ceux qui ont navigué avec moi.",
     "step": "Voir l’étape « {name} »"
+  },
+  "availability": {
+    "from": "Disponible à partir du {date}, {kinds}",
+    "now": "Disponible dès maintenant, {kinds}",
+    "interim": "en intérim",
+    "freelance": "en freelance",
+    "cdd": "en CDD",
+    "cdi": "en CDI"
   }
 }

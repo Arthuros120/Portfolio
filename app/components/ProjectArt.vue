@@ -44,18 +44,18 @@ const art = computed(() => PROJECT_ART[props.name])
 </template>
 
 <style lang="scss" scoped>
-// The paints of the mockup's `.art*` classes, on the site's tokens.
+// The paints of the mockup's `.art*` classes, on the site's tokens; its `--pri` is the sail blue, not the text blue.
 .tint { fill: var(--site-tint); }
 .card { fill: var(--ui-bg); stroke: var(--ui-border-accented); stroke-width: 2; }
-.primary { fill: var(--ui-primary); }
+.primary { fill: var(--site-sail); }
 .paper { fill: var(--ui-bg); }
 .chip { fill: var(--site-chip); }
 .elevated { fill: var(--ui-bg-elevated); }
 .muted { fill: var(--ui-text-muted); }
 .ink { fill: var(--ui-text-highlighted); }
 .cloud { fill: var(--site-cloud); }
-.sea-1 { fill: color-mix(in srgb, var(--ui-primary) 28%, var(--ui-bg)); }
-.sea-2 { fill: color-mix(in srgb, var(--ui-primary) 55%, var(--ui-bg)); }
+.sea-1 { fill: color-mix(in srgb, var(--site-sail) 28%, var(--ui-bg)); }
+.sea-2 { fill: color-mix(in srgb, var(--site-sail) 55%, var(--ui-bg)); }
 .sea-3 { fill: var(--site-stage-border); }
 
 .line,
@@ -69,6 +69,6 @@ const art = computed(() => PROJECT_ART[props.name])
 
 .line { stroke: var(--ui-border-accented); stroke-width: 2; }
 .dashed { stroke: var(--ui-border-accented); stroke-width: 2; stroke-dasharray: 5 6; }
-.stroke-primary { stroke: var(--ui-primary); stroke-width: 3; }
+.stroke-primary { stroke: var(--site-sail); stroke-width: 3; }
 .stroke-paper { stroke: var(--ui-bg); stroke-width: 3.5; }
 </style>

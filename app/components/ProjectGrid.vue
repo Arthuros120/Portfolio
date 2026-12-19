@@ -118,10 +118,6 @@ function hasVideo(project: Project): boolean {
             aria-hidden="true"
           >
             {{ t('projectGrid.open') }}
-            <UIcon
-              name="i-lucide-arrow-right"
-              class="project-card__arrow"
-            />
           </span>
         </div>
       </li>
@@ -348,12 +344,6 @@ $radius: 0.5rem;
   font-weight: 600;
 }
 
-.project-card__arrow {
-  width: 1rem;
-  height: 1rem;
-  transition: transform 0.2s ease;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .project-card:hover,
   .project-card:has(:focus-visible) {
@@ -366,10 +356,6 @@ $radius: 0.5rem;
     .project-card__cue {
       text-decoration: underline;
       text-underline-offset: 0.18em;
-    }
-
-    .project-card__arrow {
-      transform: translateX(0.2rem);
     }
   }
 }
