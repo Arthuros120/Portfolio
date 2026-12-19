@@ -32,10 +32,10 @@ test('a click anywhere on a card opens its step, and the boat stays at the port'
 
 // The step details (#29, Spec 02 and 04): a readable URL opens them, Back closes them.
 test('a deep link opens the step details, and Back after a card closes them', async ({ page }) => {
-  await gotoHydrated(page, '/?step=placeholder-job')
+  await gotoHydrated(page, '/?step=enedis-apprentice')
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
-  await expect(dialog).toContainText('emploi')
+  await expect(dialog).toContainText('Recueil et analyse des besoins')
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
   await expect(page).not.toHaveURL(/step=/)
