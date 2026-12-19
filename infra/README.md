@@ -52,6 +52,16 @@ environments/staging/      staging.arthurhamelin.fr, same module, not indexed
 
 Credentials come from the environment: `SCW_ACCESS_KEY`, `SCW_SECRET_KEY`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` (the same Scaleway key, for the S3 backend).
 
+On a Mac, keep the key in the Keychain rather than in a file or the shell history. Store it once (each command prompts for the value):
+
+```sh
+security add-generic-password -U -s portfolio-scaleway -a access_key -w
+security add-generic-password -U -s portfolio-scaleway -a secret_key -w
+security add-generic-password -U -s portfolio-scaleway -a project_id -w
+```
+
+Then, in each new terminal, from the repository root: `source infra/scripts/scw-env.sh`. It exports the four variables above, plus `SCW_DEFAULT_PROJECT_ID` and `TF_VAR_project_id`, so `-var project_id=…` is no longer needed. After rotating the key in the console, run the first two commands again (`-U` replaces the old value).
+
 ## Continuous integration
 
 `.github/workflows/terraform.yml` runs only when `infra/` changes. Every pull request runs `fmt`, `validate`, TFLint and a Trivy configuration scan, then comments the production plan. A merge to `main` applies it after approval on the `production` GitHub environment. A new release of the site is deployed by setting the `PRODUCTION_IMAGE` repository variable to the new tag, then running the workflow by hand on `main`.
