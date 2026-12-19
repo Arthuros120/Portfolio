@@ -69,6 +69,8 @@ test('the step text follows the boat and opens the step details', async ({ page 
 
 // The recommendation bubbles (#30, Spec 20), on a fixture path: two speakers at a port, one at a buoy.
 test('the people of a step speak in bubbles, by keyboard too', async ({ page }) => {
+  // Two crossings: WebKit on a CI runner takes up to 20 s for one, more than the default 30 s for the whole test.
+  test.setTimeout(75000)
   await gotoHydrated(page, '/e2e/bubbles')
   const scene = page.locator('.path-scene')
   await expect.poll(() => scene.locator('canvas').evaluate((element: HTMLCanvasElement) => element.width), { timeout: 20000 }).toBeGreaterThan(300)
