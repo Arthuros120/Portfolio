@@ -42,3 +42,22 @@ test.describe('reduced motion', () => {
     await expect(page.locator('.trip')).not.toBeAttached()
   })
 })
+
+// Issue 128: an address opened with an anchor stays at its section, and the page hydrates without an error.
+for (const [path, id] of [['/#projects', 'projects'], ['/mentions-legales#cookies', 'cookies']]) {
+  test(`${path} opens at its anchor without a hydration error`, async ({ page }) => {
+    const errors: string[] = []
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text())
+    })
+    page.on('pageerror', error => errors.push(error.message))
+    await gotoHydrated(page, path)
+    // The header hydrates when the browser is idle: its popovers were the ones that failed.
+    await page.getByRole('banner').hover()
+    await page.waitForTimeout(500)
+    // In view, not at the top: near the end of a short page the browser cannot bring the anchor any higher.
+    await expect(page.locator(`#${id}`)).toBeInViewport()
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
+    expect(errors).toEqual([])
+  })
+}

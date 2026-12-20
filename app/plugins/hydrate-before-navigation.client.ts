@@ -9,7 +9,10 @@ export default defineNuxtPlugin((nuxtApp) => {
     await new Promise(resolve => setTimeout(resolve))
     hydrateDeferred()
   })
-  useRouter().beforeEach(() => {
+  // Only a change of page re-renders what holds the header and footer. Nuxt's own navigations to the anchor of the
+  // first address come just after the first hydration, and hydrating the deferred parts then broke them (issue 128).
+  useRouter().beforeEach((to, from) => {
+    if (to.path === from.path) return
     hydrateDeferred()
   })
 })

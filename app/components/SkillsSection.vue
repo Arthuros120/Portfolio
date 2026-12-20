@@ -10,6 +10,7 @@ const props = defineProps<{ skills: Skill[], projects: Collections['projects']['
 
 const { locale, t } = useI18n()
 const route = useRoute()
+const linkHash = useLinkHash()
 const lang = computed(() => locale.value as 'fr' | 'en')
 // The marks travel in the page's payload, not in its JavaScript: the client build drops this import (Spec 18 budget).
 const marks = useState<Record<string, string>>('skill-marks', () => (import.meta.server ? SKILL_MARKS : {}))
@@ -79,7 +80,7 @@ function unpin() {
  * @returns The route.
  */
 function projectOf(id: string) {
-  return { query: { ...route.query, project: id }, hash: route.hash }
+  return { query: { ...route.query, project: id }, hash: linkHash.value }
 }
 </script>
 
