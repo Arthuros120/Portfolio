@@ -44,6 +44,22 @@ function detailsOf(id: string) {
 function alongside(step: Step): string {
   return parallelSteps(props.path, step).filter(other => !other.hidden).map(other => other.title[lang.value]).join(', ')
 }
+
+/**
+ * What the card leaves to the details, as one line for screen readers and search engines: the place, the steps
+ * alongside and the keywords. One paragraph rather than an element each and a list item per keyword: the cards were a
+ * quarter of the page's first HTML (issue 146).
+ * @param step The step.
+ * @returns The line, or an empty string.
+ */
+function hiddenFacts(step: Step): string {
+  const parallel = alongside(step)
+  return [
+    step.place?.city,
+    parallel && t('steps.parallel', { list: parallel }),
+    step.keywords && t('steps.keywordList', { list: step.keywords[lang.value].join(', ') }),
+  ].filter(Boolean).join('. ')
+}
 </script>
 
 <template>
@@ -135,29 +151,11 @@ function alongside(step: Step): string {
           <!-- Place, parallel steps and keywords are read in the details; they stay in the HTML for screen readers
                and search engines (Spec 06). -->
           <p
-            v-if="step.place"
+            v-if="hiddenFacts(step)"
             class="sr-only"
           >
-            {{ step.place.city }}
+            {{ hiddenFacts(step) }}
           </p>
-          <p
-            v-if="alongside(step)"
-            class="sr-only"
-          >
-            {{ t('steps.parallel', { list: alongside(step) }) }}
-          </p>
-          <ul
-            v-if="step.keywords"
-            class="sr-only"
-            :aria-label="t('steps.keywords')"
-          >
-            <li
-              v-for="keyword in step.keywords[lang]"
-              :key="keyword"
-            >
-              {{ keyword }}
-            </li>
-          </ul>
         </article>
       </li>
       <li

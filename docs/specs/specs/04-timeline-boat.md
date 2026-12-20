@@ -107,7 +107,7 @@ The path timeline is a scene: a **sailboat pushed by the wind** across a lively 
 
 ## Semantics and indexing
 **Must (Arthur, 2026-12-14):** the site is built as semantic web, so that its information is indexed automatically and ranks well. For the scene this means:
-- **The picture carries no information of its own.** Every fact the scene shows (step type, title, organisation, dates, place, parallel periods, keywords, details) is text in the statically generated HTML, readable without JavaScript. The step list of Spec 06 (Semantic HTML) is the indexable source of the path; the step text beside the boat, the mini-map and the legend are HTML too.
+- **The picture carries no information of its own.** Every fact the scene shows (step type, title, organisation, dates, place, parallel periods, keywords, details) is text in the statically generated HTML, readable without JavaScript. The step list of Spec 06 (Semantic HTML) is the indexable source of the path; the step text beside the boat, the mini-map and the legend are HTML too. **As built (#146, decision 58):** the chrome (arrows, mini-map, bubbles, legend) is created when the boat first starts to leave the port, not in the first HTML: hidden and inert while moored, it repeated the step list and cost the load about 160 nodes and their hydration.
 - The canvas has no text of its own and is hidden from assistive technology; the scene’s controls (start control, arrows, mini-map stops) are real buttons or links with names (Spec 13).
 - **Recommendation:** the details opened by “Learn more” are in the page’s HTML, not fetched or built on demand.
 - One heading outline: the name is the page’s `h1` (Spec 03), the path section has one heading, each step of the list has its own.
