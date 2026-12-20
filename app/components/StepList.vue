@@ -13,6 +13,7 @@ const props = defineProps<{
 
 const { locale, t } = useI18n()
 const route = useRoute()
+const linkHash = useLinkHash()
 const lang = computed(() => locale.value as 'fr' | 'en')
 const steps = computed(() => orderedSteps(props.path).filter(step => !step.hidden))
 const callNumber = computed(() => steps.value.length + 1)
@@ -33,7 +34,7 @@ function stateOf(number: number): string {
  * @returns The route.
  */
 function detailsOf(id: string) {
-  return { query: { ...route.query, step: id }, hash: route.hash }
+  return { query: { ...route.query, step: id }, hash: linkHash.value }
 }
 
 /**

@@ -18,6 +18,7 @@ const props = defineProps<{
 
 const { locale, t } = useI18n()
 const route = useRoute()
+const linkHash = useLinkHash()
 const lang = computed(() => locale.value as 'fr' | 'en')
 // The details open scrolled to the recommendations when the link below asks for them.
 const detailsAt = useState<string>('step-details-at', () => '')
@@ -96,7 +97,7 @@ const alongside = computed(() => {
       </ul>
       <p class="step-text__actions">
         <NuxtLink
-          :to="{ query: { ...route.query, step: step.id }, hash: route.hash }"
+          :to="{ query: { ...route.query, step: step.id }, hash: linkHash }"
           :prefetch="false"
           aria-haspopup="dialog"
           class="step-text__more"
@@ -105,7 +106,7 @@ const alongside = computed(() => {
         </NuxtLink>
         <NuxtLink
           v-if="voices"
-          :to="{ query: { ...route.query, step: step.id }, hash: route.hash }"
+          :to="{ query: { ...route.query, step: step.id }, hash: linkHash }"
           :prefetch="false"
           aria-haspopup="dialog"
           class="step-text__more"

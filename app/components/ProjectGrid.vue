@@ -9,6 +9,7 @@ const props = defineProps<{ projects: Project[] }>()
 
 const { locale, t } = useI18n()
 const route = useRoute()
+const linkHash = useLinkHash()
 const lang = computed(() => locale.value as 'fr' | 'en')
 const { data: skills } = useContentData('skills')
 const labels = computed(() => new Map((skills.value?.skills ?? []).map(skill => [skill.id, skill.label])))
@@ -19,7 +20,7 @@ const labels = computed(() => new Map((skills.value?.skills ?? []).map(skill => 
  * @returns The route.
  */
 function detailsOf(id: string) {
-  return { query: { ...route.query, project: id }, hash: route.hash }
+  return { query: { ...route.query, project: id }, hash: linkHash.value }
 }
 
 /**
