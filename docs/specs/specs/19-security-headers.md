@@ -48,7 +48,7 @@ security: {
 ### Why each source
 | Directive | Value | Reason |
 |---|---|---|
-| `script-src` | hashes + `'strict-dynamic'` | Nuxt payload/config + colour-mode no-FOUC inline scripts; SRI on `/_nuxt/*` |
+| `script-src` | hashes + `'strict-dynamic'` | Nuxt payload/config + colour-mode no-FOUC inline scripts + the `Intl` warm-up (#147); SRI on `/_nuxt/*` |
 | `style-src` | `'unsafe-inline'` | **Trade-off accepted by Arthur**: Nuxt UI / Vue inject inline styles; `hashStyles` is known to break hydration. CSS injection risk is low on a site with no user input. Revisit later. |
 | `img-src` | `'self' data:` | all images self-hosted (Nuxt Image static), `data:` for tiny placeholders |
 | `font-src` | `'self'` | fonts self-hosted at build (Nuxt Fonts), no Google Fonts runtime |

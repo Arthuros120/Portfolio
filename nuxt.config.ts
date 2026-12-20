@@ -23,6 +23,12 @@ export default defineNuxtConfig({
       script: [{
         tagPosition: 'head',
         innerHTML: `try{var settings=JSON.parse(localStorage.getItem('a11y')||'{}'),classes=document.documentElement.classList;settings.dys&&classes.add('dys');settings.size===1&&classes.add('fs1');settings.size===2&&classes.add('fs2');settings.hc&&classes.add('hc');settings.rm===true&&classes.add('reduce-motion')}catch{}`,
+      }, {
+        // The page's first Intl formatter loads the browser's locale data: about 35 ms on a slow phone, which used to
+        // land inside the first hydration's long task. Paid here in a task of its own, under the 50 ms that count as
+        // blocking (Spec 18, issue 147).
+        tagPosition: 'head',
+        innerHTML: `setTimeout(function(){try{new Intl.DateTimeFormat(document.documentElement.lang).format(0)}catch(error){}})`,
       }],
     },
   },
