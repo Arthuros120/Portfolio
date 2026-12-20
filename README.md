@@ -9,6 +9,7 @@ Install [mise](https://mise.jdx.dev), run `mise install` (Node and pnpm versions
 | Path | Content |
 |---|---|
 | `app/` | Nuxt application (pages, components, styles, app config) |
+| `app/components/` | Components by domain: `layout/` (header, footer, menus), `scene/` (boat scene and waves), `steps/`, `projects/`, `sections/` (other home sections), `legal/`, `errors/`, `shared/`; Nuxt names them by file name alone |
 | `content/` | Site content in YAML, read with Nuxt Content (`content.config.ts`) and validated at build time (`shared/content/schemas.ts`, `modules/content-guard/`) |
 | `docs/specs/` | Specification pack (French notice `README.md`, `GLOBAL.md`, `AGENTS.md`, `specs/01` to `specs/20`) |
 | `docs/plan/` | Development plan (`PLAN.md`) and one file per issue (`issues/`) |

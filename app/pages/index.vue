@@ -2,13 +2,13 @@
 import { orderedSteps } from '#shared/content/steps'
 import { homeGraph } from '#shared/content/jsonLd'
 import { toMapEntries, toSceneStops } from '~/scene/stops'
-import StepList from '~/components/StepList.vue'
-import ProjectGrid from '~/components/ProjectGrid.vue'
-import SkillsSection from '~/components/SkillsSection.vue'
-import AboutSection from '~/components/AboutSection.vue'
-import RecommendationsSection from '~/components/RecommendationsSection.vue'
-import PostsSection from '~/components/PostsSection.vue'
-import ContactSection from '~/components/ContactSection.vue'
+import StepList from '~/components/steps/StepList.vue'
+import ProjectGrid from '~/components/projects/ProjectGrid.vue'
+import SkillsSection from '~/components/sections/SkillsSection.vue'
+import AboutSection from '~/components/sections/AboutSection.vue'
+import RecommendationsSection from '~/components/sections/RecommendationsSection.vue'
+import PostsSection from '~/components/sections/PostsSection.vue'
+import ContactSection from '~/components/sections/ContactSection.vue'
 
 // Below the scene: hydrated after the scene, in a task of its own (issue 102).
 const IdleStepList = hydrateWhenIdle(StepList)

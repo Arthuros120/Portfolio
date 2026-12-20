@@ -15,6 +15,8 @@ const fixtures = ['modal', 'anchors', 'bubbles', 'projects', 'recommendations', 
 
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org', 'nuxt-umami', 'nuxt-security'],
+  // Components are sorted in folders by domain (layout, scene, sections…); their names stay the file names.
+  components: [{ path: '~/components', pathPrefix: false }],
   app: {
     head: {
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
@@ -275,7 +277,7 @@ function writeErrorPages(publicDir: string) {
    */
   const read = (path: string) => readFileSync(fileURLToPath(new URL(path, import.meta.url)), 'utf8')
   const styles = staticStyles(read('./app/assets/css/main.css'), read('./app/assets/css/bands.css'))
-  const boat = boatMarkup(read('./app/components/SceneBoat.vue'))
+  const boat = boatMarkup(read('./app/components/scene/SceneBoat.vue'))
   const email = parse(read('./content/legal.yaml')).publisher.email as string
   for (const lang of ['fr', 'en'] as const) {
     const { error } = JSON.parse(read(`./i18n/locales/${lang}.json`))
