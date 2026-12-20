@@ -20,7 +20,7 @@ const shapes = computed(() => INTEREST_ART[props.name])
         v-if="name === 'sailboat'"
         class="interest-art__rock"
       >
-        <SceneBoat
+        <SvgoBoat
           x="-60"
           y="-150"
           width="124"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import harbourOffice from '~/utils/bands/harbour-office'
+import harbourOffice from '~/assets/svg/bands/harbour-office.svg'
 
 // The legal notice (Spec 17, mockup board Legal v11): its own page in each language, linked from the footer and not
 // indexed. Every value about the publisher and the host comes from content/legal.yaml; the phone number is shown here

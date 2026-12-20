@@ -26,7 +26,7 @@ const art = computed(() => PROJECT_ART[props.name])
       :class="paint"
       v-bind="attributes"
     />
-    <SceneBoat
+    <SvgoBoat
       v-if="name === 'sailboat'"
       x="100"
       y="6"

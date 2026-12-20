@@ -2,9 +2,8 @@ import { micromark } from 'micromark'
 import { measureCv, type CvEntry } from './shared/content/cv'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { parse } from 'yaml'
-import { boatMarkup, renderErrorPage, staticStyles } from './shared/errors/staticPages'
-import { ERROR_CODES } from './app/utils/bands/errors'
-import { ERROR_BANDS } from './app/utils/bands/error-bands'
+import { renderErrorPage, staticStyles } from './shared/errors/staticPages'
+import { ERROR_BANDS, ERROR_CODES } from './app/utils/errorPages'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execSync } from 'node:child_process'
@@ -14,7 +13,7 @@ import { OG_IMAGE, SITE_URL } from './shared/seo'
 const fixtures = ['modal', 'anchors', 'bubbles', 'projects', 'recommendations', 'posts']
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org', 'nuxt-umami', 'nuxt-security'],
+  modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org', 'nuxt-umami', 'nuxt-security', 'nuxt-svgo'],
   // Components are sorted in folders by domain (layout, scene, sections…); their names stay the file names.
   components: [{ path: '~/components', pathPrefix: false }],
   app: {
@@ -254,6 +253,21 @@ export default defineNuxtConfig({
   sitemap: { exclude: [/^\/(en\/)?e2e\//] },
   // Umami Cloud, cookieless (Spec 17): on in a production build given UMAMI_WEBSITE_ID (a public value) only, never in
   // dev or preview. No script is downloaded: the module sends to Umami Cloud's endpoint itself.
+  // The static drawings are SVG files of app/assets/svg/, inlined as components (they follow the theme's CSS variables,
+  // which an <img> cannot) and optimised by SVGO at build. Their ids, classes and groups carry the bands' gradients and
+  // animations (bands.css), so SVGO keeps them.
+  svgo: {
+    defaultImport: 'component',
+    autoImportPath: './assets/svg/',
+    global: false,
+    dts: true,
+    svgoConfig: {
+      plugins: [{
+        name: 'preset-default',
+        params: { overrides: { cleanupIds: false, collapseGroups: false, moveElemsAttrsToGroup: false, moveGroupAttrsToElems: false, inlineStyles: false } },
+      }],
+    },
+  },
   umami: {
     enabled: !!process.env.UMAMI_WEBSITE_ID && process.env.ALLOW_PLACEHOLDERS !== 'true' && process.env.NODE_ENV === 'production',
     id: process.env.UMAMI_WEBSITE_ID ?? '',
@@ -277,7 +291,6 @@ function writeErrorPages(publicDir: string) {
    */
   const read = (path: string) => readFileSync(fileURLToPath(new URL(path, import.meta.url)), 'utf8')
   const styles = staticStyles(read('./app/assets/css/main.css'), read('./app/assets/css/bands.css'))
-  const boat = boatMarkup(read('./app/components/scene/SceneBoat.vue'))
   const email = parse(read('./content/legal.yaml')).publisher.email as string
   for (const lang of ['fr', 'en'] as const) {
     const { error } = JSON.parse(read(`./i18n/locales/${lang}.json`))
@@ -285,7 +298,7 @@ function writeErrorPages(publicDir: string) {
       const words = { code: error.code.replace('{code}', code), title: error[code].title, text: error[code].text.replace('{email}', email), action: error[code].action, home: error.home }
       const file = join(publicDir, 'errors', lang, `${code}.html`)
       mkdirSync(dirname(file), { recursive: true })
-      writeFileSync(file, renderErrorPage({ code, lang, words, art: ERROR_BANDS[code], home: lang === 'fr' ? '/' : '/en', styles, boat }))
+      writeFileSync(file, renderErrorPage({ code, lang, words, art: read(`./app/assets/svg/bands/${ERROR_BANDS[code]}.svg`), home: lang === 'fr' ? '/' : '/en', styles }))
     }
   }
 }

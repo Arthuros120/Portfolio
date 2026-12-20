@@ -160,7 +160,7 @@ watch(() => props.position, (position) => {
           class="scene-map__boat"
           aria-hidden="true"
         >
-          <SceneBoat class="block h-full w-full" />
+          <SvgoBoat class="block h-full w-full" />
         </div>
       </div>
     </div>

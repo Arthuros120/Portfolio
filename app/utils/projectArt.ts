@@ -57,7 +57,7 @@ const wave = 'q20-10 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0'
 const days = [76, 90, 104].flatMap(top => [212, 226, 240, 254, 268, 282].map(left => [left, top]))
   .filter(([left, top]) => !(left === 240 && top === 90) && !(top === 104 && left === 282))
 
-/** The shapes of each drawing; the sailboat's boat itself is SceneBoat. */
+/** The shapes of each drawing; the sailboat's boat itself is app/assets/svg/boat.svg. */
 export const PROJECT_ART: Record<ProjectCover, { back: ArtShape[], front: ArtShape[] }> = {
   // An organisation chart and its directory (MonOrga): only an illustration, never the real application (Spec 05).
   directory: {

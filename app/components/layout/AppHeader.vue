@@ -106,7 +106,7 @@ const moreOpen = ref(false)
       <div class="hp-in">
         <WaveStroke class="block w-full" />
         <span class="hp-d"><WaveStroke done /></span>
-        <span class="hp-b"><SceneBoat class="block" /></span>
+        <span class="hp-b"><SvgoBoat class="block" /></span>
       </div>
     </div>
   </header>

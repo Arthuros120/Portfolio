@@ -22,20 +22,7 @@ const { t } = useI18n()
       />{{ t(`kind.${kind}`) }}
     </li>
     <li>
-      <svg
-        class="scene-legend__line"
-        viewBox="0 0 28 10"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.6"
-        stroke-linecap="round"
-      ><path d="M2 5q3.6 -3.2 7.2 0t7.2 0t5 -.6" /><circle
-        cx="24"
-        cy="4.6"
-        r="2.5"
-        fill="currentColor"
-        stroke="none"
-      /></svg>{{ t('legend.duration') }}
+      <SvgoLegendLine class="scene-legend__line" />{{ t('legend.duration') }}
     </li>
     <li><span class="scene-legend__ring" />{{ t('legend.parallel') }}</li>
   </ul>
