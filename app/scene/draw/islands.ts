@@ -2,10 +2,10 @@ import { IslandPen, type IslandTones } from './island-pen'
 import { drawAbroadCity, drawCallCity } from './islands-away'
 import { drawClub, drawGrid, drawPlant } from './islands-land'
 import { drawDiy, drawFood, drawSchool, drawSoftware } from './islands-town'
-import { smooth } from './math'
-import type { Palette } from './palette'
-import type { Timeline } from './timeline'
-import type { IslandKind, SceneStop, SceneView } from './types'
+import { smooth } from '../engine/math'
+import type { Palette } from '../engine/palette'
+import type { Timeline } from '../model/timeline'
+import type { IslandKind, SceneStop, SceneView } from '../engine/types'
 
 type Context = CanvasRenderingContext2D
 

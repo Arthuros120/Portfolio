@@ -1,8 +1,8 @@
 import { ROWS } from './constants'
 import { clamp, smooth } from './math'
-import { bigWaveHeight, surface, toScreen } from './sea'
+import { bigWaveHeight, surface, toScreen } from '../draw/sea'
 import type { BoatState, SceneStop, SceneView, Simulation } from './types'
-import { clearSplashes, raiseGust } from './wind'
+import { clearSplashes, raiseGust } from '../draw/wind'
 
 /** Seconds before the first demonstration, then between two of them. */
 const DEMO_FIRST = 3.4

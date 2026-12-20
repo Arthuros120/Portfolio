@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Step } from '#shared/content/path'
 import { orderedSteps } from '#shared/content/steps'
-import { toMapEntries, toSceneStops } from '~/scene/stops'
+import { toMapEntries, toSceneStops } from '~/scene/model/stops'
 
 // E2E fixture for the recommendation bubbles (#30), built only when E2E_FIXTURES=true: never in production. Its people
 // and words are fakes for the test; real recommendations wait for their authors' consent (Spec 20).

@@ -1,4 +1,4 @@
-import type { SceneStop } from './types'
+import type { SceneStop } from '../engine/types'
 
 /** Where the periods of the steps end along the voyage, and how their lines sit side by side. */
 export interface Timeline {

@@ -1,6 +1,6 @@
 import type { KINDS, SCENES } from '#shared/content/path'
 import type { Palette } from './palette'
-import type { Timeline } from './timeline'
+import type { Timeline } from '../model/timeline'
 
 /**
  * The kind of a stop of the voyage: the departure pier, a step of the path (Spec 06), or the final port of call that

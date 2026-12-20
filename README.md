@@ -10,6 +10,7 @@ Install [mise](https://mise.jdx.dev), run `mise install` (Node and pnpm versions
 |---|---|
 | `app/` | Nuxt application (pages, components, styles, app config) |
 | `app/components/` | Components by domain: `layout/` (header, footer, menus), `scene/` (boat scene and waves), `steps/`, `projects/`, `sections/` (other home sections), `legal/`, `errors/`, `shared/`; Nuxt names them by file name alone |
+| `app/scene/` | Boat scene on a canvas: `engine/` (host, worker, simulation, layout, types, maths), `draw/` (each part of the picture), `model/` (content turned into stops, timeline and mini-map) |
 | `app/assets/svg/` | Static drawings as SVG files (boat, page bands, contact port, icons), inlined by `nuxt-svgo` and optimised at build; `scripts/page-bands.mjs` writes `bands/` from the mockup |
 | `content/` | Site content in YAML, read with Nuxt Content (`content.config.ts`) and validated at build time (`shared/content/schemas.ts`, `modules/content-guard/`) |
 | `docs/specs/` | Specification pack (French notice `README.md`, `GLOBAL.md`, `AGENTS.md`, `specs/01` to `specs/20`) |

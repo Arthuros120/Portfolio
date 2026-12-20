@@ -1,8 +1,8 @@
-import { ROWS } from './constants'
-import { clamp, hash, smooth, TAU } from './math'
+import { ROWS } from '../engine/constants'
+import { clamp, hash, smooth, TAU } from '../engine/math'
 import { surface, toScreen } from './sea'
-import { shape } from './shapes'
-import type { GustStroke, SceneView } from './types'
+import { shape } from '../engine/shapes'
+import type { GustStroke, SceneView } from '../engine/types'
 
 type Context = CanvasRenderingContext2D
 

@@ -1,8 +1,8 @@
-import { ROWS } from './constants'
-import { smooth } from './math'
+import { ROWS } from '../engine/constants'
+import { smooth } from '../engine/math'
 import { surface } from './sea'
-import { fillRoundRect, shape } from './shapes'
-import type { SceneView } from './types'
+import { fillRoundRect, shape } from '../engine/shapes'
+import type { SceneView } from '../engine/types'
 
 type Context = CanvasRenderingContext2D
 

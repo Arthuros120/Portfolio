@@ -1,5 +1,5 @@
-import { TAU } from './math'
-import type { Palette } from './palette'
+import { TAU } from '../engine/math'
+import type { Palette } from '../engine/palette'
 
 type Context = CanvasRenderingContext2D
 

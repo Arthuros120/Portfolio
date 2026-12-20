@@ -1,6 +1,6 @@
-import { ROWS } from './constants'
-import { clamp, smooth, TAU } from './math'
-import type { SceneView } from './types'
+import { ROWS } from '../engine/constants'
+import { clamp, smooth, TAU } from '../engine/math'
+import type { SceneView } from '../engine/types'
 
 type Context = CanvasRenderingContext2D
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { orderedSteps } from '#shared/content/steps'
 import { homeGraph } from '#shared/content/jsonLd'
-import { toMapEntries, toSceneStops } from '~/scene/stops'
+import { toMapEntries, toSceneStops } from '~/scene/model/stops'
 import StepList from '~/components/steps/StepList.vue'
 import ProjectGrid from '~/components/projects/ProjectGrid.vue'
 import SkillsSection from '~/components/sections/SkillsSection.vue'

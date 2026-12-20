@@ -1,5 +1,5 @@
-import { TAU } from './math'
-import type { SceneView } from './types'
+import { TAU } from '../engine/math'
+import type { SceneView } from '../engine/types'
 
 type Context = CanvasRenderingContext2D
 

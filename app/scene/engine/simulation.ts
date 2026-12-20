@@ -1,10 +1,10 @@
 import { NIGHT_FALL_SECONDS, ROWS } from './constants'
 import { clamp, ease, smooth } from './math'
-import { updateFauna } from './fauna'
+import { updateFauna } from '../draw/fauna'
 import { createBoat, demoPush, growthAt, hitBoat, isQuay, updateBoat } from './motion'
-import { updateBigWave } from './sea'
+import { updateBigWave } from '../draw/sea'
 import type { Geometry, QueuedMove, SceneStop, SceneView, Simulation } from './types'
-import { raiseGust } from './wind'
+import { raiseGust } from '../draw/wind'
 
 /** What the simulation asks of the engine while it runs. */
 export interface Voyage {

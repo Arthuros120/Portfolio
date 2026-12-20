@@ -1,12 +1,12 @@
-import { ROWS } from './constants'
-import { clamp, TAU } from './math'
+import { ROWS } from '../engine/constants'
+import { clamp, TAU } from '../engine/math'
 import { buoyScale, isBuoy } from './markers'
 import { drawAnchor, drawMedal, drawTrap } from './period-ends'
 import { drawChain, drawQuayChain, drawRope, heightAt, slopeAt, type Label, type Line, type Mode, type Sizes, type Water } from './period-lines'
 import { pierGeometry } from './piers'
 import { surface, toScreen } from './sea'
-import { fillRoundRect } from './shapes'
-import type { SceneView } from './types'
+import { fillRoundRect } from '../engine/shapes'
+import type { SceneView } from '../engine/types'
 
 type Context = CanvasRenderingContext2D
 

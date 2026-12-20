@@ -1,6 +1,6 @@
-import { clamp, TAU } from './math'
-import { fillRoundRect } from './shapes'
-import type { SceneView } from './types'
+import { clamp, TAU } from '../engine/math'
+import { fillRoundRect } from '../engine/shapes'
+import type { SceneView } from '../engine/types'
 
 type Context = CanvasRenderingContext2D
 

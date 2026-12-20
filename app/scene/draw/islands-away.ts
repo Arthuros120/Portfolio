@@ -1,4 +1,4 @@
-import { TAU, hash } from './math'
+import { TAU, hash } from '../engine/math'
 import type { IslandPen } from './island-pen'
 
 // The islands away from home, ported from the mockup v10 board: the city abroad and the city to come of the final port

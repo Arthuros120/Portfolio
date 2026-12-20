@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { StopKind } from '~/scene/types'
+import type { StopKind } from '~/scene/engine/types'
 
 // The legend of the scene (Spec 04, mockup `.lg`): the five kinds of step, the line of a period and the ring of a
 // parallel one. Hidden from assistive technology: every stop already says its kind and its parallels in words.

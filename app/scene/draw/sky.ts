@@ -1,7 +1,7 @@
 import { lighthousePlace } from './coast'
-import { clamp, hash, smooth, TAU } from './math'
-import { withAlpha } from './palette'
-import type { SceneView } from './types'
+import { clamp, hash, smooth, TAU } from '../engine/math'
+import { withAlpha } from '../engine/palette'
+import type { SceneView } from '../engine/types'
 
 type Context = CanvasRenderingContext2D
 

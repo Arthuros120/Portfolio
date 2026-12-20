@@ -1,10 +1,10 @@
 <script setup lang="ts">
 // The host is small and joins the page's chunk: one request less (Spec 18); the engine itself loads in the worker.
-import { SceneHost } from '~/scene/host'
-import { isBuoy } from '~/scene/kinds'
-import type { MapEntry } from '~/scene/stops'
-import { computeTimeline } from '~/scene/timeline'
-import type { SceneStatus, SceneStop } from '~/scene/types'
+import { SceneHost } from '~/scene/engine/host'
+import { isBuoy } from '~/scene/model/kinds'
+import type { MapEntry } from '~/scene/model/stops'
+import { computeTimeline } from '~/scene/model/timeline'
+import type { SceneStatus, SceneStop } from '~/scene/engine/types'
 import type { Step } from '#shared/content/path'
 
 // The boat scene (Spec 04): one canvas that only draws the picture, every fact stays in the HTML. The box is

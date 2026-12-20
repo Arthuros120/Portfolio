@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { mapLanes, sideStops } from '~/scene/minimap'
-import type { MapEntry } from '~/scene/stops'
-import type { Timeline } from '~/scene/timeline'
-import type { SceneStop } from '~/scene/types'
+import { mapLanes, sideStops } from '~/scene/model/minimap'
+import type { MapEntry } from '~/scene/model/stops'
+import type { Timeline } from '~/scene/model/timeline'
+import type { SceneStop } from '~/scene/engine/types'
 
 // The mini-map above the scene (Spec 04, mockup `.mp`): every stop with its kind and short name, the years, the
 // periods in lanes under the names, the boat where the camera is. A stop sails there, by the big wave on long hops.

@@ -1,4 +1,4 @@
-import type { SceneStop } from './types'
+import type { SceneStop } from '../engine/types'
 
 /**
  * A step marked by a buoy rather than a pier: education, student job, internship, and the business's skiff.

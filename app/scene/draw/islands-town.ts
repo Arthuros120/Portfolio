@@ -1,4 +1,4 @@
-import { hash } from './math'
+import { hash } from '../engine/math'
 import type { IslandPen } from './island-pen'
 
 // The islands of the town, ported from the mockup v10 board: fast food, DIY store, school and software office. Each one

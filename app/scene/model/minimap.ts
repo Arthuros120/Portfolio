@@ -1,5 +1,5 @@
 import type { Timeline } from './timeline'
-import type { SceneStop } from './types'
+import type { SceneStop } from '../engine/types'
 
 /**
  * The mini-map's lanes (mockup `mapPer`, Spec 04): each step that lasts draws a line under the names, from its stop to

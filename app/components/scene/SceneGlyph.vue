@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { StopKind } from '~/scene/types'
+import type { StopKind } from '~/scene/engine/types'
 
 // The glyph of a stop's kind (mockup `.gl`): the mini-map, the legend and the step texts share it. Decorative, the
 // kind is always written next to it.
