@@ -1,0 +1,181 @@
+.scene-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+// The small bubble (Spec 20): the step text's day and night tokens, 1px border, card radius, no shadow (Spec 12).
+.scene-bubble {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--ui-border-accented);
+  border-radius: var(--ui-radius);
+  background: var(--ui-bg);
+  color: var(--ui-text-highlighted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translate(-1.5rem, calc(-100% - 0.6rem));
+  transform-origin: 1.5rem 100%;
+
+  // Its tail points down at the head.
+  &::after {
+    position: absolute;
+    bottom: -0.35rem;
+    left: 1.2rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-right: 1px solid var(--ui-border-accented);
+    border-bottom: 1px solid var(--ui-border-accented);
+    background: var(--ui-bg);
+    content: '';
+    transform: rotate(45deg);
+  }
+
+  // Left of the boat it opens towards the left, away from the boat.
+  &--left {
+    transform: translate(calc(-100% + 1.5rem), calc(-100% - 0.6rem));
+    transform-origin: calc(100% - 1.5rem) 100%;
+
+    &::after {
+      right: 1.2rem;
+      left: auto;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ui-primary);
+    outline-offset: 2px;
+  }
+
+  // A short burst every 2.8 s until the visitor has heard one: it wiggles, tilts and scales (Spec 20).
+  &--wiggle:not(&--invite) {
+    animation: scene-bubble-wiggle 2.8s ease-in-out infinite;
+  }
+}
+
+.scene-bubble__dots {
+  display: flex;
+  gap: 0.22rem;
+
+  span {
+    width: 0.32rem;
+    height: 0.32rem;
+    border-radius: 50%;
+    background: currentcolor;
+    animation: scene-bubble-hop 1.2s ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+  }
+}
+
+@keyframes scene-bubble-hop {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+  }
+
+  30% {
+    translate: 0 -0.25rem;
+  }
+}
+
+@keyframes scene-bubble-wiggle {
+  0%,
+  30%,
+  100% {
+    rotate: 0deg;
+    scale: 1;
+  }
+
+  6% {
+    rotate: -6deg;
+    scale: 1.2;
+  }
+
+  12% {
+    rotate: 5deg;
+    scale: 0.9;
+  }
+
+  18% {
+    rotate: -3deg;
+    scale: 1.12;
+  }
+
+  24% {
+    rotate: 2deg;
+    scale: 1;
+  }
+}
+
+// The full bubble grows out of the speaker, its tail on them.
+.scene-bubble-full {
+  position: absolute;
+  z-index: 2;
+  width: min(20rem, calc(100% - 1rem));
+  padding: 0.85rem 2.25rem 0.85rem 1rem;
+  border: 1px solid var(--ui-border-accented);
+  border-radius: var(--ui-radius);
+  background: var(--ui-bg);
+  font-size: 0.875rem;
+  pointer-events: auto;
+  animation: scene-bubble-open 0.25s ease-out both;
+
+  &::after {
+    position: absolute;
+    bottom: -0.4rem;
+    left: calc(var(--tail, 1.5rem) - 0.35rem);
+    width: 0.7rem;
+    height: 0.7rem;
+    border-right: 1px solid var(--ui-border-accented);
+    border-bottom: 1px solid var(--ui-border-accented);
+    background: var(--ui-bg);
+    content: '';
+    transform: rotate(45deg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ui-primary);
+    outline-offset: 2px;
+  }
+}
+
+.scene-bubble-full__close {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+}
+
+@keyframes scene-bubble-open {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+// Reduced motion (Spec 13): still bubbles, the full one appears and goes without animation.
+@media (prefers-reduced-motion: reduce) {
+  .scene-bubble,
+  .scene-bubble__dots span,
+  .scene-bubble-full {
+    animation: none;
+  }
+}
+
+:global(html.reduce-motion) :is(.scene-bubble, .scene-bubble__dots span, .scene-bubble-full) {
+  animation: none;
+}
