@@ -1,12 +1,12 @@
-import { isBuoy } from './kinds'
-import { ROWS } from './constants'
-import { clamp, smooth, TAU } from './math'
-import type { Palette } from './palette'
+import { isBuoy } from '../model/kinds'
+import { ROWS } from '../engine/constants'
+import { clamp, smooth, TAU } from '../engine/math'
+import type { Palette } from '../engine/palette'
 import { pierGeometry } from './piers'
 import { surface, toScreen } from './sea'
-import { shape } from './shapes'
+import { shape } from '../engine/shapes'
 import { drawSwimmer } from './swimmer'
-import type { SceneView, StopKind } from './types'
+import type { SceneView, StopKind } from '../engine/types'
 
 type Context = CanvasRenderingContext2D
 

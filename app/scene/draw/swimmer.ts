@@ -1,7 +1,7 @@
-import { ROWS } from './constants'
-import { TAU } from './math'
+import { ROWS } from '../engine/constants'
+import { TAU } from '../engine/math'
 import { toScreen } from './sea'
-import type { SceneView, StopKind } from './types'
+import type { SceneView, StopKind } from '../engine/types'
 
 type Context = CanvasRenderingContext2D
 

@@ -119,7 +119,7 @@
   --port-beam-opacity: 0; /* as in the scene, the lighthouse beam shows at night only */
   --port-text: #1b2a44;
   /* The boat scene's day and night palettes (mockup scene-source, Spec 04), both defined in every theme:
-     the canvas reads them once and mixes them while the theme changes (app/scene/palette.ts). */
+     the canvas reads them once and mixes them while the theme changes (app/scene/engine/palette.ts). */
   --scene-day-sky-1: #f9fcff;
   --scene-day-sky-2: #f0f8ff;
   --scene-day-sky-3: #dcf0ff;

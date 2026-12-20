@@ -1,6 +1,6 @@
-import { TAU, smooth } from './math'
-import { fillRoundRect } from './shapes'
-import type { SceneView } from './types'
+import { TAU, smooth } from '../engine/math'
+import { fillRoundRect } from '../engine/shapes'
+import type { SceneView } from '../engine/types'
 
 type Context = CanvasRenderingContext2D
 

@@ -1,9 +1,9 @@
-import { ROWS } from './constants'
-import { smooth, TAU } from './math'
+import { ROWS } from '../engine/constants'
+import { smooth, TAU } from '../engine/math'
 import { blink, drawNumber, drawRays } from './markers'
-import { fillRoundRect } from './shapes'
+import { fillRoundRect } from '../engine/shapes'
 import { toScreen } from './sea'
-import type { SceneView } from './types'
+import type { SceneView } from '../engine/types'
 
 type Context = CanvasRenderingContext2D
 

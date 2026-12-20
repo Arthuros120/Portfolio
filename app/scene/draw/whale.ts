@@ -1,10 +1,10 @@
-import { ISLET_STOPS, ISLETS_PARALLAX, ROWS } from './constants'
+import { ISLET_STOPS, ISLETS_PARALLAX, ROWS } from '../engine/constants'
 import { isBuoy } from './markers'
-import { TAU, smooth } from './math'
+import { TAU, smooth } from '../engine/math'
 import { pierGeometry } from './piers'
 import { surface, toScreen } from './sea'
-import { shape } from './shapes'
-import type { SceneView, Whale } from './types'
+import { shape } from '../engine/shapes'
+import type { SceneView, Whale } from '../engine/types'
 
 type Context = CanvasRenderingContext2D
 

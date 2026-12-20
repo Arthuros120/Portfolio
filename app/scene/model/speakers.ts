@@ -1,8 +1,8 @@
-import { buoyScale } from './markers'
-import { crewHeads } from './piers'
-import { toScreen } from './sea'
-import { swimmerHead } from './swimmer'
-import type { SceneView } from './types'
+import { buoyScale } from '../draw/markers'
+import { crewHeads } from '../draw/piers'
+import { toScreen } from '../draw/sea'
+import { swimmerHead } from '../draw/swimmer'
+import type { SceneView } from '../engine/types'
 
 /**
  * The people who speak at the current stop (Spec 20), for the page's speech bubbles: the colleagues of a job, or the

@@ -1,6 +1,6 @@
 import type { Step } from '#shared/content/path'
 import { isAbroad, orderedSteps, range } from '#shared/content/steps'
-import type { SceneStop } from './types'
+import type { SceneStop } from '../engine/types'
 
 /** Words the scene writes on its lines, in the visitor's language. */
 export interface StopWords {

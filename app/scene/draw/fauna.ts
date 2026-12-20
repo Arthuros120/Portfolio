@@ -1,9 +1,9 @@
-import { ROWS } from './constants'
-import { TAU, hash, smooth } from './math'
+import { ROWS } from '../engine/constants'
+import { TAU, hash, smooth } from '../engine/math'
 import { pierGeometry } from './piers'
 import { surface, toScreen } from './sea'
-import { fillRoundRect, shape } from './shapes'
-import type { SceneView } from './types'
+import { fillRoundRect, shape } from '../engine/shapes'
+import type { SceneView } from '../engine/types'
 import { updateWhale } from './whale'
 
 type Context = CanvasRenderingContext2D

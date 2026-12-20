@@ -1,6 +1,6 @@
-import { smooth, TAU } from './math'
-import type { Palette } from './palette'
-import type { BoatState, SceneView } from './types'
+import { smooth, TAU } from '../engine/math'
+import type { Palette } from '../engine/palette'
+import type { BoatState, SceneView } from '../engine/types'
 
 type Context = CanvasRenderingContext2D
 
