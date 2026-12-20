@@ -20,6 +20,8 @@ They complement the doctrine of `docs/specs/AGENTS.md`: keep the code simple, an
 - **Comments explain why** (a constraint, a workaround, a spec rule), never what the next line does.
 - In a class, public methods come before private ones.
 - No file over 500 lines; cyclomatic complexity of 15 at most per function.
+- A component whose styles grow long keeps them in a `.scss` file beside it (`<style lang="scss" scoped src="./Name.scss">`),
+  so the `.vue` file stays its logic and markup.
 - **No hard-coded colour** in components or styles: use the design tokens of `app/assets/css/main.css` or the Nuxt UI
   theme. Tests that assert token values may hold the expected colours.
 - User-visible text goes through i18n keys (`i18n/locales/`), never written in a component.
