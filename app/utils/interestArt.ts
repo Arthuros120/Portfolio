@@ -3,7 +3,7 @@ import type { ArtShape } from './projectArt'
 
 // The objects of the interest cards (Spec 08, mockup v10): one object each, drawn like the scene's sailing boat, in
 // the boat's colours so they follow the theme. Each drawing is a list of shapes on the -80 -152 160 166 view box;
-// the class names the token that paints it (InterestArt.vue). The sailing boat itself is SceneBoat.
+// the class names the token that paints it (InterestArt.vue). The sailing boat itself is app/assets/svg/boat.svg.
 
 type InterestIllustration = typeof INTEREST_ILLUSTRATIONS[number]
 

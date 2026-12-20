@@ -3,7 +3,7 @@ import type { NuxtError } from '#app'
 import { en, fr } from '@nuxt/ui/locale'
 import AppFooter from '~/components/layout/AppFooter.vue'
 import AppHeader from '~/components/layout/AppHeader.vue'
-import { canRetry, errorPageFor } from '~/utils/bands/errors'
+import { canRetry, errorPageFor } from '~/utils/errorPages'
 
 // The in-app error page (Spec 15, mockup board Erreur): the 404 of an unknown address, in the active language, and any
 // error the app meets after loading. The 500, 403 and 503 pages the server sends are static files of their own

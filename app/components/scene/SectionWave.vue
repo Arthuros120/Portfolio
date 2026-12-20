@@ -32,7 +32,7 @@ onBeforeUnmount(() => observer?.disconnect())
   >
     <WaveStroke class="sh-l" />
     <span class="sh-d"><WaveStroke done /></span>
-    <span class="sh-b"><SceneBoat class="block h-auto w-full" /></span>
+    <span class="sh-b"><SvgoBoat class="block h-auto w-full" /></span>
   </div>
 </template>
 

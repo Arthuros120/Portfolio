@@ -2,6 +2,14 @@
 export const ERROR_CODES = [404, 500, 403, 503] as const
 export type ErrorCode = typeof ERROR_CODES[number]
 
+/** Each error's drawing in app/assets/svg/bands/: the compass gone mad, the storm, the floats across the way, the boat ashore. */
+export const ERROR_BANDS: Record<ErrorCode, string> = {
+  404: 'lost-bearings',
+  500: 'damage-aboard',
+  403: 'restricted-waters',
+  503: 'dry-dock',
+}
+
 /**
  * The error page to show for a status code: its own when it has one, the 500 page for any other server error, the
  * 404 page for any other client error.

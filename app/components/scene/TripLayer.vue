@@ -11,29 +11,12 @@ const trip = useTrip()
     :class="{ out: trip.out, back: trip.direction < 0 }"
     aria-hidden="true"
   >
-    <svg
-      class="trip-w"
-      viewBox="0 0 1280 120"
-      preserveAspectRatio="none"
-    ><path
-      fill="var(--scene-sea1)"
-      d="M-160 34 q40 -16 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 V120 H-160 Z"
-    /><path
-      fill="var(--scene-sea2)"
-      d="M-120 56 q30 -13 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V120 H-120 Z"
-    /></svg>
+    <SvgoTripSeaBack class="trip-w" />
     <span
       class="trip-b"
       :style="{ animationDuration: `${trip.duration}ms` }"
-    ><SceneBoat class="trip-k block" /></span>
-    <svg
-      class="trip-w"
-      viewBox="0 0 1280 120"
-      preserveAspectRatio="none"
-    ><path
-      fill="var(--scene-sea3)"
-      d="M-100 84 q25 -11 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V120 H-100 Z"
-    /></svg>
+    ><SvgoBoat class="trip-k block" /></span>
+    <SvgoTripSeaFront class="trip-w" />
   </div>
 </template>
 

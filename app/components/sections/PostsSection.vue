@@ -45,14 +45,7 @@ function dateOf(post: Post): string | null {
             <div>
               <p class="post-card__meta">
                 <span class="post-card__pin">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                  ><path d="M12 22V8M5 12H2a10 10 0 0 0 20 0h-3" /><circle
-                    cx="12"
-                    cy="5"
-                    r="3"
-                  /></svg>
+                  <SvgoIconsPin />
                   <span class="sr-only">{{ t('posts.pinned') }}</span>
                 </span>
                 <time
@@ -85,7 +78,7 @@ function dateOf(post: Post): string | null {
             class="post__go"
             aria-hidden="true"
           >
-            {{ t('posts.read') }}<svg viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7" /></svg>
+            {{ t('posts.read') }}<SvgoIconsArrowUpRight aria-hidden="true" />
           </p>
         </li>
       </ul>
@@ -123,7 +116,7 @@ function dateOf(post: Post): string | null {
             class="post__go"
             aria-hidden="true"
           >
-            LinkedIn<svg viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7" /></svg>
+            LinkedIn<SvgoIconsArrowUpRight aria-hidden="true" />
           </p>
         </li>
       </ol>
