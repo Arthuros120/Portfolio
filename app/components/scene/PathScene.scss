@@ -76,7 +76,7 @@
   }
 
   // Skeleton of the sea while the scene's code loads (Arthur, 2026-12-21): two rolling crests at the waterline that
-  // breathe, drawn by a pseudo-element so the first HTML gains no node (EcoIndex, #146). Gone with the first frame.
+  // breathe, drawn by a pseudo-element so the first HTML gains no node (EcoIndex, issue 146). Gone with the first frame.
   &::before {
     --crest: var(--scene-day-sea-3);
 

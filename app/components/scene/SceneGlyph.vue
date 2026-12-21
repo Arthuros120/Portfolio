@@ -20,7 +20,7 @@ const drawing = computed(() => DRAWINGS[props.kind])
 
 <template>
   <!-- The drawing is the root, without a wrapper: the step list shows one per card and each element counts in the
-       page's EcoIndex (#146). -->
+       page's EcoIndex (issue 146). -->
   <svg
     class="scene-glyph"
     aria-hidden="true"

@@ -129,7 +129,7 @@ function projectOf(id: string) {
               @click="(event: MouseEvent) => pin(skill, event)"
             >
               <!-- Build-time SVG from the bundled icon sets (app/utils/skillMarks.ts), never user content. The mark and
-                   the name sit straight in the button, without wrappers: each element counts in the EcoIndex (#146). -->
+                   the name sit straight in the button, without wrappers: each element counts in the EcoIndex (issue 146). -->
               <!-- eslint-disable vue/no-v-html -->
               <svg
                 v-if="marks[skill.icon]"

@@ -119,7 +119,7 @@ $radius: 0.85rem;
   }
 }
 
-// The step's number, drawn by a counter rather than an element (each counts in the page's EcoIndex, #146); the empty
+// The step's number, drawn by a counter rather than an element (each counts in the page's EcoIndex, issue 146); the empty
 // alternative text keeps it out of screen readers, the list already numbers its items. The port to come has none.
 .step-card:not(.step-card--call) .step-card__band::before {
   counter-increment: step;
@@ -194,7 +194,7 @@ $radius: 0.85rem;
 }
 
 // The "Learn more" pill is drawn from the card's data-cue, not an element: decorative (the title link says it all),
-// and each element counts in the page's EcoIndex (#146).
+// and each element counts in the page's EcoIndex (issue 146).
 .step-card::after {
   position: absolute;
   top: 0.57rem;

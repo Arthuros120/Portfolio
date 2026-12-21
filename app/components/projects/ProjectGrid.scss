@@ -204,7 +204,7 @@ $radius: 0.5rem;
 }
 
 // "Open the project" is only a cue, the card itself opens the details: drawn from data-cue, not an element, as each
-// element counts in the page's EcoIndex (#146). Its empty alternative text keeps it out of screen readers.
+// element counts in the page's EcoIndex (issue 146). Its empty alternative text keeps it out of screen readers.
 .project-card__body::after {
   display: flex;
   align-items: center;
