@@ -38,20 +38,11 @@ async function showAll() {
 }
 
 /**
- * Escapes a text for HTML.
- * @param text The text from the content.
- * @returns The text, safe between tags.
- */
-function escape(text: string): string {
-  return text.replace(/[&<>"]/g, character => `&#${character.charCodeAt(0)};`)
-}
-
-/**
  * The hidden projects as plain HTML for the noscript list: titles and summaries, escaped.
  * @returns The markup.
  */
 function othersMarkup(): string {
-  return `<ul class="project-grid__others">${others.value.map(project => `<li><h3>${escape(project.title[lang.value])}</h3><p>${escape(project.summary[lang.value])}</p></li>`).join('')}</ul>`
+  return `<ul class="project-grid__others">${others.value.map(project => `<li><h3>${escapeHtml(project.title[lang.value])}</h3><p>${escapeHtml(project.summary[lang.value])}</p></li>`).join('')}</ul>`
 }
 
 /**

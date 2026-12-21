@@ -1,5 +1,7 @@
-# Five cards of Spec 08 (mockup v10). Blurbs still in brackets are Arthur's to write.
-about: { fr: "[TO PROVIDE]", en: "[TO PROVIDE]" }
+# Five cards of Spec 08 (mockup v10). Texts written from Arthur's answers and validated by him on 2026-12-21.
+about:
+  fr: "Je pars toujours du besoin : écouter, comprendre, puis concevoir et construire ce qui simplifie vraiment la vie des gens. Curieux et passionné d’informatique, j’aime les défis, et le travail bien fait jusqu’au bout."
+  en: "I always start from the need: listen, understand, then design and build what truly makes people’s lives easier. Curious and passionate about computing, I love a challenge, and work done well, right to the end."
 # Temporary photos Arthur sent on 2026-12-21, to replace with final ones.
 photos:
   - image: /about/portrait.webp
@@ -13,19 +15,27 @@ photos:
 interests:
   - id: sailing
     title: { fr: "Voile", en: "Sailing" }
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb:
+      fr: "De l’Optimist au catamaran, du Laser au J80, et depuis plus de trois ans à bord de mon propre voilier : la patience, et l’audace."
+      en: "From the Optimist to the catamaran, from the Laser to the J80, and for over three years aboard my own sailing boat: patience, and daring."
     illustration: sailboat
   - id: combat-sports
     title: { fr: "Sports de combat", en: "Combat sports" }
-    blurb: { fr: "Jiu-jitsu et boxe. [PLACEHOLDER]", en: "Jiu-jitsu and boxing. [PLACEHOLDER]" }
+    blurb:
+      fr: "Jiu-jitsu et boxe, pendant trois ans : une leçon d’humilité et de résilience."
+      en: "Jiu-jitsu and boxing, for three years: a lesson in humility and resilience."
     illustration: boxing-glove
   - id: climbing
     title: { fr: "Escalade", en: "Climbing" }
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb:
+      fr: "En falaise ou sur mur, autour de Nantes : déconnecter, et ne penser qu’à la prochaine prise."
+      en: "On rock or on a wall, around Nantes: switching off, and thinking only of the next hold."
     illustration: carabiner
   - id: entrepreneurship
     title: { fr: "Entrepreneuriat", en: "Entrepreneurship" }
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb:
+      fr: "Vendre, négocier, gérer, communiquer : mon activité de DJ m’a appris à me dépasser."
+      en: "Selling, negotiating, managing, communicating: my DJ business taught me to push my limits."
     illustration: shop
   - id: dj
     title: { fr: "Aux platines", en: "Behind the decks" }

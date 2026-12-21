@@ -46,7 +46,23 @@ projects:
     summary:
       fr: "Le site que vous parcourez : une page statique, rapide et accessible, ouverte par une scène de voile dessinée sur un canvas."
       en: "The site you are browsing: a fast, accessible static page that opens on a sailing scene drawn on a canvas."
-    description: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    description:
+      fr: |
+        Mon parcours raconté comme une traversée, avec un voilier qui avance d’étape en étape.
+
+        - Une scène de voile dessinée sur un canvas, animée hors du fil principal pour garder la page fluide.
+        - En français et en anglais, en thème clair ou sombre.
+        - Des réglages d’accessibilité : police adaptée à la dyslexie, taille du texte, contraste, animations réduites.
+        - Une page légère : budgets de performance vérifiés à chaque livraison, EcoIndex B.
+        - Nuxt, TypeScript et Nuxt UI ; contenu en YAML, tests Playwright et Lighthouse.
+      en: |
+        My path told as a voyage, with a sailing boat moving from step to step.
+
+        - A sailing scene drawn on a canvas, animated off the main thread to keep the page smooth.
+        - In French and English, with a light or dark theme.
+        - Accessibility settings: dyslexia-friendly font, text size, contrast, reduced motion.
+        - A light page: performance budgets checked at every release, EcoIndex B.
+        - Nuxt, TypeScript and Nuxt UI; content in YAML, tests with Playwright and Lighthouse.
     stack: [nuxt, typescript]
     media: []
   - id: lifespanning
@@ -242,7 +258,7 @@ projects:
         Site Django pour un primeur de Morlaix (2022) : catalogue de produits et actualités.
 
         ### DataOps
-        Chaîne de données sur Snowflake en couches bronze, silver et gold, transformée avec dbt, infrastructure en Terraform, rapport Evidence et GitLab CI. Réalisé en binôme (2026).
+        Chaîne de données sur Snowflake en couches bronze, silver et gold, transformée avec dbt, infrastructure en Terraform, rapport Evidence et GitLab CI. Réalisé en binôme (2025).
 
         ### Aide à la décision
         Étude de cas Enedis (2026) : méthodes ELECTRE I et II, TOPSIS et méta-analyse de Borda dans des notebooks Python.
@@ -263,7 +279,7 @@ projects:
         A Django site for a greengrocer in Morlaix (2022): product catalogue and news.
 
         ### DataOps
-        A Snowflake data pipeline in bronze, silver and gold layers, transformed with dbt, infrastructure in Terraform, an Evidence report and GitLab CI. Built in a pair (2026).
+        A Snowflake data pipeline in bronze, silver and gold layers, transformed with dbt, infrastructure in Terraform, an Evidence report and GitLab CI. Built in a pair (2025).
 
         ### Decision support
         An Enedis case study (2026): ELECTRE I and II, TOPSIS and a Borda meta-analysis in Python notebooks.

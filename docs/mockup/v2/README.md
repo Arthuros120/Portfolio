@@ -4,7 +4,7 @@ Visual reference of the V2 (Lot 2): loading skeletons, outreach e-mails, the pri
 scrollbar. Live canvas: <https://claude.ai/artifact/H7hirMR3wGDJZhcPorkUjW> (private to Arthur). The behaviour is in
 Specs 21 to 25.
 
-Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 66 and 68 to 73, and open topics). Nothing of the V2 is to be
+Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 66 and 69 to 74, and open topics). Nothing of the V2 is to be
 coded before he validates it, the skeletons of Spec 24 excepted. Choices marked **Recommendation (V2)** in the specs are
 the specs' own and wait for his confirmation.
 
