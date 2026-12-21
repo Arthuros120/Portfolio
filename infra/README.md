@@ -62,6 +62,14 @@ security add-generic-password -U -s portfolio-scaleway -a project_id -w
 
 Then, in each new terminal, from the repository root: `source infra/scripts/scw-env.sh`. It exports the four variables above, plus `SCW_DEFAULT_PROJECT_ID` and `TF_VAR_project_id`, so `-var project_id=…` is no longer needed. After rotating the key in the console, run the first two commands again (`-U` replaces the old value).
 
+## Staging
+
+`staging.arthurhamelin.fr` runs a preview image: content placeholders allowed, every page noindex (built with `SITE_INDEXABLE=false`). It is deployed by hand, never by CI:
+
+1. Push a `preview-*` tag on the commit to preview (`git tag preview-1 && git push origin preview-1`). The **Preview** workflow pushes `ghcr.io/arthuros120/portfolio:preview-<commit>` (12 characters of the commit).
+2. The GHCR package must be public: Serverless Containers only pull from public external registries.
+3. From the repository root: `source infra/scripts/scw-env.sh`, then `cd infra/environments/staging && terraform init && terraform apply -var image=ghcr.io/arthuros120/portfolio:preview-<commit>`.
+
 ## Continuous integration
 
 `.github/workflows/terraform.yml` runs only when `infra/` changes. Every pull request runs `fmt`, `validate`, TFLint and a Trivy configuration scan, then comments the production plan. A merge to `main` applies it after approval on the `production` GitHub environment. A new release of the site is deployed by setting the `PRODUCTION_IMAGE` repository variable to the new tag, then running the workflow by hand on `main`.

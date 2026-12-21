@@ -17,7 +17,9 @@ COPY . .
 # Preview images (CI) build with ALLOW_PLACEHOLDERS=true; the release workflow builds without it (strict guard).
 ARG ALLOW_PLACEHOLDERS=false
 ARG UMAMI_WEBSITE_ID=
-RUN ALLOW_PLACEHOLDERS=${ALLOW_PLACEHOLDERS} UMAMI_WEBSITE_ID=${UMAMI_WEBSITE_ID} pnpm build
+# Staging previews build with SITE_INDEXABLE=false: pages are prerendered, so noindex must be set at build.
+ARG SITE_INDEXABLE=true
+RUN ALLOW_PLACEHOLDERS=${ALLOW_PLACEHOLDERS} UMAMI_WEBSITE_ID=${UMAMI_WEBSITE_ID} NUXT_SITE_INDEXABLE=${SITE_INDEXABLE} pnpm build
 
 FROM node:${NODE_VERSION}-alpine
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
