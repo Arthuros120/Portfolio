@@ -35,6 +35,8 @@ resource "scaleway_domain_record" "dmarc" {
 
 # The domain receives no mail: its MX points to Scaleway's blackhole, which
 # TEM checks for a good sending reputation.
+# TODO lot 2: the apex now holds the iCloud mailbox records (modules/mailbox):
+# move this module to a subdomain before enabling the private area.
 resource "scaleway_domain_record" "mx" {
   dns_zone = var.domain
   name     = ""
