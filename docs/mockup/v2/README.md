@@ -30,8 +30,8 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
 ## Reading the boards
 
 - People, companies and addresses in the private area and in the e-mails are **made up** (`Entreprise A`,
-  `camille.martin@entreprise-a.example`). The sender `bonjour@arthurhamelin.fr` is an example: Arthur chose a separate OVHcloud
-  mailbox with an address at the root of the domain (decisions 71 and 73), the exact address is still his call; the
+  `camille.martin@entreprise-a.example`). The sender `bonjour@arthurhamelin.fr` is the address Arthur chose on 2026-12-21: a
+  separate OVHcloud mailbox with an address at the root of the domain (decisions 71 and 73); the
   answers go to his public contact address (Spec 22, decision 66).
 - The CV boards are A4 pages (794 × 1123 px). They show the public contact e-mail only: no phone number, no postal
   address, no birth date (Spec 23). The headline and the spoken languages are placeholders, to be provided in `cv.yaml`.
