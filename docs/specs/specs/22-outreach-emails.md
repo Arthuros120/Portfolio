@@ -49,9 +49,9 @@ Versions and dates read on the npm registry that day. Stack fit counts most: the
 | **vue-email** 0.8 / `@vue-email/components` 0.0.21 | Vue components | Yes | Good | 2024-11-01 | Not released for two years: no |
 | Hand-written HTML | Tables by hand | Yes | As good as the author | n/a | No dependency, costly to keep right in six files |
 
-**Recommendation (V2): `nuxt-email-renderer`.** Same language as the site (typed Vue components, the i18n module already in place), rendered by the Nitro server when Arthur previews or sends, HTML and text from one source, alive (released the week of this benchmark). **Runner-up: MJML**, to take instead if the Outlook test below fails: its markup is safer in the old Outlook for Windows, at the price of a second template language. Arthur’s pick.
+**Decided by Arthur (2026-12-21, decision 68): `nuxt-email-renderer`.** Asked on a card to choose between it and MJML, he took the recommendation of this benchmark. Same language as the site (typed Vue components, the i18n module already in place), rendered by the Nitro server when Arthur previews or sends, HTML and text from one source, alive (released the week of this benchmark). **Fallback: MJML**, to take instead if the Outlook test below fails: its markup is safer in the old Outlook for Windows, at the price of a second template language.
 
-- **Test before the choice is final (Must):** the three templates opened in Gmail (web and phone), Apple Mail (Mac and iPhone), Outlook for Windows (classic and new) and Outlook on the web, light and dark, images blocked. Screens kept with the pull request.
+- **Test before the templates are final (Must), which can still send the work to MJML:** the three templates opened in Gmail (web and phone), Apple Mail (Mac and iPhone), Outlook for Windows (classic and new) and Outlook on the web, light and dark, images blocked. Screens kept with the pull request.
 - **In CI (Must):** each template rendered in both languages and checked: weight, 600 px, no `<script>`, every image with `alt`, `width` and `height`, the footer lines present, the text version not empty; a snapshot catches an unwanted change.
 
 ## Sending (Must)
@@ -126,7 +126,6 @@ So, in the product:
 - Band and signature images exported from the mockup in `public/mail/`.
 
 ## Open questions (ask Arthur)
-- Framework: `nuxt-email-renderer` (recommended) or MJML.
 - Who the mails are for first (recruiters for a job, companies for freelance missions): the three templates are written for both; a fourth, `mission-offer`, is possible.
 - The daily cap (20) and the follow-up rhythm (7 days, two follow-ups).
 
