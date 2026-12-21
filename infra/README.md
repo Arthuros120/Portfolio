@@ -66,7 +66,7 @@ Then, in each new terminal, from the repository root: `source infra/scripts/scw-
 
 `staging.arthurhamelin.fr` runs a preview image: content placeholders allowed, every page noindex (built with `SITE_INDEXABLE=false`). It is deployed by hand, never by CI:
 
-1. GitHub > Actions > **Preview** > Run workflow on the branch to preview. It pushes `ghcr.io/arthuros120/portfolio:preview-<commit>`.
+1. Push a `preview-*` tag on the commit to preview (`git tag preview-1 && git push origin preview-1`). The **Preview** workflow pushes `ghcr.io/arthuros120/portfolio:preview-<commit>` (12 characters of the commit).
 2. The GHCR package must be public: Serverless Containers only pull from public external registries.
 3. From the repository root: `source infra/scripts/scw-env.sh`, then `cd infra/environments/staging && terraform init && terraform apply -var image=ghcr.io/arthuros120/portfolio:preview-<commit>`.
 

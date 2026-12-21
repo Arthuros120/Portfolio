@@ -1,9 +1,12 @@
-# Publishes a staging preview of the site to GHCR (issue 164). Only Arthur starts it, by hand, on the branch he picks.
+# Publishes a staging preview of the site to GHCR (issue 164). Only Arthur starts it: a `preview-*` tag he pushes on
+# any commit (a manual run needs this file on main, the default branch, which dev reaches only at release).
 # Unlike release.yml, content placeholders are allowed and every page is noindex: the image is for
 # staging.arthurhamelin.fr, never for production.
 name: Preview
 
 on:
+  push:
+    tags: ['preview-*']
   workflow_dispatch:
 
 permissions:
