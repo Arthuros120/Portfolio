@@ -1,0 +1,40 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  // Runs the checks of the pre-push hook and of CI, and skips those whose files did not change (Spec 18, issue #167).
+  // The release never goes through it: the Docker image is always a fresh build.
+  //
+  // One task at a time: `nuxt typecheck` and `nuxt build` both rewrite `.nuxt/`, which ESLint and Vitest read.
+  "concurrency": "1",
+  "globalDependencies": ["mise.toml"],
+  "globalPassThroughEnv": ["GITHUB_ACTIONS"],
+  "cacheMaxAge": "14d",
+  "cacheMaxSize": "1GB",
+  "tasks": {
+    "lint": {
+      "inputs": ["$TURBO_DEFAULT$", "!docs/**", "!infra/**", "!assets/**", "!.github/**", "!.husky/**", "!.claude/**", "!*.md", "!Dockerfile"]
+    },
+    "typecheck": {
+      "inputs": ["$TURBO_DEFAULT$", "!docs/**", "!infra/**", "!assets/**", "!.github/**", "!.husky/**", "!.claude/**", "!*.md", "!Dockerfile"]
+    },
+    "test": {
+      "inputs": ["$TURBO_DEFAULT$", "!docs/**", "!infra/**", "!assets/**", "!.github/**", "!.husky/**", "!.claude/**", "!*.md", "!Dockerfile"]
+    },
+    "build:preview": {
+      // Tests are left out, except the e2e test pages (test/fixtures), which E2E_FIXTURES adds to the build.
+      "inputs": ["$TURBO_DEFAULT$", ".env", ".env.*", "!docs/**", "!infra/**", "!assets/**", "!.github/**", "!.husky/**", "!.claude/**", "!*.md", "!Dockerfile", "!test/e2e/**", "!test/unit/**"],
+      "env": ["E2E_FIXTURES", "UMAMI_WEBSITE_ID", "NUXT_*"],
+      "outputs": [".output/**"]
+    },
+    "generate:preview": {
+      "inputs": ["$TURBO_DEFAULT$", ".env", ".env.*", "!docs/**", "!infra/**", "!assets/**", "!.github/**", "!.husky/**", "!.claude/**", "!*.md", "!Dockerfile", "!test/e2e/**", "!test/unit/**"],
+      "env": ["E2E_FIXTURES", "UMAMI_WEBSITE_ID", "NUXT_*"],
+      "outputs": [".output/**"]
+    },
+    "test:e2e": {
+      "dependsOn": ["build:preview"],
+      "inputs": ["$TURBO_DEFAULT$", "!docs/**", "!infra/**", "!assets/**", "!.github/**", "!.husky/**", "!.claude/**", "!*.md", "!Dockerfile", "!test/unit/**"],
+      "env": ["CI"],
+      "passThroughEnv": ["PLAYWRIGHT_*"]
+    }
+  }
+}
