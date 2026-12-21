@@ -102,7 +102,7 @@
       "y": 0
     },
     "AscenseurChoix.dc.html": {
-      "h": 800,
+      "h": 830,
       "page": "ascenseur",
       "title": "Ascenseur : avec ou sans la barre du navigateur",
       "w": 1280,
@@ -726,7 +726,7 @@
     "n8": {
       "fill": "blue",
       "page": "ascenseur",
-      "text": "Ascenseur (Spec 25). Ta demande du 21/12 : le voilier qui défile sous l’en-tête devient l’ascenseur de la page. On le tire vers la droite pour descendre, vers la gauche pour remonter ; un clic sur la ligne y amène la page. Au repos, rien ne change par rapport à la V1. À trancher : le voilier en plus de la barre de défilement du navigateur (recommandé) ou à sa place ; la dernière planche compare les deux.",
+      "text": "Ascenseur (Spec 25). Ta demande du 21/12 : le voilier qui défile sous l’en-tête devient l’ascenseur de la page. On le tire vers la droite pour descendre, vers la gauche pour remonter ; un clic sur la ligne y amène la page. Au repos, rien ne change par rapport à la V1. Décidé le 21/12 : le voilier s’ajoute à la barre de défilement du navigateur, qui reste ; la dernière planche garde la comparaison. À confirmer : les bouées de section.",
       "w": 420,
       "x": 2720,
       "y": 0

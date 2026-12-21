@@ -1,6 +1,6 @@
 # Spec 25 — The boat as the page’s scrollbar
 
-> Status: **awaiting Arthur’s review (2026-12-21).** Written from his message of 2026-12-21: “Dans la V2 fait en sorte que le bateau qui défile soit comme un ascenseur de la page, il permet de monter et descendre de droite à gauche comme l’ascenseur d’une page, si ça pouvait être l’ascenseur cela serait cool”. V2: nothing of it is coded before he validates it. The mockup V2 (page “V2 : ascenseur”) gives the look. Items marked **Recommendation (V2)** are this spec’s own choices: follow them unless he says otherwise.
+> Status: **awaiting Arthur’s review (2026-12-21); one point decided the same day: the boat comes on top of the browser’s scrollbar (decision 69).** Written from his message of 2026-12-21: “Dans la V2 fait en sorte que le bateau qui défile soit comme un ascenseur de la page, il permet de monter et descendre de droite à gauche comme l’ascenseur d’une page, si ça pouvait être l’ascenseur cela serait cool”. V2: nothing of it is coded before he validates it. The mockup V2 (page “V2 : ascenseur”) gives the look. Items marked **Recommendation (V2)** are this spec’s own choices: follow them unless he says otherwise.
 
 ## Final need
 The small boat that follows the page under the header (Spec 12, “The boat that follows the page”) stops being a picture of the scroll position and becomes a way to change it: pulling it to the right goes down the page, to the left goes back up, as a scrollbar would.
@@ -27,14 +27,14 @@ The small boat that follows the page under the header (Spec 12, “The boat that
 - The names are those of the menu, through the i18n keys already used there. The positions are read from the page, not typed.
 - The label never leaves the screen and never covers a control of the header.
 
-## The browser’s own scrollbar (his call)
-Arthur’s wish is that the boat **be** the scrollbar (“si ça pouvait être l’ascenseur”). Both are possible:
+## The browser’s own scrollbar (Must)
+**Decided by Arthur (2026-12-21, decision 69): the boat comes on top of the browser’s scrollbar, which stays.** His wish was that the boat be the scrollbar (“si ça pouvait être l’ascenseur”); asked on a card with both ways and what each implies, he chose “En plus de la barre du navigateur”.
 
-- **Recommendation (V2): keep the browser’s bar, the boat comes on top of it.** Nobody loses a habit, there is nothing to restore in special cases, and on macOS, iOS and Android the browser’s bar is already hidden at rest, so the boat is what is seen there.
-- **Replace it:** the browser’s bar is hidden on the pages that have the docked line. What it implies, to accept with the choice:
+- The browser’s bar is never hidden, restyled or resized by this feature. Nobody loses a habit, there is nothing to restore in special cases, and on macOS, iOS and Android the browser’s bar is already hidden at rest, so the boat is what is seen there.
+- **Not chosen, kept for the record:** hiding the browser’s bar on the pages that have the docked line. What it would have implied:
   - With a mouse on Windows or Linux the bar on the right is gone: the reader has to find the boat. Wheel, keyboard and touch are unchanged.
-  - The browser’s bar must come back by itself: while the line is not docked (top of the page), without JavaScript, in the forced colours mode of the system, and through a setting of the accessibility panel (Spec 13).
-  - Hiding and showing it must not move the page sideways. **Check at implementation:** `scrollbar-color: transparent transparent` keeps the width of the bar where a plain removal (`scrollbar-width: none`) would shift the layout.
+  - The browser’s bar coming back by itself while the line is not docked (top of the page), without JavaScript, in the forced colours mode of the system, and through a setting of the accessibility panel (Spec 13).
+  - Hiding and showing it without moving the page sideways.
   - Pages without the docked line (legal notice, error pages) and scrolling areas inside the page (modals) keep their bar.
 
 ## Performance (Must)
@@ -43,10 +43,9 @@ Arthur’s wish is that the boat **be** the scrollbar (“si ça pouvait être l
 - Budgets of Spec 18 unchanged; the interaction stays under the 200 ms of a good INP.
 
 ## Data expected
-- No content file. Labels from the menu’s i18n keys; one new key if the accessibility panel gets the setting above.
+- No content file. Labels from the menu’s i18n keys.
 
 ## Open questions (ask Arthur)
-- The boat on top of the browser’s scrollbar (recommended) or in its place.
 - The section marks and the label: wanted, or the bare line.
 - The reading of “le bateau qui défile” above.
 
@@ -56,7 +55,7 @@ Arthur’s wish is that the boat **be** the scrollbar (“si ça pouvait être l
 - At rest the docked header is identical to V1 (visual comparison, light and dark).
 - Wheel, keyboard and anchor links still move the boat; the tab order of the page has no new stop; axe finds nothing.
 - Under reduced motion nothing glides.
-- With JavaScript off the page scrolls and shows the browser’s bar.
+- The browser’s scrollbar is there and works as before on every page, with and without JavaScript.
 
 ## Dependencies
 Specs 01, 04, 12, 13, 18.
