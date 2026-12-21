@@ -70,7 +70,14 @@ $radius: 0.5rem;
   border-bottom: 1px solid var(--ui-border);
   background: var(--site-tint);
 
-  :deep(.project-art) {
+  // The capture fills the frame from its top, where an app's screen shows its title.
+  .project-card__capture {
+    object-fit: cover;
+    object-position: top;
+  }
+
+  :deep(.project-art),
+  .project-card__capture {
     display: block;
     width: 100%;
     height: 100%;
@@ -223,7 +230,8 @@ $radius: 0.5rem;
   .project-card:has(:focus-visible) {
     border-color: var(--ui-primary);
 
-    .project-card__thumb :deep(.project-art) {
+    .project-card__thumb :deep(.project-art),
+    .project-card__thumb .project-card__capture {
       transform: scale(1.03);
     }
 
