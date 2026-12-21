@@ -65,6 +65,8 @@ projects:
 ```
 Do **not** ship fake “example apps” presented as Arthur’s real work. If temporary layout fixtures are needed during development, mark them `[PLACEHOLDER — layout fixture]`; the production placeholder guard (Spec 14) blocks them from shipping.
 
+- **Show all (Arthur, 2026-12-21, decision 63):** the grid shows its first row (the wide card and the project beside it; the card offered three, two keep the row whole on wide screens); a “Voir tous les projets (n)” button shows the others and moves the focus to the first of them. A link to a hidden project's details shows them all. Without JavaScript the hidden projects are listed (title and summary) in a `noscript` element, one element only when scripts run. Every project stays in the structured data (Spec 06). Reason: fewer elements on the first page, EcoIndex B (Spec 18).
+
 ## Acceptance criteria
 - Grid + modal + bento/lightbox behaviours work end-to-end.
 - Restricted flag changes content rules without changing the interaction pattern.

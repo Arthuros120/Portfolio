@@ -95,7 +95,7 @@ const moreOpen = ref(false)
         </div>
         <LangSwitch class="hidden nav-full:inline-flex" />
         <ThemeSwitch />
-        <A11yPanel />
+        <LazyA11yPanel hydrate-on-interaction />
         <LazyMobileMenu hydrate-on-interaction />
       </div>
     </div>

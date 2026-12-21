@@ -22,10 +22,7 @@ const uiLocale = computed(() => (locale.value === 'en' ? en : fr))
 </script>
 
 <template>
-  <UApp
-    :locale="uiLocale"
-    :toaster="null"
-  >
+  <SiteApp :locale="uiLocale">
     <AppHeader />
     <main
       id="content"
@@ -66,7 +63,7 @@ const uiLocale = computed(() => (locale.value === 'en' ? en : fr))
       </div>
     </main>
     <AppFooter />
-  </UApp>
+  </SiteApp>
 </template>
 
 <style lang="scss" scoped>

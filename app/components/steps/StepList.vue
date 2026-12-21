@@ -85,108 +85,94 @@ function hiddenFacts(step: Step): string {
         :key="step.id"
         class="step-card"
         :class="stateOf(index + 1)"
+        :data-cue="t('steps.more')"
       >
-        <article class="step-card__body">
-          <p class="step-card__band">
-            <span
-              class="step-card__number"
-              aria-hidden="true"
-            >{{ index + 1 }}</span>
-            <SceneGlyph
-              :kind="step.kind"
-              class="step-card__glyph"
-            />
-            <span>{{ t(`kind.${step.kind}`) }}</span>
-          </p>
-          <h3 class="step-card__title">
-            <!-- One focus stop per card; its ::after spreads the click over the whole card (Spec 04). A link to the
+        <p class="step-card__band">
+          <SceneGlyph
+            :kind="step.kind"
+            class="step-card__glyph"
+          />
+          {{ t(`kind.${step.kind}`) }}
+        </p>
+        <h3 class="step-card__title">
+          <!-- One focus stop per card; its ::after spreads the click over the whole card (Spec 04). A link to the
                  step's readable URL (Spec 02): the step modal answers the query, and a new tab opens it too. -->
-            <NuxtLink
-              class="step-card__open"
-              :to="detailsOf(step.id)"
-              :prefetch="false"
-              aria-haspopup="dialog"
-              :aria-current="index + 1 === position ? 'step' : undefined"
-            >
-              {{ step.title[lang] }}
-            </NuxtLink>
-          </h3>
-          <p
-            v-if="step.organization"
-            class="step-card__meta"
+          <NuxtLink
+            class="step-card__open"
+            :to="detailsOf(step.id)"
+            :prefetch="false"
+            aria-haspopup="dialog"
+            :aria-current="index + 1 === position ? 'step' : undefined"
           >
-            <a
-              v-if="step.organization.url && step.organization.url.startsWith('https://')"
-              class="step-card__link"
-              :href="step.organization.url"
-              rel="noopener"
-            >{{ step.organization.name }}</a>
+            {{ step.title[lang] }}
+          </NuxtLink>
+        </h3>
+        <p
+          v-if="step.organization"
+          class="step-card__meta"
+        >
+          <a
+            v-if="step.organization.url && step.organization.url.startsWith('https://')"
+            class="step-card__link"
+            :href="step.organization.url"
+            rel="noopener"
+          >{{ step.organization.name }}</a>
+          <template v-else>
+            {{ step.organization.name }}
+          </template>
+        </p>
+        <p class="step-card__meta">
+          <template
+            v-for="(edge, edgeIndex) in stepDates(step, { locale: lang, today: t('scene.today') })"
+            :key="edgeIndex"
+          >
+            {{ edgeIndex ? ' – ' : '' }}<time
+              v-if="edge.datetime"
+              :datetime="edge.datetime"
+            >{{ edge.text }}</time>
             <template v-else>
-              {{ step.organization.name }}
+              {{ edge.text }}
             </template>
-          </p>
-          <p class="step-card__meta">
-            <template
-              v-for="(edge, edgeIndex) in stepDates(step, { locale: lang, today: t('scene.today') })"
-              :key="edgeIndex"
-            >
-              {{ edgeIndex ? ' – ' : '' }}<time
-                v-if="edge.datetime"
-                :datetime="edge.datetime"
-              >{{ edge.text }}</time>
-              <template v-else>
-                {{ edge.text }}
-              </template>
-            </template>
-          </p>
-          <span
-            class="step-card__cue"
-            aria-hidden="true"
-          >{{ t('steps.more') }}</span>
-          <p
-            v-if="step.summary"
-            class="step-card__summary"
-          >
-            {{ step.summary[lang] }}
-          </p>
-          <!-- Place, parallel steps and keywords are read in the details; they stay in the HTML for screen readers
+          </template>
+        </p>
+        <p
+          v-if="step.summary"
+          class="step-card__summary"
+        >
+          {{ step.summary[lang] }}
+        </p>
+        <!-- Place, parallel steps and keywords are read in the details; they stay in the HTML for screen readers
                and search engines (Spec 06). -->
-          <p
-            v-if="hiddenFacts(step)"
-            class="sr-only"
-          >
-            {{ hiddenFacts(step) }}
-          </p>
-        </article>
+        <p
+          v-if="hiddenFacts(step)"
+          class="sr-only"
+        >
+          {{ hiddenFacts(step) }}
+        </p>
       </li>
       <li
         class="step-card step-card--call"
         :class="stateOf(callNumber)"
+        :data-cue="t('hero.contact')"
       >
-        <article class="step-card__body">
-          <p class="step-card__band">
-            <SceneGlyph
-              kind="call"
-              class="step-card__glyph"
-            />
-            <span>{{ t('steps.callKind') }}</span>
-          </p>
-          <h3 class="step-card__title">
-            <!-- The port to come is not a step: it leads to the contact (mockup). -->
-            <a
-              href="#contact"
-              class="step-card__open"
-              :aria-current="callNumber === position ? 'step' : undefined"
-            >{{ t('steps.callTitle') }}</a>
-          </h3>
-          <p class="step-card__meta">
-            {{ t('steps.callLine') }}
-          </p>
-          <span
-            class="step-card__cue step-card__cue--primary"
-            aria-hidden="true"
-          >{{ t('hero.contact') }}</span>
-        </article>
+        <p class="step-card__band">
+          <SceneGlyph
+            kind="call"
+            class="step-card__glyph"
+          />
+          {{ t('steps.callKind') }}
+        </p>
+        <h3 class="step-card__title">
+          <!-- The port to come is not a step: it leads to the contact (mockup). -->
+          <a
+            href="#contact"
+            class="step-card__open"
+            :aria-current="callNumber === position ? 'step' : undefined"
+          >{{ t('steps.callTitle') }}</a>
+        </h3>
+        <p class="step-card__meta">
+          {{ t('steps.callLine') }}
+        </p>
       </li>
     </ol>
   </div>

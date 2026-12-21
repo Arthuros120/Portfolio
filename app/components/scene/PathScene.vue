@@ -36,6 +36,8 @@ let engine: SceneHost | undefined
 // Where the boat is, for the page and its tests; the HTML layers of #25 to #27 read it too.
 const status = ref<SceneStatus>({ position: 0, target: 0, busy: false, portShift: 0, portPresence: 1, boatBottom: 0, used: false, progress: 0, speakers: '' })
 // The departure port's layer slides with the pier and is gone by mid-crossing (Spec 03): gone, it leaves the tab order.
+/** Whether the engine has drawn its first frame: until then the frame shows a skeleton of the sea (Spec 04). */
+const drawn = ref(false)
 const portGone = computed(() => status.value.portPresence <= 0.01)
 const portStyle = computed(() => ({
   '--port-shift': `${status.value.portShift}px`,
@@ -54,6 +56,7 @@ function startEngine() {
     reduced: reduced.value,
     measure: () => ({ textZone: textZone.value?.offsetHeight ?? 0, minimapBottom: mapBottom() }),
     onStatus: (next) => {
+      drawn.value = true
       status.value = next
       emit('status', next)
     },
@@ -154,6 +157,7 @@ function raiseWind(event: MouseEvent) {
       :style="portStyle"
       :data-position="status.position"
       :data-busy="status.busy"
+      :data-drawn="drawn"
       tabindex="-1"
     >
       <canvas

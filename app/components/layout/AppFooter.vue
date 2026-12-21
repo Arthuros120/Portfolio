@@ -49,10 +49,11 @@ const annex = useAnnexPage()
             :href="link.href"
             target="_blank"
             rel="noopener noreferrer"
+            :aria-label="`${link.label}, ${t('footer.newTab')}`"
           ><UIcon
             :name="link.icon"
             class="size-4.5"
-          />{{ link.label }}<span class="sr-only">, {{ t('footer.newTab') }}</span></a>
+          />{{ link.label }}</a>
         </li>
       </ul>
       <ul class="flex flex-wrap gap-x-5">
@@ -68,7 +69,8 @@ const annex = useAnnexPage()
             :href="repository"
             target="_blank"
             rel="noopener noreferrer"
-          >{{ t('footer.source') }}<span class="sr-only">, {{ t('footer.sourceHint') }}</span></a>
+            :aria-label="`${t('footer.source')}, ${t('footer.sourceHint')}`"
+          >{{ t('footer.source') }}</a>
         </li>
         <li v-if="!annex">
           <a

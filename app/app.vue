@@ -22,10 +22,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <UApp
-    :locale="uiLocale"
-    :toaster="null"
-  >
+  <SiteApp :locale="uiLocale">
     <IdleHeader />
     <NuxtPage />
     <IdleFooter />
@@ -34,6 +31,6 @@ onMounted(() => {
       v-if="cookieNotice"
       @close="cookieNotice = false"
     />
-    <DevPlaceholderBadge v-if="$nuxt.isDev" />
-  </UApp>
+    <LazyDevPlaceholderBadge v-if="$nuxt.isDev" />
+  </SiteApp>
 </template>
