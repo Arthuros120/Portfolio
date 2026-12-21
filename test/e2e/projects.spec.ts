@@ -32,6 +32,19 @@ test('"Voir tous les projets" shows the others and moves the focus to the first 
   await expect(page.getByRole('button', { name: /Voir tous les projets/ })).toHaveCount(0)
 })
 
+test('a card shows its project\'s capture, MonOrga and a project without media keep their drawing', async ({ page }) => {
+  await gotoHydrated(page, '/')
+  await page.getByRole('button', { name: /Voir tous les projets/ }).click()
+  const cards = page.locator('ul[aria-labelledby="projects-title"] > li')
+  await expect(cards.nth(0).locator('.project-card__capture')).toHaveCount(0)
+  await expect(cards.nth(1).locator('.project-card__capture')).toHaveCount(0)
+  // CashBah opens on its video: the card shows the video's poster, loaded once it scrolls into view.
+  const cashba = cards.filter({ hasText: 'CashBah' }).locator('.project-card__capture')
+  await expect(cashba).toHaveAttribute('src', '/projects/cashba/tour-poster.webp')
+  await cashba.scrollIntoViewIfNeeded()
+  await expect.poll(() => cashba.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+})
+
 test('a deep link to a hidden project shows them all', async ({ page }) => {
   await gotoHydrated(page, '/?project=runningmap')
   await expect(page.getByRole('dialog')).toBeVisible()
