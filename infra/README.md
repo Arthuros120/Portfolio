@@ -66,11 +66,11 @@ Then, in each new terminal, from the repository root: `source infra/scripts/scw-
 
 ## Staging
 
-`staging.arthurhamelin.fr` runs a preview image: content placeholders allowed, every page noindex (built with `SITE_INDEXABLE=false`). It is deployed by hand, never by CI:
+`staging.arthurhamelin.fr` runs a preview image: content placeholders allowed, every page noindex (built with `SITE_INDEXABLE=false`). Every push to `dev` deploys it: `.github/workflows/preview.yml` builds and pushes `ghcr.io/arthuros120/portfolio:preview-<commit>` (12 characters), then applies `environments/staging` with it, one run at a time. A `preview-*` tag publishes the image of any other commit without deploying it.
 
-1. Push a `preview-*` tag on the commit to preview (`git tag preview-1 && git push origin preview-1`). The **Preview** workflow pushes `ghcr.io/arthuros120/portfolio:preview-<commit>` (12 characters of the commit).
-2. The GHCR package must be public: Serverless Containers only pull from public external registries.
-3. From the repository root: `source infra/scripts/scw-env.sh`, then `cd infra/environments/staging && terraform init && terraform apply -var image=ghcr.io/arthuros120/portfolio:preview-<commit>`.
+By hand, from the repository root: `source infra/scripts/scw-env.sh`, then `cd infra/environments/staging && terraform apply -var image=ghcr.io/arthuros120/portfolio:preview-<commit>`.
+
+The GHCR package must stay public: Serverless Containers only pull from public external registries.
 
 ## Mail
 
