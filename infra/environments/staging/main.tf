@@ -7,8 +7,9 @@ module "site" {
   image          = var.image
   canonical_host = local.hostname
   environment = {
-    # Keeps staging out of search engines (read by the site's robots rules).
-    NUXT_PUBLIC_INDEXABLE = "false"
+    # Keeps staging out of search engines. The preview image is already built with it (prerendered pages); this
+    # covers what the server renders on request (robots.txt, 404).
+    NUXT_SITE_INDEXABLE = "false"
   }
 }
 
