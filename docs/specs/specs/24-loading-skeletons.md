@@ -7,6 +7,7 @@ The page shows its shape at once: while the boat scene and the heavier parts loa
 
 ## What gets a skeleton (Must)
 - **The boat scene.** Before its engine has drawn a frame, the band shows a still version of itself: the sky, the horizon, the three bands of sea, the departure port and the sailing boat moored, in the scene’s own flat shapes and colours (light and night). When the engine is ready the canvas replaces it in a short fade; the boat is at the same place in both, so nothing moves. The commands of the scene (arrows, mini-map, “Naviguer”) appear as pale pills of their final size and are not focusable until they work.
+- **As built in V1 (#146, decisions 62 and 64):** until the first frame, rows of wave crests breathe at the waterline (a pseudo-element, no node; still under reduced motion); the tools and “about” sections hydrate at the first interaction, and nothing is rendered late behind grey shapes yet. The still scene above, with the port and the moored boat, is the proposal of the mockup V2: his call whether it replaces the crests.
 - **The parts below the first screen** that the V1 thread chooses to render late (**Recommendation (V2):** tools, projects, interests, recommendations, publications; their measure decides). Each keeps its real title and wave line; its cards are grey shapes of the final size.
 - **The private area** (Spec 21): tables and counts while the database answers, which is where a wait can really last.
 

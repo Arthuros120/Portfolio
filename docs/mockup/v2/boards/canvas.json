@@ -412,7 +412,7 @@
   },
   "MailPremierContact.dc.html": {
    "w": 760,
-   "h": 1362,
+   "h": 1400,
    "title": "E-mail « premier contact »",
    "page": "mails",
    "expand": "fill",
@@ -421,7 +421,7 @@
   },
   "MailRelance.dc.html": {
    "w": 760,
-   "h": 1048,
+   "h": 1068,
    "title": "E-mail « relance »",
    "page": "mails",
    "expand": "fill",
@@ -430,7 +430,7 @@
   },
   "MailMerci.dc.html": {
    "w": 760,
-   "h": 1056,
+   "h": 1076,
    "title": "E-mail « merci »",
    "page": "mails",
    "expand": "fill",
@@ -439,7 +439,7 @@
   },
   "MailTexte.dc.html": {
    "w": 760,
-   "h": 1026,
+   "h": 1046,
    "title": "E-mail « premier contact », version texte",
    "page": "mails",
    "expand": "fill",
@@ -448,30 +448,30 @@
   },
   "MailSombre.dc.html": {
    "w": 760,
-   "h": 1326,
+   "h": 1346,
    "title": "E-mail « premier contact », thème sombre",
    "page": "mails",
    "expand": "fill",
    "x": 0,
-   "y": 1482
+   "y": 1520
   },
   "MailAnglais.dc.html": {
    "w": 760,
-   "h": 1285,
+   "h": 1304,
    "title": "E-mail « premier contact », en anglais",
    "page": "mails",
    "expand": "fill",
    "x": 840,
-   "y": 1482
+   "y": 1520
   },
   "MailMobile.dc.html": {
    "w": 390,
-   "h": 1650,
+   "h": 1690,
    "title": "E-mail « premier contact », téléphone",
    "page": "mails",
    "expand": "fill",
    "x": 1680,
-   "y": 1482
+   "y": 1520
   },
   "Opposition.dc.html": {
    "w": 1280,
@@ -480,7 +480,7 @@
    "page": "mails",
    "expand": "fill",
    "x": 0,
-   "y": 3252
+   "y": 3330
   },
   "OppositionFaite.dc.html": {
    "w": 1280,
@@ -489,7 +489,7 @@
    "page": "mails",
    "expand": "fill",
    "x": 1360,
-   "y": 3252
+   "y": 3330
   },
   "Connexion.dc.html": {
    "w": 1280,

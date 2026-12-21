@@ -56,12 +56,14 @@ Versions and dates read on the npm registry that day. Stack fit counts most: the
 
 ## Sending (Must)
 - **Not through Scaleway Transactional Email.** Decision 38 planned it for the mails of Lot 2, but its rules exclude this use: “You cannot use Transactional Email to send marketing emails” (Scaleway FAQ, read 2026-12-21). Most sending services say the same of unsolicited mail.
-- **Recommendation (V2): Arthur’s own mailbox, over SMTP.** A mailbox on the domain (address `[TO PROVIDE]`, for example `bonjour@arthurhamelin.fr`): the mail is really his, answers arrive in his inbox, sent mails are in his “Sent” folder. Library: `nodemailer`, behind one small server function so the transport can change.
+- **Decided by Arthur (2026-12-21, decision 66): a mailbox of his own on the domain, over SMTP, and the answers reach his contact address.** `From` is the address of the domain (`[TO PROVIDE]`, for example `bonjour@arthurhamelin.fr`); `Reply-To` is his public contact address, the one of `contact.yaml`, read from the content and never typed in the code (“il faut qu’il me réponde sur” that address). The mail is really his and the sent mails are in the “Sent” folder of that mailbox. Library: `nodemailer`, behind one small server function so the transport can change.
+- **One inbox to read (Must):** what still arrives at the address of the domain (bounces, automatic answers that ignore `Reply-To`, someone who types the address) is forwarded to his contact address by the mailbox provider.
+- A `Reply-To` on another domain than `From` is allowed; the mail-app test list checks that the mail still lands in the inbox and that “Reply” opens the contact address.
 - **Consequences for `infra/` (to plan with him):** the domain must receive mail, so its `MX` records go to the mailbox provider instead of the “blackhole” of `infra/modules/email`; SPF, DKIM and DMARC are aligned on that provider; DMARC starts at `quarantine`. Transactional Email stays off, or moves to a subdomain for the alerts of Spec 21.
 - The server refuses a send when: the contact objected or its address is in `suppressions`; the address is not a single valid address; a header would hold a line break; the daily cap is reached; a placeholder remains in the mail; the sign-in is not fresh (Spec 21).
-- Headers: `From` and `Reply-To` his mailbox, `List-Unsubscribe` (the objection link and a `mailto:`) with `List-Unsubscribe-Post: List-Unsubscribe=One-Click` (RFC 8058).
+- Headers: `From` the mailbox of the domain, `Reply-To` his contact address, `List-Unsubscribe` (the objection link and a `mailto:`) with `List-Unsubscribe-Post: List-Unsubscribe=One-Click` (RFC 8058).
 - What was sent is stored as sent (table `mails`), so the contact sheet shows the real history. A failed send keeps its error and can be retried by hand.
-- Bounces come back to his mailbox: he sets the contact to “closed”. No inbox reading by the site.
+- Bounces come back to the mailbox of the domain and are forwarded to him: he sets the contact to “closed”. No inbox reading by the site.
 
 ## Law (Must)
 Read on cnil.fr on 2026-12-21 (“La prospection commerciale par courrier électronique”):
@@ -90,13 +92,14 @@ So, in the product:
 - Band and signature images exported from the mockup in `public/mail/`.
 
 ## Open questions (ask Arthur)
-- Which mailbox sends (provider and address), and the change of `MX` records that goes with it.
+- The provider and the exact address of the mailbox on the domain (the principle is decided, decision 66), and the change of `MX` records that goes with it. His inbox being at iCloud, iCloud+ “Custom Email Domain” (Apple Support, article 102540) would make the address of the domain an address of that same inbox; whether its SMTP accepts a send made by a server under that address is **to verify** before choosing it.
 - Framework: `nuxt-email-renderer` (recommended) or MJML.
 - Who the mails are for first (recruiters for a job, companies for freelance missions): the three templates are written for both; a fourth, `mission-offer`, is possible.
 - The daily cap (20) and the follow-up rhythm (7 days, two follow-ups).
 
 ## Acceptance criteria
 - A mail cannot leave without a confirmation by Arthur, nor to a person who objected, nor beyond the daily cap (tests on the server function).
+- Every mail carries `Reply-To` set to the contact address of `contact.yaml` (test on the headers); the send confirmation shows both addresses.
 - Each template passes the CI checks in both languages and the mail-app test list above.
 - The objection link works without signing in, in two steps, and the person is never written to again.
 - No request to a third party when a mail is opened, except the images served by the site.
