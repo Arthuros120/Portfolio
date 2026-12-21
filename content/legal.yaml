@@ -13,7 +13,7 @@ publisher:
     country: { fr: France, en: France }
 director: Arthur Hamelin
 # Scaleway's own legal notice (scaleway.com/fr/mentions-legales, read 2026-12-19) gives its registered office but no
-# phone number: to find before launch.
+# phone number: the host has no `phone`, and the page says that none is known (Arthur, 2026-12-21).
 host:
   name: Scaleway SAS
   address:
@@ -21,6 +21,5 @@ host:
     postcode: "75008"
     city: Paris
     country: { fr: France, en: France }
-  phone: "[TO PROVIDE]"
 # The date of the last change to the legal notice's text, shown at its top.
 updated: "2026-12-19"

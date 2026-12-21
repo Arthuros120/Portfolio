@@ -85,8 +85,8 @@ function addressLine(address: Address | string) {
           {{ addressLine(legal.host.address) }}
         </dd>
         <dt>{{ t('legal.host.phone') }}</dt>
-        <dd :class="{ legal__missing: missing(legal.host.phone) }">
-          {{ legal.host.phone }}
+        <dd :class="{ legal__missing: legal.host.phone && missing(legal.host.phone) }">
+          {{ legal.host.phone ?? t('legal.host.noPhone') }}
         </dd>
       </dl>
     </section>

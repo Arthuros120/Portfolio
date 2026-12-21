@@ -265,7 +265,8 @@
       "title": "Hébergeur",
       "company": "Société",
       "address": "Adresse",
-      "phone": "Téléphone"
+      "phone": "Téléphone",
+      "noPhone": "Aucun numéro de téléphone connu"
     },
     "rights": {
       "title": "Propriété intellectuelle",
