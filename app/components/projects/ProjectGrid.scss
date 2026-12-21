@@ -203,8 +203,9 @@ $radius: 0.5rem;
   white-space: nowrap;
 }
 
-// "Open the project" is only a cue: the card itself opens the details.
-.project-card__cue {
+// "Open the project" is only a cue, the card itself opens the details: drawn from data-cue, not an element, as each
+// element counts in the page's EcoIndex (#146). Its empty alternative text keeps it out of screen readers.
+.project-card__body::after {
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -214,6 +215,7 @@ $radius: 0.5rem;
   color: var(--ui-primary);
   font-size: 0.875rem;
   font-weight: 600;
+  content: attr(data-cue) / "";
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -225,7 +227,7 @@ $radius: 0.5rem;
       transform: scale(1.03);
     }
 
-    .project-card__cue {
+    .project-card__body::after {
       text-decoration: underline;
       text-underline-offset: 0.18em;
     }

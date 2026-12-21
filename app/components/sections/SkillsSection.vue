@@ -128,21 +128,23 @@ function projectOf(id: string) {
               @focusout="hinted = null"
               @click="(event: MouseEvent) => pin(skill, event)"
             >
+              <!-- Build-time SVG from the bundled icon sets (app/utils/skillMarks.ts), never user content. The mark and
+                   the name sit straight in the button, without wrappers: each element counts in the EcoIndex (#146). -->
+              <!-- eslint-disable vue/no-v-html -->
+              <svg
+                v-if="marks[skill.icon]"
+                class="skill__mark"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                v-html="marks[skill.icon]"
+              />
+              <!-- eslint-enable vue/no-v-html -->
               <span
+                v-else
                 class="skill__mark"
                 aria-hidden="true"
-              >
-                <!-- Build-time SVG from the bundled icon sets (app/utils/skillMarks.ts), never user content. -->
-                <!-- eslint-disable vue/no-v-html -->
-                <svg
-                  v-if="marks[skill.icon]"
-                  viewBox="0 0 24 24"
-                  v-html="marks[skill.icon]"
-                />
-                <!-- eslint-enable vue/no-v-html -->
-                <template v-else>{{ skill.label.slice(0, 2) }}</template>
-              </span>
-              <span class="skill__name">{{ skill.label }}</span>
+              >{{ skill.label.slice(0, 2) }}</span>
+              {{ skill.label }}
               <span
                 v-if="skill.status === 'learning'"
                 class="skill__learning"

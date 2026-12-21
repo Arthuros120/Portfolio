@@ -69,12 +69,17 @@ function hasVideo(project: Project): boolean {
             {{ t('projectGrid.video') }}
           </span>
         </div>
-        <div class="project-card__body">
+        <div
+          class="project-card__body"
+          :data-cue="t('projectGrid.open')"
+        >
           <p
             v-if="project.kind || project.frame || project.restricted"
             class="project-card__kind"
           >
-            <span v-if="project.kind">{{ project.kind[lang] }}</span>
+            <template v-if="project.kind">
+              {{ project.kind[lang] }}
+            </template>
             <span
               v-if="project.restricted"
               class="project-card__lock"
@@ -114,12 +119,6 @@ function hasVideo(project: Project): boolean {
               {{ labels.get(id) ?? id }}
             </li>
           </ul>
-          <span
-            class="project-card__cue"
-            aria-hidden="true"
-          >
-            {{ t('projectGrid.open') }}
-          </span>
         </div>
       </li>
     </ul>

@@ -24,6 +24,7 @@ $radius: 0.85rem;
 }
 
 .step-list__cards {
+  counter-reset: step;
   display: grid;
   gap: 1.1rem 1rem;
   margin: 0 0 1rem;
@@ -43,6 +44,9 @@ $radius: 0.85rem;
   --band: var(--site-band-1);
 
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   min-width: 0;
   padding: 0.7rem 1rem 0.95rem;
   border: 1px solid var(--ui-border);
@@ -96,12 +100,6 @@ $radius: 0.85rem;
   }
 }
 
-.step-card__body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
 .step-card__band {
   position: relative;
   display: flex;
@@ -121,7 +119,10 @@ $radius: 0.85rem;
   }
 }
 
-.step-card__number {
+// The step's number, drawn by a counter rather than an element (each counts in the page's EcoIndex, #146); the empty
+// alternative text keeps it out of screen readers, the list already numbers its items. The port to come has none.
+.step-card:not(.step-card--call) .step-card__band::before {
+  counter-increment: step;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -131,11 +132,12 @@ $radius: 0.85rem;
   background: var(--ui-bg);
   font-size: 0.8125rem;
   font-weight: 600;
+  content: counter(step) / "";
+}
 
-  .step-card--current & {
-    background: var(--site-accent);
-    color: var(--ui-color-neutral-900);
-  }
+.step-card--current .step-card__band::before {
+  background: var(--site-accent);
+  color: var(--ui-color-neutral-900);
 }
 
 .step-card__glyph {
@@ -191,8 +193,9 @@ $radius: 0.85rem;
   text-underline-offset: 0.18em;
 }
 
-// "Learn more" is only a cue: the card itself opens the details.
-.step-card__cue {
+// The "Learn more" pill is drawn from the card's data-cue, not an element: decorative (the title link says it all),
+// and each element counts in the page's EcoIndex (#146).
+.step-card::after {
   position: absolute;
   top: 0.57rem;
   right: 0.7rem;
@@ -205,13 +208,15 @@ $radius: 0.85rem;
   color: var(--ui-text);
   font-size: 0.8125rem;
   font-weight: 500;
+  // An empty alternative text keeps the cue out of screen readers, as aria-hidden did on the former element.
+  content: attr(data-cue) / "";
   pointer-events: none;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
 
-  &--primary {
-    background: var(--ui-primary);
-    color: var(--ui-bg);
-  }
+.step-card--call::after {
+  background: var(--ui-primary);
+  color: var(--ui-bg);
 }
 
 // From two columns, the summary is read in the card, three lines at most; on a phone the details give it.
@@ -260,7 +265,7 @@ $radius: 0.85rem;
       color: var(--ui-primary);
     }
 
-    .step-card__cue:not(.step-card__cue--primary) {
+    &:not(.step-card--call)::after {
       background: var(--ui-primary);
       color: var(--ui-bg);
     }
