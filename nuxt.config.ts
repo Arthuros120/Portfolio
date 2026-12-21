@@ -62,6 +62,9 @@ export default defineNuxtConfig({
     '/about/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/og/**': { headers: { 'cache-control': 'public, max-age=86400' } },
   },
+  // No app manifest: the site has no client-side route rules and checks for no new deployment, and the manifest
+  // costs a request and its code on every visit (Spec 18 budgets, decision 64).
+  experimental: { appManifest: false },
   compatibilityDate: '2026-12-18',
   nitro: {
     // Pages, scripts and styles also written as .br and .gz at build; the server sends the one the browser accepts
@@ -112,15 +115,16 @@ export default defineNuxtConfig({
     },
     /**
      * Keeps the scene's worker out of the page's preloads: only the worker loads it, after the first paint, and a
-     * module preload would fetch and compile it on the main thread before the LCP (Specs 04, 18). The step details
-     * and the project details (with the dialog frame they share), and the drawings of the error and legal pages, load
-     * with their first opening: prefetching them would spend requests of the phone budget on every visit.
+     * module preload would fetch and compile it on the main thread before the LCP (Specs 04, 18). No chunk is
+     * prefetched: the parts hydrated at idle fetch their own chunk then, and the details, the dialogs and the drawings
+     * load with their first opening. A prefetch hint costs a head node and, for a chunk used later, a second request
+     * (EcoIndex, #146; Spec 18).
      * @param manifest The client build's manifest.
      */
     'build:manifest'(manifest) {
       for (const chunk of Object.values(manifest)) {
         if (chunk.file.includes('worker-')) chunk.preload = false
-        if (chunk.file.includes('worker-') || /StepModal|ProjectModal|ProjectLightbox|DetailModal|RecommendationFigure|ErrorBand|error-bands|PageBand/.test(`${chunk.src} ${chunk.name} ${chunk.file}`)) chunk.prefetch = false
+        chunk.prefetch = false
       }
     },
     /**

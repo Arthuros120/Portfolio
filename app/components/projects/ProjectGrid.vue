@@ -3,8 +3,10 @@ import type { Collections } from '@nuxt/content'
 
 type Project = Collections['projects']['projects'][number]
 
-// The projects grid (Spec 05): every project as a card, the first one wider, readable without JavaScript. A card
-// opens its project's details (`?project=<id>`); a restricted project keeps the same pattern, with its lock.
+// The projects grid (Spec 05): the first projects as cards, the first one wider; "Voir tous les projets" shows the
+// others (Arthur, 2026-12-21: fewer elements in the first page, EcoIndex B, decision 63). A card opens its project's
+// details (`?project=<id>`); a restricted project keeps the same pattern, with its lock. Without JavaScript the others
+// are listed in a noscript element, which costs the page one element when scripts run.
 const props = defineProps<{ projects: Project[] }>()
 
 const { locale, t } = useI18n()
@@ -13,6 +15,44 @@ const linkHash = useLinkHash()
 const lang = computed(() => locale.value as 'fr' | 'en')
 const { data: skills } = useContentData('skills')
 const labels = computed(() => new Map((skills.value?.skills ?? []).map(skill => [skill.id, skill.label])))
+
+/** How many projects show before "Voir tous les projets": the grid's first row, the wide card and the one beside it. */
+const FIRST = 2
+const expanded = ref(false)
+const shown = computed(() => (expanded.value ? props.projects : props.projects.slice(0, FIRST)))
+const others = computed(() => props.projects.slice(FIRST))
+const cards = useTemplateRef<HTMLElement>('cards')
+
+// A link to a project of the hidden ones shows them all, so its card is there when its details close.
+watch(() => route.query.project, (id) => {
+  if (others.value.some(project => project.id === id)) expanded.value = true
+}, { immediate: import.meta.client })
+
+/**
+ * Shows every project and moves the focus to the first one that was hidden, where the reading goes on.
+ */
+async function showAll() {
+  expanded.value = true
+  await nextTick()
+  cards.value?.querySelectorAll<HTMLElement>('.project-card__open')[FIRST]?.focus()
+}
+
+/**
+ * Escapes a text for HTML.
+ * @param text The text from the content.
+ * @returns The text, safe between tags.
+ */
+function escape(text: string): string {
+  return text.replace(/[&<>"]/g, character => `&#${character.charCodeAt(0)};`)
+}
+
+/**
+ * The hidden projects as plain HTML for the noscript list: titles and summaries, escaped.
+ * @returns The markup.
+ */
+function othersMarkup(): string {
+  return `<ul class="project-grid__others">${others.value.map(project => `<li><h3>${escape(project.title[lang.value])}</h3><p>${escape(project.summary[lang.value])}</p></li>`).join('')}</ul>`
+}
 
 /**
  * The URL of a project's details: this page with `?project=<id>`, as useDetailModal reads it (Spec 02).
@@ -46,11 +86,12 @@ function hasVideo(project: Project): boolean {
       {{ t('projectGrid.lead') }}
     </p>
     <ul
+      ref="cards"
       class="project-grid__cards"
       aria-labelledby="projects-title"
     >
       <li
-        v-for="(project, index) in props.projects"
+        v-for="(project, index) in shown"
         :key="project.id"
         class="project-card"
         :class="{ 'project-card--wide': index === 0 }"
@@ -69,12 +110,17 @@ function hasVideo(project: Project): boolean {
             {{ t('projectGrid.video') }}
           </span>
         </div>
-        <div class="project-card__body">
+        <div
+          class="project-card__body"
+          :data-cue="t('projectGrid.open')"
+        >
           <p
             v-if="project.kind || project.frame || project.restricted"
             class="project-card__kind"
           >
-            <span v-if="project.kind">{{ project.kind[lang] }}</span>
+            <template v-if="project.kind">
+              {{ project.kind[lang] }}
+            </template>
             <span
               v-if="project.restricted"
               class="project-card__lock"
@@ -114,15 +160,21 @@ function hasVideo(project: Project): boolean {
               {{ labels.get(id) ?? id }}
             </li>
           </ul>
-          <span
-            class="project-card__cue"
-            aria-hidden="true"
-          >
-            {{ t('projectGrid.open') }}
-          </span>
         </div>
       </li>
     </ul>
+    <template v-if="others.length && !expanded">
+      <UButton
+        class="project-grid__more"
+        color="neutral"
+        variant="outline"
+        :label="t('projectGrid.more', { count: props.projects.length })"
+        @click="showAll"
+      />
+      <!-- Built from the content at render, escaped above; the browser keeps it as text when scripts run. -->
+      <!-- eslint-disable-next-line vue/no-v-html -->
+      <noscript v-html="othersMarkup()" />
+    </template>
   </div>
 </template>
 

@@ -4,8 +4,6 @@ import { homeGraph } from '#shared/content/jsonLd'
 import { toMapEntries, toSceneStops } from '~/scene/model/stops'
 import StepList from '~/components/steps/StepList.vue'
 import ProjectGrid from '~/components/projects/ProjectGrid.vue'
-import SkillsSection from '~/components/sections/SkillsSection.vue'
-import AboutSection from '~/components/sections/AboutSection.vue'
 import RecommendationsSection from '~/components/sections/RecommendationsSection.vue'
 import PostsSection from '~/components/sections/PostsSection.vue'
 import ContactSection from '~/components/sections/ContactSection.vue'
@@ -13,9 +11,10 @@ import ContactSection from '~/components/sections/ContactSection.vue'
 // Below the scene: hydrated after the scene, in a task of its own (issue 102).
 const IdleStepList = hydrateWhenIdle(StepList)
 const IdleProjectGrid = hydrateWhenIdle(ProjectGrid)
-// Nothing to do there before a pointer or the focus reaches it: hydrated at first use only (issue 34).
-const IdleSkillsSection = hydrateWhenUsed(SkillsSection)
-const IdleAboutSection = hydrateWhenUsed(AboutSection)
+// Nothing to do there before a pointer or the focus reaches it: hydrated at first use only (issue 34). The tools and
+// the about sections are lazy components of Nuxt besides: their code (tooltips, carousel) loads at that first use, not
+// with the page (Spec 18 JavaScript budget, decision 64).
+const USE = ['pointerenter', 'pointerdown', 'click', 'focusin', 'keydown'] as const
 const IdleRecommendationsSection = hydrateWhenUsed(RecommendationsSection)
 const IdlePostsSection = hydrateWhenUsed(PostsSection)
 // The travel to the contact moves its boat on the page itself, so the section waits for its first use too.
@@ -145,7 +144,8 @@ useSchemaOrg(computed(() => profile.value && contact.value && social.value && le
       class="page-section"
       aria-labelledby="skills-title"
     >
-      <IdleSkillsSection
+      <LazySkillsSection
+        :hydrate-on-interaction="[...USE]"
         :skills="skills?.skills ?? []"
         :projects="projects?.projects ?? []"
       />
@@ -155,7 +155,8 @@ useSchemaOrg(computed(() => profile.value && contact.value && social.value && le
       class="page-section page-band"
       aria-labelledby="about-title"
     >
-      <IdleAboutSection
+      <LazyAboutSection
+        :hydrate-on-interaction="[...USE]"
         :interests="interests"
         :instagram="social?.instagram ?? undefined"
       />

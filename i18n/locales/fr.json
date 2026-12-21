@@ -124,7 +124,8 @@
     "open": "Ouvrir le projet",
     "restricted": "public restreint",
     "video": "Vidéo",
-    "stack": "Technologies"
+    "stack": "Technologies",
+    "more": "Voir tous les projets ({count})"
   },
   "projectModal": {
     "step": "Voir l’étape « {name} » dans le parcours",

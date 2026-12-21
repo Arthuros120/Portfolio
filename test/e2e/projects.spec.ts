@@ -4,19 +4,38 @@ import { gotoHydrated } from './hydrated'
 // French, as the visitors the site expects: the root page then needs no redirect.
 test.use({ locale: 'fr-FR' })
 
-// The projects grid (#32, Spec 05): every project as a card, MonOrga kept with its lock.
+// The projects grid (#32, Spec 05): the first projects as cards, MonOrga kept with its lock, the others behind
+// "Voir tous les projets" (decision 63).
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 
   test('every project is readable in the static HTML', async ({ page }) => {
     await page.goto('/')
     const cards = page.locator('ul[aria-labelledby="projects-title"] > li')
-    await expect(cards.locator('h3')).toHaveText([
-      'MonOrga', 'Ce portfolio', 'Lifespanning', 'CashBah', 'RunningMap', 'SetAi', 'Kiosque visio', 'Études', 'Personnel',
+    await expect(cards.locator('h3')).toHaveText(['MonOrga', 'Ce portfolio'])
+    // The others are listed by the noscript element, readable without JavaScript.
+    await expect(page.locator('.project-grid__others h3')).toHaveText([
+      'Lifespanning', 'CashBah', 'RunningMap', 'SetAi', 'Kiosque visio', 'Études', 'Personnel',
     ])
     await expect(cards.first()).toContainText('public restreint')
     await expect(cards.first()).toContainText('40\u202F000 collaborateurs')
   })
+})
+
+test('"Voir tous les projets" shows the others and moves the focus to the first of them', async ({ page }) => {
+  await gotoHydrated(page, '/')
+  const cards = page.locator('ul[aria-labelledby="projects-title"] > li')
+  await expect(cards).toHaveCount(2)
+  await page.getByRole('button', { name: 'Voir tous les projets (9)' }).click()
+  await expect(cards).toHaveCount(9)
+  await expect(page.getByRole('link', { name: 'Lifespanning' })).toBeFocused()
+  await expect(page.getByRole('button', { name: /Voir tous les projets/ })).toHaveCount(0)
+})
+
+test('a deep link to a hidden project shows them all', async ({ page }) => {
+  await gotoHydrated(page, '/?project=runningmap')
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await expect(page.locator('ul[aria-labelledby="projects-title"] > li')).toHaveCount(9)
 })
 
 test('a click anywhere on a card asks for its project', async ({ page }) => {

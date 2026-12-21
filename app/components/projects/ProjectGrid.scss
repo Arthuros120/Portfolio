@@ -203,8 +203,9 @@ $radius: 0.5rem;
   white-space: nowrap;
 }
 
-// "Open the project" is only a cue: the card itself opens the details.
-.project-card__cue {
+// "Open the project" is only a cue, the card itself opens the details: drawn from data-cue, not an element, as each
+// element counts in the page's EcoIndex (issue 146). Its empty alternative text keeps it out of screen readers.
+.project-card__body::after {
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -214,6 +215,7 @@ $radius: 0.5rem;
   color: var(--ui-primary);
   font-size: 0.875rem;
   font-weight: 600;
+  content: attr(data-cue) / "";
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -225,9 +227,34 @@ $radius: 0.5rem;
       transform: scale(1.03);
     }
 
-    .project-card__cue {
+    .project-card__body::after {
       text-decoration: underline;
       text-underline-offset: 0.18em;
     }
+  }
+}
+
+.project-grid__more {
+  display: flex;
+  margin: 1.25rem auto 0;
+}
+
+// The hidden projects, listed without JavaScript: the markup comes from v-html, so its rules reach in with :deep.
+.project-grid :deep(.project-grid__others) {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  h3 {
+    margin: 0 0 0.25rem;
+    color: var(--ui-text-highlighted);
+    font-size: 1.25rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.875rem;
   }
 }
