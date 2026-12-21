@@ -146,6 +146,7 @@
     "title": "Mes outils de bord",
     "lead": "La caisse à outils que j’embarque à chaque traversée.",
     "learning": "en cours",
+    "more": "Voir tous les outils ({count})",
     "since": "Depuis {date}",
     "duration": "Durée",
     "projects": "Projets",

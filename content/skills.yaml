@@ -1,5 +1,6 @@
-# Tools of Spec 07, grouped as in the mockup (v8). Labels and links to MonOrga come from his CV;
-# blurbs and durations still in brackets are Arthur's to give.
+# Tools of Spec 07, grouped as in the mockup (v8). Sentences and dates come from Arthur's interview of 2026-12-21, his
+# CVs and his repositories. A tool without `since` was used briefly, or its start is not known.
+# Order matters: the first three tools of a group show at once, the others behind "Voir tous les outils" (decision 68).
 skills:
   - id: typescript
     category: languages
@@ -11,15 +12,82 @@ skills:
   - id: javascript
     category: languages
     label: "JavaScript"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "Appris au DUT, puis utilisé côté navigateur comme côté serveur.", en: "Learnt during my DUT, then used in the browser and on the server." }
     icon: javascript
-    since: "[TO PROVIDE]"
+    since: "2021-09"
   - id: php
     category: languages
     label: "PHP"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "De Casporama, au DUT, à CashBah, en passant par Miami.", en: "From Casporama, during my DUT, to CashBah, by way of Miami." }
     icon: php
-    since: "[TO PROVIDE]"
+    since: "2022"
+    projects: [studies, lifespanning, cashba]
+  - id: python
+    category: languages
+    label: "Python"
+    blurb: { fr: "Analyse de données avec Polars et Jupyter, à Polytech puis au travail.", en: "Data analysis with Polars and Jupyter, at Polytech and then at work." }
+    icon: python
+    since: "2021"
+    projects: [studies]
+  - id: sql
+    category: languages
+    label: "SQL"
+    blurb: { fr: "Au DUT, à Polytech, puis à chaque expérience, d’Oracle à PostgreSQL.", en: "During my DUT, at Polytech, then in every job, from Oracle to PostgreSQL." }
+    icon: sql
+    since: "2021-09"
+    projects: [studies, monorga]
+  - id: html-css
+    category: languages
+    label: "HTML / CSS"
+    blurb: { fr: "Partout, avec Sass ou Less selon le projet, et l’œil sur les standards du W3C.", en: "Everywhere, with Sass or Less depending on the project, and an eye on W3C standards." }
+    icon: html-css
+    since: "2021-09"
+    projects: [portfolio]
+  - id: go
+    category: languages
+    label: "Go"
+    blurb: { fr: "wolRasp : allumer un PC à distance avec un Raspberry Pi.", en: "wolRasp: powering on a PC remotely with a Raspberry Pi." }
+    icon: go
+    since: "2022"
+    projects: [personal]
+  - id: kotlin
+    category: languages
+    label: "Kotlin"
+    blurb: { fr: "Un jeu d’échecs en réseau et des applications Android.", en: "A networked chess game and Android apps." }
+    icon: kotlin
+    since: "2022"
+    projects: [studies]
+  - id: java
+    category: languages
+    label: "Java"
+    blurb: { fr: "ExiledArkanoid, un casse-briques avec libGDX.", en: "ExiledArkanoid, a brick breaker built with libGDX." }
+    icon: java
+    since: "2024-04"
+    projects: [studies]
+  - id: rust
+    category: languages
+    label: "Rust"
+    blurb: { fr: "L’agent de bureau de SetAi, et deux autres applications Tauri restées à quai.", en: "SetAi’s desktop agent, and two other Tauri apps that never left the harbour." }
+    icon: rust
+    since: "2025-12"
+    projects: [setai]
+  - id: csharp
+    category: languages
+    label: "C#"
+    blurb: { fr: "Mon stage chez Isilog, sur un logiciel de gestion.", en: "My internship at Isilog, on management software." }
+    icon: csharp
+  - id: r
+    category: languages
+    label: "R"
+    blurb: { fr: "Comparer des méthodes d’évaluation de modèles prédictifs, à Polytech.", en: "Comparing evaluation methods for predictive models, at Polytech." }
+    icon: r
+    projects: [studies]
+  - id: zsh
+    category: languages
+    label: "Zsh"
+    blurb: { fr: "ark, ma boîte à outils pour macOS.", en: "ark, my toolbox for macOS." }
+    icon: zsh
+    projects: [personal]
   - id: nuxt
     category: frameworks
     label: "Nuxt"
@@ -27,13 +95,13 @@ skills:
     icon: nuxt
     since: "2023-10"
     projects: [monorga, portfolio]
-  - id: vue
+  - id: symfony
     category: frameworks
-    label: "Vue.js"
-    blurb: { fr: "Les composants de l’interface de MonOrga.", en: "The interface components of MonOrga." }
-    icon: vue
+    label: "Symfony"
+    blurb: { fr: "Découvert chez Enedis, puis utilisé à Miami et pour CashBah.", en: "Discovered at Enedis, then used in Miami and for CashBah." }
+    icon: symfony
     since: "2023-10"
-    projects: [monorga]
+    projects: [lifespanning, cashba]
   - id: adonisjs
     category: frameworks
     label: "AdonisJS"
@@ -41,25 +109,87 @@ skills:
     icon: adonisjs
     since: "2023-10"
     projects: [monorga]
+  - id: vue
+    category: frameworks
+    label: "Vue.js"
+    blurb: { fr: "Les composants de l’interface de MonOrga.", en: "The interface components of MonOrga." }
+    icon: vue
+    since: "2023-10"
+    projects: [monorga]
   - id: nodejs
     category: frameworks
     label: "Node.js"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "D’abord avec Express sur des projets personnels, puis au cœur de mes API.", en: "First with Express on personal projects, then at the heart of my APIs." }
     icon: nodejs
-    since: "[TO PROVIDE]"
-  - id: symfony
+    projects: [meet-kiosk]
+  - id: react
     category: frameworks
-    label: "Symfony"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
-    icon: symfony
-    since: "[TO PROVIDE]"
+    label: "React"
+    blurb: { fr: "Projets personnels et d’école, jusqu’à l’application mobile RunningMap en React Native.", en: "Personal and school projects, up to the RunningMap mobile app in React Native." }
+    icon: react
+    projects: [runningmap]
+  - id: django
+    category: frameworks
+    label: "Django"
+    blurb: { fr: "Cerise-Basilic, le site d’un primeur de Morlaix.", en: "Cerise-Basilic, the website of a greengrocer in Morlaix." }
+    icon: django
+    since: "2022-03"
+    projects: [studies]
+  - id: tauri
+    category: frameworks
+    label: "Tauri"
+    blurb: { fr: "L’agent de bureau de SetAi, qui analyse la musique.", en: "SetAi’s desktop agent, which analyses music." }
+    icon: tauri
+    since: "2025-12"
+    projects: [setai]
   - id: postgresql
     category: data
     label: "PostgreSQL"
-    blurb: { fr: "La base de données de MonOrga.", en: "The database of MonOrga." }
+    blurb: { fr: "La base de données de MonOrga, et PostGIS pour les données géographiques.", en: "The database of MonOrga, and PostGIS for geographic data." }
     icon: postgresql
     since: "2023-10"
     projects: [monorga]
+  - id: duckdb
+    category: data
+    label: "DuckDB"
+    blurb: { fr: "Explorer et croiser des fichiers de données, à Polytech puis au travail.", en: "Exploring and joining data files, at Polytech and then at work." }
+    icon: duckdb
+  - id: dbt
+    category: data
+    label: "dbt"
+    blurb: { fr: "Transformer les données par couches, du brut au rapport.", en: "Transforming data layer by layer, from raw to report." }
+    icon: dbt
+    since: "2025-05"
+    projects: [studies]
+  - id: evidence
+    category: data
+    label: "Evidence"
+    blurb: { fr: "Des rapports écrits en SQL et en Markdown.", en: "Reports written in SQL and Markdown." }
+    icon: evidence
+    since: "2025-05"
+    projects: [studies]
+  - id: snowflake
+    category: data
+    label: "Snowflake"
+    blurb: { fr: "L’entrepôt de données de mon projet DataOps.", en: "The data warehouse of my DataOps project." }
+    icon: snowflake
+    projects: [studies]
+  - id: redis
+    category: data
+    label: "Redis"
+    blurb: { fr: "Cache et files de traitement de SetAi.", en: "SetAi’s cache and processing queues." }
+    icon: redis
+    projects: [setai]
+  - id: spark
+    category: data
+    label: "Spark"
+    blurb: { fr: "Le traitement de données distribué, vu à Polytech.", en: "Distributed data processing, studied at Polytech." }
+    icon: spark
+  - id: neo4j
+    category: data
+    label: "Neo4j"
+    blurb: { fr: "Les bases de données en graphe, vues à Polytech.", en: "Graph databases, studied at Polytech." }
+    icon: neo4j
   - id: docker
     category: devops
     label: "Docker"
@@ -67,16 +197,10 @@ skills:
     icon: docker
     since: "2023-10"
     projects: [monorga]
-  - id: git
-    category: devops
-    label: "Git"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
-    icon: git
-    since: "[TO PROVIDE]"
   - id: gitlab-ci
     category: devops
     label: "GitLab CI/CD"
-    blurb: { fr: "Tests et déploiements automatisés à chaque livraison.", en: "Automated tests and deployments at every release." }
+    blurb: { fr: "Tests, analyses et déploiements automatisés, avec Renovate pour les dépendances.", en: "Automated tests, scans and deployments, with Renovate for dependencies." }
     icon: gitlab-ci
     since: "2023-10"
     projects: [monorga]
@@ -87,100 +211,133 @@ skills:
     icon: aws
     since: "2023-10"
     projects: [monorga]
+  - id: git
+    category: devops
+    label: "Git"
+    blurb: { fr: "Depuis le lycée, tous les jours : branches, commits conventionnels et revues de code.", en: "Every day since high school: branches, conventional commits and code reviews." }
+    icon: git
+    since: "2019"
   - id: github-actions
     category: devops
     label: "GitHub Actions"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "Tests et images Docker de mes projets personnels.", en: "Tests and Docker images for my personal projects." }
     icon: github-actions
-    since: "[TO PROVIDE]"
-  - id: terraform
-    category: devops
-    label: "Terraform"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
-    icon: terraform
-    since: "[TO PROVIDE]"
+    since: "2024-12"
+    projects: [cashba, setai, runningmap]
   - id: azure
     category: devops
     label: "Azure"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "L’hébergement de l’API de RunningMap.", en: "Where the RunningMap API runs." }
     icon: azure
-    since: "[TO PROVIDE]"
+    since: "2026-08"
+    projects: [runningmap]
   - id: azure-devops
     category: devops
     label: "Azure DevOps"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "Le suivi du code et des tâches pendant mon stage chez Isilog.", en: "Tracking code and tasks during my internship at Isilog." }
     icon: azure-devops
-    since: "[TO PROVIDE]"
+  - id: terraform
+    category: devops
+    label: "Terraform"
+    blurb: { fr: "L’infrastructure de RunningMap et de mon projet DataOps.", en: "The infrastructure of RunningMap and of my DataOps project." }
+    icon: terraform
+    since: "2025-05"
+    projects: [runningmap, studies]
+  - id: kubernetes
+    category: devops
+    label: "Kubernetes"
+    blurb: { fr: "Mes premiers déploiements, sur des projets personnels.", en: "My first deployments, on personal projects." }
+    icon: kubernetes
+  - id: linux
+    category: devops
+    label: "Linux"
+    blurb: { fr: "Le quotidien de mes serveurs et de mes conteneurs, réseau compris.", en: "Everyday life on my servers and containers, networking included." }
+    icon: linux
+  - id: caddy-nginx
+    category: devops
+    label: "Caddy / Nginx"
+    blurb: { fr: "Servir mes applications, avec FrankenPHP pour Symfony.", en: "Serving my applications, with FrankenPHP for Symfony." }
+    icon: caddy-nginx
+  - id: prometheus-grafana
+    category: devops
+    label: "Prometheus / Grafana"
+    blurb: { fr: "La supervision de la marketplace, à Miami.", en: "Monitoring the marketplace, in Miami." }
+    icon: prometheus-grafana
+    since: "2025-09"
+    projects: [lifespanning]
   - id: sonarqube
     category: quality
     label: "SonarQube"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "La qualité du code de mes projets, suivie à chaque version.", en: "The code quality of my projects, tracked at every version." }
     icon: sonarqube
-    since: "[TO PROVIDE]"
   - id: checkmarx
     category: quality
     label: "Checkmarx"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "La recherche de failles dans le code avant la mise en production.", en: "Looking for security flaws in the code before it goes to production." }
     icon: checkmarx
-    since: "[TO PROVIDE]"
+  - id: playwright
+    category: quality
+    label: "Playwright"
+    blurb: { fr: "Les parcours utilisateur testés dans un vrai navigateur.", en: "User journeys tested in a real browser." }
+    icon: playwright
+    since: "2025-09"
+    projects: [lifespanning, portfolio]
+  - id: bruno
+    category: quality
+    label: "Bruno"
+    blurb: { fr: "Les routes de mes API, documentées et testées.", en: "The routes of my APIs, documented and tested." }
+    icon: bruno
+    projects: [setai, lifespanning]
+  - id: oidc
+    category: quality
+    label: "OIDC / Entra ID"
+    blurb: { fr: "La connexion unique des applications d’entreprise.", en: "Single sign-on for business applications." }
+    icon: oidc
   - id: jira
     category: project-management
     label: "Jira"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "Du ticket à la mise en production : le suivi de mes projets.", en: "From ticket to production: how I track my projects." }
     icon: jira
-    since: "[TO PROVIDE]"
   - id: confluence
     category: project-management
     label: "Confluence"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "La documentation du projet, tenue à jour avec le code.", en: "Project documentation, kept up to date with the code." }
     icon: confluence
-    since: "[TO PROVIDE]"
+  - id: figma
+    category: project-management
+    label: "Figma"
+    blurb: { fr: "Lire les maquettes et préparer les écrans, à Miami puis au travail.", en: "Reading mockups and preparing screens, in Miami and then at work." }
+    icon: figma
   - id: claude
     category: ai
     label: "Claude"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "Mon assistant de développement au quotidien, y compris pour ce site.", en: "My everyday development assistant, including for this site." }
     icon: claude
-    since: "[TO PROVIDE]"
+    since: "2026-09"
+    projects: [portfolio]
   - id: codex
     category: ai
     label: "Codex"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "D’abord ChatGPT en simple conversation, puis Codex comme agent.", en: "First ChatGPT as a plain chat, then Codex as an agent." }
     icon: codex
-    since: "[TO PROVIDE]"
-  - id: grok-build
+    since: "2024-12"
+  - id: cursor
     category: ai
-    label: "Grok Build"
-    blurb: { fr: "Remplace Cursor : c’est le nouveau Cursor.", en: "Replaces Cursor: it is the new Cursor." }
-    icon: grok-build
-    since: "[TO PROVIDE]"
-  - id: n8n
-    category: ai
-    label: "n8n"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
-    icon: n8n
-    since: "[TO PROVIDE]"
-  - id: crewai
-    category: ai
-    label: "CrewAI"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
-    icon: crewai
-    since: "[TO PROVIDE]"
+    label: "Cursor"
+    blurb: { fr: "Mon éditeur de Miami à septembre 2026, avant de passer à Claude.", en: "My editor from Miami until September 2026, before I moved to Claude." }
+    icon: cursor
   - id: pytorch
     category: ai
     label: "PyTorch"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "Réseaux de neurones, en cours à Polytech.", en: "Neural networks, in class at Polytech." }
     icon: pytorch
-    since: "[TO PROVIDE]"
-    status: learning
   - id: rag
     category: ai
     label: "RAG"
-    blurb: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    blurb: { fr: "Faire répondre un modèle à partir de documents, en cours à Polytech.", en: "Making a model answer from documents, in class at Polytech." }
     icon: rag
-    since: "[TO PROVIDE]"
   - id: ub-mode
     category: ai
     label: "ub-mode"
     blurb: { fr: "Une compétence d’agent qui impose une discipline d’ingénierie logicielle à l’IA quand elle écrit ou modifie du code.", en: "An agent skill that makes AI follow software engineering discipline when it writes or changes code." }
     icon: ub-mode
-    since: "[TO PROVIDE]"

@@ -202,3 +202,18 @@
     text-underline-offset: 0.18em;
   }
 }
+
+.skills__more {
+  display: flex;
+  margin: 1.25rem auto 0;
+}
+
+// The hidden tools, listed without JavaScript: the markup comes from v-html, so its rules reach in with :deep.
+.skills :deep(.skills__others) {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  font-size: 0.875rem;
+  list-style: none;
+}
