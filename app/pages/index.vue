@@ -56,18 +56,23 @@ watchEffect(() => {
   if (openStep.value) detailsWanted.value = true
   if (openProject.value) projectWanted.value = true
 })
-// The floating "Retour à la scène" (mockup board Main `.totop`): offered once the path section is above the screen.
-const awayFromScene = ref(false)
-let pathWatch: IntersectionObserver | undefined
+// The floating "Retour à la scène" (mockup board Main `.totop`): offered once the path section is above the screen,
+// and set aside over the footer, which has its own link and would sit under it.
+const pathAbove = ref(false)
+const footerShown = ref(false)
+const awayFromScene = computed(() => pathAbove.value && !footerShown.value)
+let pageWatch: IntersectionObserver | undefined
 onMounted(() => {
   const section = document.getElementById('path')
-  if (!section) return
-  pathWatch = new IntersectionObserver(([entry]) => {
-    awayFromScene.value = !!entry && !entry.isIntersecting && entry.boundingClientRect.top < 0
-  })
-  pathWatch.observe(section)
+  const footer = document.querySelector('footer')
+  pageWatch = new IntersectionObserver(entries => entries.forEach((entry) => {
+    if (entry.target === section) pathAbove.value = !entry.isIntersecting && entry.boundingClientRect.top < 0
+    else footerShown.value = entry.isIntersecting
+  }))
+  if (section) pageWatch.observe(section)
+  if (footer) pageWatch.observe(footer)
 })
-onBeforeUnmount(() => pathWatch?.disconnect())
+onBeforeUnmount(() => pageWatch?.disconnect())
 const entries = computed(() => toMapEntries(path.value?.path ?? [], { locale: lang.value, start: t('scene.start'), call: t('scene.call') }))
 useHomeSeo(profile, social)
 const { data: contact } = await useContentData('contact')

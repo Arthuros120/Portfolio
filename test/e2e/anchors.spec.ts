@@ -14,6 +14,8 @@ test('header anchors reach each section and focus its title', async ({ page }) =
     const title = page.locator(`#${id} h2`)
     await expect(title).toBeFocused()
     await expect(page).toHaveURL(new RegExp(`#${id}$`))
+    // The link of the section being read is marked (mockup `.navl.cur`, issue 180).
+    await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: label })).toHaveAttribute('aria-current', 'true')
     const top = await title.evaluate(el => el.getBoundingClientRect().top)
     expect(top).toBeGreaterThanOrEqual(56)
     expect(top).toBeLessThan(160)
