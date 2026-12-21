@@ -62,6 +62,9 @@ export default defineNuxtConfig({
     '/about/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/og/**': { headers: { 'cache-control': 'public, max-age=86400' } },
   },
+  // No app manifest: the site has no client-side route rules and checks for no new deployment, and the manifest
+  // costs a request and its code on every visit (Spec 18 budgets, decision 64).
+  experimental: { appManifest: false },
   compatibilityDate: '2026-12-18',
   nitro: {
     // Pages, scripts and styles also written as .br and .gz at build; the server sends the one the browser accepts
