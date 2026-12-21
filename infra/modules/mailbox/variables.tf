@@ -19,3 +19,14 @@ variable "ttl" {
   type        = number
   default     = 3600
 }
+
+variable "dmarc_policy" {
+  description = "DMARC policy: none while checking alignment, then quarantine (Spec 22)."
+  type        = string
+  default     = "none"
+
+  validation {
+    condition     = contains(["none", "quarantine", "reject"], var.dmarc_policy)
+    error_message = "dmarc_policy is none, quarantine or reject."
+  }
+}

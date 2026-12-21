@@ -8,7 +8,7 @@ resource "scaleway_domain_record" "verification" {
   ttl      = var.ttl
 }
 
-# One SPF record per domain is allowed: a second sender (Transactional Email, lot 2) joins this one.
+# One SPF record per domain is allowed: another sender at the apex joins this list.
 resource "scaleway_domain_record" "spf" {
   dns_zone = var.domain
   name     = ""
@@ -33,5 +33,14 @@ resource "scaleway_domain_record" "dkim" {
   name     = "sig1._domainkey"
   type     = "CNAME"
   data     = "sig1.dkim.${var.domain}.at.icloudmailadmin.com."
+  ttl      = var.ttl
+}
+
+# Spec 22: DMARC starts at p=none until a test mail shows SPF and DKIM aligned, then moves to quarantine.
+resource "scaleway_domain_record" "dmarc" {
+  dns_zone = var.domain
+  name     = "_dmarc"
+  type     = "TXT"
+  data     = "v=DMARC1; p=${var.dmarc_policy}"
   ttl      = var.ttl
 }

@@ -81,7 +81,7 @@ source infra/scripts/scw-env.sh
 cd infra/environments/mail && terraform init && terraform apply
 ```
 
-Before the private area (lot 2) is turned on, `modules/email` must change: a domain has one SPF record (add Transactional Email to `spf_includes` of `modules/mailbox` instead of writing a second one), and its blackhole MX would take the domain's mail away from iCloud.
+Before the private area (lot 2) is turned on, `modules/email` (Transactional Email) must move to a subdomain: its SPF, DMARC and blackhole MX at the apex would clash with the mailbox's records.
 
 ## Continuous integration
 
