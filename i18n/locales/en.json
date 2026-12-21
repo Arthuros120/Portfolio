@@ -265,7 +265,8 @@
       "title": "Host",
       "company": "Company",
       "address": "Address",
-      "phone": "Phone"
+      "phone": "Phone",
+      "noPhone": "No known phone number"
     },
     "rights": {
       "title": "Intellectual property",

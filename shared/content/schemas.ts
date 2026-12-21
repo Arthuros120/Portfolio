@@ -46,7 +46,8 @@ export const legalSchema = z.strictObject({
   host: z.strictObject({
     name: text,
     address: z.union([postal, marker]),
-    phone: text,
+    /** Left out when the host publishes none: the page then says no number is known. */
+    phone: text.optional(),
   }),
   /** The date of the last change to the legal notice's text (Spec 17). */
   updated: z.union([isoDate, marker]),
