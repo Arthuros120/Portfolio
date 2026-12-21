@@ -1,38 +1,44 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
-  // Runs the checks of the pre-push hook and of CI, and skips those whose files did not change (Spec 18, issue #167).
+  // Runs the checks of the pre-push hook and of CI, and replays those whose files did not change (Spec 18, #167).
   // The release never goes through it: the Docker image is always a fresh build.
-  //
-  // One task at a time: `nuxt typecheck` and `nuxt build` both rewrite `.nuxt/`, which ESLint and Vitest read.
-  "concurrency": "1",
-  "globalDependencies": ["mise.toml"],
-  "globalPassThroughEnv": ["GITHUB_ACTIONS"],
-  "cacheMaxAge": "14d",
-  "cacheMaxSize": "1GB",
+  "futureFlags": { "globalConfiguration": true },
+  "global": {
+    // One task at a time: `nuxt typecheck` and `nuxt build` both rewrite `.nuxt/`, which ESLint and Vitest read.
+    "concurrency": "1",
+    "cacheMaxAge": "14d",
+    "cacheMaxSize": "1GB",
+    "passThroughEnv": ["GITHUB_ACTIONS"],
+    // Every file, less what no check reads. Never use Turborepo's default file list ($TURBO_DEFAULT$, or a task
+    // without `inputs`): this repository's Git hashes are SHA-256, which turbo 2.11 misreads. It then ignores the
+    // exclusions and misses deleted files. A new folder of generated files must be excluded here.
+    "inputs": [
+      "**",
+      "!.git/**", "!.turbo/**", "!node_modules/**",
+      "!.nuxt/**", "!.output/**", "!.data/**", "!dist/**", "!.cache/**", "!coverage/**",
+      "!test-results/**", "!playwright-report/**", "!.lighthouseci/**",
+      "!docs/**", "!infra/**", "!assets/**", "!*.md", "!Dockerfile", "!.dockerignore", "!.gitignore",
+      "!.github/**", "!.husky/**", "!.claude/**", "!.idea/**", "!.vscode/**", "!**/.DS_Store", "!**/*.log"
+    ]
+  },
   "tasks": {
-    "lint": {
-      "inputs": ["$TURBO_DEFAULT$", "!docs/**", "!infra/**", "!assets/**", "!.github/**", "!.husky/**", "!.claude/**", "!*.md", "!Dockerfile"]
-    },
-    "typecheck": {
-      "inputs": ["$TURBO_DEFAULT$", "!docs/**", "!infra/**", "!assets/**", "!.github/**", "!.husky/**", "!.claude/**", "!*.md", "!Dockerfile"]
-    },
-    "test": {
-      "inputs": ["$TURBO_DEFAULT$", "!docs/**", "!infra/**", "!assets/**", "!.github/**", "!.husky/**", "!.claude/**", "!*.md", "!Dockerfile"]
-    },
+    "lint": { "inputs": ["**"] },
+    "typecheck": { "inputs": ["**"] },
+    "test": { "inputs": ["**"] },
+    // The e2e test pages (test/fixtures) stay in: E2E_FIXTURES adds them to the build.
     "build:preview": {
-      // Tests are left out, except the e2e test pages (test/fixtures), which E2E_FIXTURES adds to the build.
-      "inputs": ["$TURBO_DEFAULT$", ".env", ".env.*", "!docs/**", "!infra/**", "!assets/**", "!.github/**", "!.husky/**", "!.claude/**", "!*.md", "!Dockerfile", "!test/e2e/**", "!test/unit/**"],
+      "inputs": ["**", "!test/e2e/**", "!test/unit/**"],
       "env": ["E2E_FIXTURES", "UMAMI_WEBSITE_ID", "NUXT_*"],
       "outputs": [".output/**"]
     },
     "generate:preview": {
-      "inputs": ["$TURBO_DEFAULT$", ".env", ".env.*", "!docs/**", "!infra/**", "!assets/**", "!.github/**", "!.husky/**", "!.claude/**", "!*.md", "!Dockerfile", "!test/e2e/**", "!test/unit/**"],
+      "inputs": ["**", "!test/e2e/**", "!test/unit/**"],
       "env": ["E2E_FIXTURES", "UMAMI_WEBSITE_ID", "NUXT_*"],
       "outputs": [".output/**"]
     },
     "test:e2e": {
       "dependsOn": ["build:preview"],
-      "inputs": ["$TURBO_DEFAULT$", "!docs/**", "!infra/**", "!assets/**", "!.github/**", "!.husky/**", "!.claude/**", "!*.md", "!Dockerfile", "!test/unit/**"],
+      "inputs": ["**", "!test/unit/**"],
       "env": ["CI"],
       "passThroughEnv": ["PLAYWRIGHT_*"]
     }
