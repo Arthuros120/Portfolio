@@ -27,9 +27,17 @@ Read `AGENTS.md` first.
 `pnpm install` sets up the [Husky](https://typicode.github.io/husky/) hooks:
 
 - **pre-commit** runs `lint-staged`: ESLint fixes and checks the staged files only (a few seconds).
-- **pre-push** runs `pnpm test` (unit tests), `pnpm typecheck` and `pnpm build:preview`, which lists the placeholders left, then `pnpm test:e2e` (under 2 minutes).
+- **pre-push** runs the unit tests, the type check, the preview build, which lists the placeholders left, and the Playwright suite on it (under 2 minutes), through Turborepo.
 
 CI runs the same checks, so do not skip the hooks as a habit.
+
+## Turborepo
+
+[Turborepo](https://turborepo.dev) (`turbo.jsonc`) runs the checks and keeps their results in `.turbo/cache` (local, no account): a check whose files did not change since it last passed is replayed instead of run, so pushing only documentation takes about a second.
+
+- `pnpm turbo run lint typecheck test`: any `package.json` script that has a task in `turbo.jsonc`; `--force` ignores the cache.
+- A plain `pnpm <script>` never uses the cache. Neither do the release and preview images: Docker always builds the site anew.
+- An environment variable that changes a build must be listed in its task's `env`; Turborepo hides the others from it.
 
 ## Tests
 

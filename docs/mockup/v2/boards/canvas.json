@@ -702,7 +702,7 @@
     "n5": {
       "fill": "blue",
       "page": "mails",
-      "text": "E-mails de démarchage (Spec 22). Trois modèles : premier contact, relance, merci, chacun en français et en anglais. Une colonne de 600 px, un seul bouton, aucun pixel de suivi. Le pied de chaque e-mail dit qui écrit, d’où vient l’adresse et comment s’opposer ; son lien ouvre la page d’opposition, qui demande une confirmation. Décidé : ils partent d’une boîte à toi sur le domaine et les réponses arrivent sur ton adresse de contact. À trancher : le fournisseur de cette boîte (iCloud+ ou une boîte à part) et l’outil (nuxt-email-renderer recommandé, MJML en second) ; les deux comparatifs sont dans la spec. Le destinataire est inventé pour la maquette.",
+      "text": "E-mails de démarchage (Spec 22). Trois modèles : premier contact, relance, merci, chacun en français et en anglais. Une colonne de 600 px, un seul bouton, aucun pixel de suivi. Le pied de chaque e-mail dit qui écrit, d’où vient l’adresse et comment s’opposer ; son lien ouvre la page d’opposition, qui demande une confirmation. Décidé le 21/12 : ils partent d’une boîte à part chez OVHcloud, prévue sur un sous-domaine, et les réponses arrivent sur ton adresse de contact. L’expéditeur des planches est un exemple : l’adresse reste à choisir. À trancher : l’outil (nuxt-email-renderer recommandé, MJML en second) ; les deux comparatifs sont dans la spec. Le destinataire est inventé pour la maquette.",
       "w": 420,
       "x": 3360,
       "y": 0

@@ -4,7 +4,7 @@ Visual reference of the V2 (Lot 2): loading skeletons, outreach e-mails, the pri
 scrollbar. Live canvas: <https://claude.ai/artifact/H7hirMR3wGDJZhcPorkUjW> (private to Arthur). The behaviour is in
 Specs 21 to 25.
 
-Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 65 to 69, and open topics). Nothing of the V2 is to be
+Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 65, 66 and 68 to 71, and open topics). Nothing of the V2 is to be
 coded before he validates it, the skeletons of Spec 24 excepted. Choices marked **Recommendation (V2)** in the specs are
 the specs' own and wait for his confirmation.
 
@@ -30,12 +30,12 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
 ## Reading the boards
 
 - People, companies and addresses in the private area and in the e-mails are **made up** (`Entreprise A`,
-  `camille.martin@entreprise-a.example`). The sender `bonjour@arthurhamelin.fr` is an example: Arthur chose a mailbox of his on
-  the domain, its address and provider are still his call; the answers go to his public contact address (Spec 22,
-  decision 66).
+  `camille.martin@entreprise-a.example`). The sender `bonjour@arthurhamelin.fr` is an example drawn before he chose a separate OVHcloud
+  mailbox, planned on a subdomain (decision 71): its address is still his call; the answers go to his public contact
+  address (Spec 22, decision 66).
 - The CV boards are A4 pages (794 × 1123 px). They show the public contact e-mail only: no phone number, no postal
   address, no birth date (Spec 23). The headline and the spoken languages are placeholders, to be provided in `cv.yaml`.
 - The mail footer shows `[statut]` and `[SIRET]`: both come from `legal.yaml` at send time.
 - The “ascenseur” boards show the docked boat of Spec 12 used as a scrollbar (Spec 25). At rest it is the line of the
   version 11; the buoys and the label appear on hover, while dragging and under a finger. The board `AscenseurChoix`
-  compares the boat on top of the browser's scrollbar with the boat in its place: Arthur chose the first (decision 69).
+  compares the boat on top of the browser's scrollbar with the boat in its place: Arthur chose the first (decision 70).

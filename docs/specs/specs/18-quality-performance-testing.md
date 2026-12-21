@@ -67,6 +67,7 @@ The first hydration is kept short: the header, the step list and the footer are 
 ### Husky git hooks
 - **pre-commit:** `lint-staged` (ESLint + formatter on staged files only). Must stay fast (a few seconds).
 - **pre-push:** typecheck, placeholder guard (report mode), static build, Playwright smoke suite. Target under ~2 minutes; if it grows beyond that, trim tests rather than skip the hook.
+- **Turborepo** (`turbo.jsonc`, decision 67) runs the pre-push checks and those of CI, and replays the ones whose files did not change since they last passed. Lighthouse always measures again, and the release and preview images are always fresh builds.
 - Hooks must not be bypassed as a habit; CI runs the same checks anyway.
 
 ### Lighthouse CI

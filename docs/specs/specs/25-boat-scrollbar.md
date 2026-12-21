@@ -1,6 +1,6 @@
 # Spec 25 — The boat as the page’s scrollbar
 
-> Status: **awaiting Arthur’s review (2026-12-21); one point decided the same day: the boat comes on top of the browser’s scrollbar (decision 69).** Written from his message of 2026-12-21: “Dans la V2 fait en sorte que le bateau qui défile soit comme un ascenseur de la page, il permet de monter et descendre de droite à gauche comme l’ascenseur d’une page, si ça pouvait être l’ascenseur cela serait cool”. V2: nothing of it is coded before he validates it. The mockup V2 (page “V2 : ascenseur”) gives the look. Items marked **Recommendation (V2)** are this spec’s own choices: follow them unless he says otherwise.
+> Status: **awaiting Arthur’s review (2026-12-21); one point decided the same day: the boat comes on top of the browser’s scrollbar (decision 70).** Written from his message of 2026-12-21: “Dans la V2 fait en sorte que le bateau qui défile soit comme un ascenseur de la page, il permet de monter et descendre de droite à gauche comme l’ascenseur d’une page, si ça pouvait être l’ascenseur cela serait cool”. V2: nothing of it is coded before he validates it. The mockup V2 (page “V2 : ascenseur”) gives the look. Items marked **Recommendation (V2)** are this spec’s own choices: follow them unless he says otherwise.
 
 ## Final need
 The small boat that follows the page under the header (Spec 12, “The boat that follows the page”) stops being a picture of the scroll position and becomes a way to change it: pulling it to the right goes down the page, to the left goes back up, as a scrollbar would.
@@ -28,7 +28,7 @@ The small boat that follows the page under the header (Spec 12, “The boat that
 - The label never leaves the screen and never covers a control of the header.
 
 ## The browser’s own scrollbar (Must)
-**Decided by Arthur (2026-12-21, decision 69): the boat comes on top of the browser’s scrollbar, which stays.** His wish was that the boat be the scrollbar (“si ça pouvait être l’ascenseur”); asked on a card with both ways and what each implies, he chose “En plus de la barre du navigateur”.
+**Decided by Arthur (2026-12-21, decision 70): the boat comes on top of the browser’s scrollbar, which stays.** His wish was that the boat be the scrollbar (“si ça pouvait être l’ascenseur”); asked on a card with both ways and what each implies, he chose “En plus de la barre du navigateur”.
 
 - The browser’s bar is never hidden, restyled or resized by this feature. Nobody loses a habit, there is nothing to restore in special cases, and on macOS, iOS and Android the browser’s bar is already hidden at rest, so the boat is what is seen there.
 - **Not chosen, kept for the record:** hiding the browser’s bar on the pages that have the docked line. What it would have implied:
