@@ -56,6 +56,18 @@ watchEffect(() => {
   if (openStep.value) detailsWanted.value = true
   if (openProject.value) projectWanted.value = true
 })
+// The floating "Retour à la scène" (mockup board Main `.totop`): offered once the path section is above the screen.
+const awayFromScene = ref(false)
+let pathWatch: IntersectionObserver | undefined
+onMounted(() => {
+  const section = document.getElementById('path')
+  if (!section) return
+  pathWatch = new IntersectionObserver(([entry]) => {
+    awayFromScene.value = !!entry && !entry.isIntersecting && entry.boundingClientRect.top < 0
+  })
+  pathWatch.observe(section)
+})
+onBeforeUnmount(() => pathWatch?.disconnect())
 const entries = computed(() => toMapEntries(path.value?.path ?? [], { locale: lang.value, start: t('scene.start'), call: t('scene.call') }))
 useHomeSeo(profile, social)
 const { data: contact } = await useContentData('contact')
@@ -184,6 +196,12 @@ useSchemaOrg(computed(() => profile.value && contact.value && social.value && le
     >
       <IdleContactSection />
     </section>
+    <!-- The travel plugin takes this anchor: the sea rises and the boat sails back up to the scene (Spec 02). -->
+    <a
+      v-show="awayFromScene"
+      href="#path"
+      class="to-scene"
+    ><SvgoBoat class="to-scene__boat" /><span class="to-scene__label">{{ t('footer.backToScene') }}</span></a>
     <LazyStepModal
       v-if="detailsWanted"
       :path="path?.path ?? []"

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { gotoHydrated } from './hydrated'
 
 // Spec 02 / #20: anchors reach each section under the header, focus lands on its title,
-// the hash is written; Contact and the return to the top raise the sea.
+// the hash is written; Contact and the returns to the scene raise the sea.
 test.use({ locale: 'fr-FR' })
 
 const sections = { Parcours: 'path', Projets: 'projects', Compétences: 'skills' }
@@ -30,6 +30,20 @@ test('Contact raises the sea, then the return to the scene ends at the top', asy
   await page.getByRole('contentinfo').getByRole('link', { name: 'Retour à la scène' }).click()
   await expect(page.locator('#content')).toBeFocused({ timeout: 4000 })
   expect(await page.evaluate(() => scrollY)).toBe(0)
+})
+
+// Issue 180, mockup board Main `.totop`: once the path is above the screen, a floating return sails back up to it.
+test('the floating return shows below the path and sails back up with the sea', async ({ page }) => {
+  await gotoHydrated(page, '/')
+  const back = page.locator('main').getByRole('link', { name: 'Retour à la scène' })
+  await expect(back).toBeHidden()
+  await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Compétences' }).click()
+  await expect(page.locator('#skills h2')).toBeFocused({ timeout: 4000 })
+  await expect(back).toBeVisible()
+  await back.click()
+  await expect(page.locator('.trip')).toBeAttached()
+  await expect(page).toHaveURL(/#path$/, { timeout: 4000 })
+  await expect(back).toBeHidden()
 })
 
 test.describe('reduced motion', () => {
