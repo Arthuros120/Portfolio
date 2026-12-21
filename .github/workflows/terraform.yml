@@ -38,7 +38,7 @@ jobs:
         run: terraform fmt -recursive -check -diff
       - name: Validate every configuration
         run: |
-          for dir in bootstrap environments/production environments/staging modules/*; do
+          for dir in bootstrap environments/production environments/staging environments/mail modules/*; do
             echo "::group::$dir"
             terraform -chdir="$dir" init -backend=false
             terraform -chdir="$dir" validate

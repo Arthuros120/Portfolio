@@ -38,8 +38,10 @@ modules/site/              namespace + container
 modules/dns/               web records (ALIAS @, CNAME www)
 modules/database/          Serverless SQL Database + IAM application and key
 modules/email/             TEM domain + SPF, DKIM, DMARC, MX records
+modules/mailbox/           iCloud+ mailbox: verification, SPF, MX, DKIM records
 environments/production/   arthurhamelin.fr and www
 environments/staging/      staging.arthurhamelin.fr, same module, not indexed
+environments/mail/         the domain's mailbox records, own state, applied by hand
 ```
 
 ## First setup
@@ -69,6 +71,17 @@ Then, in each new terminal, from the repository root: `source infra/scripts/scw-
 1. Push a `preview-*` tag on the commit to preview (`git tag preview-1 && git push origin preview-1`). The **Preview** workflow pushes `ghcr.io/arthuros120/portfolio:preview-<commit>` (12 characters of the commit).
 2. The GHCR package must be public: Serverless Containers only pull from public external registries.
 3. From the repository root: `source infra/scripts/scw-env.sh`, then `cd infra/environments/staging && terraform init && terraform apply -var image=ghcr.io/arthuros120/portfolio:preview-<commit>`.
+
+## Mail
+
+The domain's mailbox is hosted by iCloud+ (Custom Email Domain). Its records live in `environments/mail`, with their own state, so a site deployment never touches them:
+
+```sh
+source infra/scripts/scw-env.sh
+cd infra/environments/mail && terraform init && terraform apply
+```
+
+Before the private area (lot 2) is turned on, `modules/email` must change: a domain has one SPF record (add Transactional Email to `spf_includes` of `modules/mailbox` instead of writing a second one), and its blackhole MX would take the domain's mail away from iCloud.
 
 ## Continuous integration
 

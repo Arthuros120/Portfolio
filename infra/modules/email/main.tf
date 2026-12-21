@@ -35,6 +35,8 @@ resource "scaleway_domain_record" "dmarc" {
 
 # The domain receives no mail: its MX points to Scaleway's blackhole, which
 # TEM checks for a good sending reputation.
+# TODO lot 2: the domain now receives mail through iCloud (modules/mailbox), so
+# this MX and the SPF above must merge with that module's records first.
 resource "scaleway_domain_record" "mx" {
   dns_zone = var.domain
   name     = ""
