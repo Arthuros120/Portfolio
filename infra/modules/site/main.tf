@@ -6,7 +6,7 @@ resource "scaleway_container_namespace" "this" {
 resource "scaleway_container" "this" {
   name                   = var.name
   namespace_id           = scaleway_container_namespace.this.id
-  registry_image         = var.image
+  image                  = var.image
   port                   = 3000
   min_scale              = var.min_scale
   max_scale              = var.max_scale
