@@ -1,6 +1,15 @@
 # Five cards of Spec 08 (mockup v10). Blurbs still in brackets are Arthur's to write.
 about: { fr: "[TO PROVIDE]", en: "[TO PROVIDE]" }
-photos: "[TO PROVIDE]"
+# Temporary photos Arthur sent on 2026-12-21, to replace with final ones.
+photos:
+  - image: /about/portrait.webp
+    alt:
+      fr: "Portrait d’Arthur en noir et blanc, en t-shirt blanc, qui sourit légèrement."
+      en: "Black and white portrait of Arthur in a white T-shirt, smiling slightly."
+  - image: /about/dj-warehouse.webp
+    alt:
+      fr: "Arthur derrière les platines au Warehouse, en casquette, qui sourit."
+      en: "Arthur behind the decks at the Warehouse, wearing a cap and smiling."
 interests:
   - id: sailing
     title: { fr: "Voile", en: "Sailing" }
