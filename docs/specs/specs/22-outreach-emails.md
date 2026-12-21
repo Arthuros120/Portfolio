@@ -29,7 +29,7 @@ Three templates, each in French and English, chosen by the contact’s language:
 The mail is recognisably the site: the sea band with the sailing boat at the top, titles in the title typeface, the sky blue of the links, the accent yellow on the one button, pill shapes, a deep-blue footer.
 - One column, 600 px wide at most, fluid under it; readable at 320 px.
 - Layout in tables with `role="presentation"`, styles inline, no JavaScript, no form, no video, no background image.
-- Text is text: 16 px at least, contrast of 4.5:1 at least, `lang` set, links that say where they go, a button 44 px high at least.
+- Text is text: 16 px for the message and 14 px at least for the footer, contrast of 4.5:1 at least, `lang` set, links that say where they go, a button 44 px high at least.
 - **Typefaces:** Chewy for the title where the mail app loads web fonts (Apple Mail), else a rounded system fallback; the text in the system stack, as on the site.
 - **Images:** the band is one PNG at twice its size (the scene’s drawing, exported from the mockup), served by the site under `/mail/`, with `width`, `height` and an empty `alt` (decoration). 30 KB at most for all the images of a mail. With images blocked the mail keeps all its meaning.
 - **Dark mode:** `color-scheme: light dark` and a `prefers-color-scheme` block give the night palette of the site where the app supports it; elsewhere the light version must survive an automatic inversion (no text baked in an image, no transparent logo on a forced background).

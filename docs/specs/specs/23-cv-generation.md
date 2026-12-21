@@ -19,9 +19,12 @@ The CV is no longer a file Arthur redraws: it is built from the same YAML files 
 
 ## Site style (Must)
 “Le style du site bien marqué”: someone who saw the site recognises it on paper.
-- The sea band at the top with the sailing boat and the wave line, the name in the title typeface, the role beside it.
+- The sea band at the top of the first page with the sailing boat and the wave line, the name in the title typeface, the role under it; the headline (two lines) right under the band.
 - Sky blue for section titles and links, the accent yellow only on the “currently” marker, pill labels for the keywords, the thin wave line between sections.
-- Two columns: the path on the left (experience, then education), a side column on the right (contact, skills by family, languages, interests).
+- Two columns on the first page: the path on the left (experience, education, projects), a side column on the right (contact and availability, skills by family, languages, interests). The following pages of the full version open with a thin strip (name, role, the boat) and run their content in two balanced columns.
+- A last line at the bottom of each page: the site address, and the date of the build on the one-page file (“Mis à jour le …”) or the name and “1 / 2” on the full one.
+- Nothing is closer than 10 mm to an edge of the paper, so a home printer cuts nothing.
+- **Recommendation (V2):** 10 pt on the one-page file, 9.5 pt on the full one (the floor, see below); labels never under 9 pt.
 - Drawings are vector (the scene’s own shapes), so the file stays light and sharp in print; pale tints only, to spare ink.
 - Links are real links (site, e-mail, LinkedIn, GitHub, each project that has an address).
 
@@ -29,26 +32,26 @@ The CV is no longer a file Arthur redraws: it is built from the same YAML files 
 For the software that reads CVs before a person does: the same facts, nothing a parser can trip on.
 - **One column**, top to bottom. No table, no text box, no column, no icon, no drawing, no image, no header or footer area holding content.
 - **Standard headings**, in this order. French: “Profil”, “Expérience professionnelle”, “Formation”, “Compétences”, “Projets”, “Langues”, “Centres d’intérêt”. English: “Profile”, “Professional experience”, “Education”, “Skills”, “Projects”, “Languages”, “Interests”.
-- Each experience on predictable lines: job title; organisation, city; dates as `MM/YYYY – MM/YYYY` (“aujourd’hui” / “present” for a running one); then the bullets.
-- Reverse chronological order. Bullets are plain “•”. Black text on white, one embedded typeface (the site’s accessible one, Atkinson Hyperlegible, **Recommendation (V2)**), 10.5 pt or more.
+- Each experience on predictable lines: the job title alone on its line; then `organisation, city | dates` on the next, dates as `MM/YYYY – MM/YYYY` (“aujourd’hui” / “present” for a running one); then the bullets. A step or a degree kept to one line reads `title, organisation, city | dates`.
+- Reverse chronological order, by start date. Bullets are plain “•”. Black text on white, one embedded typeface (the site’s accessible one, Atkinson Hyperlegible, **Recommendation (V2)**), 10.5 pt or more. The only decoration is a thin rule under each heading, drawn as a border and never as an image.
 - Contact on plain lines at the top; addresses written in full (`https://arthurhamelin.fr`), since a parser may drop the link behind a word.
 - The keywords of each step (`keywords` in `path.yaml`) and the tool names (`skills.yaml`) appear as words, spelled as recruiters search them.
 
 ## One page, guaranteed (Must)
 - The one-page files have **exactly one page in both languages, or the build fails**. The failure says by how much the content overflows; nothing is cut silently and the type never shrinks below its floor (9.5 pt for the site style, 10.5 pt for the ATS style).
 - What goes on the page is chosen by rule, not by hand each time:
-  1. steps marked `highlight: true`: title, organisation, dates and three bullets at most;
-  2. other steps with `it: true`: one line each;
+  1. steps marked `highlight: true`, first: title, organisation, dates and three bullets at most (its summary when a step has no details yet), then its keywords as pills in the site style;
+  2. other steps with `it: true`, and his own business: one line each;
   3. student jobs: grouped on one line with their years;
-  4. education: the degrees, one line each;
-  5. projects: the first three of `projects.yaml`, one line each;
+  4. education: the degrees, one line each; the keywords of the highest degree as pills in the site style;
+  5. projects: the first three of `projects.yaml`, one line each (title, kind, stack);
   6. skills: the families, the tools in their file order;
   7. languages and interests: one line each.
 - The CV block of `cv.yaml` can override the rule (which steps, how many bullets, which projects) per length. Dropping an item there is how Arthur makes room; the build tells him when he must.
 
 ## Full version (Must)
-- Everything: each step with all its details, each project with its summary and stack, every skill family, the interests.
-- As many pages as needed. An entry is never split across two pages; the name and “2 / 3” are on each page of the site style; the ATS style repeats nothing and has no page header or footer.
+- Everything, in reverse chronological order by start date: each step with its summary and all its details, each degree with its details, each project with its summary and stack, every skill family, the interests.
+- As many pages as needed (with the content of 2026-12-21: two in the site style, three in the ATS style). An entry is never split across two pages; the name and the page number (“1 / 2”) are on each page of the site style; the ATS style repeats nothing and has no page header or footer.
 
 ## How it is built (Must)
 - **In CI, by the browser already used for the tests.** The CVs are pages of the app with a print stylesheet (`@page` A4, margins, `break-inside`), reachable only in a build that asks for them (the pattern of the e2e fixture pages, decision 36). After the build, a script opens each one in Playwright’s Chromium and prints it to PDF (tagged PDF, document title, language and author set), then writes the eight files and their sizes. **No new dependency, no browser in the production image, nothing generated on request** (**Recommendation (V2)**).

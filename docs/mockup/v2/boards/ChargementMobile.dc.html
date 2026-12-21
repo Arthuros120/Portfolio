@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Chargement, téléphone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0069a8}a:hover{color:#00598a}
+.r{--bg:#ffffff;--tx:#314158;--hi:#0f172b;--mu:#62748e;--bd:#e2e8f0;--bda:#cad5e2;--el:#f1f5f9;--pri:#00a6f4;--ptx:#0069a8;--pbg:#0069a8;--pon:#ffffff;--tint:#f3faff;--chip:#e4f3ff;--ac:#ffc233;--acTx:#0f172b;--deep:#0069a8;--sky:#f6fbff;--sky2:#dcf0ff;--sea1:#d8eefe;--sea2:#b3defd;--sea3:#88cbfb;--hull:#0f172b;--sail:#00a6f4;--jib:#9dd4fc;--win:#b1ddfd;--cloud:#e3f1fd;--coast:#bdd1e3;--gull:#62748e;--sun:#ffc233;--pile:#62748e;--warn:#7a4b00;--warnBg:#fff4d6;background:var(--bg);color:var(--tx);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;text-align:left}
+.r.dk,.r .dk{--bg:#0f172b;--tx:#e2e8f0;--hi:#ffffff;--mu:#90a1b9;--bd:#1d293d;--bda:#314158;--el:#1d293d;--pri:#00bcff;--ptx:#00bcff;--pbg:#00bcff;--pon:#0f172b;--tint:#121f36;--chip:#152b45;--ac:#ffc233;--acTx:#0f172b;--deep:#0a1222;--sky:#101b30;--sky2:#152b45;--sea1:#162e48;--sea2:#1b486a;--sea3:#1d6590;--hull:#ffffff;--sail:#00bcff;--jib:#1d638d;--win:#00bcff;--cloud:#182d48;--coast:#253a54;--gull:#90a1b9;--sun:#e2e8f0;--pile:#3b4d66;--warn:#ffd77a;--warnBg:#3a2c08}
+.r,.r *{box-sizing:border-box}
+.r a{color:var(--ptx)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
+.ch{margin:0;font-family:"Chewy",ui-rounded,system-ui,sans-serif;font-weight:400;letter-spacing:.005em;line-height:1.1;color:var(--hi)}
+.ub{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 16px;border:1px solid transparent;border-radius:9999px;background:transparent;color:var(--tx);font-family:inherit;font-size:14px;line-height:20px;font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer}
+.r a.ub{color:var(--tx)}
+.ub.out,.r a.ub.out{background:var(--bg);border-color:var(--bda)}
+.ub.pri,.r a.ub.pri{background:var(--pbg);color:var(--pon)}
+.ub.ac,.r a.ub.ac{background:var(--ac);color:var(--acTx);font-weight:600}
+.ub.sm{min-height:44px;padding:4px 12px;font-size:13px}
+.more,.r a.more{display:inline-flex;align-items:center;min-height:24px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ptx)}
+.ub[aria-disabled="true"]{opacity:.45}
+.card{border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border:1px solid var(--bda);border-radius:6px;background:var(--bg);color:var(--hi);font-size:12px;font-weight:500;line-height:20px;white-space:nowrap}
+.chip.b{border-color:transparent;background:var(--chip);color:var(--ptx)}
+.chip.y{border-color:transparent;background:var(--ac);color:var(--acTx)}
+.chip.g{border-color:transparent;background:var(--el);color:var(--tx)}
+.chip.k{border-color:var(--hi);background:var(--hi);color:var(--bg)}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wm{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--hi);text-decoration:none;white-space:nowrap}
+.r a.wm{color:var(--hi)}
+.wm b{color:var(--ptx)}
+.mu{color:var(--mu)}.hi{color:var(--hi)}
+.nt{display:flex;gap:12px;align-items:flex-start;margin:0;font-size:12px;line-height:1.5;color:var(--mu)}
+.nt b{flex:none;padding:0 6px;border:1px dashed var(--bda);border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:10.5px;font-weight:400;line-height:18px}
+.s-sail{fill:var(--sail)}.s-jib{fill:var(--jib)}.s-hull{fill:var(--hull)}.s-boom{fill:none;stroke:var(--hull);stroke-width:2.2;stroke-linecap:round}.s-win{fill:var(--win)}
+.s1{fill:var(--sea1)}.s2{fill:var(--sea2)}.s3{fill:var(--sea3)}.s-cloud{fill:var(--cloud)}.s-coast{fill:var(--coast)}.s-gull{fill:none;stroke:var(--gull);stroke-width:1.6;stroke-linecap:round}.s-sun{fill:var(--sun)}.s-pile{fill:var(--pile)}.s-deck{fill:var(--bg);stroke:var(--pile);stroke-width:2}
+.wl{display:block;width:100%;height:34px;overflow:visible}
+.wl path.l{fill:none;stroke:var(--pri);stroke-width:2;stroke-linecap:round}
+.wl path.g{fill:none;stroke:var(--bda);stroke-width:1.5;stroke-linecap:round}
+.sk{display:block;border-radius:6px;background:var(--el);animation:sk 1.6s ease-in-out infinite alternate}
+.sk.p{border-radius:9999px}
+@keyframes sk{from{opacity:1}to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;min-height:64px;padding:4px 16px;border-bottom:1px solid var(--bd);background:var(--bg)}
+.hd nav{display:flex;gap:4px}
+.hd nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:6px;font-size:14px;font-weight:500;text-decoration:none}
+.r .hd nav a{color:var(--mu)}
+.r .hd nav a.cur{color:var(--hi);background:var(--el)}
+.hd .tl{flex:1 1 auto;display:flex;align-items:center;justify-content:flex-end;gap:4px 12px}
+.wrap{width:min(100%,1280px);margin-inline:auto;padding-inline:16px}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid #a3d0f3;background:var(--sky)}
+.hero .art{position:absolute;inset:auto 0 0 0}
+.hero .id{position:relative;padding:72px 16px 0}
+.hero .ctl{position:absolute;display:flex;gap:12px}
+.kick{margin:0 0 6px;font-size:15px;color:var(--ptx)}
+.lead{max-width:44rem;margin:0 0 20px;line-height:1.6}
+.sec{padding-block:40px 8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.st{overflow:hidden}
+.st .top{display:flex;align-items:center;gap:10px;padding:8px 10px 14px;background:var(--chip);font-size:11.5px;color:var(--tx)}
+.st .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--bg);color:var(--hi);font-weight:700}
+.st .bd{padding:4px 12px 14px}
+.st h3{margin:0 0 4px;font-size:15px;color:var(--hi)}
+.st p{margin:0;font-size:12.5px;line-height:1.5}
+.ft{position:relative;margin-top:48px;padding:28px 0 24px;background:var(--deep);color:#fff}
+.ft .wm{color:#fff}.ft .wm b{color:var(--ac)}
+.r .ft a{color:#fff}
+@media (max-width:700px){.hd nav,.hd .wide{display:none}.grid3{grid-template-columns:minmax(0,1fr)}.hero .id{padding-top:28px}}
+</style>
+</helmet>
+<div class="r" style="min-height:100vh"><header class="hd"><a class="wm" href="#"><b>~/</b>arthur-hamelin</a><nav aria-label="Sections"><a href="#" class="cur">Parcours</a><a href="#" class="">Projets</a><a href="#" class="">Compétences</a><a href="#" class="">Plus</a></nav><div class="tl"><a class="ub out sm wide" href="#">Contact</a><a class="ub sm wide" href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></svg>CV</a><a class="ub sm wide" href="#">EN</a><button class="ub sm" aria-label="Thème"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><button class="ub sm" aria-label="Accessibilité"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 7.5h.01"></path><path d="m7.5 10.5 4.5 1 4.5-1"></path><path d="M12 11.5v3l-2 3.5"></path><path d="m12 14.5 2 3.5"></path></svg></button></div></header><section class="hero" aria-busy="true" style="height:640px"><div class="art"><svg viewBox="0 0 390 340" width="100%" height="340" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="display:block"><defs><linearGradient id="sk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky)"></stop><stop offset="1" style="stop-color:var(--sky2)"></stop></linearGradient></defs><rect width="390" height="340" fill="url(#sk3)"></rect><circle class="s-sun" cx="66.30000000000001" cy="86" r="50.400000000000006" opacity=".18"></circle><circle class="s-sun" cx="66.30000000000001" cy="86" r="36.0" opacity=".3"></circle><circle class="s-sun" cx="66.30000000000001" cy="86" r="24"></circle><path class="s-cloud" transform="translate(273 45) scale(0.8)" d="M0 0a20 20 0 0 1 37-10 17 17 0 0 1 29 12 14 14 0 0 1-3 28H4a16 16 0 0 1-4-30z"></path><path class="s-gull" transform="translate(215 18)" d="M0 0q7-8 13 0q6-8 13 0M54 24q5-6 10 0q5-6 10 0"></path><path class="s-coast" d="M281 154C304 128 328 124 351 136C374 120 402 124 390 138V154Z"></path><path class="s1" d="M-40 150 q14 -9.5 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 V340 H-40 Z"></path><path class="s2" d="M-30 207.0 q12 -9.5 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 V340 H-30 Z"></path><rect class="s-pile" x="87" y="223" width="6.4" height="48"></rect><rect class="s-pile" x="203" y="223" width="6.4" height="48"></rect><rect class="s-pile" x="314" y="223" width="6.4" height="48"></rect><rect class="s-deck" x="75" y="218" width="255" height="8.4" rx="2"></rect><g transform="translate(202.8 249.0) scale(1.0)"><path class="s-sail" d="M2 -131 L2 -43.5 L-44 -41.5 C-37 -73 -20 -108 2 -131 Z"></path><path class="s-jib" d="M8 -119 L56 -23 C40 -22 22 -25 9 -31 C13 -60 12 -92 8 -119 Z"></path><rect class="s-hull" x="3.5" y="-137" width="2.6" height="127"></rect><path class="s-boom" d="M4.5 -43.2 L-45.5 -41.1"></path><path class="s-sail" d="M6.1 -137 L6.1 -146 Q13 -147 21 -142.5 Q13 -141 6.1 -139 Z"></path><path class="s-hull" d="M-20 -12 L-17 -25 Q-16.5 -27 -14 -27 L15 -27 Q18.5 -27 20 -24.5 L26 -12 Z"></path><path class="s-hull" d="M-52 -17 C-30 -11 20 -11 58 -23 C52 -8 34 8 6 10 C-20 12 -42 8 -49 -4 Z"></path><path class="s-win" d="M-8 -18.1 A2.5 2.5 0 0 1 -8 -23.1 L11 -23.1 A2.5 2.5 0 0 1 11 -18.1 Z"></path></g><path class="s3" d="M-20 267.8 q10 -8.549999999999999 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V340 H-20 Z"></path></svg></div><div class="ctl" aria-hidden="true" style="left:52%;bottom:40px;transform:translateX(-50%)"><span class="sk p" style="width:124px;height:44px;background:var(--bg);opacity:.75"></span></div><div class="wrap id"><p class="kick">Chef de projet IT à Nantes</p><h1 class="ch" style="font-size:40px;margin-bottom:10px">Arthur Hamelin</h1><p style="max-width:22rem;margin:0 0 16px;color:var(--hi)">Mon parcours est une traversée : naviguez d’étape en étape pour la suivre.</p><p style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px"><a class="ub out sm" href="#">Voir les projets</a><a class="ub out sm" href="#">Me contacter</a><a class="ub out sm" href="#">Télécharger le CV</a></p><p style="display:flex;align-items:center;gap:8px;margin:0;font-size:12.5px;color:var(--hi)"><span style="width:9px;height:9px;border-radius:50%;background:var(--ac)"></span>Disponible à partir du 2 avril 2027</p><p class="vh" role="status">Chargement de la scène…</p></div></section><section class="wrap sec"><svg class="wl" viewBox="0 0 358 34" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="g" d="M36 26 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0"></path><path class="l" d="M0 26"></path><g transform="translate(35.800000000000004 27) scale(0.2)"><path class="s-sail" d="M2 -131 L2 -43.5 L-44 -41.5 C-37 -73 -20 -108 2 -131 Z"></path><path class="s-jib" d="M8 -119 L56 -23 C40 -22 22 -25 9 -31 C13 -60 12 -92 8 -119 Z"></path><rect class="s-hull" x="3.5" y="-137" width="2.6" height="127"></rect><path class="s-boom" d="M4.5 -43.2 L-45.5 -41.1"></path><path class="s-sail" d="M6.1 -137 L6.1 -146 Q13 -147 21 -142.5 Q13 -141 6.1 -139 Z"></path><path class="s-hull" d="M-20 -12 L-17 -25 Q-16.5 -27 -14 -27 L15 -27 Q18.5 -27 20 -24.5 L26 -12 Z"></path><path class="s-hull" d="M-52 -17 C-30 -11 20 -11 58 -23 C52 -8 34 8 6 10 C-20 12 -42 8 -49 -4 Z"></path><path class="s-win" d="M-8 -18.1 A2.5 2.5 0 0 1 -8 -23.1 L11 -23.1 A2.5 2.5 0 0 1 11 -18.1 Z"></path></g></svg><h2 class="ch" style="font-size:30px;margin:4px 0 8px">Toutes les étapes</h2><p class="lead">Chaque escale a laissé quelque chose dans la cale.</p><div class="grid3"><article class="card st"><div class="top mono"><span class="n">1</span><span>job étudiant</span><a class="more" href="#" style="margin-left:auto;font-family:ui-sans-serif,system-ui,sans-serif">En savoir plus</a></div><div class="bd"><h3>Emploi étudiant en restauration rapide</h3><p class="mono mu">Jules &amp; John</p><p class="mono mu" style="margin-bottom:8px">09/2020 – 05/2022</p><p>Premier emploi, tenu en parallèle des études : en activité sans interruption depuis 2020.</p></div></article><article class="card st"><div class="top mono"><span class="n">2</span><span>formation</span><a class="more" href="#" style="margin-left:auto;font-family:ui-sans-serif,system-ui,sans-serif">En savoir plus</a></div><div class="bd"><h3>Baccalauréat, spécialité informatique</h3><p class="mono mu">Lycée La Colinière</p><p class="mono mu" style="margin-bottom:8px">2021</p><p>Obtenu en 2021, avec la spécialité informatique.</p></div></article><article class="card st"><div class="top mono"><span class="n">3</span><span>formation</span><a class="more" href="#" style="margin-left:auto;font-family:ui-sans-serif,system-ui,sans-serif">En savoir plus</a></div><div class="bd"><h3>DUT Informatique</h3><p class="mono mu">IUT de Nantes</p><p class="mono mu" style="margin-bottom:8px">09/2021 – 06/2023</p><p>Deux ans à l’IUT de Nantes, en double cursus avec le diplôme d’ingénieur de Polytech Nantes.</p></div></article></div></section></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1452}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

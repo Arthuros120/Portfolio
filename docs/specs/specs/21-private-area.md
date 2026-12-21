@@ -54,7 +54,7 @@ Arthur, and nobody else, signs in to a private area of the site. There he manage
 | `suppressions` | salted hash of an address that objected, date: kept so the address is never written to again, without keeping the address itself |
 | `audit_log` | date, action, target, result, hashed IP, browser label; append-only |
 
-- Status of a contact: `to-contact`, `contacted`, `followed-up`, `replied`, `meeting`, `closed`, `opposed`.
+- Status of a contact: `to-contact`, `contacted`, `followed-up`, `replied`, `meeting`, `closed`. Someone who objected is no longer a contact (see “Personal data”): only the hash kept in `suppressions` remains, and the private area shows how many there are, never who.
 - **Fast by construction:** one query per screen (the dashboard’s counts come from a single `GROUP BY`), keyset pagination, indexes on `contacts(status, next_action_at)`, `contacts(lower(email))`, `mails(contact_id, created_at)`. **Should:** an answer of `/api/admin` in under 200 ms once the database is awake.
 - **Cold start, to know:** with `min_cpu = 0` the database sleeps when idle and Scaleway documents “a couple of seconds” for the first query. The sign-in itself wakes it (it reads the passkey), so the screens behind are warm; the connection timeout is 10 s and the screens show their skeleton meanwhile. Keeping one vCPU awake would remove the wait and is billed all month: Arthur’s call (open questions).
 - Backups: the seven days of automatic backups of the service. A restore is rehearsed once before the area ships (Should).
