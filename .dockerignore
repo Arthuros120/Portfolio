@@ -5,6 +5,7 @@
 .nuxt
 .output
 .data
+.turbo
 .lighthouseci
 node_modules
 test-results
