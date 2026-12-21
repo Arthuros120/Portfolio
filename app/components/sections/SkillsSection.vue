@@ -4,7 +4,8 @@ import type { Collections } from '@nuxt/content'
 type Skill = Collections['skills']['skills'][number]
 
 // The tools section (Spec 07, mockup v8): one compartment per group, in columns, each tool a tile with its mark in
-// the site's colour. Hover or focus shows its sentence; a click pins a panel that adds since when and the projects
+// the site's colour. The first tools of each group show at once, "Voir tous les outils" adds the others (Arthur,
+// 2026-12-21: EcoIndex B, decision 68), their marks behind a skeleton while they load. Hover or focus shows its sentence; a click pins a panel that adds since when and the projects
 // that use it. On a phone the sentence stays under the name.
 const props = defineProps<{ skills: Skill[], projects: Collections['projects']['projects'] }>()
 
@@ -12,15 +13,55 @@ const { locale, t } = useI18n()
 const route = useRoute()
 const linkHash = useLinkHash()
 const lang = computed(() => locale.value as 'fr' | 'en')
-// The marks travel in the page's payload, not in its JavaScript: the client build drops this import (Spec 18 budget).
-const marks = useState<Record<string, string>>('skill-marks', () => (import.meta.server ? SKILL_MARKS : {}))
-const titles = computed(() => new Map(props.projects.map(project => [project.id, project.title[lang.value]])))
-// Groups in the order of their first tool in skills.yaml.
-const groups = computed(() => {
+
+/** How many tools of each group show before "Voir tous les outils": a fourth would leave the EcoIndex no margin above C. */
+const FIRST = 3
+const allGroups = computed(() => {
   const byCategory = new Map<string, Skill[]>()
   for (const skill of props.skills) byCategory.set(skill.category, [...(byCategory.get(skill.category) ?? []), skill])
   return [...byCategory].map(([category, skills]) => ({ category, skills }))
 })
+const first = computed(() => allGroups.value.flatMap(group => group.skills.slice(0, FIRST)))
+const others = computed(() => allGroups.value.flatMap(group => group.skills.slice(FIRST)))
+const expanded = ref(false)
+const loading = ref(false)
+const section = useTemplateRef<HTMLElement>('section')
+
+// The marks travel in the page's payload, not in its JavaScript: the client build drops this import (Spec 18 budget).
+// Only the marks of the tools shown at once travel; the others come with their chunk when they are asked for.
+const marks = useState<Record<string, string>>('skill-marks', () => (import.meta.server
+  ? Object.fromEntries(first.value.flatMap(skill => SKILL_MARKS[skill.icon] ? [[skill.icon, SKILL_MARKS[skill.icon]!]] : []))
+  : {}))
+const titles = computed(() => new Map(props.projects.map(project => [project.id, project.title[lang.value]])))
+// Groups in the order of their first tool in skills.yaml.
+const groups = computed(() => allGroups.value.map(group => expanded.value ? group : { ...group, skills: group.skills.slice(0, FIRST) }))
+
+/**
+ * Shows every tool, moves the focus to the first one that was hidden, then loads the marks still missing. Without
+ * them (network failure) the tiles fall back to their initials.
+ */
+async function showAll() {
+  loading.value = true
+  expanded.value = true
+  await nextTick()
+  const next = others.value[0]
+  if (next) section.value?.querySelector<HTMLElement>(`[aria-describedby="skill-${next.id}"]`)?.focus()
+  try {
+    marks.value = (await import('~/utils/skillMarks')).SKILL_MARKS
+  }
+  catch {
+    // Nothing to do: a tile without its mark shows its initials.
+  }
+  loading.value = false
+}
+
+/**
+ * The hidden tools as plain HTML for the noscript list: names and sentences, escaped.
+ * @returns The markup.
+ */
+function othersMarkup(): string {
+  return `<ul class="skills__others">${others.value.map(skill => `<li><b>${escapeHtml(skill.label)}</b> ${escapeHtml(skill.blurb[lang.value])}</li>`).join('')}</ul>`
+}
 
 /**
  * Since when Arthur uses a tool, the month by its name; a marker still to fill is shown as it is.
@@ -85,7 +126,10 @@ function projectOf(id: string) {
 </script>
 
 <template>
-  <div class="skills">
+  <div
+    ref="section"
+    class="skills"
+  >
     <SectionWave :step="2" />
     <h2
       id="skills-title"
@@ -139,6 +183,11 @@ function projectOf(id: string) {
                 v-html="marks[skill.icon]"
               />
               <!-- eslint-enable vue/no-v-html -->
+              <USkeleton
+                v-else-if="loading"
+                class="skill__mark"
+                aria-hidden="true"
+              />
               <span
                 v-else
                 class="skill__mark"
@@ -162,6 +211,18 @@ function projectOf(id: string) {
         </ul>
       </section>
     </div>
+    <template v-if="others.length && !expanded">
+      <UButton
+        class="skills__more"
+        color="neutral"
+        variant="outline"
+        :label="t('skillSection.more', { count: props.skills.length })"
+        @click="showAll"
+      />
+      <!-- Built from the content at render, escaped above; the browser keeps it as text when scripts run. -->
+      <!-- eslint-disable-next-line vue/no-v-html -->
+      <noscript v-html="othersMarkup()" />
+    </template>
     <!-- One tooltip and one panel for all the tiles, placed on the tile at hand: a pair per tile cost the first load
          a long hydration task (Spec 18). -->
     <UTooltip

@@ -1,6 +1,8 @@
 email: arthur.hamelin12@icloud.com
-# Under the title "Prochaine escale : chez vous ?": what he looks for, what he brings (Spec 09), to write.
-intro: { fr: "[TO PROVIDE]", en: "[TO PROVIDE]" }
+# Under the title "Prochaine escale : chez vous ?": what he looks for, what he brings (Spec 09), validated by Arthur on 2026-12-21.
+intro:
+  fr: "Je cherche un poste ou une mission de chef de projet IT. J’ai aussi développé ce que j’ai piloté : je fais le lien entre les métiers et la technique, du recueil du besoin à la mise en production."
+  en: "I am looking for a position or an assignment as an IT project manager. I have also built what I led: I connect business teams and developers, from gathering needs to going live."
 # The draft the visitor's mail app opens with (mockup, contact section); brackets are for the visitor to fill.
 subject:
   fr: "Prise de contact depuis votre portfolio"
