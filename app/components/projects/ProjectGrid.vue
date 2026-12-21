@@ -64,6 +64,19 @@ function detailsOf(id: string) {
 }
 
 /**
+ * The capture a card shows: the project's first visual, an image or a video's poster. A restricted project keeps its
+ * drawing (no internal screenshot, Spec 05), as does a project without media (issue 173).
+ * @param project The project.
+ * @returns The file's URL, or undefined for the drawing.
+ */
+function captureOf(project: Project): string | undefined {
+  if (project.restricted) return undefined
+  const first = project.media[0]
+  if (!first) return undefined
+  return 'image' in first ? first.image : first.poster
+}
+
+/**
  * Whether a project shows a video, marked on its card (Spec 05).
  * @param project The project.
  * @returns True when one of its media is a video.
@@ -98,7 +111,20 @@ function hasVideo(project: Project): boolean {
       >
         <div class="project-card__thumb">
           <!-- Nuxt Content stores the YAML as written: the schema's defaults are not applied to nested fields. -->
-          <ProjectArt :name="project.cover ?? 'waiting'" />
+          <img
+            v-if="captureOf(project)"
+            class="project-card__capture"
+            :src="captureOf(project)"
+            alt=""
+            width="1600"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+          >
+          <ProjectArt
+            v-else
+            :name="project.cover ?? 'waiting'"
+          />
           <span
             v-if="hasVideo(project)"
             class="project-card__video"
