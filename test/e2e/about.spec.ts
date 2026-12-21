@@ -25,16 +25,15 @@ test('the carousel moves with its buttons and tells its position', async ({ page
   const previous = carousel.getByRole('button', { name: 'Photo précédente' })
   const count = carousel.locator('.carousel__count')
   await next.scrollIntoViewIfNeeded()
-  await expect(count).toContainText('1 / 3')
+  // The two photos of content/interests.yaml.
+  await expect(count).toContainText('1 / 2')
   await expect(previous).toHaveAttribute('aria-disabled', 'true')
   await next.focus()
   await page.keyboard.press('Enter')
-  await expect(count).toContainText('2 / 3')
-  await page.keyboard.press('Enter')
-  await expect(count).toContainText('3 / 3')
+  await expect(count).toContainText('2 / 2')
   await expect(next).toHaveAttribute('aria-disabled', 'true')
   await previous.click()
-  await expect(count).toContainText('2 / 3')
+  await expect(count).toContainText('1 / 2')
 })
 
 test('the DJ card opens its step of the path', async ({ page }) => {
