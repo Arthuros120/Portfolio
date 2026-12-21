@@ -1,15 +1,16 @@
 # Site mockup V2 (2026-12-21)
 
-Visual reference of the V2 (Lot 2): loading skeletons, outreach e-mails, the private area and the generated CVs.
-Live canvas: <https://claude.ai/artifact/H7hirMR3wGDJZhcPorkUjW> (private to Arthur). The behaviour is in Specs 21 to 24.
+Visual reference of the V2 (Lot 2): loading skeletons, outreach e-mails, the private area, the generated CVs and the boat
+scrollbar. Live canvas: <https://claude.ai/artifact/H7hirMR3wGDJZhcPorkUjW> (private to Arthur). The behaviour is in
+Specs 21 to 25.
 
-Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 65 and 66, and open topics). Nothing of the V2 is to be
+Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 65 to 68, and open topics). Nothing of the V2 is to be
 coded before he validates it, the skeletons of Spec 24 excepted. Choices marked **Recommendation (V2)** in the specs are
 the specs' own and wait for his confirmation.
 
 ## What the canvas holds
 
-The V2 canvas is a **new file**: the mockup of the site (version 11) copied board for board, plus four pages.
+The V2 canvas is a **new file**: the mockup of the site (version 11) copied board for board, plus five pages.
 
 | Page of the canvas | Boards | Spec |
 |---|---|---|
@@ -17,9 +18,10 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
 | V2 : e-mails | `MailPremierContact`, `MailRelance`, `MailMerci`, `MailTexte`, `MailSombre`, `MailAnglais`, `MailMobile`, `Opposition`, `OppositionFaite` | 22 |
 | V2 : espace privé | `Connexion`, `ConnexionMobile`, `AdminTableau`, `AdminSombre`, `AdminContacts`, `AdminChargement`, `AdminContact`, `AdminMail`, `AdminEnvoi`, `AdminMobile`, `AdminCV`, `AdminSecurite` | 21, 22, 23 |
 | V2 : CV | `CvSite`, `CvSiteComplet1`, `CvSiteComplet2`, `CvAts`, `CvAtsComplet1`, `CvAtsComplet2`, `CvAtsComplet3`, `EtatCV` | 16, 23 |
+| V2 : ascenseur | `Ascenseur`, `AscenseurMobile`, `AscenseurEtats`, `AscenseurChoix` | 12, 25 |
 
-- `boards/`: the 32 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
-  whole V2 canvas (66 boards, 8 pages, the notes). Open a board in a browser to look at it.
+- `boards/`: the 36 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
+  whole V2 canvas (70 boards, 9 pages, the notes). Open a board in a browser to look at it.
 - The 34 boards of the site are not duplicated here: `../boards/` holds them as of version 10. On the canvas they are
   those of version 11, unchanged but for four texts of the legal page, brought in line with decisions taken since (the
   language cookie is named `lang` and lasts one year; the host is Scaleway SAS, with no known phone number). The scene
@@ -34,3 +36,6 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
 - The CV boards are A4 pages (794 × 1123 px). They show the public contact e-mail only: no phone number, no postal
   address, no birth date (Spec 23). The headline and the spoken languages are placeholders, to be provided in `cv.yaml`.
 - The mail footer shows `[statut]` and `[SIRET]`: both come from `legal.yaml` at send time.
+- The “ascenseur” boards show the docked boat of Spec 12 used as a scrollbar (Spec 25). At rest it is the line of the
+  version 11; the buoys and the label appear on hover, while dragging and under a finger. The board `AscenseurChoix`
+  compares the boat on top of the browser's scrollbar (recommended) with the boat in its place: Arthur's call.

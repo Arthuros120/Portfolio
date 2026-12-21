@@ -59,11 +59,40 @@ Versions and dates read on the npm registry that day. Stack fit counts most: the
 - **Decided by Arthur (2026-12-21, decision 66): a mailbox of his own on the domain, over SMTP, and the answers reach his contact address.** `From` is the address of the domain (`[TO PROVIDE]`, for example `bonjour@arthurhamelin.fr`); `Reply-To` is his public contact address, the one of `contact.yaml`, read from the content and never typed in the code (“il faut qu’il me réponde sur” that address). The mail is really his and the sent mails are in the “Sent” folder of that mailbox. Library: `nodemailer`, behind one small server function so the transport can change.
 - **One inbox to read (Must):** what still arrives at the address of the domain (bounces, automatic answers that ignore `Reply-To`, someone who types the address) is forwarded to his contact address by the mailbox provider.
 - A `Reply-To` on another domain than `From` is allowed; the mail-app test list checks that the mail still lands in the inbox and that “Reply” opens the contact address.
-- **Consequences for `infra/` (to plan with him):** the domain must receive mail, so its `MX` records go to the mailbox provider instead of the “blackhole” of `infra/modules/email`; SPF, DKIM and DMARC are aligned on that provider; DMARC starts at `quarantine`. Transactional Email stays off, or moves to a subdomain for the alerts of Spec 21.
+- **Consequences for `infra/` (to plan with him):** the domain must receive mail, so its `MX` records go to the mailbox provider instead of the “blackhole” of `infra/modules/email`; SPF, DKIM and DMARC are aligned on that provider; DMARC is `none` until a test send shows SPF and DKIM aligned, then `quarantine`. Transactional Email stays off, or moves to a subdomain for the alerts of Spec 21: its module writes its own SPF, DMARC and a “blackhole” `MX` at the root of the domain, which cannot live beside those of a mailbox provider.
 - The server refuses a send when: the contact objected or its address is in `suppressions`; the address is not a single valid address; a header would hold a line break; the daily cap is reached; a placeholder remains in the mail; the sign-in is not fresh (Spec 21).
 - Headers: `From` the mailbox of the domain, `Reply-To` his contact address, `List-Unsubscribe` (the objection link and a `mailto:`) with `List-Unsubscribe-Post: List-Unsubscribe=One-Click` (RFC 8058).
 - What was sent is stored as sent (table `mails`), so the contact sheet shows the real history. A failed send keeps its error and can be retried by hand.
 - Bounces come back to the mailbox of the domain and are forwarded to him: he sets the contact to “closed”. No inbox reading by the site.
+
+## Mailbox provider (benchmark of 2026-12-21)
+Arthur asked for it (“ta pas fait de benchmark pour la solution d’envoie d’email”). Prices and rules read on the providers’ pages that day; the scores are the pack’s judgment from those pages. Each criterion is scored 0 to 2 and multiplied by its weight, for a total out of 20.
+
+| | Price per month | Rules of the service ×2 | If blocked ×1 | One inbox ×2 | Cost ×2 | Send by the server ×1 | Deliverability ×1 | Europe ×1 | Total |
+|---|---|---|---|---|---|---|---|---|---|
+| **OVHcloud Zimbra Starter** | 0,36 € incl. VAT | 1 | 2 | 1 | 2 | 2 | 2 | 2 | **16** |
+| **iCloud+ Custom Email Domain** | 0,99 € incl. VAT, nothing more for an iCloud+ subscriber | 1 | 0 | 2 | 2 | 1 | 2 | 0 | **13** |
+| Infomaniak Service Mail | CHF 2.29 excl. VAT | 1 | 2 | 1 | 1 | 1 | 1 | 2 | 12 |
+| Proton Mail Plus | €3.99 to €4.99 | 1 | 2 | 1 | 0 | 2 | 1 | 2 | 11 |
+
+What scores 2: the rules accept a hand-written prospecting mail at low volume; a block stops the sending mailbox and nothing else of his; answers, bounces and sent mails end up in his iCloud inbox; less than 2 € a month; SMTP with credentials and limits far above 20 mails a day; SPF, DKIM and DMARC aligned on the domain; company and servers in Europe.
+
+- **Sending services are out:** their rules refuse prospecting without prior consent, even written by hand. Scaleway Transactional Email (above); Resend: “You are prohibited from sending unsolicited messages of any kind, including cold outreach”; Mailjet and Brevo ask for consent.
+- **OVHcloud Zimbra Starter:** 15 GB, hosted in France. SMTP documented (`smtp.mail.ovh.net`, port 465), DKIM automatic, a filter forwards what arrives to his contact address. OVHcloud writes that its mailboxes “ne sont pas conçues pour l'envoi de courriers transactionnels ou massifs” and blocks an address whose content or frequency looks suspicious, with no published figure; unblocking goes through a support ticket. **To confirm** when ordering: the mailbox on a domain whose DNS zone is at Scaleway.
+- **iCloud+ Custom Email Domain:** the only one where everything lands in the inbox he already reads. Limits of 1,000 messages and 1,000 recipients a day. SMTP: `smtp.mail.me.com`, port 587, STARTTLS, the iCloud Mail address as user name, an app-specific password. Three points lower its score:
+  - No Apple page describes a send made by a server under the address of the domain. User reports say the sign-in fails with the address of the domain as user name and works with the `icloud.com` one; nothing confirms that `From` may then be the address of the domain. **One test send (Must, if chosen), before any code.**
+  - The iCloud terms (section V.B) forbid “unsolicited or unauthorized email” and access “through any automated means, like scripts”. A few mails a day, written and reviewed by hand, stay a grey area.
+  - A block would hit his Apple account: his iCloud inbox, so the very address the answers go to, and everything attached to the account. Apple is a United States company.
+- **Infomaniak Service Mail:** 200 mails per 24 hours, data in Switzerland, forwarding possible. Its rules on prospecting and its SMTP page were not read.
+- **Proton Mail Plus:** SMTP by token for the addresses of a custom domain, data in Switzerland. The most expensive; its rules and its forwarding were not read.
+- No mailbox scores 2 on the rules: Apple forbids unsolicited mail in general terms, OVHcloud aims at mass mail, and the terms of the other two were not read.
+
+**Recommendation (V2): a separate mailbox, OVHcloud Zimbra Starter.** A block would stop the sender only, and the contact address would keep receiving the answers. **Arthur announced iCloud+ on 2026-12-21** (“Je vais faire ça”) before this benchmark; it was shown to him the same evening and his pick between the two is awaited. If iCloud+ stays, the test send above comes first, and the separate mailbox is the fallback.
+
+- **State on 2026-12-21, 22:41:** he is setting up iCloud+ Custom Email Domain on the domain. Apple asks for five records: a verification `TXT`, SPF (`v=spf1 include:icloud.com ~all`), two `MX` (`mx01.mail.icloud.com.` and `mx02.mail.icloud.com.`, priority 10) and a DKIM `CNAME` (`sig1._domainkey`); the list has no DMARC record, to add. The DNS records are handled with the hosting work.
+- **What it changes here:** the domain receives its mail at iCloud in both cases, so “one inbox” is met either way and the question left is who sends for the site. A separate mailbox would then send from a **subdomain** with its own `MX`, SPF and DKIM (**Recommendation (V2)**, for example `mail.` before the domain), since a domain has one set of `MX` and one SPF record. Sending through iCloud needs nothing more than the test send.
+
+- Whatever the provider: the SMTP credentials are a secret of the container (Spec 19, never in the repository), and the `MX`, SPF and DKIM records it gives are written in `infra/modules/email`.
 
 ## Law (Must)
 Read on cnil.fr on 2026-12-21 (“La prospection commerciale par courrier électronique”):
@@ -92,7 +121,7 @@ So, in the product:
 - Band and signature images exported from the mockup in `public/mail/`.
 
 ## Open questions (ask Arthur)
-- The provider and the exact address of the mailbox on the domain (the principle is decided, decision 66), and the change of `MX` records that goes with it. His inbox being at iCloud, iCloud+ “Custom Email Domain” (Apple Support, article 102540) would make the address of the domain an address of that same inbox; whether its SMTP accepts a send made by a server under that address is **to verify** before choosing it.
+- Who sends for the site: iCloud+, which he announced on 2026-12-21 and is setting up for the domain, or the separate mailbox the benchmark puts first, on a subdomain (section “Mailbox provider”); then the exact address.
 - Framework: `nuxt-email-renderer` (recommended) or MJML.
 - Who the mails are for first (recruiters for a job, companies for freelance missions): the three templates are written for both; a fourth, `mission-offer`, is possible.
 - The daily cap (20) and the follow-up rhythm (7 days, two follow-ups).

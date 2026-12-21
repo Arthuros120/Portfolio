@@ -1,812 +1,864 @@
 {
- "v": 3,
- "createdOnFiles": {
-  "v": 1,
-  "at": "2026-12-21T11:10:00Z"
- },
- "title": "Maquette du site V2",
- "launch": {
-  "view": "canvas"
- },
- "pages": [
-  {
-   "id": "accueil",
-   "name": "Accueil"
-  },
-  {
-   "id": "etats",
-   "name": "États et fenêtres"
-  },
-  {
-   "id": "pages",
-   "name": "Autres pages"
-  },
-  {
-   "id": "chargement",
-   "name": "V2 : chargement"
-  },
-  {
-   "id": "mails",
-   "name": "V2 : e-mails"
-  },
-  {
-   "id": "prive",
-   "name": "V2 : espace privé"
-  },
-  {
-   "id": "cv",
-   "name": "V2 : CV"
-  },
-  {
-   "id": "systeme",
-   "name": "Système de design"
-  }
- ],
- "boards": {
-  "Main.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1280,
-   "h": 7882,
-   "title": "Accueil, ordinateur, thème clair",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "accueil"
-  },
-  "MainSombre.dc.html": {
-   "x": 1360,
-   "y": 0,
-   "w": 1280,
-   "h": 7882,
-   "title": "Accueil, ordinateur, thème sombre",
-   "page": "accueil",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Mobile.dc.html": {
-   "x": 2720,
-   "y": 0,
-   "w": 390,
-   "h": 3105,
-   "title": "Accueil, téléphone, 1 sur 3 : la scène et le parcours",
-   "page": "accueil",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Mobile2.dc.html": {
-   "x": 3190,
-   "y": 0,
-   "w": 390,
-   "h": 7456,
-   "title": "Accueil, téléphone, 2 sur 3 : projets, compétences, à propos",
-   "page": "accueil",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Mobile3.dc.html": {
-   "x": 3660,
-   "y": 0,
-   "w": 390,
-   "h": 4410,
-   "title": "Accueil, téléphone, 3 sur 3 : des recommandations au pied de page",
-   "page": "accueil",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "EtatEscale.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "Parcours : dernière escale, l’appel au contact",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "EtatTrajet.dc.html": {
-   "x": 1360,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "Trajet animé vers le contact (image arrêtée à mi-chemin)",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "EtatContact.dc.html": {
-   "x": 2720,
-   "y": 0,
-   "w": 1280,
-   "h": 900,
-   "title": "Contact : le voilier arrive, le brouillon d’e-mail est ouvert",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "EtatPlus.dc.html": {
-   "x": 0,
-   "y": 1020,
-   "w": 1280,
-   "h": 800,
-   "title": "En-tête : menu « Plus » ouvert",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "EtatTheme.dc.html": {
-   "x": 1360,
-   "y": 1020,
-   "w": 1280,
-   "h": 800,
-   "title": "Parcours : étape 8 de nuit, choix du thème ouvert",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "EtatAccessibilite.dc.html": {
-   "x": 2720,
-   "y": 1020,
-   "w": 1280,
-   "h": 800,
-   "title": "Accessibilité : police adaptée, grand texte, contraste renforcé",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "EtatProjet.dc.html": {
-   "x": 0,
-   "y": 1940,
-   "w": 1280,
-   "h": 1000,
-   "title": "Fenêtre d’un projet, /?project=monorga",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "EtatVisionneuse.dc.html": {
-   "x": 1360,
-   "y": 1940,
-   "w": 1280,
-   "h": 800,
-   "title": "Vidéo d’un projet, /?project=monorga&image=1",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "EtatCompetences.dc.html": {
-   "x": 2720,
-   "y": 1940,
-   "w": 1280,
-   "h": 800,
-   "title": "Compétences : fiche d’un outil gardée ouverte par un clic",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "EtatEtape.dc.html": {
-   "x": 0,
-   "y": 3060,
-   "w": 1280,
-   "h": 1040,
-   "title": "Fiche d’une étape, /?step=enedis",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Tablette.dc.html": {
-   "x": 1360,
-   "y": 3060,
-   "w": 834,
-   "h": 1112,
-   "title": "Tablette : étape 8",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "EtatCookie.dc.html": {
-   "x": 2720,
-   "y": 3060,
-   "w": 1280,
-   "h": 800,
-   "title": "Première visite : l’avis du cookie de langue",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "MobileCookie.dc.html": {
-   "x": 3290,
-   "y": 4620,
-   "w": 390,
-   "h": 844,
-   "title": "Téléphone : l’avis du cookie de langue",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "MobileMenu.dc.html": {
-   "x": 0,
-   "y": 4620,
-   "w": 390,
-   "h": 844,
-   "title": "Téléphone : menu ouvert",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "MobileEtape.dc.html": {
-   "x": 470,
-   "y": 4620,
-   "w": 390,
-   "h": 844,
-   "title": "Téléphone : étape 8",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "MobileProjet.dc.html": {
-   "x": 940,
-   "y": 4620,
-   "w": 390,
-   "h": 844,
-   "title": "Téléphone : fenêtre d’un projet",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "MobileVisionneuse.dc.html": {
-   "x": 1410,
-   "y": 4620,
-   "w": 390,
-   "h": 844,
-   "title": "Téléphone : vidéo d’un projet",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "MobileAccessibilite.dc.html": {
-   "x": 1880,
-   "y": 4620,
-   "w": 390,
-   "h": 844,
-   "title": "Téléphone : réglages d’accessibilité",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "MobileTrajet.dc.html": {
-   "x": 2350,
-   "y": 4620,
-   "w": 390,
-   "h": 844,
-   "title": "Téléphone : trajet animé vers le contact",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "MobileContact.dc.html": {
-   "x": 2820,
-   "y": 4620,
-   "w": 390,
-   "h": 844,
-   "title": "Téléphone : contact, thème sombre",
-   "page": "etats",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Legal.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1280,
-   "h": 2556,
-   "title": "Mentions légales",
-   "expand": "fill",
-   "page": "pages",
-   "is_interactive": true
-  },
-  "Erreur.dc.html": {
-   "x": 1360,
-   "y": 0,
-   "w": 1280,
-   "h": 952,
-   "title": "Erreur 404 : page introuvable",
-   "page": "pages",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Erreur500.dc.html": {
-   "x": 2720,
-   "y": 0,
-   "w": 1280,
-   "h": 952,
-   "title": "Erreur 500 : panne du site",
-   "page": "pages",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Erreur403.dc.html": {
-   "x": 1360,
-   "y": 1080,
-   "w": 1280,
-   "h": 952,
-   "title": "Erreur 403 : accès refusé",
-   "page": "pages",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Erreur503.dc.html": {
-   "x": 2720,
-   "y": 1080,
-   "w": 1280,
-   "h": 952,
-   "title": "Erreur 503 : site en maintenance",
-   "page": "pages",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "MobileErreur.dc.html": {
-   "x": 4080,
-   "y": 0,
-   "w": 390,
-   "h": 1126,
-   "title": "Erreur 500, téléphone, thème sombre",
-   "page": "pages",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Systeme.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1280,
-   "h": 3427,
-   "title": "Système de design : jetons et composants",
-   "page": "systeme",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Polices.dc.html": {
-   "x": 1360,
-   "y": 0,
-   "w": 1280,
-   "h": 2709,
-   "title": "Système de design : polices de titre et de texte autour de Chewy",
-   "page": "systeme",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Illustrations.dc.html": {
-   "x": 2720,
-   "y": 0,
-   "w": 1280,
-   "h": 2908,
-   "title": "Système de design : illustrations",
-   "page": "systeme",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Chargement.dc.html": {
-   "w": 1280,
-   "h": 2210,
-   "title": "Chargement : la scène immobile et les parties en attente",
-   "page": "chargement",
-   "expand": "fill",
-   "x": 0,
-   "y": 0
-  },
-  "ChargementSombre.dc.html": {
-   "w": 1280,
-   "h": 2210,
-   "title": "Chargement, thème sombre : la scène immobile de nuit",
-   "page": "chargement",
-   "expand": "fill",
-   "x": 1360,
-   "y": 0
-  },
-  "ChargementMobile.dc.html": {
-   "w": 390,
-   "h": 1452,
-   "title": "Chargement, téléphone",
-   "page": "chargement",
-   "expand": "fill",
-   "x": 2720,
-   "y": 0
-  },
-  "MailPremierContact.dc.html": {
-   "w": 760,
-   "h": 1400,
-   "title": "E-mail « premier contact »",
-   "page": "mails",
-   "expand": "fill",
-   "x": 0,
-   "y": 0
-  },
-  "MailRelance.dc.html": {
-   "w": 760,
-   "h": 1068,
-   "title": "E-mail « relance »",
-   "page": "mails",
-   "expand": "fill",
-   "x": 840,
-   "y": 0
-  },
-  "MailMerci.dc.html": {
-   "w": 760,
-   "h": 1076,
-   "title": "E-mail « merci »",
-   "page": "mails",
-   "expand": "fill",
-   "x": 1680,
-   "y": 0
-  },
-  "MailTexte.dc.html": {
-   "w": 760,
-   "h": 1046,
-   "title": "E-mail « premier contact », version texte",
-   "page": "mails",
-   "expand": "fill",
-   "x": 2520,
-   "y": 0
-  },
-  "MailSombre.dc.html": {
-   "w": 760,
-   "h": 1346,
-   "title": "E-mail « premier contact », thème sombre",
-   "page": "mails",
-   "expand": "fill",
-   "x": 0,
-   "y": 1520
-  },
-  "MailAnglais.dc.html": {
-   "w": 760,
-   "h": 1304,
-   "title": "E-mail « premier contact », en anglais",
-   "page": "mails",
-   "expand": "fill",
-   "x": 840,
-   "y": 1520
-  },
-  "MailMobile.dc.html": {
-   "w": 390,
-   "h": 1690,
-   "title": "E-mail « premier contact », téléphone",
-   "page": "mails",
-   "expand": "fill",
-   "x": 1680,
-   "y": 1520
-  },
-  "Opposition.dc.html": {
-   "w": 1280,
-   "h": 760,
-   "title": "Opposition : la page ouverte par le lien du pied d’e-mail",
-   "page": "mails",
-   "expand": "fill",
-   "x": 0,
-   "y": 3330
-  },
-  "OppositionFaite.dc.html": {
-   "w": 1280,
-   "h": 760,
-   "title": "Opposition confirmée",
-   "page": "mails",
-   "expand": "fill",
-   "x": 1360,
-   "y": 3330
-  },
-  "Connexion.dc.html": {
-   "w": 1280,
-   "h": 760,
-   "title": "Espace privé : connexion par clé d’accès",
-   "page": "prive",
-   "expand": "fill",
-   "x": 0,
-   "y": 0
-  },
-  "ConnexionMobile.dc.html": {
-   "w": 390,
-   "h": 760,
-   "title": "Connexion refusée, téléphone",
-   "page": "prive",
-   "expand": "fill",
-   "x": 1360,
-   "y": 0
-  },
-  "AdminTableau.dc.html": {
-   "w": 1280,
-   "h": 800,
-   "title": "Tableau de bord",
-   "page": "prive",
-   "expand": "fill",
-   "x": 1830,
-   "y": 0
-  },
-  "AdminSombre.dc.html": {
-   "w": 1280,
-   "h": 800,
-   "title": "Tableau de bord, thème sombre",
-   "page": "prive",
-   "expand": "fill",
-   "x": 3190,
-   "y": 0
-  },
-  "AdminContacts.dc.html": {
-   "w": 1280,
-   "h": 925,
-   "title": "Carnet de contacts",
-   "page": "prive",
-   "expand": "fill",
-   "x": 0,
-   "y": 920
-  },
-  "AdminChargement.dc.html": {
-   "w": 1280,
-   "h": 800,
-   "title": "Carnet de contacts : la base se réveille",
-   "page": "prive",
-   "expand": "fill",
-   "x": 1360,
-   "y": 920
-  },
-  "AdminContact.dc.html": {
-   "w": 1280,
-   "h": 800,
-   "title": "Fiche d’un contact",
-   "page": "prive",
-   "expand": "fill",
-   "x": 2720,
-   "y": 920
-  },
-  "AdminMail.dc.html": {
-   "w": 1280,
-   "h": 1353,
-   "title": "Rédiger un e-mail : formulaire et aperçu",
-   "page": "prive",
-   "expand": "fill",
-   "x": 0,
-   "y": 1965
-  },
-  "AdminEnvoi.dc.html": {
-   "w": 1280,
-   "h": 1353,
-   "title": "Confirmer l’envoi avec la clé d’accès",
-   "page": "prive",
-   "expand": "fill",
-   "x": 1360,
-   "y": 1965
-  },
-  "AdminMobile.dc.html": {
-   "w": 390,
-   "h": 1513,
-   "title": "Tableau de bord, téléphone",
-   "page": "prive",
-   "expand": "fill",
-   "x": 2720,
-   "y": 1965
-  },
-  "AdminCV.dc.html": {
-   "w": 1280,
-   "h": 915,
-   "title": "CV : les quatre variantes et leurs contrôles",
-   "page": "prive",
-   "expand": "fill",
-   "x": 0,
-   "y": 3598
-  },
-  "AdminSecurite.dc.html": {
-   "w": 1280,
-   "h": 800,
-   "title": "Sécurité : clés d’accès, sessions, journal",
-   "page": "prive",
-   "expand": "fill",
-   "x": 1360,
-   "y": 3598
-  },
-  "CvSite.dc.html": {
-   "w": 794,
-   "h": 1123,
-   "title": "CV, style du site, une page (A4)",
-   "page": "cv",
-   "x": 0,
-   "y": 0
-  },
-  "CvSiteComplet1.dc.html": {
-   "w": 794,
-   "h": 1123,
-   "title": "CV, style du site, version complète, page 1",
-   "page": "cv",
-   "x": 874,
-   "y": 0
-  },
-  "CvSiteComplet2.dc.html": {
-   "w": 794,
-   "h": 1123,
-   "title": "CV, style du site, version complète, page 2",
-   "page": "cv",
-   "x": 1748,
-   "y": 0
-  },
-  "EtatCV.dc.html": {
-   "w": 1000,
-   "h": 540,
-   "title": "Accueil : « Autres formats » du CV ouvert",
-   "page": "cv",
-   "expand": "fill",
-   "x": 2622,
-   "y": 0
-  },
-  "CvAts.dc.html": {
-   "w": 794,
-   "h": 1123,
-   "title": "CV, style ATS, une page (A4)",
-   "page": "cv",
-   "x": 0,
-   "y": 1243
-  },
-  "CvAtsComplet1.dc.html": {
-   "w": 794,
-   "h": 1123,
-   "title": "CV, style ATS, version complète, page 1",
-   "page": "cv",
-   "x": 874,
-   "y": 1243
-  },
-  "CvAtsComplet2.dc.html": {
-   "w": 794,
-   "h": 1123,
-   "title": "CV, style ATS, version complète, page 2",
-   "page": "cv",
-   "x": 1748,
-   "y": 1243
-  },
-  "CvAtsComplet3.dc.html": {
-   "w": 794,
-   "h": 1123,
-   "title": "CV, style ATS, version complète, page 3",
-   "page": "cv",
-   "x": 2622,
-   "y": 1243
-  }
- },
- "order": [
-  "Main.dc.html",
-  "MainSombre.dc.html",
-  "Mobile.dc.html",
-  "Mobile2.dc.html",
-  "Mobile3.dc.html",
-  "EtatEscale.dc.html",
-  "EtatTrajet.dc.html",
-  "EtatContact.dc.html",
-  "EtatPlus.dc.html",
-  "EtatTheme.dc.html",
-  "EtatAccessibilite.dc.html",
-  "EtatProjet.dc.html",
-  "EtatVisionneuse.dc.html",
-  "EtatCompetences.dc.html",
-  "EtatEtape.dc.html",
-  "Tablette.dc.html",
-  "EtatCookie.dc.html",
-  "MobileCookie.dc.html",
-  "MobileMenu.dc.html",
-  "MobileEtape.dc.html",
-  "MobileProjet.dc.html",
-  "MobileVisionneuse.dc.html",
-  "MobileAccessibilite.dc.html",
-  "MobileTrajet.dc.html",
-  "MobileContact.dc.html",
-  "Legal.dc.html",
-  "Erreur.dc.html",
-  "Erreur500.dc.html",
-  "Erreur403.dc.html",
-  "Erreur503.dc.html",
-  "MobileErreur.dc.html",
-  "Systeme.dc.html",
-  "Polices.dc.html",
-  "Illustrations.dc.html",
-  "Chargement.dc.html",
-  "ChargementSombre.dc.html",
-  "ChargementMobile.dc.html",
-  "MailPremierContact.dc.html",
-  "MailRelance.dc.html",
-  "MailMerci.dc.html",
-  "MailTexte.dc.html",
-  "MailSombre.dc.html",
-  "MailAnglais.dc.html",
-  "MailMobile.dc.html",
-  "Opposition.dc.html",
-  "OppositionFaite.dc.html",
-  "Connexion.dc.html",
-  "ConnexionMobile.dc.html",
-  "AdminTableau.dc.html",
-  "AdminSombre.dc.html",
-  "AdminContacts.dc.html",
-  "AdminChargement.dc.html",
-  "AdminContact.dc.html",
-  "AdminMail.dc.html",
-  "AdminEnvoi.dc.html",
-  "AdminMobile.dc.html",
-  "AdminCV.dc.html",
-  "AdminSecurite.dc.html",
-  "CvSite.dc.html",
-  "CvSiteComplet1.dc.html",
-  "CvSiteComplet2.dc.html",
-  "EtatCV.dc.html",
-  "CvAts.dc.html",
-  "CvAtsComplet1.dc.html",
-  "CvAtsComplet2.dc.html",
-  "CvAtsComplet3.dc.html"
- ],
- "notes": {
-  "n1": {
-   "x": 4130,
-   "y": 0,
-   "w": 420,
-   "text": "Maquette V2. Les planches « Accueil », « États et fenêtres » et « Autres pages » sont celles de la v11, reprises telles quelles : ni l’apparence ni la scène du bateau ne changent. Seuls trois textes des mentions légales sont mis à jour : l’hébergeur (Scaleway), le nom du cookie de langue (lang) et sa durée (un an). Les nouveautés sont dans les quatre pages « V2 » : le chargement, les e-mails, l’espace privé et les CV. Comment lire la maquette (v11) : ouvre une planche en grand pour l’essayer, tout y est vivant. Pour changer la police des titres, celle du texte ou la couleur d’appoint, ouvre une planche puis ses réglages (Tweaks). Clique « Contact » ou « Retour à la scène » pour voir les trajets animés. Ouvre « Accueil » en grand et fais défiler : la ligne d’eau du premier titre se range sous l’en-tête avec son voilier, qui avance ensuite avec la page (sur téléphone, en haut de l’écran). Sur les planches déroulées, rien ne défile : chaque ligne garde son voilier. Nouveau en v11 : le site garde un seul cookie, celui de la langue. Un avis le dit à la première visite, sans bloquer la page (planches « Première visite » et « Téléphone : l’avis du cookie »), et sa fiche est dans les mentions légales. En v10 : chaque centre d’intérêt est un seul objet simple, dessiné comme le voilier de la scène (le voilier, un gant de boxe, un mousqueton, une petite boutique, une platine). En v9 : plus de grain, cartes d’étape avec une bande de mer, fiches en papier plein, plus d’ombre sous les paroles d’équipage. Les textes entre crochets et les notes « maquette » marquent ce qui reste à écrire ou à trancher : ces notes s’adressent à toi, pas aux visiteurs.",
-   "fill": "blue",
-   "page": "accueil"
-  },
-  "n2": {
-   "x": 4080,
-   "y": 0,
-   "w": 420,
-   "fill": "blue",
-   "page": "etats",
-   "text": "Fenêtres : Échap, la croix ou un clic à côté ferment, et le focus revient au bouton d’origine. Chaque fenêtre a son adresse (?step=…, ?project=…, &image=…), rappelée dans le nom de sa planche. Le trajet vers le contact est figé ici à mi-course : il se joue en entier sur la planche d’accueil. L’avis du cookie ne demande pas de consentement : la CNIL n’en exige pas pour un cookie qui retient la langue. « Compris » le ferme pour de bon."
-  },
-  "n3": {
-   "x": 4550,
-   "y": 0,
-   "w": 420,
-   "fill": "blue",
-   "page": "pages",
-   "text": "Quatre pages d’erreur, un bandeau par cas, dessiné avec les formes de la scène : 404 le cap perdu, 500 l’avarie, 403 les eaux réservées, 503 la cale sèche. La page 500 existe aussi en téléphone, thème sombre. Les mentions légales ont leur bandeau aussi : la capitainerie. Tous les dessins sont réunis sur la planche « Illustrations » du système de design."
-  },
-  "t1": {
-   "x": 0,
-   "y": -300,
-   "text": "Ordinateur et tablette",
-   "kind": "title1",
-   "maxW": 1200,
-   "page": "etats"
-  },
-  "t2": {
-   "x": 0,
-   "y": 4320,
-   "text": "Téléphone",
-   "kind": "title1",
-   "maxW": 1200,
-   "page": "etats"
-  },
-  "n4": {
-   "x": 3190,
-   "y": 0,
-   "w": 420,
-   "fill": "blue",
-   "page": "chargement",
-   "text": "Chargement (Spec 24). Ce que voit le visiteur avant que la scène et les parties tardives soient prêtes : le texte utile est déjà là, la scène est remplacée par sa version immobile (mêmes formes, voilier amarré au même endroit) et le reste tient sa place en gris. Rien ne saute quand le vrai contenu arrive. Le fil de la V1 le code ; quelles parties se chargent après coup reste à décider avec ses mesures."
-  },
-  "n5": {
-   "x": 3360,
-   "y": 0,
-   "w": 420,
-   "fill": "blue",
-   "page": "mails",
-   "text": "E-mails de démarchage (Spec 22). Trois modèles : premier contact, relance, merci, chacun en français et en anglais. Une colonne de 600 px, un seul bouton, aucun pixel de suivi. Le pied de chaque e-mail dit qui écrit, d’où vient l’adresse et comment s’opposer ; son lien ouvre la page d’opposition, qui demande une confirmation. À trancher : la boîte qui envoie (Scaleway Transactional Email interdit la prospection, je recommande ta propre boîte sur le domaine) et l’outil (nuxt-email-renderer recommandé, MJML en second ; le comparatif est dans la spec). Le destinataire est inventé pour la maquette."
-  },
-  "n6": {
-   "x": 4550,
-   "y": 0,
-   "w": 420,
-   "fill": "blue",
-   "page": "prive",
-   "text": "Espace privé (Spec 21). Pour toi seul, en français, sans mot de passe : une clé d’accès (Touch ID, Face ID). Quatre écrans : tableau de bord, carnet de contacts, CV, sécurité. Chaque e-mail est relu, puis confirmé avec la clé d’accès avant de partir ; 20 par jour au plus. À trancher : la base de données en veille (gratuit, quelques secondes d’attente après une pause : planche « la base se réveille ») ou gardée éveillée (payant). Les contacts sont inventés pour la maquette."
-  },
-  "n7": {
-   "x": 3702,
-   "y": 0,
-   "w": 420,
-   "fill": "blue",
-   "page": "cv",
-   "text": "CV générés (Spec 23). Tout vient de content/*.yaml : aucun fait inventé, ni téléphone, ni adresse postale. Deux styles (celui du site, et « ATS » pour les logiciels de recrutement), chacun en une page et en version complète, en français et en anglais : huit fichiers refaits à chaque mise en production. Les planches sont au format A4 et mesurées : la version « une page » tient sur une page. Entre crochets, ce qui manque encore aux fichiers de contenu : l’accroche et les langues parlées."
-  }
- },
- "designSystems": [],
- "attachments": {}
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AdminCV.dc.html": {
+      "expand": "fill",
+      "h": 915,
+      "page": "prive",
+      "title": "CV : les quatre variantes et leurs contrôles",
+      "w": 1280,
+      "x": 0,
+      "y": 3598
+    },
+    "AdminChargement.dc.html": {
+      "expand": "fill",
+      "h": 800,
+      "page": "prive",
+      "title": "Carnet de contacts : la base se réveille",
+      "w": 1280,
+      "x": 1360,
+      "y": 920
+    },
+    "AdminContact.dc.html": {
+      "expand": "fill",
+      "h": 800,
+      "page": "prive",
+      "title": "Fiche d’un contact",
+      "w": 1280,
+      "x": 2720,
+      "y": 920
+    },
+    "AdminContacts.dc.html": {
+      "expand": "fill",
+      "h": 925,
+      "page": "prive",
+      "title": "Carnet de contacts",
+      "w": 1280,
+      "x": 0,
+      "y": 920
+    },
+    "AdminEnvoi.dc.html": {
+      "expand": "fill",
+      "h": 1353,
+      "page": "prive",
+      "title": "Confirmer l’envoi avec la clé d’accès",
+      "w": 1280,
+      "x": 1360,
+      "y": 1965
+    },
+    "AdminMail.dc.html": {
+      "expand": "fill",
+      "h": 1353,
+      "page": "prive",
+      "title": "Rédiger un e-mail : formulaire et aperçu",
+      "w": 1280,
+      "x": 0,
+      "y": 1965
+    },
+    "AdminMobile.dc.html": {
+      "expand": "fill",
+      "h": 1513,
+      "page": "prive",
+      "title": "Tableau de bord, téléphone",
+      "w": 390,
+      "x": 2720,
+      "y": 1965
+    },
+    "AdminSecurite.dc.html": {
+      "expand": "fill",
+      "h": 800,
+      "page": "prive",
+      "title": "Sécurité : clés d’accès, sessions, journal",
+      "w": 1280,
+      "x": 1360,
+      "y": 3598
+    },
+    "AdminSombre.dc.html": {
+      "expand": "fill",
+      "h": 800,
+      "page": "prive",
+      "title": "Tableau de bord, thème sombre",
+      "w": 1280,
+      "x": 3190,
+      "y": 0
+    },
+    "AdminTableau.dc.html": {
+      "expand": "fill",
+      "h": 800,
+      "page": "prive",
+      "title": "Tableau de bord",
+      "w": 1280,
+      "x": 1830,
+      "y": 0
+    },
+    "Ascenseur.dc.html": {
+      "expand": "fill",
+      "h": 720,
+      "page": "ascenseur",
+      "title": "Ascenseur : le voilier survolé, pendant la lecture",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "AscenseurChoix.dc.html": {
+      "h": 800,
+      "page": "ascenseur",
+      "title": "Ascenseur : avec ou sans la barre du navigateur",
+      "w": 1280,
+      "x": 1360,
+      "y": 964
+    },
+    "AscenseurEtats.dc.html": {
+      "h": 1060,
+      "page": "ascenseur",
+      "title": "Ascenseur : les états du voilier",
+      "w": 1280,
+      "x": 0,
+      "y": 964
+    },
+    "AscenseurMobile.dc.html": {
+      "expand": "fill",
+      "h": 844,
+      "page": "ascenseur",
+      "title": "Ascenseur, téléphone",
+      "w": 390,
+      "x": 1360,
+      "y": 0
+    },
+    "Chargement.dc.html": {
+      "expand": "fill",
+      "h": 2210,
+      "page": "chargement",
+      "title": "Chargement : la scène immobile et les parties en attente",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "ChargementMobile.dc.html": {
+      "expand": "fill",
+      "h": 1452,
+      "page": "chargement",
+      "title": "Chargement, téléphone",
+      "w": 390,
+      "x": 2720,
+      "y": 0
+    },
+    "ChargementSombre.dc.html": {
+      "expand": "fill",
+      "h": 2210,
+      "page": "chargement",
+      "title": "Chargement, thème sombre : la scène immobile de nuit",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "Connexion.dc.html": {
+      "expand": "fill",
+      "h": 760,
+      "page": "prive",
+      "title": "Espace privé : connexion par clé d’accès",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "ConnexionMobile.dc.html": {
+      "expand": "fill",
+      "h": 760,
+      "page": "prive",
+      "title": "Connexion refusée, téléphone",
+      "w": 390,
+      "x": 1360,
+      "y": 0
+    },
+    "CvAts.dc.html": {
+      "h": 1123,
+      "page": "cv",
+      "title": "CV, style ATS, une page (A4)",
+      "w": 794,
+      "x": 0,
+      "y": 1243
+    },
+    "CvAtsComplet1.dc.html": {
+      "h": 1123,
+      "page": "cv",
+      "title": "CV, style ATS, version complète, page 1",
+      "w": 794,
+      "x": 874,
+      "y": 1243
+    },
+    "CvAtsComplet2.dc.html": {
+      "h": 1123,
+      "page": "cv",
+      "title": "CV, style ATS, version complète, page 2",
+      "w": 794,
+      "x": 1748,
+      "y": 1243
+    },
+    "CvAtsComplet3.dc.html": {
+      "h": 1123,
+      "page": "cv",
+      "title": "CV, style ATS, version complète, page 3",
+      "w": 794,
+      "x": 2622,
+      "y": 1243
+    },
+    "CvSite.dc.html": {
+      "h": 1123,
+      "page": "cv",
+      "title": "CV, style du site, une page (A4)",
+      "w": 794,
+      "x": 0,
+      "y": 0
+    },
+    "CvSiteComplet1.dc.html": {
+      "h": 1123,
+      "page": "cv",
+      "title": "CV, style du site, version complète, page 1",
+      "w": 794,
+      "x": 874,
+      "y": 0
+    },
+    "CvSiteComplet2.dc.html": {
+      "h": 1123,
+      "page": "cv",
+      "title": "CV, style du site, version complète, page 2",
+      "w": 794,
+      "x": 1748,
+      "y": 0
+    },
+    "Erreur.dc.html": {
+      "expand": "fill",
+      "h": 952,
+      "is_interactive": true,
+      "page": "pages",
+      "title": "Erreur 404 : page introuvable",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "Erreur403.dc.html": {
+      "expand": "fill",
+      "h": 952,
+      "is_interactive": true,
+      "page": "pages",
+      "title": "Erreur 403 : accès refusé",
+      "w": 1280,
+      "x": 1360,
+      "y": 1080
+    },
+    "Erreur500.dc.html": {
+      "expand": "fill",
+      "h": 952,
+      "is_interactive": true,
+      "page": "pages",
+      "title": "Erreur 500 : panne du site",
+      "w": 1280,
+      "x": 2720,
+      "y": 0
+    },
+    "Erreur503.dc.html": {
+      "expand": "fill",
+      "h": 952,
+      "is_interactive": true,
+      "page": "pages",
+      "title": "Erreur 503 : site en maintenance",
+      "w": 1280,
+      "x": 2720,
+      "y": 1080
+    },
+    "EtatAccessibilite.dc.html": {
+      "expand": "fill",
+      "h": 800,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Accessibilité : police adaptée, grand texte, contraste renforcé",
+      "w": 1280,
+      "x": 2720,
+      "y": 1020
+    },
+    "EtatCV.dc.html": {
+      "expand": "fill",
+      "h": 540,
+      "page": "cv",
+      "title": "Accueil : « Autres formats » du CV ouvert",
+      "w": 1000,
+      "x": 2622,
+      "y": 0
+    },
+    "EtatCompetences.dc.html": {
+      "expand": "fill",
+      "h": 800,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Compétences : fiche d’un outil gardée ouverte par un clic",
+      "w": 1280,
+      "x": 2720,
+      "y": 1940
+    },
+    "EtatContact.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Contact : le voilier arrive, le brouillon d’e-mail est ouvert",
+      "w": 1280,
+      "x": 2720,
+      "y": 0
+    },
+    "EtatCookie.dc.html": {
+      "expand": "fill",
+      "h": 800,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Première visite : l’avis du cookie de langue",
+      "w": 1280,
+      "x": 2720,
+      "y": 3060
+    },
+    "EtatEscale.dc.html": {
+      "expand": "fill",
+      "h": 800,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Parcours : dernière escale, l’appel au contact",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "EtatEtape.dc.html": {
+      "expand": "fill",
+      "h": 1040,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Fiche d’une étape, /?step=enedis",
+      "w": 1280,
+      "x": 0,
+      "y": 3060
+    },
+    "EtatPlus.dc.html": {
+      "expand": "fill",
+      "h": 800,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "En-tête : menu « Plus » ouvert",
+      "w": 1280,
+      "x": 0,
+      "y": 1020
+    },
+    "EtatProjet.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Fenêtre d’un projet, /?project=monorga",
+      "w": 1280,
+      "x": 0,
+      "y": 1940
+    },
+    "EtatTheme.dc.html": {
+      "expand": "fill",
+      "h": 800,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Parcours : étape 8 de nuit, choix du thème ouvert",
+      "w": 1280,
+      "x": 1360,
+      "y": 1020
+    },
+    "EtatTrajet.dc.html": {
+      "expand": "fill",
+      "h": 800,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Trajet animé vers le contact (image arrêtée à mi-chemin)",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "EtatVisionneuse.dc.html": {
+      "expand": "fill",
+      "h": 800,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Vidéo d’un projet, /?project=monorga&image=1",
+      "w": 1280,
+      "x": 1360,
+      "y": 1940
+    },
+    "Illustrations.dc.html": {
+      "expand": "fill",
+      "h": 2908,
+      "is_interactive": true,
+      "page": "systeme",
+      "title": "Système de design : illustrations",
+      "w": 1280,
+      "x": 2720,
+      "y": 0
+    },
+    "Legal.dc.html": {
+      "expand": "fill",
+      "h": 2556,
+      "is_interactive": true,
+      "page": "pages",
+      "title": "Mentions légales",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "MailAnglais.dc.html": {
+      "expand": "fill",
+      "h": 1304,
+      "page": "mails",
+      "title": "E-mail « premier contact », en anglais",
+      "w": 760,
+      "x": 840,
+      "y": 1520
+    },
+    "MailMerci.dc.html": {
+      "expand": "fill",
+      "h": 1076,
+      "page": "mails",
+      "title": "E-mail « merci »",
+      "w": 760,
+      "x": 1680,
+      "y": 0
+    },
+    "MailMobile.dc.html": {
+      "expand": "fill",
+      "h": 1690,
+      "page": "mails",
+      "title": "E-mail « premier contact », téléphone",
+      "w": 390,
+      "x": 1680,
+      "y": 1520
+    },
+    "MailPremierContact.dc.html": {
+      "expand": "fill",
+      "h": 1400,
+      "page": "mails",
+      "title": "E-mail « premier contact »",
+      "w": 760,
+      "x": 0,
+      "y": 0
+    },
+    "MailRelance.dc.html": {
+      "expand": "fill",
+      "h": 1068,
+      "page": "mails",
+      "title": "E-mail « relance »",
+      "w": 760,
+      "x": 840,
+      "y": 0
+    },
+    "MailSombre.dc.html": {
+      "expand": "fill",
+      "h": 1346,
+      "page": "mails",
+      "title": "E-mail « premier contact », thème sombre",
+      "w": 760,
+      "x": 0,
+      "y": 1520
+    },
+    "MailTexte.dc.html": {
+      "expand": "fill",
+      "h": 1046,
+      "page": "mails",
+      "title": "E-mail « premier contact », version texte",
+      "w": 760,
+      "x": 2520,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 7882,
+      "is_interactive": true,
+      "page": "accueil",
+      "title": "Accueil, ordinateur, thème clair",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "MainSombre.dc.html": {
+      "expand": "fill",
+      "h": 7882,
+      "is_interactive": true,
+      "page": "accueil",
+      "title": "Accueil, ordinateur, thème sombre",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "Mobile.dc.html": {
+      "expand": "fill",
+      "h": 3105,
+      "is_interactive": true,
+      "page": "accueil",
+      "title": "Accueil, téléphone, 1 sur 3 : la scène et le parcours",
+      "w": 390,
+      "x": 2720,
+      "y": 0
+    },
+    "Mobile2.dc.html": {
+      "expand": "fill",
+      "h": 7456,
+      "is_interactive": true,
+      "page": "accueil",
+      "title": "Accueil, téléphone, 2 sur 3 : projets, compétences, à propos",
+      "w": 390,
+      "x": 3190,
+      "y": 0
+    },
+    "Mobile3.dc.html": {
+      "expand": "fill",
+      "h": 4410,
+      "is_interactive": true,
+      "page": "accueil",
+      "title": "Accueil, téléphone, 3 sur 3 : des recommandations au pied de page",
+      "w": 390,
+      "x": 3660,
+      "y": 0
+    },
+    "MobileAccessibilite.dc.html": {
+      "expand": "fill",
+      "h": 844,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Téléphone : réglages d’accessibilité",
+      "w": 390,
+      "x": 1880,
+      "y": 4620
+    },
+    "MobileContact.dc.html": {
+      "expand": "fill",
+      "h": 844,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Téléphone : contact, thème sombre",
+      "w": 390,
+      "x": 2820,
+      "y": 4620
+    },
+    "MobileCookie.dc.html": {
+      "expand": "fill",
+      "h": 844,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Téléphone : l’avis du cookie de langue",
+      "w": 390,
+      "x": 3290,
+      "y": 4620
+    },
+    "MobileErreur.dc.html": {
+      "expand": "fill",
+      "h": 1126,
+      "is_interactive": true,
+      "page": "pages",
+      "title": "Erreur 500, téléphone, thème sombre",
+      "w": 390,
+      "x": 4080,
+      "y": 0
+    },
+    "MobileEtape.dc.html": {
+      "expand": "fill",
+      "h": 844,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Téléphone : étape 8",
+      "w": 390,
+      "x": 470,
+      "y": 4620
+    },
+    "MobileMenu.dc.html": {
+      "expand": "fill",
+      "h": 844,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Téléphone : menu ouvert",
+      "w": 390,
+      "x": 0,
+      "y": 4620
+    },
+    "MobileProjet.dc.html": {
+      "expand": "fill",
+      "h": 844,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Téléphone : fenêtre d’un projet",
+      "w": 390,
+      "x": 940,
+      "y": 4620
+    },
+    "MobileTrajet.dc.html": {
+      "expand": "fill",
+      "h": 844,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Téléphone : trajet animé vers le contact",
+      "w": 390,
+      "x": 2350,
+      "y": 4620
+    },
+    "MobileVisionneuse.dc.html": {
+      "expand": "fill",
+      "h": 844,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Téléphone : vidéo d’un projet",
+      "w": 390,
+      "x": 1410,
+      "y": 4620
+    },
+    "Opposition.dc.html": {
+      "expand": "fill",
+      "h": 760,
+      "page": "mails",
+      "title": "Opposition : la page ouverte par le lien du pied d’e-mail",
+      "w": 1280,
+      "x": 0,
+      "y": 3330
+    },
+    "OppositionFaite.dc.html": {
+      "expand": "fill",
+      "h": 760,
+      "page": "mails",
+      "title": "Opposition confirmée",
+      "w": 1280,
+      "x": 1360,
+      "y": 3330
+    },
+    "Polices.dc.html": {
+      "expand": "fill",
+      "h": 2709,
+      "is_interactive": true,
+      "page": "systeme",
+      "title": "Système de design : polices de titre et de texte autour de Chewy",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "Systeme.dc.html": {
+      "expand": "fill",
+      "h": 3427,
+      "is_interactive": true,
+      "page": "systeme",
+      "title": "Système de design : jetons et composants",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "Tablette.dc.html": {
+      "expand": "fill",
+      "h": 1112,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Tablette : étape 8",
+      "w": 834,
+      "x": 1360,
+      "y": 3060
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-21T11:10:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "n1": {
+      "fill": "blue",
+      "page": "accueil",
+      "text": "Maquette V2. Les planches « Accueil », « États et fenêtres » et « Autres pages » sont celles de la v11, reprises telles quelles : ni l’apparence ni la scène du bateau ne changent. Seuls quatre textes des mentions légales sont mis à jour : l’hébergeur (Scaleway), son téléphone (aucun numéro connu), le nom du cookie de langue (lang) et sa durée (un an). Les nouveautés sont dans les cinq pages « V2 » : le chargement, les e-mails, l’espace privé, les CV et l’ascenseur. Comment lire la maquette (v11) : ouvre une planche en grand pour l’essayer, tout y est vivant. Pour changer la police des titres, celle du texte ou la couleur d’appoint, ouvre une planche puis ses réglages (Tweaks). Clique « Contact » ou « Retour à la scène » pour voir les trajets animés. Ouvre « Accueil » en grand et fais défiler : la ligne d’eau du premier titre se range sous l’en-tête avec son voilier, qui avance ensuite avec la page (sur téléphone, en haut de l’écran). Sur les planches déroulées, rien ne défile : chaque ligne garde son voilier. Nouveau en v11 : le site garde un seul cookie, celui de la langue. Un avis le dit à la première visite, sans bloquer la page (planches « Première visite » et « Téléphone : l’avis du cookie »), et sa fiche est dans les mentions légales. En v10 : chaque centre d’intérêt est un seul objet simple, dessiné comme le voilier de la scène (le voilier, un gant de boxe, un mousqueton, une petite boutique, une platine). En v9 : plus de grain, cartes d’étape avec une bande de mer, fiches en papier plein, plus d’ombre sous les paroles d’équipage. Les textes entre crochets et les notes « maquette » marquent ce qui reste à écrire ou à trancher : ces notes s’adressent à toi, pas aux visiteurs.",
+      "w": 420,
+      "x": 4130,
+      "y": 0
+    },
+    "n2": {
+      "fill": "blue",
+      "page": "etats",
+      "text": "Fenêtres : Échap, la croix ou un clic à côté ferment, et le focus revient au bouton d’origine. Chaque fenêtre a son adresse (?step=…, ?project=…, &image=…), rappelée dans le nom de sa planche. Le trajet vers le contact est figé ici à mi-course : il se joue en entier sur la planche d’accueil. L’avis du cookie ne demande pas de consentement : la CNIL n’en exige pas pour un cookie qui retient la langue. « Compris » le ferme pour de bon.",
+      "w": 420,
+      "x": 4080,
+      "y": 0
+    },
+    "n3": {
+      "fill": "blue",
+      "page": "pages",
+      "text": "Quatre pages d’erreur, un bandeau par cas, dessiné avec les formes de la scène : 404 le cap perdu, 500 l’avarie, 403 les eaux réservées, 503 la cale sèche. La page 500 existe aussi en téléphone, thème sombre. Les mentions légales ont leur bandeau aussi : la capitainerie. Tous les dessins sont réunis sur la planche « Illustrations » du système de design.",
+      "w": 420,
+      "x": 4550,
+      "y": 0
+    },
+    "n4": {
+      "fill": "blue",
+      "page": "chargement",
+      "text": "Chargement (Spec 24). Ce que voit le visiteur avant que la scène et les parties tardives soient prêtes : le texte utile est déjà là, la scène est remplacée par sa version immobile (mêmes formes, voilier amarré au même endroit) et le reste tient sa place en gris. Rien ne saute quand le vrai contenu arrive. Le fil de la V1 le code ; quelles parties se chargent après coup reste à décider avec ses mesures.",
+      "w": 420,
+      "x": 3190,
+      "y": 0
+    },
+    "n5": {
+      "fill": "blue",
+      "page": "mails",
+      "text": "E-mails de démarchage (Spec 22). Trois modèles : premier contact, relance, merci, chacun en français et en anglais. Une colonne de 600 px, un seul bouton, aucun pixel de suivi. Le pied de chaque e-mail dit qui écrit, d’où vient l’adresse et comment s’opposer ; son lien ouvre la page d’opposition, qui demande une confirmation. Décidé : ils partent d’une boîte à toi sur le domaine et les réponses arrivent sur ton adresse de contact. À trancher : le fournisseur de cette boîte (iCloud+ ou une boîte à part) et l’outil (nuxt-email-renderer recommandé, MJML en second) ; les deux comparatifs sont dans la spec. Le destinataire est inventé pour la maquette.",
+      "w": 420,
+      "x": 3360,
+      "y": 0
+    },
+    "n6": {
+      "fill": "blue",
+      "page": "prive",
+      "text": "Espace privé (Spec 21). Pour toi seul, en français, sans mot de passe : une clé d’accès (Touch ID, Face ID). Quatre écrans : tableau de bord, carnet de contacts, CV, sécurité. Chaque e-mail est relu, puis confirmé avec la clé d’accès avant de partir ; 20 par jour au plus. À trancher : la base de données en veille (gratuit, quelques secondes d’attente après une pause : planche « la base se réveille ») ou gardée éveillée (payant). Les contacts sont inventés pour la maquette.",
+      "w": 420,
+      "x": 4550,
+      "y": 0
+    },
+    "n7": {
+      "fill": "blue",
+      "page": "cv",
+      "text": "CV générés (Spec 23). Tout vient de content/*.yaml : aucun fait inventé, ni téléphone, ni adresse postale. Deux styles (celui du site, et « ATS » pour les logiciels de recrutement), chacun en une page et en version complète, en français et en anglais : huit fichiers refaits à chaque mise en production. Les planches sont au format A4 et mesurées : la version « une page » tient sur une page. Entre crochets, ce qui manque encore aux fichiers de contenu : l’accroche et les langues parlées.",
+      "w": 420,
+      "x": 3702,
+      "y": 0
+    },
+    "n8": {
+      "fill": "blue",
+      "page": "ascenseur",
+      "text": "Ascenseur (Spec 25). Ta demande du 21/12 : le voilier qui défile sous l’en-tête devient l’ascenseur de la page. On le tire vers la droite pour descendre, vers la gauche pour remonter ; un clic sur la ligne y amène la page. Au repos, rien ne change par rapport à la V1. À trancher : le voilier en plus de la barre de défilement du navigateur (recommandé) ou à sa place ; la dernière planche compare les deux.",
+      "w": 420,
+      "x": 2720,
+      "y": 0
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 1200,
+      "page": "etats",
+      "text": "Ordinateur et tablette",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 1200,
+      "page": "etats",
+      "text": "Téléphone",
+      "w": 240,
+      "x": 0,
+      "y": 4320
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "MainSombre.dc.html",
+    "Mobile.dc.html",
+    "Mobile2.dc.html",
+    "Mobile3.dc.html",
+    "EtatEscale.dc.html",
+    "EtatTrajet.dc.html",
+    "EtatContact.dc.html",
+    "EtatPlus.dc.html",
+    "EtatTheme.dc.html",
+    "EtatAccessibilite.dc.html",
+    "EtatProjet.dc.html",
+    "EtatVisionneuse.dc.html",
+    "EtatCompetences.dc.html",
+    "EtatEtape.dc.html",
+    "Tablette.dc.html",
+    "EtatCookie.dc.html",
+    "MobileCookie.dc.html",
+    "MobileMenu.dc.html",
+    "MobileEtape.dc.html",
+    "MobileProjet.dc.html",
+    "MobileVisionneuse.dc.html",
+    "MobileAccessibilite.dc.html",
+    "MobileTrajet.dc.html",
+    "MobileContact.dc.html",
+    "Legal.dc.html",
+    "Erreur.dc.html",
+    "Erreur500.dc.html",
+    "Erreur403.dc.html",
+    "Erreur503.dc.html",
+    "MobileErreur.dc.html",
+    "Systeme.dc.html",
+    "Polices.dc.html",
+    "Illustrations.dc.html",
+    "Chargement.dc.html",
+    "ChargementSombre.dc.html",
+    "ChargementMobile.dc.html",
+    "MailPremierContact.dc.html",
+    "MailRelance.dc.html",
+    "MailMerci.dc.html",
+    "MailTexte.dc.html",
+    "MailSombre.dc.html",
+    "MailAnglais.dc.html",
+    "MailMobile.dc.html",
+    "Opposition.dc.html",
+    "OppositionFaite.dc.html",
+    "Connexion.dc.html",
+    "ConnexionMobile.dc.html",
+    "AdminTableau.dc.html",
+    "AdminSombre.dc.html",
+    "AdminContacts.dc.html",
+    "AdminChargement.dc.html",
+    "AdminContact.dc.html",
+    "AdminMail.dc.html",
+    "AdminEnvoi.dc.html",
+    "AdminMobile.dc.html",
+    "AdminCV.dc.html",
+    "AdminSecurite.dc.html",
+    "CvSite.dc.html",
+    "CvSiteComplet1.dc.html",
+    "CvSiteComplet2.dc.html",
+    "EtatCV.dc.html",
+    "CvAts.dc.html",
+    "CvAtsComplet1.dc.html",
+    "CvAtsComplet2.dc.html",
+    "CvAtsComplet3.dc.html",
+    "Ascenseur.dc.html",
+    "AscenseurMobile.dc.html",
+    "AscenseurEtats.dc.html",
+    "AscenseurChoix.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "accueil",
+      "name": "Accueil"
+    },
+    {
+      "id": "etats",
+      "name": "États et fenêtres"
+    },
+    {
+      "id": "pages",
+      "name": "Autres pages"
+    },
+    {
+      "id": "chargement",
+      "name": "V2 : chargement"
+    },
+    {
+      "id": "mails",
+      "name": "V2 : e-mails"
+    },
+    {
+      "id": "prive",
+      "name": "V2 : espace privé"
+    },
+    {
+      "id": "cv",
+      "name": "V2 : CV"
+    },
+    {
+      "id": "ascenseur",
+      "name": "V2 : ascenseur"
+    },
+    {
+      "id": "systeme",
+      "name": "Système de design"
+    }
+  ],
+  "title": "Maquette du site V2"
 }
