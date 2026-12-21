@@ -16,6 +16,9 @@ Recruiters can download Arthur’s CV in one click, in the visitor’s language.
 
 - **As built (#39, decision 46):** size read from `public/` at build and shown as “PDF, N ko”; a locale without its own file uses the other one and the label says “PDF en anglais” / “PDF in French”; the contact card shows “Mis à jour le {date}” once `updated` is a date. The e2e build writes a stand-in PDF for the link test; production keeps requiring the real files.
 
+## V2: the files are generated (Spec 23)
+- **Arthur, 2026-12-21:** the CV is built from the content files at each build, in a site style and an ATS style, each in one page and in a full version (Spec 23). The download above keeps its place and its file names (the one-page site style); “Autres formats” beside it lists the three other files (**Recommendation (V2)**, mockup V2, board “Télécharger le CV”). Until Spec 23 ships, the rules below stand.
+
 ## Content rules (Must)
 - **Arthur, 2026-12-16:** he will produce the CV himself later, in the site’s art direction. Until then the CV stays a `[TO PROVIDE]` file.
 - The public CV **must not** contain a private postal address or personal phone number; e-mail = the public contact e-mail.

@@ -1,0 +1,94 @@
+# Spec 23 — CV generated from the content files
+
+> Status: **V2 (Lot 2), awaiting Arthur’s review (2026-12-21).** Written from his message of 2026-12-21: “la génération automatique du CV en te basant sur les infos dans les contents, et fais deux générations, une avec le style du site bien marqué et une pour les ATS, avec un autre type de variante en 1 page obligatoire et l’autre en plusieurs pages”. It replaces the hand-made PDF of Spec 16 (“he will produce the CV himself later”). Items marked **Recommendation (V2)** are this spec’s own choices. Visual reference: mockup V2, page “V2 : CV”.
+
+## Final need
+The CV is no longer a file Arthur redraws: it is built from the same YAML files as the site, so the site and the CV never disagree. Each build gives two styles, each in two lengths, in French and in English.
+
+## The eight files (Must)
+| Style | Length | French | English |
+|---|---|---|---|
+| Site | One page | `arthur-hamelin-cv-fr.pdf` | `arthur-hamelin-cv-en.pdf` |
+| Site | Full | `arthur-hamelin-cv-complet-fr.pdf` | `arthur-hamelin-cv-full-en.pdf` |
+| ATS | One page | `arthur-hamelin-cv-ats-fr.pdf` | `arthur-hamelin-cv-ats-en.pdf` |
+| ATS | Full | `arthur-hamelin-cv-ats-complet-fr.pdf` | `arthur-hamelin-cv-ats-full-en.pdf` |
+
+- All in `public/cv/`, A4 portrait. The one-page site style keeps the names of Spec 16: it stays the file behind “Télécharger le CV”.
+- **Never invent facts (Must):** every line comes from `profile.yaml`, `path.yaml`, `skills.yaml`, `projects.yaml`, `contact.yaml`, `interests.yaml` and the CV block below. A placeholder (`[TO PROVIDE]`) reaching a CV fails the production build (Spec 14).
+- **Privacy (Must, as Spec 16):** no postal address, no personal phone number, no birth date; the public contact e-mail, the city, the site, LinkedIn and GitHub. No photo (**Recommendation (V2)**: none is provided, and it weighs on the file and on the reading; his call).
+
+## Site style (Must)
+“Le style du site bien marqué”: someone who saw the site recognises it on paper.
+- The sea band at the top with the sailing boat and the wave line, the name in the title typeface, the role beside it.
+- Sky blue for section titles and links, the accent yellow only on the “currently” marker, pill labels for the keywords, the thin wave line between sections.
+- Two columns: the path on the left (experience, then education), a side column on the right (contact, skills by family, languages, interests).
+- Drawings are vector (the scene’s own shapes), so the file stays light and sharp in print; pale tints only, to spare ink.
+- Links are real links (site, e-mail, LinkedIn, GitHub, each project that has an address).
+
+## ATS style (Must)
+For the software that reads CVs before a person does: the same facts, nothing a parser can trip on.
+- **One column**, top to bottom. No table, no text box, no column, no icon, no drawing, no image, no header or footer area holding content.
+- **Standard headings**, in this order. French: “Profil”, “Expérience professionnelle”, “Formation”, “Compétences”, “Projets”, “Langues”, “Centres d’intérêt”. English: “Profile”, “Professional experience”, “Education”, “Skills”, “Projects”, “Languages”, “Interests”.
+- Each experience on predictable lines: job title; organisation, city; dates as `MM/YYYY – MM/YYYY` (“aujourd’hui” / “present” for a running one); then the bullets.
+- Reverse chronological order. Bullets are plain “•”. Black text on white, one embedded typeface (the site’s accessible one, Atkinson Hyperlegible, **Recommendation (V2)**), 10.5 pt or more.
+- Contact on plain lines at the top; addresses written in full (`https://arthurhamelin.fr`), since a parser may drop the link behind a word.
+- The keywords of each step (`keywords` in `path.yaml`) and the tool names (`skills.yaml`) appear as words, spelled as recruiters search them.
+
+## One page, guaranteed (Must)
+- The one-page files have **exactly one page in both languages, or the build fails**. The failure says by how much the content overflows; nothing is cut silently and the type never shrinks below its floor (9.5 pt for the site style, 10.5 pt for the ATS style).
+- What goes on the page is chosen by rule, not by hand each time:
+  1. steps marked `highlight: true`: title, organisation, dates and three bullets at most;
+  2. other steps with `it: true`: one line each;
+  3. student jobs: grouped on one line with their years;
+  4. education: the degrees, one line each;
+  5. projects: the first three of `projects.yaml`, one line each;
+  6. skills: the families, the tools in their file order;
+  7. languages and interests: one line each.
+- The CV block of `cv.yaml` can override the rule (which steps, how many bullets, which projects) per length. Dropping an item there is how Arthur makes room; the build tells him when he must.
+
+## Full version (Must)
+- Everything: each step with all its details, each project with its summary and stack, every skill family, the interests.
+- As many pages as needed. An entry is never split across two pages; the name and “2 / 3” are on each page of the site style; the ATS style repeats nothing and has no page header or footer.
+
+## How it is built (Must)
+- **In CI, by the browser already used for the tests.** The CVs are pages of the app with a print stylesheet (`@page` A4, margins, `break-inside`), reachable only in a build that asks for them (the pattern of the e2e fixture pages, decision 36). After the build, a script opens each one in Playwright’s Chromium and prints it to PDF (tagged PDF, document title, language and author set), then writes the eight files and their sizes. **No new dependency, no browser in the production image, nothing generated on request** (**Recommendation (V2)**).
+- The same components draw the CV previews of the private area (Spec 21): what he sees there is what the build prints.
+- **Checks in CI (Must):** page count of each file; the eight files exist and weigh 300 KB or less; text can be selected; for the ATS files, the text extracted from the PDF holds the headings in order, every step title, every date and every highlighted keyword; no placeholder.
+- A change of content changes the CVs at the next release: no step for Arthur besides editing the YAML.
+
+## On the public site (Spec 16)
+- “Télécharger le CV” keeps downloading the one-page site style of the active language.
+- **Recommendation (V2):** beside it, “Autres formats” opens a short list of the three other files with their weight (“Version complète”, “Version ATS, 1 page”, “Version ATS complète”), each a plain link with `download`. No JavaScript needed to download.
+- The contact card shows the date of the build as “Mis à jour le …”, read from the build rather than typed.
+
+## In the private area
+- Screen “CV”: the four variants side by side for a language, their page count and weight, the content checks (placeholders left, overflow), and the download links. It shows the files of the running release; it does not edit them.
+- **Could, later:** a CV tailored to one job offer (steps and keywords chosen for it) from a contact sheet. Not in this round: it needs generation on request.
+
+## Data expected
+```yaml
+# cv.yaml, illustrative shape only
+headline: { fr: "…", en: "…" }            # two lines under the name; [TO PROVIDE]
+languages:                                # spoken languages; [TO PROVIDE]
+  - { name: { fr: "Français", en: "French" }, level: { fr: "…", en: "…" } }
+onePage:
+  bullets: 3
+  steps: []                               # empty: the rule above
+  projects: []
+```
+The `file` and `updated` keys of today’s `cv.yaml` disappear: paths follow the table above, the date is the build’s.
+
+## Open questions (ask Arthur)
+- The headline under his name and his spoken languages with their level: not in the content files today.
+- A Word version (`.docx`) of the ATS style: some recruiting tools ask for it. Not planned; say if needed.
+- Photo or not on the site style.
+
+## Acceptance criteria
+- Editing a step in `path.yaml` changes the four CVs of each language at the next build, with no other action.
+- The one-page files have one page in French and in English; an overflow fails the build with a clear message.
+- The ATS files pass the text-extraction check; copied into a plain text editor they read in order.
+- No private address, phone number or placeholder in any file (test on the extracted text).
+- Each file is 300 KB or less, opens with its title and language set, and its links work.
+
+## Dependencies
+Specs 06, 11, 12, 14, 15, 16, 18, 21.

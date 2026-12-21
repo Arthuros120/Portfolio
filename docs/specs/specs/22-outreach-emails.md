@@ -1,0 +1,106 @@
+# Spec 22 — Outreach e-mails: contacts, templates, sending
+
+> Status: **V2 (Lot 2), awaiting Arthur’s review (2026-12-21).** Written from his message of 2026-12-21: “je veux que tu fasses les mails de démarchage, avec un joli HTML et un framework de mailing front, en tout cas avec un benchmark”, managed from the private area “avec une db de manière efficace et rapide”. Items marked **Recommendation (V2)** are this spec’s own choices. Visual reference: mockup V2, pages “V2 : e-mails” and “V2 : espace privé”.
+
+## Final need
+From the private area (Spec 21), Arthur keeps the list of people he wants to write to (recruiters, companies, clients), writes them an e-mail that looks like his site, sends it after reading it, and sees at a glance who is waiting for a follow-up.
+
+## Principles
+- **He reads every mail before it leaves (Must).** Nothing is sent automatically, a follow-up is proposed and never sent on its own, and a mail goes to one person at a time.
+- **Few mails, well aimed.** This is one-to-one writing, not a campaign tool: 20 mails a day at most (**Recommendation (V2)**), enforced by the server.
+- **Privacy as on the site:** no tracking pixel, no tracked link, no personal identifier in a link. Whether someone answered is a status Arthur sets himself.
+- Never invent facts: the facts of a mail come from the content files (Spec 14); the free paragraphs are typed by Arthur.
+
+## Templates (Must)
+Three templates, each in French and English, chosen by the contact’s language:
+
+| Id | When | Content |
+|---|---|---|
+| `first-contact` | First mail to a person | Greeting, two or three paragraphs by Arthur, the “En bref” block, one button to the site, the CV link, signature |
+| `follow-up` | Seven days or more after a mail left unanswered; **two follow-ups at most**, then the contact is closed | A short reminder, the same button, signature |
+| `thank-you` | After a call or a meeting | Thanks, what was agreed (typed), the CV in both formats (Spec 23), signature |
+
+- **“En bref” block:** three facts read from the content files (current role and employer from `path.yaml`, the degree, the main stack from `skills.yaml`). The composer shows which file each comes from; a fact that is still a placeholder blocks the send (the guard of Spec 14).
+- **Free paragraphs are plain text** (line breaks kept, links typed as addresses): no HTML and no Markdown from the form, so nothing typed or pasted can inject markup.
+- **Footer of every mail (Must, see “Law”):** who writes (name, status and SIRET from `legal.yaml`), why the person receives it (the source of the address, from the contact sheet), a link to object, a link to the legal notice.
+- Subject of 60 characters at most, a preview line (preheader) of 90 at most, both editable.
+
+## Look (Must)
+The mail is recognisably the site: the sea band with the sailing boat at the top, titles in the title typeface, the sky blue of the links, the accent yellow on the one button, pill shapes, a deep-blue footer.
+- One column, 600 px wide at most, fluid under it; readable at 320 px.
+- Layout in tables with `role="presentation"`, styles inline, no JavaScript, no form, no video, no background image.
+- Text is text: 16 px at least, contrast of 4.5:1 at least, `lang` set, links that say where they go, a button 44 px high at least.
+- **Typefaces:** Chewy for the title where the mail app loads web fonts (Apple Mail), else a rounded system fallback; the text in the system stack, as on the site.
+- **Images:** the band is one PNG at twice its size (the scene’s drawing, exported from the mockup), served by the site under `/mail/`, with `width`, `height` and an empty `alt` (decoration). 30 KB at most for all the images of a mail. With images blocked the mail keeps all its meaning.
+- **Dark mode:** `color-scheme: light dark` and a `prefers-color-scheme` block give the night palette of the site where the app supports it; elsewhere the light version must survive an automatic inversion (no text baked in an image, no transparent logo on a forced background).
+- HTML of 100 KB at most (Gmail cuts a message at 102 KB).
+- A **text version** always travels with the HTML (`multipart/alternative`), written to be read as is.
+
+## Framework (benchmark of 2026-12-21)
+Versions and dates read on the npm registry that day. Stack fit counts most: the site is Vue and Nuxt, and the doctrine says “don’t reinvent the wheel” and “no new dependency of significant weight”.
+
+| | Written in | Renders in Nitro on request | Mail-app safety | Latest release | Fit |
+|---|---|---|---|---|---|
+| **nuxt-email-renderer** 4.2.2 | Vue components (`EHtml`, `EContainer`, `EButton`…) | Yes (`renderEmailComponent`), HTML and text | Good: table components; Outlook to test | 2026-12-19 | Nuxt module, i18n through `@nuxtjs/i18n` (already used), preview in Nuxt DevTools |
+| **MJML** 5.4.1 | Its own tags (`<mj-section>`) | Yes (`mjml2html`), or compiled at build | Best: Outlook-safe by construction | 2026-09-10 | A second template language, no Vue, variables by string replacement |
+| **Maizzle** 6.4.4 | Vue files and Tailwind | Build first; rendering on request in Nitro not documented | Good, with Outlook components | 2026-12-20 | Vite plugin; heavy (46 dependencies) |
+| **React Email** 6.11 | React (JSX) | Yes (`render`) | Good | 2026-12-16 | Brings React into a Vue project: no |
+| **jsx-email** 3.2.1 | React (JSX) | Yes | Good | 2026-05-28 | Same objection |
+| **vue-email** 0.8 / `@vue-email/components` 0.0.21 | Vue components | Yes | Good | 2024-11-01 | Not released for two years: no |
+| Hand-written HTML | Tables by hand | Yes | As good as the author | n/a | No dependency, costly to keep right in six files |
+
+**Recommendation (V2): `nuxt-email-renderer`.** Same language as the site (typed Vue components, the i18n module already in place), rendered by the Nitro server when Arthur previews or sends, HTML and text from one source, alive (released the week of this benchmark). **Runner-up: MJML**, to take instead if the Outlook test below fails: its markup is safer in the old Outlook for Windows, at the price of a second template language. Arthur’s pick.
+
+- **Test before the choice is final (Must):** the three templates opened in Gmail (web and phone), Apple Mail (Mac and iPhone), Outlook for Windows (classic and new) and Outlook on the web, light and dark, images blocked. Screens kept with the pull request.
+- **In CI (Must):** each template rendered in both languages and checked: weight, 600 px, no `<script>`, every image with `alt`, `width` and `height`, the footer lines present, the text version not empty; a snapshot catches an unwanted change.
+
+## Sending (Must)
+- **Not through Scaleway Transactional Email.** Decision 38 planned it for the mails of Lot 2, but its rules exclude this use: “You cannot use Transactional Email to send marketing emails” (Scaleway FAQ, read 2026-12-21). Most sending services say the same of unsolicited mail.
+- **Recommendation (V2): Arthur’s own mailbox, over SMTP.** A mailbox on the domain (address `[TO PROVIDE]`, for example `bonjour@arthurhamelin.fr`): the mail is really his, answers arrive in his inbox, sent mails are in his “Sent” folder. Library: `nodemailer`, behind one small server function so the transport can change.
+- **Consequences for `infra/` (to plan with him):** the domain must receive mail, so its `MX` records go to the mailbox provider instead of the “blackhole” of `infra/modules/email`; SPF, DKIM and DMARC are aligned on that provider; DMARC starts at `quarantine`. Transactional Email stays off, or moves to a subdomain for the alerts of Spec 21.
+- The server refuses a send when: the contact objected or its address is in `suppressions`; the address is not a single valid address; a header would hold a line break; the daily cap is reached; a placeholder remains in the mail; the sign-in is not fresh (Spec 21).
+- Headers: `From` and `Reply-To` his mailbox, `List-Unsubscribe` (the objection link and a `mailto:`) with `List-Unsubscribe-Post: List-Unsubscribe=One-Click` (RFC 8058).
+- What was sent is stored as sent (table `mails`), so the contact sheet shows the real history. A failed send keeps its error and can be retried by hand.
+- Bounces come back to his mailbox: he sets the contact to “closed”. No inbox reading by the site.
+
+## Law (Must)
+Read on cnil.fr on 2026-12-21 (“La prospection commerciale par courrier électronique”):
+- Writing to a **professional** needs no prior consent when the subject relates to the person’s profession; the person must be **informed** and able to **object simply and free of charge**.
+- Each message must show who sends it and give a simple way to refuse further messages.
+- Generic addresses of a company (`contact@…`) are outside these rules, the others are personal data.
+
+So, in the product:
+- Only professional addresses, only for a subject tied to the person’s job (a role, a mission). The contact form says so.
+- **The source of each address is mandatory** in the contact sheet (where Arthur found it) and is printed in the footer of the first mail: this is also the information the GDPR asks for when data does not come from the person (article 14).
+- **Objection page:** the link of the footer opens a public page of the site, `/opposition/<token>` (French and English, `noindex`, rendered on request). The page asks to confirm with a button: a `GET` never changes anything, because mail scanners open links. The confirmation deletes the contact and its mails and keeps only a salted hash of the address (Spec 21). The token is random (128 bits or more), stored hashed, and says nothing about the person. The page answers the same for an unknown token, and is rate limited.
+- The legal notice describes the processing: purpose, legal basis (legitimate interest), data, retention, rights, how to object (Spec 17).
+- This is the only form of the public site: `form-action 'self'` on that page only (Spec 19).
+
+## Managing it, fast (Must)
+- **Dashboard:** what to do today first (“À relancer”, “Réponses à traiter”), then the counts by status and the mails left today under the cap.
+- **Contacts:** a table filtered by status and searched by name or company; quick add in one line (name, address, company, source); the status changes in place.
+- **Contact sheet:** the person, the source, the notes, the history of mails as sent, the next action and its date.
+- **Composer:** template and language on the left with the fields, the real rendering on the right (computer, phone, dark, text); “Envoyer un test” sends it to his own address; “Envoyer” asks once to confirm, with the recipient written in full.
+- Keyboard first (Should): `N` new contact, `/` search, `E` write to the open contact; every action also reachable with the mouse and announced to screen readers (Spec 13).
+- Works on a phone: the table becomes a list, the composer stacks the preview under the form.
+
+## Data expected
+- Tables `contacts`, `mails`, `suppressions` (Spec 21).
+- Templates as components in `server/emails/` (**Recommendation (V2)**), their texts in the i18n files.
+- Band and signature images exported from the mockup in `public/mail/`.
+
+## Open questions (ask Arthur)
+- Which mailbox sends (provider and address), and the change of `MX` records that goes with it.
+- Framework: `nuxt-email-renderer` (recommended) or MJML.
+- Who the mails are for first (recruiters for a job, companies for freelance missions): the three templates are written for both; a fourth, `mission-offer`, is possible.
+- The daily cap (20) and the follow-up rhythm (7 days, two follow-ups).
+
+## Acceptance criteria
+- A mail cannot leave without a confirmation by Arthur, nor to a person who objected, nor beyond the daily cap (tests on the server function).
+- Each template passes the CI checks in both languages and the mail-app test list above.
+- The objection link works without signing in, in two steps, and the person is never written to again.
+- No request to a third party when a mail is opened, except the images served by the site.
+- axe finds nothing on the screens; everything works with the keyboard and at 320 px.
+
+## Dependencies
+Specs 11, 12, 13, 14, 17, 19, 21, 23.
