@@ -63,6 +63,9 @@ test('the sail control leaves the departure port, and the port layer goes with i
 
 // Navigation by keyboard (#26, Spec 04): one press, one step, announced; back at the port the focus returns.
 test('the arrows move one step by keyboard, announce it, and hand the focus back at the port', async ({ page }) => {
+  // Two crossings at up to 20 s each: the engine counts at most 100 ms per frame (engine.ts), so where WebKit draws
+  // slowly on CI they no longer fit the default 30 s.
+  test.slow()
   await gotoHydrated(page, '/')
   const scene = page.locator('.path-scene')
   await expect.poll(() => scene.locator('canvas').evaluate((element: HTMLCanvasElement) => element.width)).toBeGreaterThan(300)
