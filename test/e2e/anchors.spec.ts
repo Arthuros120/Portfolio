@@ -44,7 +44,9 @@ test('the floating return shows below the path and sails back up with the sea', 
   await expect(back).toBeVisible()
   await back.click()
   await expect(page.locator('.trip')).toBeAttached()
-  await expect(page).toHaveURL(/#path$/, { timeout: 4000 })
+  // The full home page, not the light fixture: going back up renders every section skipped by content-visibility,
+  // and WebKit on CI took more than 4 s to land there.
+  await expect(page).toHaveURL(/#path$/, { timeout: 10000 })
   await expect(back).toBeHidden()
 })
 

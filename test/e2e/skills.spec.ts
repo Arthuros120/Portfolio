@@ -12,16 +12,21 @@ test.describe('without JavaScript', () => {
     await page.goto('/')
     const section = page.locator('#skills')
     await expect(section.locator('h3')).toHaveText(['Langages', 'Frameworks', 'Données', 'DevOps et outils', 'Qualité et sécurité', 'Gestion de projet', 'IA'])
-    await expect(section.locator('.skill__tile')).toHaveCount(21)
-    // The others are listed by the noscript element, readable without JavaScript.
-    await expect(section.locator('.skills__others li')).toHaveCount(34)
+    // Every tool is in the HTML for search engines (decision 76), its sentence too.
+    await expect(section.locator('.skill__tile')).toHaveCount(59)
+    await expect(section.locator('.skill__blurb')).toHaveCount(59)
+    await expect(section.getByRole('button', { name: 'Odoo' })).toHaveCount(1)
   })
 })
 
 test('focus shows a tool\'s sentence, Enter pins its panel with the projects that use it', async ({ page }) => {
   await gotoHydrated(page, '/')
   const tile = page.locator('#skills').getByRole('button', { name: 'TypeScript' })
-  await tile.scrollIntoViewIfNeeded()
+  // The section, not the tile: inside a section skipped by content-visibility, WebKit gives the tile an empty box that
+  // already counts as on screen, so nothing scrolls and the section never nears the screen.
+  await page.locator('#skills').scrollIntoViewIfNeeded()
+  // The section hydrates as it nears the screen; its marks are all there once it has.
+  await expect(page.locator('#skills .skill__mark--waiting')).toHaveCount(0)
   await tile.focus()
   await expect(page.getByRole('tooltip')).toContainText('Le langage de MonOrga')
   await page.keyboard.press('Enter')
@@ -32,26 +37,21 @@ test('focus shows a tool\'s sentence, Enter pins its panel with the projects tha
   await expect(page.getByRole('dialog', { name: 'MonOrga' })).toBeVisible()
 })
 
-test('"Voir tous les outils" shows the others, their marks behind a skeleton while they load', async ({ page }) => {
+test('every tool shows at once, the marks not sent with the page load behind a skeleton as the section nears', async ({ page }) => {
   await gotoHydrated(page, '/')
   const section = page.locator('#skills')
-  const more = section.getByRole('button', { name: 'Voir tous les outils (55)' })
-  await more.scrollIntoViewIfNeeded()
-  // The section hydrates at its first focus: once its tooltip shows, its own chunk is there and the marks are not.
-  await section.getByRole('button', { name: 'TypeScript' }).focus()
-  await expect(page.getByRole('tooltip')).toBeVisible()
-  const { promise: held, resolve: release } = Promise.withResolvers<undefined>()
   await page.waitForLoadState('networkidle')
+  const { promise: held, resolve: release } = Promise.withResolvers<undefined>()
   await page.route('**/_nuxt/*.js', async (route) => {
     await held
     await route.continue()
   })
-  await more.click()
-  await expect(section.locator('.skill__tile')).toHaveCount(55)
-  await expect(section.getByRole('button', { name: 'Python' })).toBeFocused()
-  await expect(section.locator('.skill__mark.animate-pulse')).toHaveCount(34)
+  await expect(section.locator('.skill__tile')).toHaveCount(59)
+  await expect(section.getByRole('button', { name: /Voir tous les outils/ })).toHaveCount(0)
+  await section.scrollIntoViewIfNeeded()
+  await expect(section.locator('.skill__mark--waiting')).toHaveCount(38)
   release(undefined)
-  await expect(section.locator('.skill__mark.animate-pulse')).toHaveCount(0)
-  await expect(section.locator('svg.skill__mark')).toHaveCount(54)
-  await expect(more).toHaveCount(0)
+  await expect(section.locator('.skill__mark--waiting')).toHaveCount(0)
+  // ub-mode has no free mark: its initials.
+  await expect(section.locator('svg.skill__mark')).toHaveCount(58)
 })

@@ -11,8 +11,8 @@ import ContactSection from '~/components/sections/ContactSection.vue'
 // Below the scene: hydrated after the scene, in a task of its own (issue 102).
 const IdleStepList = hydrateWhenIdle(StepList)
 const IdleProjectGrid = hydrateWhenIdle(ProjectGrid)
-// Nothing to do there before a pointer or the focus reaches it: hydrated at first use only (issue 34). The tools and
-// the about sections are lazy components of Nuxt besides: their code (tooltips, carousel) loads at that first use, not
+// Nothing to do there before a pointer or the focus reaches it: hydrated at first use only (issue 34). The tools
+// (when visible) and the about sections are lazy components of Nuxt besides: their code (tooltips, carousel) loads at that first use, not
 // with the page (Spec 18 JavaScript budget, decision 64).
 const USE = ['pointerenter', 'pointerdown', 'click', 'focusin', 'keydown'] as const
 const IdleRecommendationsSection = hydrateWhenUsed(RecommendationsSection)
@@ -161,8 +161,10 @@ useSchemaOrg(computed(() => profile.value && contact.value && social.value && le
       class="page-section"
       aria-labelledby="skills-title"
     >
+      <!-- Hydrated as it nears the screen, so its marks load little by little before the visitor gets there (decision
+           76); Lighthouse does not scroll, so the first load does not pay for it. -->
       <LazySkillsSection
-        :hydrate-on-interaction="[...USE]"
+        :hydrate-on-visible="{ rootMargin: '400px' }"
         :skills="skills?.skills ?? []"
         :projects="projects?.projects ?? []"
       />

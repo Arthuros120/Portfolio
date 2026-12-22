@@ -41,6 +41,9 @@ test('a deep link opens the step details, and Back after a card closes them', as
   await expect(page).not.toHaveURL(/step=/)
   await page.locator('ol[aria-labelledby="steps-title"] > li').first().locator('h3 a').click()
   await expect(dialog).toBeVisible()
+  // The dialog can show before the address changes: going Back sooner left the first step's entry and reopened it
+  // (WebKit on CI).
+  await expect(page).toHaveURL(/[?&]step=/)
   await page.goBack()
   await expect(dialog).toBeHidden()
   await expect(page).not.toHaveURL(/step=/)
