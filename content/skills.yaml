@@ -188,8 +188,8 @@ skills:
   - id: supabase
     category: data
     label: "Supabase"
-    # Arthur, 2026-12-22: "Rajoute railway, supabase Scaleway". Its sentence and dates are his to give.
-    blurb: { fr: "[TO PROVIDE]", en: "[TO PROVIDE]" }
+    # Arthur, 2026-12-22: "Rajoute railway, supabase Scaleway". The sentence says what the tool is, not what he did with it (no source yet); dates are his to give.
+    blurb: { fr: "La base PostgreSQL hébergée, avec authentification et API.", en: "Hosted PostgreSQL, with authentication and APIs." }
     icon: supabase
   - id: neo4j
     category: data
@@ -274,8 +274,8 @@ skills:
   - id: railway
     category: devops
     label: "Railway"
-    # Arthur, 2026-12-22. Its sentence and dates are his to give.
-    blurb: { fr: "[TO PROVIDE]", en: "[TO PROVIDE]" }
+    # Arthur, 2026-12-22. The sentence says what the tool is, not what he did with it (no source yet); dates are his to give.
+    blurb: { fr: "La plateforme pour déployer des applications et leurs bases.", en: "The platform for deploying apps and their databases." }
     icon: railway
   - id: prometheus-grafana
     category: devops
@@ -327,11 +327,11 @@ skills:
     label: "Figma"
     blurb: { fr: "Lire les maquettes et préparer les écrans, à Miami puis au travail.", en: "Reading mockups and preparing screens, in Miami and then at work." }
     icon: figma
-  # Arthur, 2026-12-22: "Rajoute odoo". Its sentence and dates are his to give.
+  # Arthur, 2026-12-22: "Rajoute odoo". The sentence says what the tool is, not what he did with it (no source yet); dates are his to give.
   - id: odoo
     category: project-management
     label: "Odoo"
-    blurb: { fr: "[TO PROVIDE]", en: "[TO PROVIDE]" }
+    blurb: { fr: "Le progiciel de gestion d’entreprise open source.", en: "The open-source business management suite." }
     icon: odoo
   - id: claude
     category: ai

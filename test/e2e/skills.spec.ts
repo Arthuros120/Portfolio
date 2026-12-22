@@ -22,6 +22,9 @@ test.describe('without JavaScript', () => {
 test('focus shows a tool\'s sentence, Enter pins its panel with the projects that use it', async ({ page }) => {
   await gotoHydrated(page, '/')
   const tile = page.locator('#skills').getByRole('button', { name: 'TypeScript' })
+  // As in the skeleton test below: once the first load has settled, so the section's own chunks are not queued
+  // behind it (WebKit on CI kept the skeletons past the wait otherwise).
+  await page.waitForLoadState('networkidle')
   await tile.scrollIntoViewIfNeeded()
   // The section hydrates as it nears the screen; its marks are all there once it has.
   await expect(page.locator('#skills .skill__mark--waiting')).toHaveCount(0)
