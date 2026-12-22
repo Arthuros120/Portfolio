@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'yaml'
 import { contentSchemas, MARKERS, type Content } from '../../shared/content/schemas'
+import { OG_IMAGE } from '../../shared/seo'
 
 /**
  * Every marker left in content that would be rendered (Spec 14). Hidden steps are skipped.
@@ -58,8 +59,7 @@ export function findMissingLetters(content: Content, rootDir: string): string[] 
 }
 
 /**
- * Files a production build needs: the CV of each locale. The sharing images are optional until Arthur provides them
- * (decision 54, issue 139): the pages then leave out their image tags.
+ * Files a production build needs: the CV and the sharing image of each locale.
  * @param content The validated content.
  * @param rootDir The project root, where `public/` is.
  * @returns One message per missing file.
@@ -68,7 +68,11 @@ export function findMissingFiles(content: Content, rootDir: string): string[] {
   const missing = (['fr', 'en'] as const)
     .filter(locale => !existsSync(join(rootDir, 'public', content.cv[locale].file)))
     .map(locale => `content/cv.yaml: ${locale}.file: ${content.cv[locale].file} does not exist`)
-  return missing
+  // The sharing images are static files too (Spec 15), at fixed paths.
+  const images = Object.values(OG_IMAGE)
+    .filter(image => !existsSync(join(rootDir, 'public', image)))
+    .map(image => `public${image} (sharing image, 1200×630) does not exist`)
+  return [...missing, ...images]
 }
 
 /**

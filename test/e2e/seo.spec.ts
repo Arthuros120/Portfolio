@@ -1,5 +1,4 @@
 import { expect, test, type APIRequestContext } from '@playwright/test'
-import { existsSync } from 'node:fs'
 import { gotoHydrated } from './hydrated'
 
 // Spec 15 / issue 42: search and sharing tags in the generated HTML of both locales, sitemap and robots.txt.
@@ -59,10 +58,8 @@ for (const page of pages) {
     expect(meta(html, 'property', 'og:title')).toMatch(/^Arthur Hamelin — /)
     expect(meta(html, 'property', 'og:url')).toBe(page.canonical)
     expect(meta(html, 'property', 'og:locale')).toBe(page.ogLocale)
-    // The images are optional until provided (decision 54): without them, no tag points to a missing file.
-    const withImage = existsSync(`public/og/og-${page.path === '/' ? 'fr' : 'en'}.png`)
-    expect(meta(html, 'property', 'og:image')).toBe(withImage ? page.image : null)
-    expect(meta(html, 'name', 'twitter:card')).toBe(withImage ? 'summary_large_image' : 'summary')
+    expect(meta(html, 'property', 'og:image')).toBe(page.image)
+    expect(meta(html, 'name', 'twitter:card')).toBe('summary_large_image')
     expect(meta(html, 'name', 'robots')).toMatch(/^index/)
     expect(link(html, 'me')).toBe('https://github.com/Arthuros120')
   })

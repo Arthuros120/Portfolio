@@ -5,8 +5,8 @@ import { OG_IMAGE, SITE_URL } from '#shared/seo'
 /**
  * Sets the home page's search and sharing tags (Spec 15): title `Arthur Hamelin — <role>`, a description built from the
  * profile, Open Graph and Twitter card tags with the locale's 1200×630 image, and a `rel="me"` link per social profile.
- * Canonical and `hreflang` come from the app's locale head, for every page. Without the images (not provided yet,
- * decision 54), no image tag points to a missing file and the Twitter card is the small one.
+ * Canonical and `hreflang` come from the app's locale head, for every page. Without the images (a preview build may
+ * lack them), no image tag points to a missing file and the Twitter card is the small one.
  * @param profile The profile content.
  * @param social The social profile links.
  */
