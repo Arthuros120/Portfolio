@@ -4,9 +4,10 @@ import type { Collections } from '@nuxt/content'
 type Skill = Collections['skills']['skills'][number]
 
 // The tools section (Spec 07, mockup v8): one compartment per group, in columns, each tool a tile with its mark in
-// the site's colour. The first tools of each group show at once, "Voir tous les outils" adds the others (Arthur,
-// 2026-12-21: EcoIndex B, decision 68), their marks behind a skeleton while they load. Hover or focus shows its sentence; a click pins a panel that adds since when and the projects
-// that use it. On a phone the sentence stays under the name.
+// the site's colour. Every tool is in the page's HTML, for search engines (Arthur, 2026-12-22, decision 76): the marks
+// of the first tools of each group come with the page, the others wait behind a skeleton and appear group by group
+// once the section nears the screen. Hover or focus shows its sentence; a click pins a panel that adds since when and
+// the projects that use it. On a phone the sentence stays under the name.
 const props = defineProps<{ skills: Skill[], projects: Collections['projects']['projects'] }>()
 
 const { locale, t } = useI18n()
@@ -14,56 +15,61 @@ const route = useRoute()
 const linkHash = useLinkHash()
 const lang = computed(() => locale.value as 'fr' | 'en')
 
-/** How many tools of each group show before "Voir tous les outils": a fourth would leave the EcoIndex no margin above C. */
+/** How many marks of each group come with the page; the others load with their chunk (Spec 18 budget). */
 const FIRST = 3
+/** The pause between two groups' marks as they appear. */
+const GROUP_PAUSE = 90
 /** The tip's and the panel's opening, as the mockup's `.sk-tip` slides up (issue 180); the closing stays Nuxt UI's. */
 const TIP_IN = 'site-motion data-[state=delayed-open]:animate-[site-tip-in_150ms_ease] data-[state=instant-open]:animate-[site-tip-in_150ms_ease] data-[state=open]:animate-[site-tip-in_150ms_ease]'
-const allGroups = computed(() => {
+// Groups in the order of their first tool in skills.yaml.
+const groups = computed(() => {
   const byCategory = new Map<string, Skill[]>()
   for (const skill of props.skills) byCategory.set(skill.category, [...(byCategory.get(skill.category) ?? []), skill])
   return [...byCategory].map(([category, skills]) => ({ category, skills }))
 })
-const first = computed(() => allGroups.value.flatMap(group => group.skills.slice(0, FIRST)))
-const others = computed(() => allGroups.value.flatMap(group => group.skills.slice(FIRST)))
-const expanded = ref(false)
-const loading = ref(false)
-const section = useTemplateRef<HTMLElement>('section')
+const first = computed(() => groups.value.flatMap(group => group.skills.slice(0, FIRST)))
+/** True once the marks stop loading (all there, or the load failed): a tile still without one shows its initials. */
+const settled = ref(false)
 
 // The marks travel in the page's payload, not in its JavaScript: the client build drops this import (Spec 18 budget).
-// Only the marks of the tools shown at once travel; the others come with their chunk when they are asked for.
+// Only the marks of the first tools travel; the others come with their chunk.
 const marks = useState<Record<string, string>>('skill-marks', () => (import.meta.server
   ? Object.fromEntries(first.value.flatMap(skill => SKILL_MARKS[skill.icon] ? [[skill.icon, SKILL_MARKS[skill.icon]!]] : []))
   : {}))
 const titles = computed(() => new Map(props.projects.map(project => [project.id, project.title[lang.value]])))
-// Groups in the order of their first tool in skills.yaml.
-const groups = computed(() => allGroups.value.map(group => expanded.value ? group : { ...group, skills: group.skills.slice(0, FIRST) }))
 
 /**
- * Shows every tool, moves the focus to the first one that was hidden, then loads the marks still missing. Without
- * them (network failure) the tiles fall back to their initials.
+ * Whether motion is reduced, by the system or by the accessibility panel (Spec 13).
+ * @returns True when the marks appear all at once.
  */
-async function showAll() {
-  loading.value = true
-  expanded.value = true
-  await nextTick()
-  const next = others.value[0]
-  if (next) section.value?.querySelector<HTMLElement>(`[aria-describedby="skill-${next.id}"]`)?.focus()
+function stillMotion() {
+  return matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion')
+}
+
+/**
+ * Loads the marks still missing and shows them group by group, in place of their skeletons. Without them (network
+ * failure) the tiles fall back to their initials.
+ */
+async function loadMarks() {
+  let all: Record<string, string>
   try {
-    marks.value = (await import('~/utils/skillMarks')).SKILL_MARKS
+    all = (await import('~/utils/skillMarks')).SKILL_MARKS
   }
   catch {
-    // Nothing to do: a tile without its mark shows its initials.
+    settled.value = true
+    return
   }
-  loading.value = false
+  const still = stillMotion()
+  for (const group of groups.value) {
+    marks.value = { ...marks.value, ...Object.fromEntries(group.skills.flatMap(skill => all[skill.icon] ? [[skill.icon, all[skill.icon]!]] : [])) }
+    if (!still) await new Promise(resolve => setTimeout(resolve, GROUP_PAUSE))
+  }
+  // A tool without a free mark shows its initials once every group is there.
+  settled.value = true
 }
 
-/**
- * The hidden tools as plain HTML for the noscript list: names and sentences, escaped.
- * @returns The markup.
- */
-function othersMarkup(): string {
-  return `<ul class="skills__others">${others.value.map(skill => `<li><b>${escapeHtml(skill.label)}</b> ${escapeHtml(skill.blurb[lang.value])}</li>`).join('')}</ul>`
-}
+// The section hydrates when it nears the screen (index.vue): that is when its marks are wanted.
+onMounted(loadMarks)
 
 /**
  * Since when Arthur uses a tool, the month by its name; a marker still to fill is shown as it is.
@@ -129,7 +135,6 @@ function projectOf(id: string) {
 
 <template>
   <div
-    ref="section"
     class="skills"
   >
     <SectionWave :step="2" />
@@ -185,9 +190,9 @@ function projectOf(id: string) {
                 v-html="marks[skill.icon]"
               />
               <!-- eslint-enable vue/no-v-html -->
-              <USkeleton
-                v-else-if="loading"
-                class="skill__mark"
+              <span
+                v-else-if="!settled"
+                class="skill__mark skill__mark--waiting"
                 aria-hidden="true"
               />
               <span
@@ -213,18 +218,6 @@ function projectOf(id: string) {
         </ul>
       </section>
     </div>
-    <template v-if="others.length && !expanded">
-      <UButton
-        class="skills__more"
-        color="neutral"
-        variant="outline"
-        :label="t('skillSection.more', { count: props.skills.length })"
-        @click="showAll"
-      />
-      <!-- Built from the content at render, escaped above; the browser keeps it as text when scripts run. -->
-      <!-- eslint-disable-next-line vue/no-v-html -->
-      <noscript v-html="othersMarkup()" />
-    </template>
     <!-- One tooltip and one panel for all the tiles, placed on the tile at hand: a pair per tile cost the first load
          a long hydration task (Spec 18). -->
     <UTooltip

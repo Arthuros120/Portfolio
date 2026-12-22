@@ -44,7 +44,9 @@ test('the travel to the contact brings the boat into the port', async ({ page })
   await expect(page.locator('#contact .port')).not.toHaveClass(/port--away|port--arriving/)
   await page.getByRole('banner').getByRole('link', { name: 'Contact' }).click()
   await expect(page.locator('#contact .port')).toHaveClass(/port--away/)
-  await expect(page.locator('#contact h2')).toBeFocused({ timeout: 4000 })
+  // The full home page: crossing it renders every section skipped by content-visibility, and WebKit on CI took more
+  // than 4 s to land.
+  await expect(page.locator('#contact h2')).toBeFocused({ timeout: 10000 })
   await expect(page.locator('#contact .port')).toHaveClass(/port--arriving/)
 })
 
