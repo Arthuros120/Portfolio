@@ -15,6 +15,8 @@ function dyslexiaFaceStatus(page: Page) {
 }
 
 test('settings apply, persist before first paint, reflow the header and reset', async ({ page }) => {
+  // Several reloads of the full home page: WebKit on CI went past the default 30 s on PR 188 and 190.
+  test.slow()
   await gotoHydrated(page, '/')
   await expect(page.getByRole('navigation', { name: 'Sections' })).toBeVisible()
   expect(await dyslexiaFaceStatus(page)).toBe('unloaded')
