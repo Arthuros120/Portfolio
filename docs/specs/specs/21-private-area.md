@@ -3,7 +3,7 @@
 > Status: **V2 (Lot 2), awaiting Arthur’s review (2026-12-21).** Not in Lot 1. Written from his messages of 2026-12-18 (“le site plus tard me permettra de faire des CV automatiques et lettres de motivation avec une connexion”) and 2026-12-21 (“rajoute aussi un moyen de se connecter et de gérer cette partie avec une db de manière efficace et rapide […] fais donc l’espace de connexion mono user et fait pour moi. Néglige pas la sécurité”). The same evening he asked: “Dans la spec rajoute système auth et rajoute un gros contrôle sécurité avec fable”: sections “Authentication system, end to end” and “Security review with Fable”. Items marked **Recommendation (V2)** are this spec’s own choices: follow them unless he says otherwise. Visual reference: mockup V2, page “V2 : espace privé”.
 
 ## Final need
-Arthur, and nobody else, signs in to a private area of the site. There he manages the people he writes to and his outreach e-mails (Spec 22) and checks the generated CVs (Spec 23). The public site keeps its speed, its SEO and its privacy promises.
+Arthur, and nobody else, signs in to a private area of the site. There he manages the people he writes to and his outreach e-mails (Spec 22) checks the generated CVs (Spec 23), writes his cover letters (Spec 26) and downloads his brand kit (Spec 27). The public site keeps its speed, its SEO and its privacy promises.
 
 ## What was already settled (decision 32)
 - Same Nuxt app, on the Nitro server of the image (Spec 15). Public pages stay prerendered; this area adds **no JavaScript, request or cookie** to them (Spec 18 budgets apply to public pages unchanged, and a test proves it).
@@ -11,7 +11,7 @@ Arthur, and nobody else, signs in to a private area of the site. There he manage
 
 ## Scope
 - **One account, Arthur’s.** No sign-up, no invitation, no roles, no password-reset flow. A second person would be a new spec.
-- Screens (French only, **Recommendation (V2)**: he is the only reader, so no translation to maintain): sign-in, dashboard (“Tableau de bord”), contacts (“Carnet de contacts”), contact sheet, e-mail composer, CVs, security (“Sécurité”).
+- Screens (French only, **Recommendation (V2)**: he is the only reader, so no translation to maintain): sign-in, dashboard (“Tableau de bord”), contacts (“Carnet de contacts”), contact sheet, e-mail composer, CVs, cover letters (“Lettres”), brand kit (“Kit de marque”), security (“Sécurité”).
 - Path prefix `/admin` for pages and `/api/admin` for data. **Recommendation (V2):** no link to it from any public page, and it is **not listed in `robots.txt`** (a public file that would only advertise the address); `X-Robots-Tag: noindex, nofollow, noarchive` on every answer of the area does the job, and the area is out of the sitemap. This replaces the “disallowed in `robots.txt`” line of the first draft of this spec.
 
 ## Authentication system, end to end (Must)
@@ -88,6 +88,7 @@ Asked by Arthur on 2026-12-21 (“rajoute système auth”). The sections “Sig
 | `sessions` | id, created, expires, last seen, last fresh sign-in, browser label, hashed IP, revoked |
 | `contacts` | first name, last name, professional e-mail (unique, lower case), company, role, language (`fr`/`en`), **source of the address**, status, notes, next action date, created, updated, last contact, hashed opposition token |
 | `mails` | contact, template, language, subject, the HTML and text **as sent**, state (`draft`, `sent`, `failed`), provider message id, created, sent, error |
+| `letters` | contact (optional), company, position, language, style, content, state (`draft`, `final`), created, updated (Spec 26) |
 | `suppressions` | keyed hash (HMAC-SHA-256, key `NUXT_SUPPRESSION_KEY` kept in Secret Manager, not in the database) of an address that objected, date: kept so the address is never written to again, without keeping the address itself |
 | `audit_log` | date, action, target, result, hashed IP, browser label; append-only: the database role of the site can insert and read it, not change nor delete it |
 
@@ -191,7 +192,6 @@ Left to check when implementing, because paper cannot settle it:
 ## Open questions (ask Arthur)
 - Database kept asleep when idle (free, a few seconds on the first screen after a pause) or one vCPU awake (no wait, billed).
 - Path `/admin`, French-only screens, session lengths (12 h, 2 h idle): confirm.
-- Cover letters (his message of 2026-12-18): **not in this round**; the composer of Spec 22 writes the e-mail, the letter as a PDF is a later spec.
 - AI-written drafts (a model proposing the text of a mail from the job offer): not specified. It would add a provider, a key, a cost and a data transfer to describe.
 
 ## Acceptance criteria
@@ -206,4 +206,4 @@ Left to check when implementing, because paper cannot settle it:
 - The big security review has run on the release candidate, no critical or high finding is open, and its report is in `docs/security/`.
 
 ## Dependencies
-Specs 13, 15, 17, 18, 19, 22, 23.
+Specs 13, 15, 17, 18, 19, 22, 23, 26, 27.
