@@ -6,7 +6,7 @@
 For each application, Arthur gets from the private area (Spec 21) a one-page letter that looks like his CV. It arrives already filled with what does not change from one letter to the next (who he is, his path, the company and the job), he writes what is specific to this application, and it leaves as a PDF that he attaches to an e-mail or uploads on a careers site.
 
 ## Principles
-- **A letter never starts blank and is never sent by the site (Must).** It is pre-filled; Arthur reads and edits it; the export is his gesture.
+- **A letter never starts blank and never leaves without him (Must).** It is pre-filled; Arthur reads and edits it; the export is his gesture, and so is the e-mail of the application that carries its text (Spec 22; his choice of 2026-12-22).
 - **Never invent facts** (GLOBAL content policy): what the letter says about him comes from the content files (Spec 14); everything else is typed, or accepted, by him. A field left in square brackets blocks the export, as in the e-mail composer (Spec 22).
 - **One page, always** (below).
 - **Privacy as on the CVs (Spec 23):** no postal address, no personal phone number, no birth date; the public contact e-mail, the city, the site.
@@ -72,13 +72,13 @@ A letter is made on request, for one person: the build-time printing of the CVs 
 - **Recommendation (V2): the print view.** “Imprimer ou enregistrer en PDF” opens the letter alone on a page of the area with a print stylesheet (`@page` A4 with no page margin, the margins being inside the page) and calls the browser’s print dialog. The title of the document is the proposed file name: `arthur-hamelin-lettre-<entreprise>-<poste>` (`arthur-hamelin-cover-letter-…` in English), in lower case without accents.
 - Why: one rendering (what he reads is what prints), no new dependency, no browser in the production image (the rule of Spec 23), no PDF kept on the server. Its price: two more clicks, and a file whose tagging depends on the browser.
 - **To check when implementing:** in Safari and Chrome on his Mac and on his phone, the PDF has exactly one page, no header or footer added by the browser, and text that can be selected. Chrome documents that its own headers and footers do not show when the page margins leave them no room (<https://developer.chrome.com/blog/print-margins>, read 2026-12-22); Safari is to be tried. If one of them fails, the print view says which box to untick, or the headless browser takes over.
-- The headless browser becomes the right answer the day the site must **attach** a letter to an outreach e-mail or print a CV tailored to an offer (Spec 23, “Could, later”): one job would serve both. Not in this round. **Since 2026-12-22** the area is his tool to apply (Spec 28), which gives the last column more weight: counted ×3 instead of ×1 (so out of 24), the headless browser would reach 18 and the print view stay at 15. The recommendation remains the print view as long as the e-mail of an application carries the text of the letter and the CV as its attachment (Spec 22); the choice is put to Arthur (Spec 28, open questions).
+- The headless browser becomes the right answer the day the site must **attach** a letter to an outreach e-mail or print a CV tailored to an offer (Spec 23, “Could, later”): one job would serve both. Not in this round. **Since 2026-12-22** the area is his tool to apply (Spec 28), which gives the last column more weight: counted ×3 instead of ×1 (so out of 24), the headless browser would reach 18 and the print view stay at 15. Arthur settled it the same day, on the card “Choisir comment part la lettre quand tu postules par e-mail depuis le site”: **“Texte dans l’e-mail, CV joint”**. The e-mail of an application carries the text of the letter and the CV as its only attachment (Spec 22); the site makes and attaches no PDF of a letter, and the print view stays the way to the PDF, for a careers site.
 - **No PDF is stored** (**Recommendation (V2)**): the letter lives in the database and prints again at any time.
 
 ## Managing it (Must)
 - **Screen “Lettres”:** a table of the letters (company and job, contact, language, style, state, last change), filtered by state and searched by company, each row leading to its application; “Nouvelle lettre”, “Dupliquer”, “Supprimer”. A second tab holds the base paragraphs.
 - **Editor:** the fields on the left (application, style, language, subject, greeting, paragraphs, closing), the real page on the right, the checks under the form (one page, no field in square brackets, read when it was drafted by the model). It saves as he types.
-- **States:** `draft`; `exported` once the print view has been opened from the button (editing it again makes it a draft); `sent` when Arthur says so, with the date. The site cannot know that a PDF was saved or sent: these are his marks, like the statuses of the applications.
+- **States:** `draft`; `exported` once the print view has been opened from the button (editing it again makes it a draft); `sent` when Arthur says so, with the date, or when the e-mail of its application leaves with its text. The site cannot know that a PDF was saved or sent: these are his marks, like the statuses of the applications.
 - **In the sheet of the application:** the letter shows with the documents and in the trail; the contact sheet still lists the letters addressed to the person, between the mails.
 - Keyboard and phone as in Spec 22: `L` the letter of the open application (Should); on a phone the page comes under the form.
 
@@ -99,7 +99,7 @@ A letter is made on request, for one person: the build-time printing of the CVs 
 - The model draft: the limits above (inputs, daily cap, key, what is never sent), a request logged in the audit log without its content, and the endpoint added to the security review of Spec 21 (input bounds, escaped output, cap under two requests at once, no recipient data in the request).
 
 ## Not in this round
-- The site sending the letter itself, or attaching it to an e-mail (see “From the letter to the PDF”); the text of the letter can be copied into the e-mail of the application (Spec 22).
+- The site attaching a PDF of the letter to an e-mail: set aside by Arthur on 2026-12-22, who chose the text of the letter as the body of the e-mail of the application, the CV attached (Spec 22).
 - A Word version (`.docx`); a CV tailored to the offer (Spec 23).
 
 ## Open questions (ask Arthur)
@@ -107,11 +107,11 @@ A letter is made on request, for one person: the build-time printing of the CVs 
 - The print view and “Enregistrer en PDF”, or a download button that needs a headless browser on the server.
 - The default greeting and closing formulas of each language, and the wording of the first base paragraphs: his to validate.
 - A postal address or a phone number in a letter: never, as written here (privacy as on the CVs), or typed by him into one letter and kept in the database only, never in the repository (what the first short draft of this spec allowed).
-- How the letter travels with an application sent by e-mail from the area: asked in Spec 28. A Word version (`.docx`): left out of this round; say if needed.
+- A Word version (`.docx`): left out of this round; say if needed. How the letter travels with an e-mail is decided (Spec 28).
 
 ## Acceptance criteria
 - A new letter from the sheet of an application opens with the company, the job, the person, the language and the default paragraphs filled; `[entreprise]` and `[poste]` are replaced.
-- The export is refused while the page overflows, while a field is in square brackets, or while a model draft is not marked as read.
+- The export is refused while the page overflows, while a field is in square brackets, or while a model draft is not marked as read; copying the text of the letter into an e-mail is refused in the last two cases.
 - The PDF made from the print view has one page, selectable text and no browser header, in Safari and Chrome (checked by hand); a Playwright test prints a letter at the upper bounds and counts one page.
 - No postal address, phone number or birth date in a letter; the recipient’s data never appears in a request to the provider (test on the request built by the server).
 - Deleting a contact deletes its letters; exporting a contact includes them.

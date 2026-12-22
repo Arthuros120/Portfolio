@@ -16,7 +16,7 @@ Four templates, each in French and English, chosen by the contact’s language. 
 
 | Id | When | Content |
 |---|---|---|
-| `application` | Answer to a published offer (application of kind `offer`; added on 2026-12-22) | Greeting, the job and the reference of the offer in the subject and the first line, two or three paragraphs by Arthur (“Reprendre le texte de la lettre” copies those of the cover letter of the application, Spec 26), the “En bref” block, the CV attached, signature |
+| `application` | Answer to a published offer (application of kind `offer`; added on 2026-12-22) | Greeting, the job and the reference of the offer in the subject and the first line, the text of the cover letter of the application as its body (decided by Arthur on 2026-12-22: “Texte dans l’e-mail, CV joint”; “Reprendre le texte de la lettre” copies its paragraphs, which he can still edit; with no letter he types two or three paragraphs), the “En bref” block, which he can switch off when the letter already says it, the CV attached, signature |
 | `first-contact` | First mail of a spontaneous application: no offer, he approaches the person | Greeting, two or three paragraphs by Arthur, the “En bref” block, one button to the site, the CV link, signature |
 | `follow-up` | Seven days or more after a mail left unanswered; **two follow-ups at most**, then the area proposes to close the application as “sans réponse” (Spec 28) | A short reminder, the same button, signature |
 | `thank-you` | After a call or an interview | Thanks, what was agreed (typed), the CV in both formats (Spec 23), signature |
@@ -24,7 +24,8 @@ Four templates, each in French and English, chosen by the contact’s language. 
 - **“En bref” block:** three facts read from the content files (current role and employer from `path.yaml`, the degree, the main stack from `skills.yaml`). The composer shows which file each comes from; a fact that is still a placeholder blocks the send (the guard of Spec 14).
 - **Free paragraphs are plain text** (line breaks kept, links typed as addresses): no HTML and no Markdown from the form, so nothing typed or pasted can inject markup.
 - **Footer (Must, see “Law”), by the kind of the application, computed by the server and never chosen in the form:** an answer to an offer ends with his signature and a link to the legal notice; a spontaneous application adds why the person receives it (the source of the address, from the contact sheet) and a link to object; an application for a `freelance` mission adds his status and SIRET from `legal.yaml`, since he then writes as a business.
-- **CV attached (Must for `application`, possible on the others):** one of the eight files of Spec 23, chosen in the composer by its variant (style and length; the language follows the mail) and read by the server from the files of the running release: an id from a fixed list, never a path or a file from the form. 300 KB at most (the bound of Spec 23), outside the 100 KB of the HTML. The mail keeps the link to the CV too, and the sheet of the application records which file left.
+- **CV attached (Must for `application`, possible on the others):** one of the eight files of Spec 23, chosen in the composer by its variant (style and length; the language follows the mail). Arthur, 2026-12-22: “Le cv peut être l’un des modèle”, read as any of the four variants (site or ATS style, one page or full), picked for each application; the one-page site style is proposed first (**Recommendation (V2)**). The file is read by the server from the files of the running release: an id from a fixed list, never a path or a file from the form. 300 KB at most (the bound of Spec 23), outside the 100 KB of the HTML. The mail keeps the link to the CV too, and the sheet of the application records which file left. The CV is the only attachment: the site attaches no cover letter (his choice of 2026-12-22, Spec 28).
+- **The text of a letter in a mail follows the rules of its export (Spec 26):** the copy is refused while a field of the letter is in square brackets, or while a draft by the language model is not marked as re-read.
 - Subject of 60 characters at most, a preview line (preheader) of 90 at most, both editable.
 
 ## Look (Must)
@@ -135,7 +136,7 @@ So, in the product:
 - Band and signature images exported from the mockup in `public/mail/`.
 
 ## Open questions (ask Arthur)
-- Who the mails are for first: answered on 2026-12-22 (decision 79), his applications. Open since then: the footer by kind of application (section “Law”), and how the cover letter travels with an application sent from the area (Spec 28).
+- Who the mails are for first: answered on 2026-12-22 (decision 79), his applications. Open since then: the footer by kind of application (section “Law”). Decided the same day: the text of the cover letter travels in the e-mail of the application, the CV attached (Spec 28).
 - The daily cap (20) and the follow-up rhythm (7 days, two follow-ups).
 
 ## Acceptance criteria

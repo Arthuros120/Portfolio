@@ -201,7 +201,7 @@ Left to check when implementing, because paper cannot settle it:
 - Path `/admin`, French-only screens, session lengths (12 h, 2 h idle): confirm.
 - Cover letters: asked on 2026-12-22, now Spec 26. He chose the first draft by a language model, re-read by him (card of 2026-12-22). Open there: the provider and the budget of that draft, how the PDF is made, a postal address or phone number typed into a letter.
 - Brand kit: asked on 2026-12-22, Spec 27; its screen in this area is not drawn yet.
-- Applications: asked on 2026-12-22, Spec 28. Open there: the reading of “la partie deux”, the six statuses, how the letter travels with an application sent by e-mail, the lighter footer of an answer to an offer.
+- Applications: asked on 2026-12-22, Spec 28. Open there: the reading of “la partie deux”, the six statuses, the lighter footer of an answer to an offer. Decided the same day: an application sent by e-mail carries the text of its letter, the CV attached.
 - AI-written drafts of the e-mails themselves: not specified.
 
 ## Acceptance criteria

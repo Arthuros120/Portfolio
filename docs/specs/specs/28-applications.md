@@ -1,6 +1,6 @@
 # Spec 28 — Applications: the private area as a tool to apply
 
-> Status: **V2 (Lot 2), awaiting Arthur’s review (2026-12-22).** Written from his message of 2026-12-22: “Vois vraiment la partie deux comme un outils de gestions pour postuler” (README decision 79). Reading of the pack, not confirmed by him: “la partie deux” is the V2, so the private area. It is built with small changes on what Specs 21, 22, 23 and 26 already describe: nothing of them is thrown away, the application becomes what holds them together. Items marked **Recommendation (V2)** are this spec’s own choices. Visual reference: mockup V2, page “V2 : espace privé”, boards “Candidatures : la liste” and “Fiche d’une candidature”.
+> Status: **V2 (Lot 2), awaiting Arthur’s review (2026-12-22).** Written from his message of 2026-12-22: “Vois vraiment la partie deux comme un outils de gestions pour postuler” (README decision 79). Reading of the pack, not confirmed by him: “la partie deux” is the V2, so the private area. It is built with small changes on what Specs 21, 22, 23 and 26 already describe: nothing of them is thrown away, the application becomes what holds them together. The same day, on the card “Choisir comment part la lettre quand tu postules par e-mail depuis le site”, he chose **“Texte dans l’e-mail, CV joint”**. Items marked **Recommendation (V2)** are this spec’s own choices. Visual reference: mockup V2, page “V2 : espace privé”, boards “Candidatures : la liste” and “Fiche d’une candidature”.
 
 ## Final need
 The private area is first the place where Arthur runs his job search. Each position he aims at is one **application**, followed from the offer he spotted to the final answer, and what he produces for it hangs on it: the CV he sent, the cover letter, the e-mails, the people he talked to, the interviews. Opening the area answers one question: what do my applications need from me today?
@@ -23,6 +23,7 @@ The private area is first the place where Arthur runs his job search. Each posit
 | The trail | Dated events, newest first: created, sent, follow-up, answer received, interview (date and time, by phone, by video or on site, with whom, a note), offer received, closed. An e-mail sent from the area and a letter exported add their own event |
 | What comes next | A next action in a few words and its date; notes in plain text (professional data only: no private address, no personal phone number) |
 
+- **An application sent by e-mail from the area (decided by Arthur on 2026-12-22):** the text of its cover letter is the body of the e-mail and the CV is attached (Spec 22, template `application`). The CV attached is whichever of the four variants he picks for that application (“Le cv peut être l’un des modèle”, the same day). The site makes and attaches no PDF of the letter, so no headless browser runs in production; for a careers site, the letter is saved as a PDF from the print view (Spec 26).
 - The address of an offer is stored and shown as a link (`http:` or `https:` only, `rel="noopener noreferrer"`). **The server never requests it (Must):** no preview, no fetch of the offer, so an address typed or pasted can make the server call nothing.
 
 ## Statuses (Must)
@@ -79,7 +80,6 @@ French only, like the rest of the area (Spec 21).
 ## Open questions (ask Arthur)
 - The reading of “la partie deux” (the V2), and how far “postuler” goes: jobs only, or freelance missions too (the contract `freelance` covers them here).
 - The six statuses, the outcomes, and the follow-up rhythm (seven days, two follow-ups).
-- How the cover letter travels when an application leaves by e-mail from the area: its text as the body of the e-mail with the CV attached (**Recommendation (V2)**, nothing to add), a PDF he attaches himself, or a PDF the site makes and attaches (it needs a headless browser in production; Spec 26, “From the letter to the PDF”).
 - The lighter footer of an e-mail that answers an offer (Spec 22, “Law”): this spec’s reading of the CNIL’s definition, to confirm.
 - Keeping the text of an offer until the application is deleted.
 - The board by status, the calendar file of an interview, a salary field: say if one is wanted.
@@ -88,6 +88,7 @@ French only, like the rest of the area (Spec 21).
 - An application is created with a job title and a company only, in one line, and shows under “À préparer”.
 - An e-mail or a letter cannot exist without an application (a constraint of the database, tested).
 - Sending the first e-mail of an application sets it to `sent`, records the CV attached and adds the event; no other status changes without his click.
+- The e-mail of an application carries the text of its letter and one attachment, the CV; no route of the area makes or attaches a PDF of a letter.
 - An application sent seven days ago with no answer shows under “À relancer”; after two follow-ups no third is offered.
 - Creating or opening an application makes the server send no request to the address of its offer (test).
 - Deleting a contact deletes its e-mails and its letters and leaves the application without the person.
