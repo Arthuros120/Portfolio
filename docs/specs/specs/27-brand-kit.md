@@ -20,6 +20,8 @@ Wherever Arthur appears (LinkedIn, GitHub, an e-mail, a document), people recogn
 
 Sizes are to be checked against each platform’s own help pages when implementing: they change.
 
+**V2 (Spec 29, awaiting Arthur’s review, 2026-12-22):** the sharing images gain one image per project and per locale, drawn with the same shapes. Their rules (size, weight, text, no screenshot, alternative text) and the tags that point to them are in Spec 29.
+
 ## Visual rules (Must)
 - Everything comes from the scene and the tokens (Specs 04, 12): sky and slate, the accent for light only, Chewy for the name. No new colour, shape or typeface; no grain, no neon, no stock picture.
 - **LinkedIn banner:** the boat at sea, the name’s role line and the site address. The profile photo covers the lower left corner, and phones crop the edges: the text stays in the centre right, and nothing needed sits in those zones.
@@ -44,4 +46,4 @@ Sizes are to be checked against each platform’s own help pages when implementi
 - No file holds a postal address or a phone number; the public pages keep their weight.
 
 ## Dependencies
-Specs 03, 04, 10, 12, 14, 15, 21, 23.
+Specs 03, 04, 10, 12, 14, 15, 21, 23, 29.

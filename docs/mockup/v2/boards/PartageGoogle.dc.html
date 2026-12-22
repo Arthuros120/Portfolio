@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Partage : titres et descriptions dans Google</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0069a8}a:hover{color:#00598a}
+.r{--bg:#ffffff;--tx:#314158;--hi:#0f172b;--mu:#62748e;--bd:#e2e8f0;--bda:#cad5e2;--el:#f1f5f9;--pri:#00a6f4;--ptx:#0069a8;--pbg:#0069a8;--pon:#ffffff;--tint:#f3faff;--chip:#e4f3ff;--ac:#ffc233;--acTx:#0f172b;--deep:#0069a8;--sky:#f6fbff;--sky2:#dcf0ff;--sea1:#d8eefe;--sea2:#b3defd;--sea3:#88cbfb;--hull:#0f172b;--sail:#00a6f4;--jib:#9dd4fc;--win:#b1ddfd;--cloud:#e3f1fd;--coast:#bdd1e3;--gull:#62748e;--sun:#ffc233;--pile:#62748e;--warn:#7a4b00;--warnBg:#fff4d6;background:var(--bg);color:var(--tx);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;text-align:left}
+.r.dk,.r .dk{--bg:#0f172b;--tx:#e2e8f0;--hi:#ffffff;--mu:#90a1b9;--bd:#1d293d;--bda:#314158;--el:#1d293d;--pri:#00bcff;--ptx:#00bcff;--pbg:#00bcff;--pon:#0f172b;--tint:#121f36;--chip:#152b45;--ac:#ffc233;--acTx:#0f172b;--deep:#0a1222;--sky:#101b30;--sky2:#152b45;--sea1:#162e48;--sea2:#1b486a;--sea3:#1d6590;--hull:#ffffff;--sail:#00bcff;--jib:#1d638d;--win:#00bcff;--cloud:#182d48;--coast:#253a54;--gull:#90a1b9;--sun:#e2e8f0;--pile:#3b4d66;--warn:#ffd77a;--warnBg:#3a2c08}
+.r,.r *{box-sizing:border-box}
+.r a{color:var(--ptx)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
+.ch{margin:0;font-family:"Chewy",ui-rounded,system-ui,sans-serif;font-weight:400;letter-spacing:.005em;line-height:1.1;color:var(--hi)}
+.ub{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 16px;border:1px solid transparent;border-radius:9999px;background:transparent;color:var(--tx);font-family:inherit;font-size:14px;line-height:20px;font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer}
+.r a.ub{color:var(--tx)}
+.ub.out,.r a.ub.out{background:var(--bg);border-color:var(--bda)}
+.ub.pri,.r a.ub.pri{background:var(--pbg);color:var(--pon)}
+.ub.ac,.r a.ub.ac{background:var(--ac);color:var(--acTx);font-weight:600}
+.ub.sm{min-height:44px;padding:4px 12px;font-size:13px}
+.more,.r a.more{display:inline-flex;align-items:center;min-height:24px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ptx)}
+.ub[aria-disabled="true"]{opacity:.45}
+.card{border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border:1px solid var(--bda);border-radius:6px;background:var(--bg);color:var(--hi);font-size:12px;font-weight:500;line-height:20px;white-space:nowrap}
+.chip.b{border-color:transparent;background:var(--chip);color:var(--ptx)}
+.chip.y{border-color:transparent;background:var(--ac);color:var(--acTx)}
+.chip.g{border-color:transparent;background:var(--el);color:var(--tx)}
+.chip.k{border-color:var(--hi);background:var(--hi);color:var(--bg)}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wm{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--hi);text-decoration:none;white-space:nowrap}
+.r a.wm{color:var(--hi)}
+.wm b{color:var(--ptx)}
+.mu{color:var(--mu)}.hi{color:var(--hi)}
+.nt{display:flex;gap:12px;align-items:flex-start;margin:0;font-size:12px;line-height:1.5;color:var(--mu)}
+.nt b{flex:none;padding:0 6px;border:1px dashed var(--bda);border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:10.5px;font-weight:400;line-height:18px}
+.s-sail{fill:var(--sail)}.s-jib{fill:var(--jib)}.s-hull{fill:var(--hull)}.s-boom{fill:none;stroke:var(--hull);stroke-width:2.2;stroke-linecap:round}.s-win{fill:var(--win)}
+.s1{fill:var(--sea1)}.s2{fill:var(--sea2)}.s3{fill:var(--sea3)}.s-cloud{fill:var(--cloud)}.s-coast{fill:var(--coast)}.s-gull{fill:none;stroke:var(--gull);stroke-width:1.6;stroke-linecap:round}.s-sun{fill:var(--sun)}.s-pile{fill:var(--pile)}.s-deck{fill:var(--bg);stroke:var(--pile);stroke-width:2}
+.wl{display:block;width:100%;height:34px;overflow:visible}
+.wl path.l{fill:none;stroke:var(--pri);stroke-width:2;stroke-linecap:round}
+.wl path.g{fill:none;stroke:var(--bda);stroke-width:1.5;stroke-linecap:round}
+.sk{display:block;border-radius:6px;background:var(--el);animation:sk 1.6s ease-in-out infinite alternate}
+.sk.p{border-radius:9999px}
+@keyframes sk{from{opacity:1}to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.pg{padding:32px 32px 28px}
+.pg h1{font-size:34px;margin-bottom:6px}
+.lead{margin:0 0 20px;max-width:92ch;font-size:16px;line-height:1.55}
+.pg h2.ch{font-size:24px;margin:28px 0 12px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px;align-items:start}
+.og{display:block;width:100%;height:auto;aspect-ratio:1200/630}
+.fig{margin:0}
+.fig .im{overflow:hidden;border:1px solid var(--bd);border-radius:10px}
+.fig figcaption,.cap{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--mu)}
+.fig figcaption b,.cap b{color:var(--hi);font-weight:600}
+.ls{margin:0;padding:0 0 0 18px;font-size:14px;line-height:1.55}
+.ls li{margin-bottom:5px}
+.ls b{color:var(--hi)}
+.sz{display:flex;gap:20px;align-items:flex-end}
+.pv{margin:0}
+.pv>figcaption{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--hi)}
+.pv>figcaption span{font-weight:400;color:var(--mu)}
+.app{padding:14px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx)}
+.who{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.who i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--el)}
+.who i.sq{border-radius:8px}
+.who div{flex:1;min-width:0}
+.bar{display:block;height:10px;border-radius:5px;background:var(--el)}
+.url{margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--ptx);overflow-wrap:anywhere}
+.lk{overflow:hidden;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.lk .tx{padding:9px 12px 10px;background:var(--el)}
+.lk b,.sl .t{display:block;font-size:14px;line-height:1.35;font-weight:600;color:var(--hi)}
+.lk p{margin:3px 0 0;font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lk small{display:block;margin-top:3px;font-size:12px;color:var(--mu)}
+.bub{max-width:310px;margin-left:auto;padding:5px;border-radius:14px;background:var(--chip)}
+.bub .url{margin:6px 6px 3px}
+.bub.im{padding:0;overflow:hidden;border-radius:18px;background:var(--el)}
+.bub.im .lk{border:0;border-radius:0}
+.bub.bare{padding:9px 14px;border-radius:18px;background:var(--el)}
+.bub.bare .url{margin:0}
+.sl{margin-left:46px;padding-left:12px;border-left:4px solid var(--bda)}
+.sl .sn{display:flex;gap:6px;align-items:center;margin:0;font-size:13px;font-weight:700;color:var(--hi)}
+.sl .t{margin-top:2px;color:var(--ptx)}
+.sl p.d{margin:2px 0 8px;font-size:14px;line-height:1.45}
+.sl .im{max-width:340px;overflow:hidden;border:1px solid var(--bd);border-radius:8px}
+.xc{position:relative;overflow:hidden;border:1px solid var(--bd);border-radius:16px}
+.xc span{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:1px 7px;border-radius:5px;background:color-mix(in srgb,var(--hi) 80%,transparent);color:var(--bg);font-size:12px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr{max-width:600px}
+.gr+.gr{margin-top:26px}
+.gr .src{display:flex;gap:10px;align-items:center}
+.gr .fav{display:grid;place-items:center;flex:none;width:28px;height:28px;border:1px solid var(--bd);border-radius:50%;background:var(--tint)}
+.gr .src b{display:block;font-size:14px;font-weight:400;line-height:1.3;color:var(--hi)}
+.gr .src small{display:block;font-size:12px;line-height:1.3;color:var(--mu)}
+.gr .t{display:block;margin:6px 0 2px;font-size:20px;line-height:1.3;color:var(--ptx)}
+.gr p{margin:0;font-size:14px;line-height:1.55}
+.n{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:var(--el);color:var(--mu);font-size:11px;font-weight:400;line-height:18px;white-space:nowrap}
+.tb{width:100%;border-collapse:collapse;font-size:13px;line-height:1.45}
+.tb th{padding:6px 10px;border-bottom:1px solid var(--bda);color:var(--mu);font-size:12px;font-weight:600;text-align:left;white-space:nowrap}
+.tb td{padding:9px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+.tb td:first-child{color:var(--hi);font-weight:600}
+.tb td:first-child small{display:block;font-weight:400;color:var(--mu)}
+.col h3{margin:0 0 4px;font-size:16px;color:var(--hi)}
+.col>p{min-height:42px;margin:0 0 14px;font-size:14px;line-height:1.5}
+.col .pv{max-width:440px}
+.col .pv+.pv{margin-top:20px}
+</style>
+</helmet>
+<div class="r pg"><svg width="0" height="0" style="position:absolute" aria-hidden="true"></svg><h1 class="ch">Dans Google : titres et descriptions</h1><p class="lead">Ce que Google affiche pour le site, et le titre et la description de chaque page publique de la V2.</p><div class="g2"><div><div class="gr"><div class="src"><span class="fav"><svg viewBox="-92 -161 190 190" width="16" height="16" aria-hidden="true"><g transform="translate(0 0) rotate(0) scale(1)"><path d="M2 -131L2 -43.5L-44 -41.5C-37 -73 -20 -108 2 -131Z" fill="#00a6f4"></path><path d="M8 -119L56 -23C40 -22 22 -25 9 -31C13 -60 12 -92 8 -119Z" fill="#9dd4fc"></path><rect x="3.5" y="-137" width="2.6" height="127" fill="#0f172b"></rect><path d="M4.5 -43.2L-45.5 -41.1" stroke="#0f172b" stroke-width="2.2" stroke-linecap="round"></path><path d="M6.1 -137L6.1 -146Q13 -147 21 -142.5Q13 -141 6.1 -139Z" fill="#00a6f4"></path><path d="M-20 -12L-17 -25Q-16.5 -27 -14 -27L15 -27Q18.5 -27 20 -24.5L26 -12Z" fill="#0f172b"></path><path d="M-52 -17C-30 -11 20 -11 58 -23C52 -8 34 8 6 10C-20 12 -42 8 -49 -4Z" fill="#0f172b"></path><path d="M-8 -18.1A2.5 2.5 0 0 1 -8 -23.1L11 -23.1A2.5 2.5 0 0 1 11 -18.1Z" fill="#b1ddfd"></path></g></svg></span><div><b>Arthur Hamelin</b><small>https://arthurhamelin.fr</small></div></div><span class="t">Arthur Hamelin — Chef de projet IT à Nantes</span><p>Arthur Hamelin, chef de projet IT à Nantes, ingénieur Polytech Nantes (data et IA) : mon parcours, mes projets et mes outils, du besoin à la mise en production.</p></div><div class="gr"><div class="src"><span class="fav"><svg viewBox="-92 -161 190 190" width="16" height="16" aria-hidden="true"><g transform="translate(0 0) rotate(0) scale(1)"><path d="M2 -131L2 -43.5L-44 -41.5C-37 -73 -20 -108 2 -131Z" fill="#00a6f4"></path><path d="M8 -119L56 -23C40 -22 22 -25 9 -31C13 -60 12 -92 8 -119Z" fill="#9dd4fc"></path><rect x="3.5" y="-137" width="2.6" height="127" fill="#0f172b"></rect><path d="M4.5 -43.2L-45.5 -41.1" stroke="#0f172b" stroke-width="2.2" stroke-linecap="round"></path><path d="M6.1 -137L6.1 -146Q13 -147 21 -142.5Q13 -141 6.1 -139Z" fill="#00a6f4"></path><path d="M-20 -12L-17 -25Q-16.5 -27 -14 -27L15 -27Q18.5 -27 20 -24.5L26 -12Z" fill="#0f172b"></path><path d="M-52 -17C-30 -11 20 -11 58 -23C52 -8 34 8 6 10C-20 12 -42 8 -49 -4Z" fill="#0f172b"></path><path d="M-8 -18.1A2.5 2.5 0 0 1 -8 -23.1L11 -23.1A2.5 2.5 0 0 1 11 -18.1Z" fill="#b1ddfd"></path></g></svg></span><div><b>Arthur Hamelin</b><small>https://arthurhamelin.fr › en</small></div></div><span class="t">Arthur Hamelin — IT project manager in Nantes</span><p>Arthur Hamelin, IT project manager in Nantes, Polytech Nantes engineer (data and AI): my path, my projects and my tools, from the need to going live.</p></div></div><div><h2 class="ch" style="margin-top:0">Les règles</h2><ul class="ls"><li><b>Un titre et une description par page et par langue</b>, jamais deux fois les mêmes.</li><li><b>Le plus précis d’abord</b> : le projet ou l’étape, puis « · Arthur Hamelin ». L’accueil garde « Arthur Hamelin — métier à ville ».</li><li><b>Longueurs visées</b> : 60 caractères pour un titre, entre 110 et 160 pour une description. Google ne fixe aucune limite et coupe selon la largeur de l’écran.</li><li><b>Rien n’est écrit pour Google seulement</b> : chaque texte vient de <span class="mono">content/</span> ou des textes du site, et dit ce que la page contient.</li><li><b>Vérifié à chaque mise en production</b> : présence, unicité, longueurs, dans les deux langues.</li></ul></div></div><h2 class="ch">Chaque page publique</h2><table class="tb"><thead><tr><th>Page</th><th>Titre</th><th>Description</th><th>Image</th><th>Dans Google</th></tr></thead><tbody><tr><td>Accueil<small class="mono">/ et /en</small></td><td>Arthur Hamelin — Chef de projet IT à Nantes<span class="n">43 car.</span></td><td>Arthur Hamelin, chef de projet IT à Nantes, ingénieur Polytech Nantes (data et IA) : mon parcours, mes projets et mes outils, du besoin à la mise en production.<span class="n">160 car.</span></td><td>celle du site</td><td>oui</td></tr><tr><td>Accueil, un projet ouvert<small class="mono">?project=monorga</small></td><td>MonOrga — Application web interne · Arthur Hamelin<span class="n">50 car.</span></td><td>L’organisation et les contacts de près de 40 000 collaborateurs d’Enedis, dans une application que j’ai pilotée du besoin à la mise en production.<span class="n">146 car.</span></td><td>celle du projet</td><td>non : rattaché à l’accueil</td></tr><tr><td>Accueil, une étape ouverte<small class="mono">?step=enedis-project-manager</small></td><td>Chef de projet · Arthur Hamelin<span class="n">31 car.</span></td><td>Dans la continuité de mon alternance : je pilote des projets d’applications web internes.<span class="n">89 car.</span></td><td>celle du site</td><td>non : rattaché à l’accueil</td></tr><tr><td>Mentions légales<small class="mono">/mentions-legales</small></td><td>Mentions légales · Arthur Hamelin<span class="n">33 car.</span></td><td>Les papiers du bord : qui publie ce site, qui l’héberge, et ce qu’il fait de vos données.<span class="n">89 car.</span></td><td>celle du site</td><td>non</td></tr><tr><td>Page d’erreur<small class="mono">404, 500, 403, 503</small></td><td>Cap perdu · Arthur Hamelin<span class="n">26 car.</span></td><td><span class="mu">aucune</span></td><td>aucune</td><td>non</td></tr><tr><td>Page d’opposition<small class="mono">/opposition/…</small></td><td><span class="mu">(titre neutre, sans nom de destinataire)</span></td><td><span class="mu">aucune</span></td><td>aucune</td><td>non</td></tr><tr><td>Espace privé<small class="mono">/admin</small></td><td><span class="mu">(titre neutre)</span></td><td><span class="mu">aucune</span></td><td>aucune</td><td>non</td></tr><tr><td>CV en PDF<small class="mono">/cv/…</small></td><td><span class="mu">(lu dans les propriétés du fichier)</span></td><td><span class="mu">aucune</span></td><td>aucune</td><td>à trancher</td></tr></tbody></table><div style="margin-top:24px"><p class="nt"><b>maquette</b><span>Le titre et la description de l’accueil sont ceux de la V1 depuis le 22/12, encore à confirmer ; ceux des projets, des étapes et des mentions légales viennent des contenus du site, sans rien de nouveau. Google peut afficher un autre extrait que la description s’il le juge plus proche de la recherche. Les CV en PDF dans Google ou non : à trancher (proposition : non).</span></p></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1060}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

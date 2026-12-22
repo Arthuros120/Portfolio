@@ -73,6 +73,7 @@ Asked by Arthur on 2026-12-21 (“rajoute système auth”). The sections “Sig
 - The area is **client-rendered** (`routeRules`: `ssr: false` under `/admin`): the HTML shell holds no data and no secret; data comes from `/api/admin`, answered with `Cache-Control: no-store`.
 - Its code lives in route chunks of its own. A test compares the JavaScript of the public pages before and after: not one more byte (Spec 18).
 - Headers of the area (Spec 19, “Private area”): strict CSP with a nonce, `connect-src 'self'`, `form-action 'self'`, `frame-ancestors 'none'`, `X-Robots-Tag`, `Cache-Control: no-store`, `Referrer-Policy: no-referrer`.
+- **No link preview (Spec 29):** no screen of the area carries a sharing tag, a description or structured data, and what an anonymous request receives does not depend on the address asked: a link pasted in a chat reveals neither an application, nor a company, nor a person.
 - An e-mail preview is drawn in an `<iframe sandbox>` without `allow-scripts` nor `allow-same-origin`: the HTML of a mail can never run code or read the session.
 
 ## Database (Must)
@@ -161,6 +162,7 @@ Asked by Arthur on 2026-12-21: “rajoute un gros contrôle sécurité avec fabl
 - Input and output: SQL, mail headers, the text Arthur types into a mail (escaped, no HTML accepted), the preview frame, the export files, error messages that say too much.
 - Letters (Spec 26): text only and escaped, the print view under the headers of the area, letters deleted and exported with their contact; for the model draft, its bounds, its daily cap under two requests at once, and a request that holds nothing of the recipient.
 - Applications (Spec 28): the address of an offer is never requested by the server, the offer text is never rendered as HTML, a mail or a letter cannot exist without its application, a deleted contact leaves no text behind in a trail.
+- Link previews (Spec 29): the handler that serves the preview of a deep link looks the id up in a fixed list and writes nothing from the query into the page; the area and the objection page carry no sharing tag, signed in or not.
 - Outreach (Spec 22): a mail only goes to a stored contact of its application, the footer and the CV attached are chosen by the server from fixed lists, the daily cap holds under two sends at once, the objection token, the suppression list read before each send, no identifier of the reader in an image address.
 - Secrets and configuration: where each secret lives, what the logs and the HTML hold, what the image contains.
 - Personal data: retention jobs, export, deletion, backups, what an objection leaves behind.
@@ -216,4 +218,4 @@ Left to check when implementing, because paper cannot settle it:
 - The big security review has run on the release candidate, no critical or high finding is open, and its report is in `docs/security/`.
 
 ## Dependencies
-Specs 13, 15, 17, 18, 19, 22, 23, 26, 27, 28.
+Specs 13, 15, 17, 18, 19, 22, 23, 26, 27, 28, 29.

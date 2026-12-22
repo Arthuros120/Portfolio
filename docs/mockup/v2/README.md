@@ -1,16 +1,16 @@
-# Site mockup V2 (2026-12-21; cover letters and applications added on 2026-12-22)
+# Site mockup V2 (2026-12-21; cover letters, applications and link previews added on 2026-12-22)
 
-Visual reference of the V2 (Lot 2): loading skeletons, outreach e-mails, the private area, the generated CVs, the cover letters and
-the boat scrollbar. Live canvas: <https://claude.ai/artifact/H7hirMR3wGDJZhcPorkUjW> (private to Arthur). The behaviour is in
-Specs 21 to 26 and 28. The brand kit (Spec 27) has no board on this canvas yet.
+Visual reference of the V2 (Lot 2): loading skeletons, outreach e-mails, the private area, the generated CVs, the cover letters,
+the boat scrollbar and the link previews. Live canvas: <https://claude.ai/artifact/H7hirMR3wGDJZhcPorkUjW> (private to Arthur). The behaviour is in
+Specs 21 to 26, 28 and 29. The brand kit (Spec 27) has no board on this canvas yet.
 
-Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 66, 69 to 74 and 78 to 80, and open topics). Nothing of the V2 is to be
+Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 66, 69 to 74, 78 to 80 and 82, and open topics). Nothing of the V2 is to be
 coded before he validates it, the skeletons of Spec 24 excepted. Choices marked **Recommendation (V2)** in the specs are
 the specs' own and wait for his confirmation.
 
 ## What the canvas holds
 
-The V2 canvas is a **new file**: the mockup of the site (version 11) copied board for board, plus six pages.
+The V2 canvas is a **new file**: the mockup of the site (version 11) copied board for board, plus seven pages.
 
 | Page of the canvas | Boards | Spec |
 |---|---|---|
@@ -20,9 +20,10 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
 | V2 : CV | `CvSite`, `CvSiteComplet1`, `CvSiteComplet2`, `CvAts`, `CvAtsComplet1`, `CvAtsComplet2`, `CvAtsComplet3`, `EtatCV` | 16, 23 |
 | V2 : lettres | `AdminLettres`, `AdminLettre`, `AdminLettreIA`, `LettreSite`, `LettreSobre`, `LettreAnglais` | 21, 26 |
 | V2 : ascenseur | `Ascenseur`, `AscenseurMobile`, `AscenseurEtats`, `AscenseurChoix` | 12, 25 |
+| V2 : partage | `PartageImages`, `PartageApercus`, `PartageProjet`, `PartageGoogle`, `PartagePrive` | 15, 27, 29 |
 
-- `boards/`: the 44 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
-  whole V2 canvas (78 boards, 10 pages, the notes). Open a board in a browser to look at it.
+- `boards/`: the 49 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
+  whole V2 canvas (83 boards, 11 pages, the notes). Open a board in a browser to look at it.
 - The 34 boards of the site are not duplicated here: `../boards/` holds them as of version 10. On the canvas they are
   those of version 11, unchanged but for four texts of the legal page, brought in line with decisions taken since (the
   language cookie is named `lang` and lasts one year; the host is Scaleway SAS, with no known phone number). The scene
@@ -58,3 +59,10 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
 - The “ascenseur” boards show the docked boat of Spec 12 used as a scrollbar (Spec 25). At rest it is the line of the
   version 11; the buoys and the label appear on hover, while dragging and under a finger. The board `AscenseurChoix`
   compares the boat on top of the browser's scrollbar with the boat in its place: Arthur chose the first (decision 70).
+- **Link previews (Spec 29, added on 2026-12-22 at Arthur's request, decision 82).** `PartageImages` shows the two
+  sharing images of the brand kit (#139) and the proposal of one image per project, drawn with the kit's own code;
+  `PartageApercus` a link to the home page in five applications; `PartageProjet` a link to a project today and in V2;
+  `PartageGoogle` the Google result and the title and description of every public view; `PartagePrive` what shows
+  nothing. The frames of the applications are simplified drawings, without logos: the real rendering is checked with
+  the live link. No text was written for these boards: the home title and description are those of V1
+  (issue #189, README decision 77, wording his to confirm), the others come from the content files.

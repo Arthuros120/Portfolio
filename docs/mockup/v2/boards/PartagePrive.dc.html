@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Partage : ce qui ne montre rien</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0069a8}a:hover{color:#00598a}
+.r{--bg:#ffffff;--tx:#314158;--hi:#0f172b;--mu:#62748e;--bd:#e2e8f0;--bda:#cad5e2;--el:#f1f5f9;--pri:#00a6f4;--ptx:#0069a8;--pbg:#0069a8;--pon:#ffffff;--tint:#f3faff;--chip:#e4f3ff;--ac:#ffc233;--acTx:#0f172b;--deep:#0069a8;--sky:#f6fbff;--sky2:#dcf0ff;--sea1:#d8eefe;--sea2:#b3defd;--sea3:#88cbfb;--hull:#0f172b;--sail:#00a6f4;--jib:#9dd4fc;--win:#b1ddfd;--cloud:#e3f1fd;--coast:#bdd1e3;--gull:#62748e;--sun:#ffc233;--pile:#62748e;--warn:#7a4b00;--warnBg:#fff4d6;background:var(--bg);color:var(--tx);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;text-align:left}
+.r.dk,.r .dk{--bg:#0f172b;--tx:#e2e8f0;--hi:#ffffff;--mu:#90a1b9;--bd:#1d293d;--bda:#314158;--el:#1d293d;--pri:#00bcff;--ptx:#00bcff;--pbg:#00bcff;--pon:#0f172b;--tint:#121f36;--chip:#152b45;--ac:#ffc233;--acTx:#0f172b;--deep:#0a1222;--sky:#101b30;--sky2:#152b45;--sea1:#162e48;--sea2:#1b486a;--sea3:#1d6590;--hull:#ffffff;--sail:#00bcff;--jib:#1d638d;--win:#00bcff;--cloud:#182d48;--coast:#253a54;--gull:#90a1b9;--sun:#e2e8f0;--pile:#3b4d66;--warn:#ffd77a;--warnBg:#3a2c08}
+.r,.r *{box-sizing:border-box}
+.r a{color:var(--ptx)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
+.ch{margin:0;font-family:"Chewy",ui-rounded,system-ui,sans-serif;font-weight:400;letter-spacing:.005em;line-height:1.1;color:var(--hi)}
+.ub{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 16px;border:1px solid transparent;border-radius:9999px;background:transparent;color:var(--tx);font-family:inherit;font-size:14px;line-height:20px;font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer}
+.r a.ub{color:var(--tx)}
+.ub.out,.r a.ub.out{background:var(--bg);border-color:var(--bda)}
+.ub.pri,.r a.ub.pri{background:var(--pbg);color:var(--pon)}
+.ub.ac,.r a.ub.ac{background:var(--ac);color:var(--acTx);font-weight:600}
+.ub.sm{min-height:44px;padding:4px 12px;font-size:13px}
+.more,.r a.more{display:inline-flex;align-items:center;min-height:24px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ptx)}
+.ub[aria-disabled="true"]{opacity:.45}
+.card{border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border:1px solid var(--bda);border-radius:6px;background:var(--bg);color:var(--hi);font-size:12px;font-weight:500;line-height:20px;white-space:nowrap}
+.chip.b{border-color:transparent;background:var(--chip);color:var(--ptx)}
+.chip.y{border-color:transparent;background:var(--ac);color:var(--acTx)}
+.chip.g{border-color:transparent;background:var(--el);color:var(--tx)}
+.chip.k{border-color:var(--hi);background:var(--hi);color:var(--bg)}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wm{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--hi);text-decoration:none;white-space:nowrap}
+.r a.wm{color:var(--hi)}
+.wm b{color:var(--ptx)}
+.mu{color:var(--mu)}.hi{color:var(--hi)}
+.nt{display:flex;gap:12px;align-items:flex-start;margin:0;font-size:12px;line-height:1.5;color:var(--mu)}
+.nt b{flex:none;padding:0 6px;border:1px dashed var(--bda);border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:10.5px;font-weight:400;line-height:18px}
+.s-sail{fill:var(--sail)}.s-jib{fill:var(--jib)}.s-hull{fill:var(--hull)}.s-boom{fill:none;stroke:var(--hull);stroke-width:2.2;stroke-linecap:round}.s-win{fill:var(--win)}
+.s1{fill:var(--sea1)}.s2{fill:var(--sea2)}.s3{fill:var(--sea3)}.s-cloud{fill:var(--cloud)}.s-coast{fill:var(--coast)}.s-gull{fill:none;stroke:var(--gull);stroke-width:1.6;stroke-linecap:round}.s-sun{fill:var(--sun)}.s-pile{fill:var(--pile)}.s-deck{fill:var(--bg);stroke:var(--pile);stroke-width:2}
+.wl{display:block;width:100%;height:34px;overflow:visible}
+.wl path.l{fill:none;stroke:var(--pri);stroke-width:2;stroke-linecap:round}
+.wl path.g{fill:none;stroke:var(--bda);stroke-width:1.5;stroke-linecap:round}
+.sk{display:block;border-radius:6px;background:var(--el);animation:sk 1.6s ease-in-out infinite alternate}
+.sk.p{border-radius:9999px}
+@keyframes sk{from{opacity:1}to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.pg{padding:32px 32px 28px}
+.pg h1{font-size:34px;margin-bottom:6px}
+.lead{margin:0 0 20px;max-width:92ch;font-size:16px;line-height:1.55}
+.pg h2.ch{font-size:24px;margin:28px 0 12px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px;align-items:start}
+.og{display:block;width:100%;height:auto;aspect-ratio:1200/630}
+.fig{margin:0}
+.fig .im{overflow:hidden;border:1px solid var(--bd);border-radius:10px}
+.fig figcaption,.cap{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--mu)}
+.fig figcaption b,.cap b{color:var(--hi);font-weight:600}
+.ls{margin:0;padding:0 0 0 18px;font-size:14px;line-height:1.55}
+.ls li{margin-bottom:5px}
+.ls b{color:var(--hi)}
+.sz{display:flex;gap:20px;align-items:flex-end}
+.pv{margin:0}
+.pv>figcaption{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--hi)}
+.pv>figcaption span{font-weight:400;color:var(--mu)}
+.app{padding:14px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx)}
+.who{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.who i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--el)}
+.who i.sq{border-radius:8px}
+.who div{flex:1;min-width:0}
+.bar{display:block;height:10px;border-radius:5px;background:var(--el)}
+.url{margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--ptx);overflow-wrap:anywhere}
+.lk{overflow:hidden;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.lk .tx{padding:9px 12px 10px;background:var(--el)}
+.lk b,.sl .t{display:block;font-size:14px;line-height:1.35;font-weight:600;color:var(--hi)}
+.lk p{margin:3px 0 0;font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lk small{display:block;margin-top:3px;font-size:12px;color:var(--mu)}
+.bub{max-width:310px;margin-left:auto;padding:5px;border-radius:14px;background:var(--chip)}
+.bub .url{margin:6px 6px 3px}
+.bub.im{padding:0;overflow:hidden;border-radius:18px;background:var(--el)}
+.bub.im .lk{border:0;border-radius:0}
+.bub.bare{padding:9px 14px;border-radius:18px;background:var(--el)}
+.bub.bare .url{margin:0}
+.sl{margin-left:46px;padding-left:12px;border-left:4px solid var(--bda)}
+.sl .sn{display:flex;gap:6px;align-items:center;margin:0;font-size:13px;font-weight:700;color:var(--hi)}
+.sl .t{margin-top:2px;color:var(--ptx)}
+.sl p.d{margin:2px 0 8px;font-size:14px;line-height:1.45}
+.sl .im{max-width:340px;overflow:hidden;border:1px solid var(--bd);border-radius:8px}
+.xc{position:relative;overflow:hidden;border:1px solid var(--bd);border-radius:16px}
+.xc span{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:1px 7px;border-radius:5px;background:color-mix(in srgb,var(--hi) 80%,transparent);color:var(--bg);font-size:12px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr{max-width:600px}
+.gr+.gr{margin-top:26px}
+.gr .src{display:flex;gap:10px;align-items:center}
+.gr .fav{display:grid;place-items:center;flex:none;width:28px;height:28px;border:1px solid var(--bd);border-radius:50%;background:var(--tint)}
+.gr .src b{display:block;font-size:14px;font-weight:400;line-height:1.3;color:var(--hi)}
+.gr .src small{display:block;font-size:12px;line-height:1.3;color:var(--mu)}
+.gr .t{display:block;margin:6px 0 2px;font-size:20px;line-height:1.3;color:var(--ptx)}
+.gr p{margin:0;font-size:14px;line-height:1.55}
+.n{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:var(--el);color:var(--mu);font-size:11px;font-weight:400;line-height:18px;white-space:nowrap}
+.tb{width:100%;border-collapse:collapse;font-size:13px;line-height:1.45}
+.tb th{padding:6px 10px;border-bottom:1px solid var(--bda);color:var(--mu);font-size:12px;font-weight:600;text-align:left;white-space:nowrap}
+.tb td{padding:9px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+.tb td:first-child{color:var(--hi);font-weight:600}
+.tb td:first-child small{display:block;font-weight:400;color:var(--mu)}
+.col h3{margin:0 0 4px;font-size:16px;color:var(--hi)}
+.col>p{min-height:42px;margin:0 0 14px;font-size:14px;line-height:1.5}
+.col .pv{max-width:440px}
+.col .pv+.pv{margin-top:20px}
+</style>
+</helmet>
+<div class="r pg"><svg width="0" height="0" style="position:absolute" aria-hidden="true"></svg><h1 class="ch">Ce qui ne montre rien</h1><p class="lead">Certaines adresses ne doivent rien dire d’elles-mêmes quand on les partage.</p><div class="g3"><figure class="pv"><figcaption>Slack <span>lien vers l’espace privé</span></figcaption><div class="app"><div class="who"><i class="sq"></i><div><span class="bar" style="width:120px"></span><p class="url">https://arthurhamelin.fr/admin</p></div></div></div></figure><figure class="pv"><figcaption>Messages <span>lien d’opposition</span></figcaption><div class="app"><div class="bub bare"><p class="url">https://arthurhamelin.fr/opposition/…</p></div></div></figure><figure class="pv"><figcaption>Slack <span>lien vers un CV</span></figcaption><div class="app"><div class="who"><i class="sq"></i><div><span class="bar" style="width:120px"></span><p class="url">https://arthurhamelin.fr/cv/…</p></div></div></div></figure></div><div class="g2" style="margin-top:28px"><div><h2 class="ch" style="margin-top:0">Espace privé</h2><ul class="ls"><li>Aucune balise de partage, aucune description, aucune image : un lien collé reste une simple adresse.</li><li>La page de connexion a un titre neutre : ni ton nom, ni une entreprise, ni un contact. Le reste n’est servi qu’une fois connecté.</li><li>Jamais dans Google ; aucune page publique n’y renvoie.</li><li>L’espace privé ne va jamais chercher l’aperçu d’un lien que tu y colles (l’adresse d’une offre, par exemple).</li></ul></div><div><h2 class="ch" style="margin-top:0">Page d’opposition, CV, erreurs</h2><ul class="ls"><li><b>Page d’opposition</b> (lien au pied d’un e-mail) : titre neutre, pas d’aperçu, jamais dans Google. Le lien ne dit rien de la personne.</li><li><b>CV en PDF</b> : un fichier n’a pas d’aperçu. Son titre, lu par Google et par les lecteurs de PDF, vient de ses propriétés.</li><li><b>Pages d’erreur</b> : pas d’aperçu, jamais dans Google.</li></ul></div></div><div style="margin-top:24px"><p class="nt"><b>maquette</b><span>Slack ne tient pas compte du fichier robots.txt : ce qui protège l’espace privé, c’est la connexion et l’absence de toute balise, pas une consigne aux robots.</span></p></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":540}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

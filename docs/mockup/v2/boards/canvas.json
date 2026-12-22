@@ -696,6 +696,46 @@
       "x": 1360,
       "y": 3330
     },
+    "PartageApercus.dc.html": {
+      "h": 1070,
+      "page": "partage",
+      "title": "Partage : un lien vers l’accueil dans cinq applications",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "PartageGoogle.dc.html": {
+      "h": 1060,
+      "page": "partage",
+      "title": "Partage : titres et descriptions dans Google",
+      "w": 1280,
+      "x": 1360,
+      "y": 1370
+    },
+    "PartageImages.dc.html": {
+      "h": 1250,
+      "page": "partage",
+      "title": "Partage : les images",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "PartagePrive.dc.html": {
+      "h": 540,
+      "page": "partage",
+      "title": "Partage : ce qui ne montre rien",
+      "w": 1280,
+      "x": 0,
+      "y": 3052
+    },
+    "PartageProjet.dc.html": {
+      "h": 1562,
+      "page": "partage",
+      "title": "Partage : un lien vers un projet, avant et après",
+      "w": 1280,
+      "x": 0,
+      "y": 1370
+    },
     "Polices.dc.html": {
       "expand": "fill",
       "h": 2709,
@@ -739,9 +779,17 @@
     "n1": {
       "fill": "blue",
       "page": "accueil",
-      "text": "Maquette V2. Les planches « Accueil », « États et fenêtres » et « Autres pages » sont celles de la v11, reprises telles quelles : ni l’apparence ni la scène du bateau ne changent. Seuls quatre textes des mentions légales sont mis à jour : l’hébergeur (Scaleway), son téléphone (aucun numéro connu), le nom du cookie de langue (lang) et sa durée (un an). Les nouveautés sont dans les six pages « V2 » : le chargement, les e-mails, l’espace privé, les CV, les lettres de motivation et l’ascenseur. Comment lire la maquette (v11) : ouvre une planche en grand pour l’essayer, tout y est vivant. Pour changer la police des titres, celle du texte ou la couleur d’appoint, ouvre une planche puis ses réglages (Tweaks). Clique « Contact » ou « Retour à la scène » pour voir les trajets animés. Ouvre « Accueil » en grand et fais défiler : la ligne d’eau du premier titre se range sous l’en-tête avec son voilier, qui avance ensuite avec la page (sur téléphone, en haut de l’écran). Sur les planches déroulées, rien ne défile : chaque ligne garde son voilier. Nouveau en v11 : le site garde un seul cookie, celui de la langue. Un avis le dit à la première visite, sans bloquer la page (planches « Première visite » et « Téléphone : l’avis du cookie »), et sa fiche est dans les mentions légales. En v10 : chaque centre d’intérêt est un seul objet simple, dessiné comme le voilier de la scène (le voilier, un gant de boxe, un mousqueton, une petite boutique, une platine). En v9 : plus de grain, cartes d’étape avec une bande de mer, fiches en papier plein, plus d’ombre sous les paroles d’équipage. Les textes entre crochets et les notes « maquette » marquent ce qui reste à écrire ou à trancher : ces notes s’adressent à toi, pas aux visiteurs.",
+      "text": "Maquette V2. Les planches « Accueil », « États et fenêtres » et « Autres pages » sont celles de la v11, reprises telles quelles : ni l’apparence ni la scène du bateau ne changent. Seuls quatre textes des mentions légales sont mis à jour : l’hébergeur (Scaleway), son téléphone (aucun numéro connu), le nom du cookie de langue (lang) et sa durée (un an). Les nouveautés sont dans les sept pages « V2 » : le chargement, les e-mails, l’espace privé, les CV, les lettres de motivation, l’ascenseur et le partage. Comment lire la maquette (v11) : ouvre une planche en grand pour l’essayer, tout y est vivant. Pour changer la police des titres, celle du texte ou la couleur d’appoint, ouvre une planche puis ses réglages (Tweaks). Clique « Contact » ou « Retour à la scène » pour voir les trajets animés. Ouvre « Accueil » en grand et fais défiler : la ligne d’eau du premier titre se range sous l’en-tête avec son voilier, qui avance ensuite avec la page (sur téléphone, en haut de l’écran). Sur les planches déroulées, rien ne défile : chaque ligne garde son voilier. Nouveau en v11 : le site garde un seul cookie, celui de la langue. Un avis le dit à la première visite, sans bloquer la page (planches « Première visite » et « Téléphone : l’avis du cookie »), et sa fiche est dans les mentions légales. En v10 : chaque centre d’intérêt est un seul objet simple, dessiné comme le voilier de la scène (le voilier, un gant de boxe, un mousqueton, une petite boutique, une platine). En v9 : plus de grain, cartes d’étape avec une bande de mer, fiches en papier plein, plus d’ombre sous les paroles d’équipage. Les textes entre crochets et les notes « maquette » marquent ce qui reste à écrire ou à trancher : ces notes s’adressent à toi, pas aux visiteurs.",
       "w": 420,
       "x": 4130,
+      "y": 0
+    },
+    "n10": {
+      "fill": "blue",
+      "page": "partage",
+      "text": "Partage (Spec 29). Ta demande du 22/12 : ce qu’un lien du site montre quand on le colle dans LinkedIn, une messagerie ou Slack (Open Graph), et ses titres et descriptions dans Google. Aujourd’hui le site a une image de partage, celle du kit de marque, et tout lien montre l’aperçu de l’accueil. Proposition pour la V2 : chaque projet a son image, son titre et son résumé ; chaque étape son titre et son résumé ; l’espace privé, la page d’opposition et les CV ne montrent rien. Aucun texte n’est écrit pour la maquette : l’accueil reprend le titre et la description de la V1, refaits le 22/12, le reste vient des contenus du site. À confirmer : une image par projet et pas par étape ; les CV en PDF dans Google ou non.",
+      "w": 420,
+      "x": 2720,
       "y": 0
     },
     "n2": {
@@ -905,7 +953,12 @@
     "Ascenseur.dc.html",
     "AscenseurMobile.dc.html",
     "AscenseurEtats.dc.html",
-    "AscenseurChoix.dc.html"
+    "AscenseurChoix.dc.html",
+    "PartageImages.dc.html",
+    "PartageApercus.dc.html",
+    "PartageProjet.dc.html",
+    "PartageGoogle.dc.html",
+    "PartagePrive.dc.html"
   ],
   "pages": [
     {
@@ -943,6 +996,10 @@
     {
       "id": "ascenseur",
       "name": "V2 : ascenseur"
+    },
+    {
+      "id": "partage",
+      "name": "V2 : partage"
     },
     {
       "id": "systeme",

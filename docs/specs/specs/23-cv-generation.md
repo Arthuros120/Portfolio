@@ -96,6 +96,7 @@ The `file` and `updated` keys of today’s `cv.yaml` disappear: paths follow the
 - The wording of the skills note, in French and in English, and whether the same sentence goes on the skills section of the site (Spec 07): not asked, not done.
 - A Word version (`.docx`) of the ATS style: some recruiting tools ask for it. Not planned; say if needed.
 - Photo or not on the site style.
+- The CV files in search engines or not (Spec 29; its recommendation: kept out with `noindex`, the site being the entry).
 
 ## Acceptance criteria
 - Editing a step in `path.yaml` changes the four CVs of each language at the next build, with no other action.
@@ -106,4 +107,4 @@ The `file` and `updated` keys of today’s `cv.yaml` disappear: paths follow the
 - Each file is 300 KB or less, opens with its title and language set, and its links work.
 
 ## Dependencies
-Specs 06, 11, 12, 14, 15, 16, 18, 21, 26, 28.
+Specs 06, 11, 12, 14, 15, 16, 18, 21, 26, 28, 29.
