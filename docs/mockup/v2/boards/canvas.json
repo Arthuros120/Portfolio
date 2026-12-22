@@ -60,7 +60,7 @@
       "expand": "fill",
       "h": 1724,
       "page": "lettres",
-      "title": "Premier jet proposé par une IA (à trancher)",
+      "title": "Premier jet proposé par une IA (choisi le 22/12)",
       "w": 1280,
       "x": 2720,
       "y": 0
@@ -785,7 +785,7 @@
     "n9": {
       "fill": "blue",
       "page": "lettres",
-      "text": "Lettres de motivation (Spec 26). Ta demande du 22/12. Une lettre d’une page par candidature, dans les deux styles des CV, en français ou en anglais. Elle arrive préremplie : ton parcours vient de content/*.yaml, l’entreprise et le destinataire de la fiche du contact, le reste de tes paragraphes types. Entre crochets, le seul paragraphe à écrire à chaque fois : ta motivation. Elle ne part pas du site : tu l’exportes en PDF par la fenêtre d’impression du navigateur. Ni téléphone, ni adresse postale, comme sur les CV. À trancher : le premier jet proposé par une IA (troisième planche) ou tes paragraphes types seuls. Le destinataire est inventé pour la maquette.",
+      "text": "Lettres de motivation (Spec 26). Ta demande du 22/12. Une lettre d’une page par candidature, dans les deux styles des CV, en français ou en anglais. Elle arrive préremplie : ton parcours vient de content/*.yaml, l’entreprise et le destinataire de la fiche du contact, le reste de tes paragraphes types. Entre crochets, le seul paragraphe à écrire à chaque fois : ta motivation. Elle ne part pas du site : tu l’exportes en PDF par la fenêtre d’impression du navigateur. Ni téléphone, ni adresse postale, comme sur les CV. Ton choix du 22/12 : le premier jet proposé par une IA, que tu relis avant tout export (troisième planche) ; tes paragraphes types restent pour écrire sans elle. À confirmer : le fournisseur et le budget. Le destinataire est inventé pour la maquette.",
       "w": 420,
       "x": 4080,
       "y": 0

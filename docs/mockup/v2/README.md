@@ -2,9 +2,9 @@
 
 Visual reference of the V2 (Lot 2): loading skeletons, outreach e-mails, the private area, the generated CVs, the cover letters and
 the boat scrollbar. Live canvas: <https://claude.ai/artifact/H7hirMR3wGDJZhcPorkUjW> (private to Arthur). The behaviour is in
-Specs 21 to 26.
+Specs 21 to 26. The brand kit (Spec 27) has no board on this canvas yet.
 
-Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 66 and 69 to 74, and open topics). Nothing of the V2 is to be
+Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 66, 69 to 74 and 76, and open topics). Nothing of the V2 is to be
 coded before he validates it, the skeletons of Spec 24 excepted. Choices marked **Recommendation (V2)** in the specs are
 the specs' own and wait for his confirmation.
 
@@ -42,7 +42,7 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
   motivation paragraph is left as a bracketed placeholder, which blocks the export until Arthur writes it. The company
   and the recipient are made up. `AdminLettres` is the list with the base paragraphs, `AdminLettre` the editor with the
   real page beside the form, `AdminLettreIA` the same editor with the dialog of the first draft by a language model:
-  that draft is **Arthur's call**, asked on 2026-12-22 and not answered yet. The private area's menu gains “Lettres”
+  Arthur chose that draft on 2026-12-22 (“Premier jet par IA, relu par toi”, decision 76). The private area's menu gains “Lettres”
   on every board, and the contact sheet a “Lettre” action.
 - The “ascenseur” boards show the docked boat of Spec 12 used as a scrollbar (Spec 25). At rest it is the line of the
   version 11; the buoys and the label appear on hover, while dragging and under a finger. The board `AscenseurChoix`

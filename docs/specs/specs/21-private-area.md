@@ -3,7 +3,7 @@
 > Status: **V2 (Lot 2), awaiting Arthur’s review (2026-12-21).** Not in Lot 1. Written from his messages of 2026-12-18 (“le site plus tard me permettra de faire des CV automatiques et lettres de motivation avec une connexion”) and 2026-12-21 (“rajoute aussi un moyen de se connecter et de gérer cette partie avec une db de manière efficace et rapide […] fais donc l’espace de connexion mono user et fait pour moi. Néglige pas la sécurité”). The same evening he asked: “Dans la spec rajoute système auth et rajoute un gros contrôle sécurité avec fable”: sections “Authentication system, end to end” and “Security review with Fable”. On 2026-12-22 he asked for the cover letters: they are Spec 26, and this spec only gains their screens, their tables and their rows in the threats. Items marked **Recommendation (V2)** are this spec’s own choices: follow them unless he says otherwise. Visual reference: mockup V2, page “V2 : espace privé”.
 
 ## Final need
-Arthur, and nobody else, signs in to a private area of the site. There he manages the people he writes to and his outreach e-mails (Spec 22), writes his cover letters (Spec 26) and checks the generated CVs (Spec 23). The public site keeps its speed, its SEO and its privacy promises.
+Arthur, and nobody else, signs in to a private area of the site. There he manages the people he writes to and his outreach e-mails (Spec 22), writes his cover letters (Spec 26), checks the generated CVs (Spec 23) and downloads his brand kit (Spec 27). The public site keeps its speed, its SEO and its privacy promises.
 
 ## What was already settled (decision 32)
 - Same Nuxt app, on the Nitro server of the image (Spec 15). Public pages stay prerendered; this area adds **no JavaScript, request or cookie** to them (Spec 18 budgets apply to public pages unchanged, and a test proves it).
@@ -11,7 +11,7 @@ Arthur, and nobody else, signs in to a private area of the site. There he manage
 
 ## Scope
 - **One account, Arthur’s.** No sign-up, no invitation, no roles, no password-reset flow. A second person would be a new spec.
-- Screens (French only, **Recommendation (V2)**: he is the only reader, so no translation to maintain): sign-in, dashboard (“Tableau de bord”), contacts (“Carnet de contacts”), contact sheet, e-mail composer, cover letters (“Lettres”) and their editor (Spec 26, added on 2026-12-22), CVs, security (“Sécurité”).
+- Screens (French only, **Recommendation (V2)**: he is the only reader, so no translation to maintain): sign-in, dashboard (“Tableau de bord”), contacts (“Carnet de contacts”), contact sheet, e-mail composer, cover letters (“Lettres”) and their editor (Spec 26, added on 2026-12-22), CVs, brand kit (“Kit de marque”, Spec 27, added on 2026-12-22, not drawn yet), security (“Sécurité”).
 - Path prefix `/admin` for pages and `/api/admin` for data. **Recommendation (V2):** no link to it from any public page, and it is **not listed in `robots.txt`** (a public file that would only advertise the address); `X-Robots-Tag: noindex, nofollow, noarchive` on every answer of the area does the job, and the area is out of the sitemap. This replaces the “disallowed in `robots.txt`” line of the first draft of this spec.
 
 ## Authentication system, end to end (Must)
@@ -106,7 +106,7 @@ The contacts are personal data of other people: Spec 22 gives the rules of the o
 - Logs (container output, audit log) never hold a secret, a session id, the body of a mail or a full address (`a…@domaine.fr`).
 
 ## Audit and alerts
-- **Must:** the audit log records sign-ins (kept and refused), setup route use, passkey changes, sessions revoked, mails sent, exports and deletions, and each draft asked to the language model of Spec 26 if that option is kept (never its content). The security screen shows the last entries, the passkeys and the open sessions. Entries are kept twelve months.
+- **Must:** the audit log records sign-ins (kept and refused), setup route use, passkey changes, sessions revoked, mails sent, exports and deletions, and each draft asked to the language model of Spec 26 (never its content). The security screen shows the last entries, the passkeys and the open sessions. Entries are kept twelve months.
 - **Should:** an e-mail to Arthur when a passkey is added and when a sign-in comes from a browser never seen before.
 
 ## Abuse and cost (Must)
@@ -114,8 +114,8 @@ The contacts are personal data of other people: Spec 22 gives the rules of the o
 - The container keeps its instance ceiling (`infra/`), requests have a timeout, bodies a size limit.
 
 ## Secrets and supply chain (Must)
-- Secrets (`NUXT_APP_SECRET`, database credential, mail credential, setup token, `NUXT_IP_HASH_KEY`, `NUXT_SUPPRESSION_KEY`, and `NUXT_ANTHROPIC_API_KEY` if the model draft of Spec 26 is kept) live in Scaleway Secret Manager and reach the container as secret environment variables. None in the repository, in the image, in `runtimeConfig.public` or in a log. The README of `infra/` documents how to rotate each one, and that `NUXT_SUPPRESSION_KEY` is the one never to rotate nor lose: without it the objections on file can no longer be matched.
-- New dependencies, each under the doctrine’s order of preference (official module, then small maintained library): `nuxt-auth-utils`, `@simplewebauthn/server`, `@simplewebauthn/browser`, `drizzle-orm`, `drizzle-kit` (dev), `pg`; and `@anthropic-ai/sdk`, server side only, if the model draft of Spec 26 is kept. Versions pinned by the lockfile; the CI audit fails on a known high or critical vulnerability.
+- Secrets (`NUXT_APP_SECRET`, database credential, mail credential, setup token, `NUXT_IP_HASH_KEY`, `NUXT_SUPPRESSION_KEY`, and `NUXT_ANTHROPIC_API_KEY` for the model draft of Spec 26) live in Scaleway Secret Manager and reach the container as secret environment variables. None in the repository, in the image, in `runtimeConfig.public` or in a log. The README of `infra/` documents how to rotate each one, and that `NUXT_SUPPRESSION_KEY` is the one never to rotate nor lose: without it the objections on file can no longer be matched.
+- New dependencies, each under the doctrine’s order of preference (official module, then small maintained library): `nuxt-auth-utils`, `@simplewebauthn/server`, `@simplewebauthn/browser`, `drizzle-orm`, `drizzle-kit` (dev), `pg`; and `@anthropic-ai/sdk`, server side only, for the model draft of Spec 26 (the draft is Arthur’s choice of 2026-12-22; the provider is that spec’s recommendation). Versions pinned by the lockfile; the CI audit fails on a known high or critical vulnerability.
 
 ## Threats considered
 | Threat | Answer |
@@ -157,7 +157,7 @@ Asked by Arthur on 2026-12-21: “rajoute un gros contrôle sécurité avec fabl
 - Session: cookie attributes, new id at sign-in, the 12 hours and the 2 hours read from the database, revocation, fresh sign-in checked on the server.
 - Access control: every route under `/admin` and `/api/admin`, the allow-list, the same-origin and JSON rules.
 - Input and output: SQL, mail headers, the text Arthur types into a mail (escaped, no HTML accepted), the preview frame, the export files, error messages that say too much.
-- Letters (Spec 26): text only and escaped, the print view under the headers of the area, letters deleted and exported with their contact; if the model draft is kept, its bounds, its daily cap under two requests at once, and a request that holds nothing of the recipient.
+- Letters (Spec 26): text only and escaped, the print view under the headers of the area, letters deleted and exported with their contact; for the model draft, its bounds, its daily cap under two requests at once, and a request that holds nothing of the recipient.
 - Outreach (Spec 22): a mail only goes to a stored contact, the daily cap holds under two sends at once, the objection token, the suppression list read before each send, no identifier of the reader in an image address.
 - Secrets and configuration: where each secret lives, what the logs and the HTML hold, what the image contains.
 - Personal data: retention jobs, export, deletion, backups, what an objection leaves behind.
@@ -196,7 +196,8 @@ Left to check when implementing, because paper cannot settle it:
 ## Open questions (ask Arthur)
 - Database kept asleep when idle (free, a few seconds on the first screen after a pause) or one vCPU awake (no wait, billed).
 - Path `/admin`, French-only screens, session lengths (12 h, 2 h idle): confirm.
-- Cover letters: asked on 2026-12-22, now Spec 26. Open there: the first draft by a language model (a provider, a key, a cost and a data transfer, all described in that spec) or base paragraphs only, and how the PDF is made.
+- Cover letters: asked on 2026-12-22, now Spec 26. He chose the first draft by a language model, re-read by him (card of 2026-12-22). Open there: the provider and the budget of that draft, how the PDF is made, a postal address or phone number typed into a letter.
+- Brand kit: asked on 2026-12-22, Spec 27; its screen in this area is not drawn yet.
 - AI-written drafts of the e-mails themselves: not specified.
 
 ## Acceptance criteria
@@ -211,4 +212,4 @@ Left to check when implementing, because paper cannot settle it:
 - The big security review has run on the release candidate, no critical or high finding is open, and its report is in `docs/security/`.
 
 ## Dependencies
-Specs 13, 15, 17, 18, 19, 22, 23, 26.
+Specs 13, 15, 17, 18, 19, 22, 23, 26, 27.
