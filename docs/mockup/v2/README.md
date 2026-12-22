@@ -1,8 +1,8 @@
-# Site mockup V2 (2026-12-21)
+# Site mockup V2 (2026-12-21, cover letters added on 2026-12-22)
 
-Visual reference of the V2 (Lot 2): loading skeletons, outreach e-mails, the private area, the generated CVs and the boat
-scrollbar. Live canvas: <https://claude.ai/artifact/H7hirMR3wGDJZhcPorkUjW> (private to Arthur). The behaviour is in
-Specs 21 to 25.
+Visual reference of the V2 (Lot 2): loading skeletons, outreach e-mails, the private area, the generated CVs, the cover letters and
+the boat scrollbar. Live canvas: <https://claude.ai/artifact/H7hirMR3wGDJZhcPorkUjW> (private to Arthur). The behaviour is in
+Specs 21 to 26.
 
 Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 66 and 69 to 74, and open topics). Nothing of the V2 is to be
 coded before he validates it, the skeletons of Spec 24 excepted. Choices marked **Recommendation (V2)** in the specs are
@@ -10,7 +10,7 @@ the specs' own and wait for his confirmation.
 
 ## What the canvas holds
 
-The V2 canvas is a **new file**: the mockup of the site (version 11) copied board for board, plus five pages.
+The V2 canvas is a **new file**: the mockup of the site (version 11) copied board for board, plus six pages.
 
 | Page of the canvas | Boards | Spec |
 |---|---|---|
@@ -18,10 +18,11 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
 | V2 : e-mails | `MailPremierContact`, `MailRelance`, `MailMerci`, `MailTexte`, `MailSombre`, `MailAnglais`, `MailMobile`, `Opposition`, `OppositionFaite` | 22 |
 | V2 : espace privé | `Connexion`, `ConnexionMobile`, `AdminTableau`, `AdminSombre`, `AdminContacts`, `AdminChargement`, `AdminContact`, `AdminMail`, `AdminEnvoi`, `AdminMobile`, `AdminCV`, `AdminSecurite` | 21, 22, 23 |
 | V2 : CV | `CvSite`, `CvSiteComplet1`, `CvSiteComplet2`, `CvAts`, `CvAtsComplet1`, `CvAtsComplet2`, `CvAtsComplet3`, `EtatCV` | 16, 23 |
+| V2 : lettres | `AdminLettres`, `AdminLettre`, `AdminLettreIA`, `LettreSite`, `LettreSobre`, `LettreAnglais` | 21, 26 |
 | V2 : ascenseur | `Ascenseur`, `AscenseurMobile`, `AscenseurEtats`, `AscenseurChoix` | 12, 25 |
 
-- `boards/`: the 36 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
-  whole V2 canvas (70 boards, 9 pages, the notes). Open a board in a browser to look at it.
+- `boards/`: the 42 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
+  whole V2 canvas (76 boards, 10 pages, the notes). Open a board in a browser to look at it.
 - The 34 boards of the site are not duplicated here: `../boards/` holds them as of version 10. On the canvas they are
   those of version 11, unchanged but for four texts of the legal page, brought in line with decisions taken since (the
   language cookie is named `lang` and lasts one year; the host is Scaleway SAS, with no known phone number). The scene
@@ -36,6 +37,13 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
 - The CV boards are A4 pages (794 × 1123 px). They show the public contact e-mail only: no phone number, no postal
   address, no birth date (Spec 23). The headline and the spoken languages are placeholders, to be provided in `cv.yaml`.
 - The mail footer shows `[statut]` and `[SIRET]`: both come from `legal.yaml` at send time.
+- The letter boards (Spec 26, added on 2026-12-22 at Arthur's request) are A4 pages too, in the two styles of the CVs
+  (`LettreSite`, `LettreSobre`) and in English (`LettreAnglais`). Their facts are those of the content files; the
+  motivation paragraph is left as a bracketed placeholder, which blocks the export until Arthur writes it. The company
+  and the recipient are made up. `AdminLettres` is the list with the base paragraphs, `AdminLettre` the editor with the
+  real page beside the form, `AdminLettreIA` the same editor with the dialog of the first draft by a language model:
+  that draft is **Arthur's call**, asked on 2026-12-22 and not answered yet. The private area's menu gains “Lettres”
+  on every board, and the contact sheet a “Lettre” action.
 - The “ascenseur” boards show the docked boat of Spec 12 used as a scrollbar (Spec 25). At rest it is the line of the
   version 11; the buoys and the label appear on hover, while dragging and under a finger. The board `AscenseurChoix`
   compares the boat on top of the browser's scrollbar with the boat in its place: Arthur chose the first (decision 70).

@@ -1,0 +1,119 @@
+# Spec 26 — Cover letters
+
+> Status: **V2 (Lot 2), awaiting Arthur’s review (2026-12-22).** Written from his message of 2026-12-22: “dans la v2 prend en compte la creation de lettre de motivation”. He had announced them on 2026-12-18 (“le site plus tard me permettra de faire des CV automatiques et lettres de motivation avec une connexion”, README decision 32); the first draft of Spec 21 had left them for later. Items marked **Recommendation (V2)** are this spec’s own choices. Visual reference: mockup V2, page “V2 : lettres”.
+
+## Final need
+For each application, Arthur gets from the private area (Spec 21) a one-page letter that looks like his CV. It arrives already filled with what does not change from one letter to the next (who he is, his path, the company and the job), he writes what is specific to this application, and it leaves as a PDF that he attaches to an e-mail or uploads on a careers site.
+
+## Principles
+- **A letter never starts blank and is never sent by the site (Must).** It is pre-filled; Arthur reads and edits it; the export is his gesture.
+- **Never invent facts** (GLOBAL content policy): what the letter says about him comes from the content files (Spec 14); everything else is typed, or accepted, by him. A field left in square brackets blocks the export, as in the e-mail composer (Spec 22).
+- **One page, always** (below).
+- **Privacy as on the CVs (Spec 23):** no postal address, no personal phone number, no birth date; the public contact e-mail, the city, the site.
+- The person a letter is addressed to is a contact like the others: the personal-data rules of Spec 21 apply to the letter.
+
+## What a letter holds (Must)
+| Part | Where it comes from |
+|---|---|
+| Sender: name, role, city, public e-mail, site | `profile.yaml`, `contact.yaml`; not editable in the letter |
+| Recipient: company; the person’s name and role when known; city | The contact sheet (Spec 22) or typed |
+| Place and date | The city of `profile.yaml` and the day of the export, written in the language of the letter; editable |
+| Subject line | “Objet : candidature au poste de …” and the reference of the offer, from the job typed; editable |
+| Greeting | A default per language (“Madame, Monsieur,” / “Dear Hiring Manager,”); editable |
+| Body | Three to five paragraphs of plain text (line breaks kept, no HTML, no Markdown) |
+| Closing formula, name, “Pièce jointe : CV” | A default per language (“Yours sincerely,” in English); editable. The name is typed text: no image of a handwritten signature (**Recommendation (V2)**) |
+
+- French or English, each with its conventions (date format, greeting, closing, “Objet :” / “Re:”). The language is the contact’s by default.
+- A letter is tied to **one application**: a company, a job title, an optional reference and address of the offer, an optional contact.
+
+## Starting points (Must)
+1. **From a contact sheet**, “Écrire une lettre”: the company, the person and the language are filled in.
+2. **Base paragraphs** (“Paragraphes types”): paragraphs Arthur saves once per language and per part (opening, path, motivation, closing), one marked as the default of its part. A new letter takes the defaults; `[entreprise]` and `[poste]` in a base paragraph are replaced by the company and the job of the letter.
+3. **“Dupliquer”** an existing letter, for a job close to another.
+- **Should:** a panel “Faits de mon parcours” beside the editor lists facts read from the content files (current role and employer, degree, availability date, the highlighted steps, the first projects) with the file each comes from; “Insérer” copies one at the cursor. It is the letter’s counterpart of the “En bref” block of the e-mails.
+
+## Draft proposed by a language model (Should; Arthur’s call)
+Asked on a card on 2026-12-22 (“premier jet par IA ou paragraphes types ?”); **not answered yet**. This section describes the option; everything above and below works without it, and the button is absent when no key is configured.
+
+- **What it does.** In the editor, “Proposer un premier jet”: Arthur pastes the text of the job offer; the server sends one request to a language model and fills the subject and the body with its answer, as a draft. Nothing else changes: he edits it like any letter.
+- **What is sent:** the offer text (20,000 characters at most), the company and the job title, the language, and the facts of the content files (role, steps of `path.yaml` with their summaries and details, degrees, skills, projects, availability). All of it is already public or pasted by him.
+- **What is never sent:** the name, the address or the role of the recipient, the notes of the contact sheet, anything of `legal.yaml`, any other contact.
+- **Rules given to the model** (a fixed system prompt kept in the code): write only from the facts provided; add no employer, date, figure, skill or title that is not in them; when the offer asks for something the facts do not hold, do not claim it; three or four paragraphs that fit the page; no formatting.
+- **The offer text is untrusted input.** It is passed as data, in a delimited block the prompt says to treat as a document and not as instructions. The model is given **no tool and no web access**, and its answer is handled as plain text (escaped like anything typed): a hostile offer can at worst spoil a draft that Arthur reads.
+- **He reads before it counts (Must if the option is kept).** A drafted letter carries a banner “Brouillon proposé par l’IA : à relire” and cannot be exported until he ticks “J’ai relu et corrigé”. The facts panel stays beside it for checking.
+- **Provider (Recommendation (V2)):** the Claude API of Anthropic, called from the server with its official SDK (`@anthropic-ai/sdk`); the browser never talks to it, so the `connect-src 'self'` of the area does not change. The model is a setting. A refusal, a cut answer or a timeout shows an error and leaves the letter as it was.
+- **Cost, bounded.** At the list price of the model Anthropic recommended by default on 2026-12-10 (4 $ per million tokens in, 20 $ out), a draft of about 6,000 tokens in and 2,000 out costs about 0.06 $. **20 drafts a day at most**, enforced by the server like the cap of the e-mails, and a monthly spend limit set in the provider’s console. Prices move: re-read them when implementing.
+- **Data at the provider.** It becomes a processor of this feature and is outside the European Union; it only receives public content and the offer text. The model above is not offered with zero data retention (requests kept up to 30 days, its documentation as of 2026-12-10); to re-read when implementing and to describe in the legal notice (Spec 17).
+- **Secret:** `NUXT_ANTHROPIC_API_KEY`, in Scaleway Secret Manager like the others (Spec 21): a key used by nothing else, under the spend limit above.
+- Without this option, an AI can still help outside the site: he writes or pastes the text in the editor, and the rest of this spec applies.
+
+## Two styles (Must)
+The same two as the CVs, so a CV and its letter read as a pair.
+- **Site style:** the sea band with the sailing boat at the top (lower than on the CV), the name in the title typeface and the role under it, sky blue for the subject line and the links, the thin wave line above the signature, the site address at the bottom. Vector drawings, pale tints.
+- **Plain style (“sobre”),** the companion of the ATS CV: one column, black on white, the accessible typeface of the site (Atkinson Hyperlegible), no drawing, no image, addresses written in full. It is the one to upload on a careers site that reads the file.
+- Both: A4 portrait, the text 20 mm or more from the edges, 11 pt and never under 10.5 pt, real links, the document language and title set.
+- The letter is drawn by the components and tokens of the CVs (Spec 23), not by a second set of styles.
+
+## One page, guaranteed (Must)
+- The preview of the editor **is** the page: A4, real size, same components as the export. The editor measures it at each change.
+- Over one page, the export is refused and a message says by about how many lines. Nothing is cut and the type never shrinks under its floor: Arthur shortens.
+- **Should:** a counter under the body with the room left, in characters and in lines (with these sizes, a body of about 1,800 characters fills the page; measured on the mockup).
+
+## From the letter to the PDF (Must)
+A letter is made on request, for one person: the build-time printing of the CVs (Spec 23) cannot produce it. Four ways compared on 2026-12-22, each line scored 0 to 2 and weighted (the scores are this spec’s judgment):
+
+| Way | Same rendering as the preview (×3) | Nothing added to the stack (×3) | Steps for Arthur (×2) | Control of the file (×1) | The site can attach it to a mail (×1) | /20 |
+|---|---|---|---|---|---|---|
+| **Print view and the browser’s “Enregistrer en PDF”** | 2 | 2 | 1 | 1 | 0 | **15** |
+| Headless browser on the server or as a job | 2 | 0 | 2 | 2 | 2 | 14 |
+| PDF library on the server (`pdfkit`, `pdf-lib`) | 0 | 1 | 2 | 2 | 2 | 11 |
+| PDF library in the browser | 0 | 1 | 2 | 1 | 0 | 8 |
+
+- **Recommendation (V2): the print view.** “Imprimer ou enregistrer en PDF” opens the letter alone on a page of the area with a print stylesheet (`@page` A4 with no page margin, the margins being inside the page) and calls the browser’s print dialog. The title of the document is the proposed file name: `arthur-hamelin-lettre-<entreprise>-<poste>` (`arthur-hamelin-cover-letter-…` in English), in lower case without accents.
+- Why: one rendering (what he reads is what prints), no new dependency, no browser in the production image (the rule of Spec 23), no PDF kept on the server. Its price: two more clicks, and a file whose tagging depends on the browser.
+- **To check when implementing:** in Safari and Chrome on his Mac and on his phone, the PDF has exactly one page, no header or footer added by the browser, and text that can be selected. Chrome documents that its own headers and footers do not show when the page margins leave them no room (<https://developer.chrome.com/blog/print-margins>, read 2026-12-22); Safari is to be tried. If one of them fails, the print view says which box to untick, or the headless browser takes over.
+- The headless browser becomes the right answer the day the site must **attach** a letter to an outreach e-mail or print a CV tailored to an offer (Spec 23, “Could, later”): one job would serve both. Not in this round.
+- **No PDF is stored** (**Recommendation (V2)**): the letter lives in the database and prints again at any time.
+
+## Managing it (Must)
+- **Screen “Lettres”:** a table of the letters (company and job, contact, language, style, state, last change), filtered by state and searched by company; “Nouvelle lettre”, “Dupliquer”, “Supprimer”. A second tab holds the base paragraphs.
+- **Editor:** the fields on the left (application, style, language, subject, greeting, paragraphs, closing), the real page on the right, the checks under the form (one page, no field in square brackets, read when it was drafted by the model). It saves as he types.
+- **States:** `draft`; `exported` once the print view has been opened from the button (editing it again makes it a draft); `sent` when Arthur says so, with the date. The site cannot know that a PDF was saved or sent: these are his marks, like the statuses of the contacts.
+- **In the contact sheet:** the letters of the contact appear in its history, between the mails.
+- Keyboard and phone as in Spec 22: `L` new letter from the open contact (Should); on a phone the page comes under the form.
+
+## Data expected
+| Table | Holds |
+|---|---|
+| `letters` | contact (optional), company, job title, reference and address of the offer, language, style, date shown, subject, greeting, paragraphs (plain text, in order), closing, state, drafted by the model and read (two flags), created, updated, exported, sent |
+| `letter_blocks` | language, part (`opening`, `path`, `motivation`, `closing`), label, text, default of its part, updated |
+
+- The offer text pasted for a draft is **not stored**: it is used for the request and dropped.
+- Bounds, checked by the `zod` schemas of the routes: company and job title 120 characters each, subject 140, a paragraph 1,500, six paragraphs, closing 300.
+- Routes under `/admin/lettres` and `/api/admin/letters` (and `/api/admin/letter-blocks`), behind the middleware and the rules of Spec 21 like every route of the area.
+
+## Security and personal data (Must)
+- Text only, escaped at display; the print view is a page of the area with the same headers (Spec 19) and no script of its own.
+- A letter names a person: it is **exported with the contact** (“Exporter”), **deleted with the contact** (deletion, objection, the three years of Spec 21), and a letter without a contact is deleted three years after its last change. The dashboard counts them with the contacts about to be deleted.
+- Logs never hold the text of a letter or of an offer.
+- The model draft, if kept: the limits above (inputs, daily cap, key, what is never sent), a request logged in the audit log without its content, and the endpoint added to the security review of Spec 21 (input bounds, escaped output, cap under two requests at once, no recipient data in the request).
+
+## Not in this round
+- The site sending the letter itself, or attaching it to an outreach e-mail (see “From the letter to the PDF”).
+- A Word version (`.docx`); a CV tailored to the offer (Spec 23).
+
+## Open questions (ask Arthur)
+- The first draft by a language model, or base paragraphs only (card of 2026-12-22).
+- The print view and “Enregistrer en PDF”, or a download button that needs a headless browser on the server.
+- The default greeting and closing formulas of each language.
+
+## Acceptance criteria
+- A new letter from a contact sheet opens with the company, the person, the language and the default paragraphs filled; `[entreprise]` and `[poste]` are replaced.
+- The export is refused while the page overflows, while a field is in square brackets, or while a model draft is not marked as read.
+- The PDF made from the print view has one page, selectable text and no browser header, in Safari and Chrome (checked by hand); a Playwright test prints a letter at the upper bounds and counts one page.
+- No postal address, phone number or birth date in a letter; the recipient’s data never appears in a request to the provider (test on the request built by the server).
+- Deleting a contact deletes its letters; exporting a contact includes them.
+- Without a session, every route of the letters answers 401 (the route-list test of Spec 21); axe finds nothing on the two screens; everything works with the keyboard and at 320 px.
+
+## Dependencies
+Specs 11, 12, 13, 14, 17, 19, 21, 22, 23.

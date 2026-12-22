@@ -116,7 +116,7 @@ So, in the product:
 ## Managing it, fast (Must)
 - **Dashboard:** what to do today first (“À relancer”, “Réponses à traiter”), then the counts by status and the mails left today under the cap.
 - **Contacts:** a table filtered by status and searched by name or company; quick add in one line (name, address, company, source); the status changes in place.
-- **Contact sheet:** the person, the source, the notes, the history of mails as sent, the next action and its date.
+- **Contact sheet:** the person, the source, the notes, the history of mails as sent and of the cover letters (Spec 26), the next action and its date.
 - **Composer:** template and language on the left with the fields, the real rendering on the right (computer, phone, dark, text); “Envoyer un test” sends it to his own address; “Envoyer” asks once to confirm, with the recipient written in full.
 - Keyboard first (Should): `N` new contact, `/` search, `E` write to the open contact; every action also reachable with the mouse and announced to screen readers (Spec 13).
 - Works on a phone: the table becomes a list, the composer stacks the preview under the form.
@@ -139,4 +139,4 @@ So, in the product:
 - axe finds nothing on the screens; everything works with the keyboard and at 320 px.
 
 ## Dependencies
-Specs 11, 12, 13, 14, 17, 19, 21, 23.
+Specs 11, 12, 13, 14, 17, 19, 21, 23, 26.

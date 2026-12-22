@@ -66,7 +66,8 @@ For the software that reads CVs before a person does: the same facts, nothing a 
 
 ## In the private area
 - Screen “CV”: the four variants side by side for a language, their page count and weight, the content checks (placeholders left, overflow), and the download links. It shows the files of the running release; it does not edit them.
-- **Could, later:** a CV tailored to one job offer (steps and keywords chosen for it) from a contact sheet. Not in this round: it needs generation on request.
+- The cover letters (Spec 26) are drawn with the components and the two styles of the CVs, so a CV and its letter read as a pair.
+- **Could, later:** a CV tailored to one job offer (steps and keywords chosen for it) from a contact sheet. Not in this round: it needs generation on request (Spec 26, “From the letter to the PDF”, compares the ways to do it).
 
 ## Data expected
 ```yaml
@@ -94,4 +95,4 @@ The `file` and `updated` keys of today’s `cv.yaml` disappear: paths follow the
 - Each file is 300 KB or less, opens with its title and language set, and its links work.
 
 ## Dependencies
-Specs 06, 11, 12, 14, 15, 16, 18, 21.
+Specs 06, 11, 12, 14, 15, 16, 18, 21, 26.
