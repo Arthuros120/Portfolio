@@ -1,6 +1,6 @@
 # Tools of Spec 07, grouped as in the mockup (v8). Sentences and dates come from Arthur's interview of 2026-12-21, his
 # CVs and his repositories. A tool without `since` was used briefly, or its start is not known.
-# Order matters: the first three tools of a group show at once, the others behind "Voir tous les outils" (decision 68).
+# Order matters: tools show in this order, their marks loading group by group behind a skeleton (decision 76).
 skills:
   - id: typescript
     category: languages
@@ -185,6 +185,12 @@ skills:
     label: "Spark"
     blurb: { fr: "Le traitement de données distribué, vu à Polytech.", en: "Distributed data processing, studied at Polytech." }
     icon: spark
+  - id: supabase
+    category: data
+    label: "Supabase"
+    # Arthur, 2026-12-22: "Rajoute railway, supabase Scaleway". Its sentence and dates are his to give.
+    blurb: { fr: "[TO PROVIDE]", en: "[TO PROVIDE]" }
+    icon: supabase
   - id: neo4j
     category: data
     label: "Neo4j"
@@ -258,6 +264,19 @@ skills:
     label: "Caddy / Nginx"
     blurb: { fr: "Servir mes applications, avec FrankenPHP pour Symfony.", en: "Serving my applications, with FrankenPHP for Symfony." }
     icon: caddy-nginx
+  - id: scaleway
+    category: devops
+    label: "Scaleway"
+    # Arthur, 2026-12-22. The sentence states what the repository shows (infra/ for this site); dates are his to give.
+    blurb: { fr: "L’hébergement de ce site, décrit en Terraform.", en: "Where this site runs, described in Terraform." }
+    icon: scaleway
+    projects: [portfolio]
+  - id: railway
+    category: devops
+    label: "Railway"
+    # Arthur, 2026-12-22. Its sentence and dates are his to give.
+    blurb: { fr: "[TO PROVIDE]", en: "[TO PROVIDE]" }
+    icon: railway
   - id: prometheus-grafana
     category: devops
     label: "Prometheus / Grafana"
@@ -308,6 +327,12 @@ skills:
     label: "Figma"
     blurb: { fr: "Lire les maquettes et préparer les écrans, à Miami puis au travail.", en: "Reading mockups and preparing screens, in Miami and then at work." }
     icon: figma
+  # Arthur, 2026-12-22: "Rajoute odoo". Its sentence and dates are his to give.
+  - id: odoo
+    category: project-management
+    label: "Odoo"
+    blurb: { fr: "[TO PROVIDE]", en: "[TO PROVIDE]" }
+    icon: odoo
   - id: claude
     category: ai
     label: "Claude"

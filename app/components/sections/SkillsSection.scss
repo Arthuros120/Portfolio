@@ -203,17 +203,21 @@
   }
 }
 
-.skills__more {
-  display: flex;
-  margin: 1.25rem auto 0;
+// A mark still on its way: a soft block that breathes, in place of the logo (decision 76).
+.skill__mark--waiting {
+  border-radius: 0.375rem;
+  background: var(--ui-bg-accented);
+  animation: skill-waiting 1.2s ease-in-out infinite alternate;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+
+  :global(html.reduce-motion) & {
+    animation: none;
+  }
 }
 
-// The hidden tools, listed without JavaScript: the markup comes from v-html, so its rules reach in with :deep.
-.skills :deep(.skills__others) {
-  display: grid;
-  gap: 0.5rem;
-  margin: 1.25rem 0 0;
-  padding: 0;
-  font-size: 0.875rem;
-  list-style: none;
+@keyframes skill-waiting {
+  to { opacity: 0.45; }
 }
