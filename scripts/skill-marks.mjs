@@ -63,6 +63,7 @@ const marks = {
   'odoo': 'simple-icons:odoo',
   'supabase': 'simple-icons:supabase',
   'scaleway': 'simple-icons:scaleway',
+  'traefik': 'simple-icons:traefikproxy',
   'railway': 'simple-icons:railway',
   'figma': 'simple-icons:figma',
   'claude': 'simple-icons:claude',

@@ -3,7 +3,7 @@ import type { Content } from '#shared/content/schemas'
 import { OG_IMAGE, SITE_URL } from '#shared/seo'
 
 /**
- * Sets the home page's search and sharing tags (Spec 15): title `Arthur Hamelin — <role>`, a description built from the
+ * Sets the home page's search and sharing tags (Spec 15): title `Arthur Hamelin — <role> à <city>`, a description built from the
  * profile, Open Graph and Twitter card tags with the locale's 1200×630 image, and a `rel="me"` link per social profile.
  * Canonical and `hreflang` come from the app's locale head, for every page. Without the images (not provided yet,
  * decision 54), no image tag points to a missing file and the Twitter card is the small one.
@@ -13,13 +13,19 @@ import { OG_IMAGE, SITE_URL } from '#shared/seo'
 export function useHomeSeo(profile: Ref<Content['profile'] | null | undefined>, social: Ref<Content['social'] | null | undefined>) {
   const { locale, t } = useI18n()
   const lang = computed(() => locale.value as 'fr' | 'en')
-  const title = computed(() => profile.value && `${profile.value.name} — ${profile.value.role[lang.value]}`)
+  // Name, role and city in the title, about 45 characters: what a search for him or for the job types (decision 77).
+  const title = computed(() => profile.value && t('seo.title', {
+    name: profile.value.name,
+    role: profile.value.role[lang.value],
+    location: profile.value.location[lang.value],
+  }))
+  // About 150 characters of facts from the content (role, city, degree) rather than the summary, which only invites to
+  // sail and says nothing to a search engine (decision 77).
   const description = computed(() => profile.value && t('seo.description', {
     name: profile.value.name,
     // Mid-sentence, the role loses the capital it has as a title, an acronym keeps its own.
     role: profile.value.role[lang.value].replace(/^\p{Lu}(?=\p{Ll})/u, letter => letter.toLowerCase()),
     location: profile.value.location[lang.value],
-    summary: profile.value.summary[lang.value],
   }))
   const withImage = useRuntimeConfig().public.ogImages
   const image = computed(() => withImage ? `${SITE_URL}${OG_IMAGE[lang.value]}` : undefined)
