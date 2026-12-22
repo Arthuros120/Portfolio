@@ -64,7 +64,19 @@ jobs:
         with:
           name: site
           path: .output
-      - run: pnpm exec playwright install --with-deps chromium webkit
+      # The browsers come from a cache keyed on the Playwright version: a download that stalled once ate the job's
+      # 15 minutes before any test ran (PR 188). The system libraries still come from apt on every run.
+      - id: playwright
+        run: echo "version=$(pnpm exec playwright --version | cut -d ' ' -f 2)" >> "$GITHUB_OUTPUT"
+      - id: browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium-webkit
+      - if: steps.browsers.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --with-deps chromium webkit
+      - if: steps.browsers.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps chromium webkit
       - run: pnpm test:e2e
 
   lighthouse:
