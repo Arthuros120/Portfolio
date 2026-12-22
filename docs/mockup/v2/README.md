@@ -1,10 +1,10 @@
-# Site mockup V2 (2026-12-21, cover letters added on 2026-12-22)
+# Site mockup V2 (2026-12-21; cover letters and applications added on 2026-12-22)
 
 Visual reference of the V2 (Lot 2): loading skeletons, outreach e-mails, the private area, the generated CVs, the cover letters and
 the boat scrollbar. Live canvas: <https://claude.ai/artifact/H7hirMR3wGDJZhcPorkUjW> (private to Arthur). The behaviour is in
-Specs 21 to 26. The brand kit (Spec 27) has no board on this canvas yet.
+Specs 21 to 26 and 28. The brand kit (Spec 27) has no board on this canvas yet.
 
-Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 66, 69 to 74 and 78, and open topics). Nothing of the V2 is to be
+Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 66, 69 to 74 and 78 to 80, and open topics). Nothing of the V2 is to be
 coded before he validates it, the skeletons of Spec 24 excepted. Choices marked **Recommendation (V2)** in the specs are
 the specs' own and wait for his confirmation.
 
@@ -16,13 +16,13 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
 |---|---|---|
 | V2 : chargement | `Chargement`, `ChargementSombre`, `ChargementMobile` | 24 |
 | V2 : e-mails | `MailPremierContact`, `MailRelance`, `MailMerci`, `MailTexte`, `MailSombre`, `MailAnglais`, `MailMobile`, `Opposition`, `OppositionFaite` | 22 |
-| V2 : espace privé | `Connexion`, `ConnexionMobile`, `AdminTableau`, `AdminSombre`, `AdminContacts`, `AdminChargement`, `AdminContact`, `AdminMail`, `AdminEnvoi`, `AdminMobile`, `AdminCV`, `AdminSecurite` | 21, 22, 23 |
+| V2 : espace privé | `Connexion`, `ConnexionMobile`, `AdminTableau`, `AdminSombre`, `AdminCandidatures`, `AdminCandidature`, `AdminContacts`, `AdminChargement`, `AdminContact`, `AdminMail`, `AdminEnvoi`, `AdminMobile`, `AdminCV`, `AdminSecurite` | 21, 22, 23, 28 |
 | V2 : CV | `CvSite`, `CvSiteComplet1`, `CvSiteComplet2`, `CvAts`, `CvAtsComplet1`, `CvAtsComplet2`, `CvAtsComplet3`, `EtatCV` | 16, 23 |
 | V2 : lettres | `AdminLettres`, `AdminLettre`, `AdminLettreIA`, `LettreSite`, `LettreSobre`, `LettreAnglais` | 21, 26 |
 | V2 : ascenseur | `Ascenseur`, `AscenseurMobile`, `AscenseurEtats`, `AscenseurChoix` | 12, 25 |
 
-- `boards/`: the 42 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
-  whole V2 canvas (76 boards, 10 pages, the notes). Open a board in a browser to look at it.
+- `boards/`: the 44 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
+  whole V2 canvas (78 boards, 10 pages, the notes). Open a board in a browser to look at it.
 - The 34 boards of the site are not duplicated here: `../boards/` holds them as of version 10. On the canvas they are
   those of version 11, unchanged but for four texts of the legal page, brought in line with decisions taken since (the
   language cookie is named `lang` and lasts one year; the host is Scaleway SAS, with no known phone number). The scene
@@ -36,7 +36,18 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
   answers go to his public contact address (Spec 22, decision 66).
 - The CV boards are A4 pages (794 × 1123 px). They show the public contact e-mail only: no phone number, no postal
   address, no birth date (Spec 23). The headline and the spoken languages are placeholders, to be provided in `cv.yaml`.
-- The mail footer shows `[statut]` and `[SIRET]`: both come from `legal.yaml` at send time.
+- The mail footer shows `[statut]` and `[SIRET]`: both come from `legal.yaml` at send time. The mail boards were drawn on
+  2026-12-21 and still show that first footer on every e-mail; since Spec 28 the footer follows the kind of the
+  application (Spec 22, “Law”), and the template `application` (answer to an offer, CV attached) is not drawn yet.
+- **The private area as a tool to apply (Spec 28, added on 2026-12-22 at Arthur's request, decision 79).** The menu gains
+  “Candidatures” on every board of the area. `AdminCandidatures` is the list (filters by status, quick add in one line),
+  `AdminCandidature` the sheet of one application: the offer, how it left and the documents, the trail of its steps. The
+  dashboard (`AdminTableau`, `AdminSombre`, `AdminMobile`) lists the applications to follow up, the answers and the
+  interviews, and counts the applications by status. The contacts table shows the status of each person's latest
+  application; the composer is reached from an application and offers a fourth template. The applications are made up.
+- **Skills note on the CVs (decision 80):** `CvSite`, `CvSiteComplet1`, `CvAts` and `CvAtsComplet2` print the sentence on
+  paradigms under “Compétences”. Its wording is a proposal. The one-page site style still fits one page: its side column
+  is set tighter, the type staying at 10 pt.
 - The letter boards (Spec 26, added on 2026-12-22 at Arthur's request) are A4 pages too, in the two styles of the CVs
   (`LettreSite`, `LettreSobre`) and in English (`LettreAnglais`). Their facts are those of the content files; the
   motivation paragraph is left as a bracketed placeholder, which blocks the export until Arthur writes it. The company

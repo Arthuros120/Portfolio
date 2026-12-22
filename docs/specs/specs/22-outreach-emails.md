@@ -1,9 +1,9 @@
 # Spec 22 — Outreach e-mails: contacts, templates, sending
 
-> Status: **V2 (Lot 2), awaiting Arthur’s review (2026-12-21).** Written from his message of 2026-12-21: “je veux que tu fasses les mails de démarchage, avec un joli HTML et un framework de mailing front, en tout cas avec un benchmark”, managed from the private area “avec une db de manière efficace et rapide”. Items marked **Recommendation (V2)** are this spec’s own choices. Visual reference: mockup V2, pages “V2 : e-mails” and “V2 : espace privé”.
+> Status: **V2 (Lot 2), awaiting Arthur’s review (2026-12-21).** Written from his message of 2026-12-21: “je veux que tu fasses les mails de démarchage, avec un joli HTML et un framework de mailing front, en tout cas avec un benchmark”, managed from the private area “avec une db de manière efficace et rapide”. On 2026-12-22 he asked to see the V2 as a tool to apply (“Vois vraiment la partie deux comme un outils de gestions pour postuler”, decision 79): the e-mails now belong to an application (Spec 28), which changed the sections “Templates”, “Law” and “Managing it, fast” that day; the mail boards of the mockup still show the first footer. Items marked **Recommendation (V2)** are this spec’s own choices. Visual reference: mockup V2, pages “V2 : e-mails” and “V2 : espace privé”.
 
 ## Final need
-From the private area (Spec 21), Arthur keeps the list of people he wants to write to (recruiters, companies, clients), writes them an e-mail that looks like his site, sends it after reading it, and sees at a glance who is waiting for a follow-up.
+From the private area (Spec 21), Arthur writes to the people of his applications (Spec 28: recruiters, managers, companies he approaches) an e-mail that looks like his site, sent after he read it, to apply, to follow up or to thank. Each e-mail belongs to one application, and the area shows at a glance which application waits for a follow-up.
 
 ## Principles
 - **He reads every mail before it leaves (Must).** Nothing is sent automatically, a follow-up is proposed and never sent on its own, and a mail goes to one person at a time.
@@ -12,17 +12,19 @@ From the private area (Spec 21), Arthur keeps the list of people he wants to wri
 - Never invent facts: the facts of a mail come from the content files (Spec 14); the free paragraphs are typed by Arthur.
 
 ## Templates (Must)
-Three templates, each in French and English, chosen by the contact’s language:
+Four templates, each in French and English, chosen by the contact’s language. The composer proposes the one that fits the application (Spec 28): `application` or `first-contact` by its kind before it is sent, `follow-up` after, `thank-you` after an interview.
 
 | Id | When | Content |
 |---|---|---|
-| `first-contact` | First mail to a person | Greeting, two or three paragraphs by Arthur, the “En bref” block, one button to the site, the CV link, signature |
-| `follow-up` | Seven days or more after a mail left unanswered; **two follow-ups at most**, then the contact is closed | A short reminder, the same button, signature |
-| `thank-you` | After a call or a meeting | Thanks, what was agreed (typed), the CV in both formats (Spec 23), signature |
+| `application` | Answer to a published offer (application of kind `offer`; added on 2026-12-22) | Greeting, the job and the reference of the offer in the subject and the first line, two or three paragraphs by Arthur (“Reprendre le texte de la lettre” copies those of the cover letter of the application, Spec 26), the “En bref” block, the CV attached, signature |
+| `first-contact` | First mail of a spontaneous application: no offer, he approaches the person | Greeting, two or three paragraphs by Arthur, the “En bref” block, one button to the site, the CV link, signature |
+| `follow-up` | Seven days or more after a mail left unanswered; **two follow-ups at most**, then the area proposes to close the application as “sans réponse” (Spec 28) | A short reminder, the same button, signature |
+| `thank-you` | After a call or an interview | Thanks, what was agreed (typed), the CV in both formats (Spec 23), signature |
 
 - **“En bref” block:** three facts read from the content files (current role and employer from `path.yaml`, the degree, the main stack from `skills.yaml`). The composer shows which file each comes from; a fact that is still a placeholder blocks the send (the guard of Spec 14).
 - **Free paragraphs are plain text** (line breaks kept, links typed as addresses): no HTML and no Markdown from the form, so nothing typed or pasted can inject markup.
-- **Footer of every mail (Must, see “Law”):** who writes (name, status and SIRET from `legal.yaml`), why the person receives it (the source of the address, from the contact sheet), a link to object, a link to the legal notice.
+- **Footer (Must, see “Law”), by the kind of the application, computed by the server and never chosen in the form:** an answer to an offer ends with his signature and a link to the legal notice; a spontaneous application adds why the person receives it (the source of the address, from the contact sheet) and a link to object; an application for a `freelance` mission adds his status and SIRET from `legal.yaml`, since he then writes as a business.
+- **CV attached (Must for `application`, possible on the others):** one of the eight files of Spec 23, chosen in the composer by its variant (style and length; the language follows the mail) and read by the server from the files of the running release: an id from a fixed list, never a path or a file from the form. 300 KB at most (the bound of Spec 23), outside the 100 KB of the HTML. The mail keeps the link to the CV too, and the sheet of the application records which file left.
 - Subject of 60 characters at most, a preview line (preheader) of 90 at most, both editable.
 
 ## Look (Must)
@@ -51,7 +53,7 @@ Versions and dates read on the npm registry that day. Stack fit counts most: the
 
 **Decided by Arthur (2026-12-21, decision 74): `nuxt-email-renderer`.** Asked on a card to choose between it and MJML, he took the recommendation of this benchmark. Same language as the site (typed Vue components, the i18n module already in place), rendered by the Nitro server when Arthur previews or sends, HTML and text from one source, alive (released the week of this benchmark). **Fallback: MJML**, to take instead if the Outlook test below fails: its markup is safer in the old Outlook for Windows, at the price of a second template language.
 
-- **Test before the templates are final (Must), which can still send the work to MJML:** the three templates opened in Gmail (web and phone), Apple Mail (Mac and iPhone), Outlook for Windows (classic and new) and Outlook on the web, light and dark, images blocked. Screens kept with the pull request.
+- **Test before the templates are final (Must), which can still send the work to MJML:** the four templates (one with a CV attached) opened in Gmail (web and phone), Apple Mail (Mac and iPhone), Outlook for Windows (classic and new) and Outlook on the web, light and dark, images blocked. Screens kept with the pull request.
 - **In CI (Must):** each template rendered in both languages and checked: weight, 600 px, no `<script>`, every image with `alt`, `width` and `height`, the footer lines present, the text version not empty; a snapshot catches an unwanted change.
 
 ## Sending (Must)
@@ -60,11 +62,11 @@ Versions and dates read on the npm registry that day. Stack fit counts most: the
 - **One inbox to read (Must):** what still arrives at the address of the domain (bounces, automatic answers that ignore `Reply-To`, someone who types the address) reaches his iCloud inbox with no forwarding: iCloud+ receives the mail of the domain, and the same address exists there (decision 73).
 - A `Reply-To` on another domain than `From` is allowed; the mail-app test list checks that the mail still lands in the inbox and that “Reply” opens the contact address.
 - **Consequences for `infra/`:** the domain itself receives its mail at iCloud+ (`infra/modules/mailbox`, issue 171) and those records do not change. The sending mailbox adds, at the root of the domain (decision 73): the verification `CNAME` of OVHcloud, OVHcloud in the SPF record beside iCloud, and its two DKIM `CNAME`; the `MX` do not change. DMARC stays `none` until a test send shows SPF and DKIM aligned, then `quarantine`. Transactional Email stays off, or moves to a subdomain of its own for the alerts of Spec 21: its module writes its own SPF, DMARC and a “blackhole” `MX` at the root of the domain, which cannot live beside those of the mailbox.
-- The server refuses a send when: the contact objected or its address is in `suppressions`; the address is not a single valid address; a header would hold a line break; the daily cap is reached; a placeholder remains in the mail; the sign-in is not fresh (Spec 21).
+- The server refuses a send when: the contact objected or its address is in `suppressions`; the address is not a single valid address; a header would hold a line break; the daily cap is reached; a placeholder remains in the mail; the sign-in is not fresh (Spec 21); the contact is not a person of the application the mail belongs to (Spec 28).
 - From the security pass of 2026-12-21 (Spec 21, “Security review with Fable”): the send endpoint takes the id of a stored contact, never an address, and “Envoyer un test” goes to one address fixed in the configuration, his own; the text he types is escaped, the form accepts no HTML; the daily cap is counted in the same transaction as the send, so two sends at once cannot pass it; an image has the same address for every reader, with no identifier of the person in it; the SMTP connection checks the certificate of the server.
-- Headers: `From` the mailbox of the domain, `Reply-To` his contact address, `List-Unsubscribe` (the objection link and a `mailto:`) with `List-Unsubscribe-Post: List-Unsubscribe=One-Click` (RFC 8058).
+- Headers: `From` the mailbox of the domain, `Reply-To` his contact address, `List-Unsubscribe` (the objection link and a `mailto:`) with `List-Unsubscribe-Post: List-Unsubscribe=One-Click` (RFC 8058) on the mails that carry the objection link; an answer to an offer has neither (section “Law”).
 - What was sent is stored as sent (table `mails`), so the contact sheet shows the real history. A failed send keeps its error and can be retried by hand.
-- Bounces come back to the address, so to his iCloud inbox: he sets the contact to “closed”. No inbox reading by the site.
+- Bounces come back to the address, so to his iCloud inbox: he closes the application or changes its contact. No inbox reading by the site.
 
 ## Mailbox provider (benchmark of 2026-12-21)
 Arthur asked for it (“ta pas fait de benchmark pour la solution d’envoie d’email”). Prices and rules read on the providers’ pages that day; the scores are the pack’s judgment from those pages. Each criterion is scored 0 to 2 and multiplied by its weight, for a total out of 20.
@@ -108,35 +110,43 @@ Read on cnil.fr on 2026-12-21 (“La prospection commerciale par courrier élect
 
 So, in the product:
 - Only professional addresses, only for a subject tied to the person’s job (a role, a mission). The contact form says so.
-- **The source of each address is mandatory** in the contact sheet (where Arthur found it) and is printed in the footer of the first mail: this is also the information the GDPR asks for when data does not come from the person (article 14).
+- **The source of each address is mandatory** in the contact sheet (where Arthur found it) and is printed in the footer of the first mail of a spontaneous application: this is also the information the GDPR asks for when data does not come from the person (article 14).
 - **Objection page:** the link of the footer opens a public page of the site, `/opposition/<token>` (French and English, `noindex`, rendered on request). The page asks to confirm with a button: a `GET` never changes anything, because mail scanners open links. The confirmation deletes the contact and its mails and keeps only a salted hash of the address (Spec 21). The token is random (128 bits or more), stored hashed, and says nothing about the person. The page answers the same for an unknown token, and is rate limited.
 - The legal notice describes the processing: purpose, legal basis (legitimate interest), data, retention, rights, how to object (Spec 17).
 - This is the only form of the public site: `form-action 'self'` on that page only (Spec 19).
 
+**An application is not always prospecting (added on 2026-12-22; this spec’s reading, to confirm, and not legal advice).** The CNIL defines commercial prospecting as “l’envoi de messages destinés à promouvoir, directement ou indirectement, des produits, des services ou l’image d’une entreprise” and adds that the qualification depends “avant tout de son objectif” (<https://www.cnil.fr/fr/communication-electronique-quelles-regles>, read 2026-12-22). That page says nothing of job applications. So the footer follows the kind of the application (Spec 28):
+- **Answer to a published offer:** the company asked for applications, and the mail promotes no product or service of a business. A plain signature and the link to the legal notice, which says what he keeps and how to have it deleted; no objection link, no `List-Unsubscribe`, no SIRET. The person keeps every right: “Supprimer” on the contact sheet does it.
+- **Spontaneous application:** nobody asked, and the address does not come from the person. The information of article 14 of the GDPR and the right to object apply whatever the name of the message: the source of the address and the objection link stay.
+- **Offer of a freelance mission:** he promotes his services as a business, which is prospecting in the CNIL’s sense: the full footer written on 2026-12-21, with his status and SIRET.
+- The review before sending, the daily cap and the two follow-ups at most hold for the three.
+
 ## Managing it, fast (Must)
-- **Dashboard:** what to do today first (“À relancer”, “Réponses à traiter”), then the counts by status and the mails left today under the cap.
-- **Contacts:** a table filtered by status and searched by name or company; quick add in one line (name, address, company, source); the status changes in place.
-- **Contact sheet:** the person, the source, the notes, the history of mails as sent and of the cover letters (Spec 26), the next action and its date.
-- **Composer:** template and language on the left with the fields, the real rendering on the right (computer, phone, dark, text); “Envoyer un test” sends it to his own address; “Envoyer” asks once to confirm, with the recipient written in full.
-- Keyboard first (Should): `N` new contact, `/` search, `E` write to the open contact; every action also reachable with the mouse and announced to screen readers (Spec 13).
+- **Dashboard and applications:** Spec 28. The dashboard lists the applications to follow up and the answers to handle; the mails left today under the cap stay on it.
+- **Contacts:** a table filtered by the status of the person’s latest application and searched by name or company; quick add in one line (name, address, company, source). A contact has no status of its own since 2026-12-22 (Spec 28).
+- **Contact sheet:** the person, the source, the notes, the applications the person belongs to, the history of mails as sent and of the cover letters (Spec 26).
+- **Composer:** opened from an application, which gives the contact, the template and the CV to attach; template and language on the left with the fields, the real rendering on the right (computer, phone, dark, text); “Envoyer un test” sends it to his own address; “Envoyer” asks once to confirm, with the recipient written in full.
+- Keyboard first (Should): `C` new application, `N` new contact, `/` search, `E` write from the open application or contact; every action also reachable with the mouse and announced to screen readers (Spec 13).
 - Works on a phone: the table becomes a list, the composer stacks the preview under the form.
 
 ## Data expected
-- Tables `contacts`, `mails`, `suppressions` (Spec 21).
+- Tables `contacts`, `mails`, `suppressions` (Spec 21); each mail refers to its application (Spec 28) and keeps the variant of the CV attached.
 - Templates as components in `server/emails/` (**Recommendation (V2)**), their texts in the i18n files.
 - Band and signature images exported from the mockup in `public/mail/`.
 
 ## Open questions (ask Arthur)
-- Who the mails are for first (recruiters for a job, companies for freelance missions): the three templates are written for both; a fourth, `mission-offer`, is possible.
+- Who the mails are for first: answered on 2026-12-22 (decision 79), his applications. Open since then: the footer by kind of application (section “Law”), and how the cover letter travels with an application sent from the area (Spec 28).
 - The daily cap (20) and the follow-up rhythm (7 days, two follow-ups).
 
 ## Acceptance criteria
 - A mail cannot leave without a confirmation by Arthur, nor to a person who objected, nor beyond the daily cap (tests on the server function).
 - Every mail carries `Reply-To` set to the contact address of `contact.yaml` (test on the headers); the send confirmation shows both addresses.
 - Each template passes the CI checks in both languages and the mail-app test list above.
+- A mail cannot be created without an application, and its footer follows the kind of that application (tests on the rendered mail: neither objection link nor SIRET on an answer to an offer, the objection link on a spontaneous application, both on a freelance one).
+- The CV attached is one of the eight files of the release, chosen by its id (test: a path in the request is refused).
 - The objection link works without signing in, in two steps, and the person is never written to again.
 - No request to a third party when a mail is opened, except the images served by the site.
 - axe finds nothing on the screens; everything works with the keyboard and at 320 px.
 
 ## Dependencies
-Specs 11, 12, 13, 14, 17, 19, 21, 23, 26.
+Specs 11, 12, 13, 14, 17, 19, 21, 23, 26, 28.

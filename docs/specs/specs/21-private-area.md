@@ -1,9 +1,9 @@
 # Spec 21 — Private area: single-user sign-in, database, security
 
-> Status: **V2 (Lot 2), awaiting Arthur’s review (2026-12-21).** Not in Lot 1. Written from his messages of 2026-12-18 (“le site plus tard me permettra de faire des CV automatiques et lettres de motivation avec une connexion”) and 2026-12-21 (“rajoute aussi un moyen de se connecter et de gérer cette partie avec une db de manière efficace et rapide […] fais donc l’espace de connexion mono user et fait pour moi. Néglige pas la sécurité”). The same evening he asked: “Dans la spec rajoute système auth et rajoute un gros contrôle sécurité avec fable”: sections “Authentication system, end to end” and “Security review with Fable”. On 2026-12-22 he asked for the cover letters: they are Spec 26, and this spec only gains their screens, their tables and their rows in the threats. Items marked **Recommendation (V2)** are this spec’s own choices: follow them unless he says otherwise. Visual reference: mockup V2, page “V2 : espace privé”.
+> Status: **V2 (Lot 2), awaiting Arthur’s review (2026-12-21).** Not in Lot 1. Written from his messages of 2026-12-18 (“le site plus tard me permettra de faire des CV automatiques et lettres de motivation avec une connexion”) and 2026-12-21 (“rajoute aussi un moyen de se connecter et de gérer cette partie avec une db de manière efficace et rapide […] fais donc l’espace de connexion mono user et fait pour moi. Néglige pas la sécurité”). The same evening he asked: “Dans la spec rajoute système auth et rajoute un gros contrôle sécurité avec fable”: sections “Authentication system, end to end” and “Security review with Fable”. On 2026-12-22 he asked for the cover letters: they are Spec 26, and this spec only gains their screens, their tables and their rows in the threats. The same day he asked to see the V2 as a tool to apply (“Vois vraiment la partie deux comme un outils de gestions pour postuler”, decision 79): the applications are Spec 28, this spec gains their screens, tables and checks, and the statuses leave the contacts for the applications. Items marked **Recommendation (V2)** are this spec’s own choices: follow them unless he says otherwise. Visual reference: mockup V2, page “V2 : espace privé”.
 
 ## Final need
-Arthur, and nobody else, signs in to a private area of the site. There he manages the people he writes to and his outreach e-mails (Spec 22), writes his cover letters (Spec 26), checks the generated CVs (Spec 23) and downloads his brand kit (Spec 27). The public site keeps its speed, its SEO and its privacy promises.
+Arthur, and nobody else, signs in to a private area of the site. It is first his tool to apply (Spec 28): there he follows each application with the people he writes to and his e-mails (Spec 22), its cover letter (Spec 26) and the CV he sent (Spec 23); he also checks the generated CVs and downloads his brand kit (Spec 27). The public site keeps its speed, its SEO and its privacy promises.
 
 ## What was already settled (decision 32)
 - Same Nuxt app, on the Nitro server of the image (Spec 15). Public pages stay prerendered; this area adds **no JavaScript, request or cookie** to them (Spec 18 budgets apply to public pages unchanged, and a test proves it).
@@ -11,7 +11,7 @@ Arthur, and nobody else, signs in to a private area of the site. There he manage
 
 ## Scope
 - **One account, Arthur’s.** No sign-up, no invitation, no roles, no password-reset flow. A second person would be a new spec.
-- Screens (French only, **Recommendation (V2)**: he is the only reader, so no translation to maintain): sign-in, dashboard (“Tableau de bord”), contacts (“Carnet de contacts”), contact sheet, e-mail composer, cover letters (“Lettres”) and their editor (Spec 26, added on 2026-12-22), CVs, brand kit (“Kit de marque”, Spec 27, added on 2026-12-22, not drawn yet), security (“Sécurité”).
+- Screens (French only, **Recommendation (V2)**: he is the only reader, so no translation to maintain): sign-in, dashboard (“Tableau de bord”), applications (“Candidatures”) and the application sheet (Spec 28, added on 2026-12-22), contacts (“Carnet de contacts”), contact sheet, e-mail composer, cover letters (“Lettres”) and their editor (Spec 26, added on 2026-12-22), CVs, brand kit (“Kit de marque”, Spec 27, added on 2026-12-22, not drawn yet), security (“Sécurité”).
 - Path prefix `/admin` for pages and `/api/admin` for data. **Recommendation (V2):** no link to it from any public page, and it is **not listed in `robots.txt`** (a public file that would only advertise the address); `X-Robots-Tag: noindex, nofollow, noarchive` on every answer of the area does the job, and the area is out of the sitemap. This replaces the “disallowed in `robots.txt`” line of the first draft of this spec.
 
 ## Authentication system, end to end (Must)
@@ -60,7 +60,7 @@ Asked by Arthur on 2026-12-21 (“rajoute système auth”). The sections “Sig
 ## Session (Must)
 - Cookie `__Host-session`: `HttpOnly; Secure; SameSite=Strict; Path=/`, no `Domain`. Its value is sealed (encrypted and signed) by `nuxt-auth-utils` with the app secret (`NUXT_APP_SECRET`, 32 characters or more, a container secret). It holds a random session id and nothing else.
 - **Sessions live in the database** (table `sessions`), so they can be listed and revoked: each request of the area checks that the session exists, is not revoked and has not expired. **Recommendation (V2):** 12 hours at most, 2 hours without activity. “Se déconnecter partout” revokes them all.
-- **Fresh sign-in** (a passkey check less than 5 minutes old) before: sending e-mails, exporting or deleting contacts, adding or removing a passkey, revoking sessions.
+- **Fresh sign-in** (a passkey check less than 5 minutes old) before: sending e-mails, exporting or deleting contacts, deleting an application, adding or removing a passkey, revoking sessions.
 - Strictly necessary cookie: no consent banner. It is only ever set for Arthur, after a successful sign-in; the legal notice says so (Spec 17).
 
 ## Access control (Must)
@@ -86,22 +86,23 @@ Asked by Arthur on 2026-12-21 (“rajoute système auth”). The sections “Sig
 | `passkeys` | credential id (unique), public key, counter, backed-up flag, device type, transports, label, created, last used |
 | `auth_challenges` | attempt id, challenge, created; deleted when read, purged after 5 minutes |
 | `sessions` | id, created, expires, last seen, last fresh sign-in, browser label, hashed IP, revoked |
-| `contacts` | first name, last name, professional e-mail (unique, lower case), company, role, language (`fr`/`en`), **source of the address**, status, notes, next action date, created, updated, last contact, hashed opposition token |
-| `mails` | contact, template, language, subject, the HTML and text **as sent**, state (`draft`, `sent`, `failed`), provider message id, created, sent, error |
-| `letters`, `letter_blocks` | the cover letters and the base paragraphs (Spec 26): a letter is tied to a contact or to a company alone, and holds only text |
+| `applications`, `application_contacts`, `application_events` | the applications, their people and their trail (Spec 28): the job, the offer and its pasted text, status and outcome, how it left, the CV sent, next action and its date, notes |
+| `contacts` | first name, last name, professional e-mail (unique, lower case), company, role, language (`fr`/`en`), **source of the address**, notes, created, updated, last contact, hashed opposition token |
+| `mails` | application, contact, template, language, subject, the HTML and text **as sent**, the variant of the CV attached, state (`draft`, `sent`, `failed`), provider message id, created, sent, error |
+| `letters`, `letter_blocks` | the cover letters and the base paragraphs (Spec 26): a letter belongs to an application (Spec 28) and holds only text |
 | `suppressions` | keyed hash (HMAC-SHA-256, key `NUXT_SUPPRESSION_KEY` kept in Secret Manager, not in the database) of an address that objected, date: kept so the address is never written to again, without keeping the address itself |
 | `audit_log` | date, action, target, result, hashed IP, browser label; append-only: the database role of the site can insert and read it, not change nor delete it |
 
-- Status of a contact: `to-contact`, `contacted`, `followed-up`, `replied`, `meeting`, `closed`. Someone who objected is no longer a contact (see “Personal data”): only the hash kept in `suppressions` remains, and the private area shows how many there are, never who.
-- **Fast by construction:** one query per screen (the dashboard’s counts come from a single `GROUP BY`), keyset pagination, indexes on `contacts(status, next_action_at)`, `contacts(lower(email))`, `mails(contact_id, created_at)`. **Should:** an answer of `/api/admin` in under 200 ms once the database is awake.
+- The statuses are those of the applications (Spec 28: `to-prepare`, `sent`, `answered`, `interview`, `offer`, `closed`); a contact has none since 2026-12-22. Someone who objected is no longer a contact (see “Personal data”): only the hash kept in `suppressions` remains, and the private area shows how many there are, never who.
+- **Fast by construction:** one query per screen (the dashboard’s counts come from a single `GROUP BY`), keyset pagination, indexes on `applications(status, next_action_at)`, `contacts(lower(email))`, `mails(contact_id, created_at)`. **Should:** an answer of `/api/admin` in under 200 ms once the database is awake.
 - **Cold start, to know:** with `min_cpu = 0` the database sleeps when idle and Scaleway documents “a couple of seconds” for the first query. The sign-in itself wakes it (it reads the passkey), so the screens behind are warm; the connection timeout is 10 s and the screens show their skeleton meanwhile. Keeping one vCPU awake would remove the wait and is billed all month: Arthur’s call (open questions).
 - Backups: the seven days of automatic backups of the service. A restore is rehearsed once before the area ships (Should).
 
 ## Personal data (Must)
 The contacts are personal data of other people: Spec 22 gives the rules of the outreach itself (information, objection). Here:
 - **Minimum:** the fields above, nothing sensitive, no private address or phone number. The notes field says so under its label.
-- **Retention:** a contact with no exchange for three years is deleted with its mails and its letters (a letter without a contact: three years after its last change, Spec 26) (the CNIL’s reference period for prospects, to re-check when implementing); the dashboard lists who is about to be deleted. An objection deletes the contact at once and keeps the hash in `suppressions`.
-- **Rights:** from a contact sheet, “Exporter” (everything held on the person, letters included, as JSON) and “Supprimer”. Both ask for a fresh sign-in and are logged.
+- **Retention:** a contact with no exchange for three years is deleted with its mails and its letters, and an application three years after its last change with its trail, its mails and its letter (Spec 28) (the CNIL’s reference period for prospects, to re-check when implementing); the dashboard lists who is about to be deleted. An objection deletes the contact at once and keeps the hash in `suppressions`.
+- **Rights:** from a contact sheet, “Exporter” (everything held on the person, letters included and the applications the person belongs to, as JSON) and “Supprimer”. Both ask for a fresh sign-in and are logged.
 - Hosted in France (Scaleway, Paris), encrypted in transit and at rest. The legal notice describes this processing (Spec 17).
 - Logs (container output, audit log) never hold a secret, a session id, the body of a mail or a full address (`a…@domaine.fr`).
 
@@ -142,6 +143,7 @@ The contacts are personal data of other people: Spec 22 gives the rules of the o
 | A pasted job offer that carries instructions for the language model (Spec 26) | The offer is passed as data; the model has no tool and no web access; its answer is plain text that Arthur reads before any export |
 | A bill run up through the model draft | Session required, 20 drafts a day counted by the server, spend limit at the provider, key used by nothing else |
 | Personal data of a contact sent to the model provider | The request is built from the offer and the content files only; a test checks that no recipient field is in it |
+| The address of an offer used to make the server call something (Spec 28) | The server never requests it; only `http:` and `https:` are stored; shown as a plain link with `rel="noopener noreferrer"` |
 | Leak of the database alone | No address in `suppressions` (keyed hash, key outside the database), no secret in any table |
 
 ## Security review with Fable (Must)
@@ -158,7 +160,8 @@ Asked by Arthur on 2026-12-21: “rajoute un gros contrôle sécurité avec fabl
 - Access control: every route under `/admin` and `/api/admin`, the allow-list, the same-origin and JSON rules.
 - Input and output: SQL, mail headers, the text Arthur types into a mail (escaped, no HTML accepted), the preview frame, the export files, error messages that say too much.
 - Letters (Spec 26): text only and escaped, the print view under the headers of the area, letters deleted and exported with their contact; for the model draft, its bounds, its daily cap under two requests at once, and a request that holds nothing of the recipient.
-- Outreach (Spec 22): a mail only goes to a stored contact, the daily cap holds under two sends at once, the objection token, the suppression list read before each send, no identifier of the reader in an image address.
+- Applications (Spec 28): the address of an offer is never requested by the server, the offer text is never rendered as HTML, a mail or a letter cannot exist without its application, a deleted contact leaves no text behind in a trail.
+- Outreach (Spec 22): a mail only goes to a stored contact of its application, the footer and the CV attached are chosen by the server from fixed lists, the daily cap holds under two sends at once, the objection token, the suppression list read before each send, no identifier of the reader in an image address.
 - Secrets and configuration: where each secret lives, what the logs and the HTML hold, what the image contains.
 - Personal data: retention jobs, export, deletion, backups, what an objection leaves behind.
 - Infrastructure (`infra/`): who can reach the database and with which rights, the secrets, the DNS records of the mail (SPF, DKIM, DMARC), the limits of the container.
@@ -198,6 +201,7 @@ Left to check when implementing, because paper cannot settle it:
 - Path `/admin`, French-only screens, session lengths (12 h, 2 h idle): confirm.
 - Cover letters: asked on 2026-12-22, now Spec 26. He chose the first draft by a language model, re-read by him (card of 2026-12-22). Open there: the provider and the budget of that draft, how the PDF is made, a postal address or phone number typed into a letter.
 - Brand kit: asked on 2026-12-22, Spec 27; its screen in this area is not drawn yet.
+- Applications: asked on 2026-12-22, Spec 28. Open there: the reading of “la partie deux”, the six statuses, how the letter travels with an application sent by e-mail, the lighter footer of an answer to an offer.
 - AI-written drafts of the e-mails themselves: not specified.
 
 ## Acceptance criteria
@@ -212,4 +216,4 @@ Left to check when implementing, because paper cannot settle it:
 - The big security review has run on the release candidate, no critical or high finding is open, and its report is in `docs/security/`.
 
 ## Dependencies
-Specs 13, 15, 17, 18, 19, 22, 23, 26, 27.
+Specs 13, 15, 17, 18, 19, 22, 23, 26, 27, 28.

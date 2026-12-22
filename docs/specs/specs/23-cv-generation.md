@@ -1,6 +1,6 @@
 # Spec 23 — CV generated from the content files
 
-> Status: **V2 (Lot 2), awaiting Arthur’s review (2026-12-21).** Written from his message of 2026-12-21: “la génération automatique du CV en te basant sur les infos dans les contents, et fais deux générations, une avec le style du site bien marqué et une pour les ATS, avec un autre type de variante en 1 page obligatoire et l’autre en plusieurs pages”. It replaces the hand-made PDF of Spec 16 (“he will produce the CV himself later”). Items marked **Recommendation (V2)** are this spec’s own choices. Visual reference: mockup V2, page “V2 : CV”.
+> Status: **V2 (Lot 2), awaiting Arthur’s review (2026-12-21).** Written from his message of 2026-12-21: “la génération automatique du CV en te basant sur les infos dans les contents, et fais deux générations, une avec le style du site bien marqué et une pour les ATS, avec un autre type de variante en 1 page obligatoire et l’autre en plusieurs pages”. It replaces the hand-made PDF of Spec 16 (“he will produce the CV himself later”). On 2026-12-22 he asked for a sentence near the skills (“Et peut tu mettre dans le cv une mention plusieurs techno ect.. qui dit que c’est le paradigme a comprendre et pas un langage par exemple”, README decision 80): section “Skills note”. Items marked **Recommendation (V2)** are this spec’s own choices. Visual reference: mockup V2, page “V2 : CV”.
 
 ## Final need
 The CV is no longer a file Arthur redraws: it is built from the same YAML files as the site, so the site and the CV never disagree. Each build gives two styles, each in two lengths, in French and in English.
@@ -37,6 +37,13 @@ For the software that reads CVs before a person does: the same facts, nothing a 
 - Contact on plain lines at the top; addresses written in full (`https://arthurhamelin.fr`), since a parser may drop the link behind a word.
 - The keywords of each step (`keywords` in `path.yaml`) and the tool names (`skills.yaml`) appear as words, spelled as recruiters search them.
 
+## Skills note (Must, asked by Arthur on 2026-12-22)
+One sentence right under the heading “Compétences” / “Skills”, before the families, in the two styles, the two lengths and the two languages. It says that he works across several technologies and that what he relies on is the paradigms, not one language in particular.
+- The text is his and lives in `cv.yaml` (`skillsNote`, French and English), 110 characters at most: one line in the ATS style, four in the side column of the site style. Left empty, nothing is printed; a placeholder fails the build like any other.
+- **Recommendation (V2), the wording proposed to him, his to change:** “À l’aise sur plusieurs technos : je m’appuie sur les paradigmes, pas sur un langage en particulier.” / “Comfortable across several technologies: I rely on paradigms, not on one particular language.”
+- Plain text in the ATS style, a line of its own (a parser reads it as a sentence of the skills section); italic in the site style, in the ink of the text and never in a paler tint.
+- It counts in the one-page rule below (item 6). On the mockup the one-page site style holds it by tightening the line spacing of the side column, the type staying at 10 pt.
+
 ## One page, guaranteed (Must)
 - The one-page files have **exactly one page in both languages, or the build fails**. The failure says by how much the content overflows; nothing is cut silently and the type never shrinks below its floor (9.5 pt for the site style, 10.5 pt for the ATS style).
 - What goes on the page is chosen by rule, not by hand each time:
@@ -45,7 +52,7 @@ For the software that reads CVs before a person does: the same facts, nothing a 
   3. student jobs: grouped on one line with their years;
   4. education: the degrees, one line each; the keywords of the highest degree as pills in the site style;
   5. projects: the first three of `projects.yaml`, one line each (title, kind, stack);
-  6. skills: the families, the tools in their file order;
+  6. skills: the skills note, then the families, the tools in their file order;
   7. languages and interests: one line each.
 - The CV block of `cv.yaml` can override the rule (which steps, how many bullets, which projects) per length. Dropping an item there is how Arthur makes room; the build tells him when he must.
 
@@ -67,12 +74,14 @@ For the software that reads CVs before a person does: the same facts, nothing a 
 ## In the private area
 - Screen “CV”: the four variants side by side for a language, their page count and weight, the content checks (placeholders left, overflow), and the download links. It shows the files of the running release; it does not edit them.
 - The cover letters (Spec 26) are drawn with the components and the two styles of the CVs, so a CV and its letter read as a pair.
-- **Could, later:** a CV tailored to one job offer (steps and keywords chosen for it) from a contact sheet. Not in this round: it needs generation on request (Spec 26, “From the letter to the PDF”, compares the ways to do it).
+- An application records which of the eight files he sent and the date of its build (Spec 28); the composer of the e-mails attaches one of them (Spec 22).
+- **Could, later:** a CV tailored to one job offer (steps and keywords chosen for it) from the sheet of an application. Not in this round: it needs generation on request (Spec 26, “From the letter to the PDF”, compares the ways to do it).
 
 ## Data expected
 ```yaml
 # cv.yaml, illustrative shape only
 headline: { fr: "…", en: "…" }            # two lines under the name; [TO PROVIDE]
+skillsNote: { fr: "…", en: "…" }          # one sentence under “Compétences”; proposed wording above
 languages:                                # spoken languages; [TO PROVIDE]
   - { name: { fr: "Français", en: "French" }, level: { fr: "…", en: "…" } }
 onePage:
@@ -84,15 +93,17 @@ The `file` and `updated` keys of today’s `cv.yaml` disappear: paths follow the
 
 ## Open questions (ask Arthur)
 - The headline under his name and his spoken languages with their level: not in the content files today.
+- The wording of the skills note, in French and in English, and whether the same sentence goes on the skills section of the site (Spec 07): not asked, not done.
 - A Word version (`.docx`) of the ATS style: some recruiting tools ask for it. Not planned; say if needed.
 - Photo or not on the site style.
 
 ## Acceptance criteria
 - Editing a step in `path.yaml` changes the four CVs of each language at the next build, with no other action.
 - The one-page files have one page in French and in English; an overflow fails the build with a clear message.
+- The skills note is printed under the skills heading of the eight files, in the language of the file (test on the extracted text).
 - The ATS files pass the text-extraction check; copied into a plain text editor they read in order.
 - No private address, phone number or placeholder in any file (test on the extracted text).
 - Each file is 300 KB or less, opens with its title and language set, and its links work.
 
 ## Dependencies
-Specs 06, 11, 12, 14, 15, 16, 18, 21, 26.
+Specs 06, 11, 12, 14, 15, 16, 18, 21, 26, 28.

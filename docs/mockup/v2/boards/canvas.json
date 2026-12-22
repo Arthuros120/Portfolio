@@ -9,7 +9,25 @@
       "title": "CV : les quatre variantes et leurs contrôles",
       "w": 1280,
       "x": 0,
-      "y": 3598
+      "y": 4780
+    },
+    "AdminCandidature.dc.html": {
+      "expand": "fill",
+      "h": 870,
+      "page": "prive",
+      "title": "Fiche d’une candidature",
+      "w": 1280,
+      "x": 1360,
+      "y": 920
+    },
+    "AdminCandidatures.dc.html": {
+      "expand": "fill",
+      "h": 925,
+      "page": "prive",
+      "title": "Candidatures : la liste",
+      "w": 1280,
+      "x": 0,
+      "y": 920
     },
     "AdminChargement.dc.html": {
       "expand": "fill",
@@ -18,7 +36,7 @@
       "title": "Carnet de contacts : la base se réveille",
       "w": 1280,
       "x": 1360,
-      "y": 920
+      "y": 1965
     },
     "AdminContact.dc.html": {
       "expand": "fill",
@@ -27,7 +45,7 @@
       "title": "Fiche d’un contact",
       "w": 1280,
       "x": 2720,
-      "y": 920
+      "y": 1965
     },
     "AdminContacts.dc.html": {
       "expand": "fill",
@@ -36,16 +54,16 @@
       "title": "Carnet de contacts",
       "w": 1280,
       "x": 0,
-      "y": 920
+      "y": 1965
     },
     "AdminEnvoi.dc.html": {
       "expand": "fill",
-      "h": 1353,
+      "h": 1375,
       "page": "prive",
       "title": "Confirmer l’envoi avec la clé d’accès",
       "w": 1280,
       "x": 1360,
-      "y": 1965
+      "y": 3010
     },
     "AdminLettre.dc.html": {
       "expand": "fill",
@@ -76,21 +94,21 @@
     },
     "AdminMail.dc.html": {
       "expand": "fill",
-      "h": 1353,
+      "h": 1375,
       "page": "prive",
       "title": "Rédiger un e-mail : formulaire et aperçu",
       "w": 1280,
       "x": 0,
-      "y": 1965
+      "y": 3010
     },
     "AdminMobile.dc.html": {
       "expand": "fill",
-      "h": 1513,
+      "h": 1650,
       "page": "prive",
       "title": "Tableau de bord, téléphone",
       "w": 390,
       "x": 2720,
-      "y": 1965
+      "y": 3010
     },
     "AdminSecurite.dc.html": {
       "expand": "fill",
@@ -99,7 +117,7 @@
       "title": "Sécurité : clés d’accès, sessions, journal",
       "w": 1280,
       "x": 1360,
-      "y": 3598
+      "y": 4780
     },
     "AdminSombre.dc.html": {
       "expand": "fill",
@@ -753,7 +771,7 @@
     "n5": {
       "fill": "blue",
       "page": "mails",
-      "text": "E-mails de démarchage (Spec 22). Trois modèles : premier contact, relance, merci, chacun en français et en anglais. Une colonne de 600 px, un seul bouton, aucun pixel de suivi. Le pied de chaque e-mail dit qui écrit, d’où vient l’adresse et comment s’opposer ; son lien ouvre la page d’opposition, qui demande une confirmation. Décidé le 21/12 : ils partent d’une boîte à part chez OVHcloud, avec une adresse à la racine du domaine que reçoit iCloud, et les réponses arrivent sur ton adresse de contact. L’expéditeur des planches, bonjour@arthurhamelin.fr, est l’adresse que tu as choisie. Outil choisi le 21/12 : nuxt-email-renderer, MJML en repli si le test dans Outlook échoue ; les deux comparatifs sont dans la spec. Le destinataire est inventé pour la maquette.",
+      "text": "E-mails de démarchage (Spec 22). Trois modèles dessinés : premier contact, relance, merci, chacun en français et en anglais ; depuis le 22/12 chaque e-mail appartient à une candidature (Spec 28), et un quatrième modèle, « candidature », répond à une offre avec le CV joint (pas encore dessiné). Une colonne de 600 px, un seul bouton, aucun pixel de suivi. Le pied dessiné ici dit qui écrit, d’où vient l’adresse et comment s’opposer (son lien ouvre la page d’opposition, qui demande une confirmation) : c’est le pied complet, celui d’une offre de mission freelance. Proposé dans la spec, à confirmer : une candidature spontanée le garde sans le SIRET, une réponse à une offre n’a qu’une signature. Décidé le 21/12 : ils partent d’une boîte à part chez OVHcloud, avec une adresse à la racine du domaine que reçoit iCloud, et les réponses arrivent sur ton adresse de contact. L’expéditeur des planches, bonjour@arthurhamelin.fr, est l’adresse que tu as choisie. Outil choisi le 21/12 : nuxt-email-renderer, MJML en repli si le test dans Outlook échoue ; les deux comparatifs sont dans la spec. Le destinataire est inventé pour la maquette.",
       "w": 420,
       "x": 3360,
       "y": 0
@@ -761,7 +779,7 @@
     "n6": {
       "fill": "blue",
       "page": "prive",
-      "text": "Espace privé (Spec 21). Pour toi seul, en français, sans mot de passe : une clé d’accès (Touch ID, Face ID). Cinq écrans : tableau de bord, carnet de contacts, lettres, CV, sécurité. Chaque e-mail est relu, puis confirmé avec la clé d’accès avant de partir ; 20 par jour au plus. À trancher : la base de données en veille (gratuit, quelques secondes d’attente après une pause : planche « la base se réveille ») ou gardée éveillée (payant). Les contacts sont inventés pour la maquette.",
+      "text": "Espace privé (Spec 21). Pour toi seul, en français, sans mot de passe : une clé d’accès (Touch ID, Face ID). Ta demande du 22/12 : c’est d’abord l’outil pour suivre tes candidatures (Spec 28), et le contact, l’e-mail, la lettre et le CV se rangent sous chaque candidature. Six écrans : tableau de bord, candidatures, carnet de contacts, lettres, CV, sécurité. Chaque e-mail est relu, puis confirmé avec la clé d’accès avant de partir ; 20 par jour au plus. À trancher : la base de données en veille (gratuit, quelques secondes d’attente après une pause : planche « la base se réveille ») ou gardée éveillée (payant). Candidatures, contacts et entreprises : tout est inventé.",
       "w": 420,
       "x": 4550,
       "y": 0
@@ -769,7 +787,7 @@
     "n7": {
       "fill": "blue",
       "page": "cv",
-      "text": "CV générés (Spec 23). Tout vient de content/*.yaml : aucun fait inventé, ni téléphone, ni adresse postale. Deux styles (celui du site, et « ATS » pour les logiciels de recrutement), chacun en une page et en version complète, en français et en anglais : huit fichiers refaits à chaque mise en production. Les planches sont au format A4 et mesurées : la version « une page » tient sur une page. Entre crochets, ce qui manque encore aux fichiers de contenu : l’accroche et les langues parlées.",
+      "text": "CV générés (Spec 23). Tout vient de content/*.yaml : aucun fait inventé, ni téléphone, ni adresse postale. Deux styles (celui du site, et « ATS » pour les logiciels de recrutement), chacun en une page et en version complète, en français et en anglais : huit fichiers refaits à chaque mise en production. Les planches sont au format A4 et mesurées : la version « une page » tient sur une page. Entre crochets, ce qui manque encore aux fichiers de contenu : l’accroche et les langues parlées. Sous « Compétences », la mention demandée le 22/12 sur les paradigmes : sa formulation est une proposition, à valider.",
       "w": 420,
       "x": 3702,
       "y": 0
@@ -860,6 +878,8 @@
     "ConnexionMobile.dc.html",
     "AdminTableau.dc.html",
     "AdminSombre.dc.html",
+    "AdminCandidatures.dc.html",
+    "AdminCandidature.dc.html",
     "AdminContacts.dc.html",
     "AdminChargement.dc.html",
     "AdminContact.dc.html",
