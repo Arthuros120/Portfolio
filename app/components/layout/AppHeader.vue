@@ -10,6 +10,9 @@ const direct = ['path', 'projects', 'skills'] as const
 const more = useShownSections(['about', 'recommendations', 'posts'] as const)
 useHeaderDock(useTemplateRef<HTMLElement>('header'))
 const moreOpen = ref(false)
+// The section being read: its link is marked, and "Plus" when it holds it (mockup board Main, issue 180).
+const current = useCurrentSection()
+const moreCurrent = computed(() => more.value.some(id => id === current.value))
 </script>
 
 <template>
@@ -40,12 +43,14 @@ const moreOpen = ref(false)
           :key="id"
           :href="anchor(id)"
           class="nav-link"
+          :class="{ 'is-current': current === id }"
+          :aria-current="current === id ? 'true' : undefined"
         >{{ t(`nav.${id}`) }}</a>
         <UPopover v-model:open="moreOpen">
           <button
             type="button"
             class="nav-link gap-1"
-            :class="{ 'is-open': moreOpen }"
+            :class="{ 'is-open': moreOpen, 'is-current': moreCurrent }"
           >
             {{ t('nav.more') }}
             <UIcon
@@ -65,6 +70,8 @@ const moreOpen = ref(false)
                 :key="id"
                 :href="anchor(id)"
                 class="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium hover:bg-elevated hover:text-highlighted"
+                :class="{ 'bg-elevated text-highlighted': current === id }"
+                :aria-current="current === id ? 'true' : undefined"
                 @click="moreOpen = false"
               >{{ t(`nav.${id}`) }}</a>
             </div>
@@ -196,7 +203,8 @@ $along: calc(4% + var(--hp-p, 0) * 92%);
   cursor: pointer;
 
   &:hover,
-  &.is-open {
+  &.is-open,
+  &.is-current {
     background: var(--ui-bg-elevated);
     color: var(--ui-text-highlighted);
   }

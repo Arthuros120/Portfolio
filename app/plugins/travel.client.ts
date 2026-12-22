@@ -1,6 +1,6 @@
 /**
  * Anchor navigation (Spec 02, mockup board Main `travel`). Every same-page anchor scrolls in the
- * page instead of jumping; Contact and the return to the top are the "big" travels that raise the
+ * page instead of jumping; Contact and the returns to the scene (top, `#path`) are the "big" travels that raise the
  * sea and send the boat across (TripLayer). Duration follows the distance (1.1 to 2.4 s for a big
  * travel). Links stay real anchors: without JavaScript they jump. Focus lands where the travel ends,
  * the hash is written at the end. A wheel or a touch hands the page back; a second activation or
@@ -107,7 +107,8 @@ export default defineNuxtPlugin(() => {
     clearTimeout(timer)
     const from = scrollY
     const distance = to - from
-    const big = id === 'contact' || id === 'top'
+    // The mockup's big travels: to the contact, and back up to the scene (the logo, Parcours, the floating return).
+    const big = id === 'contact' || id === 'top' || id === 'path'
     if (reduced() || Math.abs(distance) < 12) {
       scrollTo({ top: to, behavior: 'instant' })
       land(id)

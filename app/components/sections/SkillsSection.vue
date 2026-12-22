@@ -16,6 +16,8 @@ const lang = computed(() => locale.value as 'fr' | 'en')
 
 /** How many tools of each group show before "Voir tous les outils": a fourth would leave the EcoIndex no margin above C. */
 const FIRST = 3
+/** The tip's and the panel's opening, as the mockup's `.sk-tip` slides up (issue 180); the closing stays Nuxt UI's. */
+const TIP_IN = 'site-motion data-[state=delayed-open]:animate-[site-tip-in_150ms_ease] data-[state=instant-open]:animate-[site-tip-in_150ms_ease] data-[state=open]:animate-[site-tip-in_150ms_ease]'
 const allGroups = computed(() => {
   const byCategory = new Map<string, Skill[]>()
   for (const skill of props.skills) byCategory.set(skill.category, [...(byCategory.get(skill.category) ?? []), skill])
@@ -230,12 +232,14 @@ function projectOf(id: string) {
       :reference="hinted?.element"
       :text="hinted?.skill.blurb[lang]"
       :content="{ side: 'top', sideOffset: 8 }"
+      :ui="{ content: TIP_IN }"
       aria-hidden="true"
     />
     <UPopover
       :open="pinned !== null"
       :reference="pinned?.element"
       :content="{ side: 'top', sideOffset: 8 }"
+      :ui="{ content: TIP_IN }"
       @update:open="value => value || unpin()"
     >
       <template #content>
