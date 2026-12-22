@@ -351,3 +351,21 @@
     font-weight: 400;
   }
 }
+
+/* Openings of the mockup (board Main `.ovl`, `.dlg`, `.sk-tip`): the backdrop fades in, a dialog rises a little,
+   a skill's tip slides up. Stopped under reduced motion, by the system or by the accessibility panel (Spec 13). */
+@keyframes site-overlay-in {
+  from { opacity: 0; }
+}
+@keyframes site-dialog-in {
+  from { opacity: 0; transform: translateY(0.4rem) scale(0.985); }
+}
+@keyframes site-tip-in {
+  from { opacity: 0; transform: translateY(0.25rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-motion,
+  .to-scene { animation: none !important; }
+}
+html.reduce-motion .site-motion,
+html.reduce-motion .to-scene { animation: none !important; }
