@@ -264,6 +264,12 @@ skills:
     label: "Caddy / Nginx"
     blurb: { fr: "Servir mes applications, avec FrankenPHP pour Symfony.", en: "Serving my applications, with FrankenPHP for Symfony." }
     icon: caddy-nginx
+  - id: traefik
+    category: devops
+    label: "Traefik"
+    # Arthur, 2026-12-22: "Rajoute aussi traefik". The sentence says what the tool is (no source yet on his use); dates are his to give.
+    blurb: { fr: "Le reverse proxy qui route le trafic vers les conteneurs.", en: "The reverse proxy that routes traffic to containers." }
+    icon: traefik
   - id: scaleway
     category: devops
     label: "Scaleway"

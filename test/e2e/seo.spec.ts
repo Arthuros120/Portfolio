@@ -54,7 +54,10 @@ for (const page of pages) {
     expect(link(html, 'alternate', 'fr')).toBe(base)
     expect(link(html, 'alternate', 'en')).toBe(`${base}/en`)
     expect(link(html, 'alternate', 'x-default')).toBe(base)
-    expect(meta(html, 'name', 'description')?.length).toBeGreaterThan(80)
+    // Lengths a results page shows whole (decision 77): a title up to about 60 characters, a description of 120 to 160.
+    expect(html.match(/<title>([^<]*)<\/title>/)?.[1]).toMatch(/^Arthur Hamelin — .{10,45}$/)
+    expect(meta(html, 'name', 'description')?.length).toBeGreaterThanOrEqual(120)
+    expect(meta(html, 'name', 'description')?.length).toBeLessThanOrEqual(160)
     expect(meta(html, 'property', 'og:title')).toMatch(/^Arthur Hamelin — /)
     expect(meta(html, 'property', 'og:url')).toBe(page.canonical)
     expect(meta(html, 'property', 'og:locale')).toBe(page.ogLocale)
