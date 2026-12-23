@@ -18,15 +18,15 @@ path:
       fr: ["Service", "Coordination d’équipe"]
       en: ["Service", "Team coordination"]
     summary:
-      fr: "Premier emploi, tenu en parallèle des études : en activité sans interruption depuis 2020."
-      en: "My first job, held alongside my studies: working without a break since 2020."
+      fr: "Mon premier emploi, et le début d’une habitude : depuis 2020, je n’ai jamais cessé de travailler à côté des études. C’est là, en plein coup de feu, que j’ai appris à tenir le rythme en équipe."
+      en: "My first job, and the start of a habit: since 2020, I have never stopped working alongside my studies. This is where, in the middle of the rush, I learned to keep pace as a team."
     details:
       fr: ["Service en restauration rapide.", "Coordination d’équipe en période d’affluence."]
       en: ["Fast-food service.", "Team coordination at peak times."]
 
   - id: baccalaureate
     kind: education
-    title: { fr: "Baccalauréat, spécialité informatique", en: "Baccalaureate, computer science major" }
+    title: { fr: "Baccalauréat STI2D", en: "Baccalaureate in industrial science and technology (STI2D)" }
     short: { fr: "Bac", en: "Baccalaureate" }
     organization:
       name: Lycée La Colinière
@@ -37,8 +37,8 @@ path:
     it: true
     awarded: true
     summary:
-      fr: "Obtenu en 2021, avec la spécialité informatique."
-      en: "Obtained in 2021, with computer science as a major."
+      fr: "Un bac technologique tourné vers l’ingénierie, obtenu en 2021 avec l’informatique pour spécialité : le point de départ de mon parcours dans le numérique."
+      en: "A technology-track baccalaureate geared towards engineering, obtained in 2021 with computer science as my major: the starting point of my path in tech."
 
   - id: iut-nantes
     kind: education
@@ -57,8 +57,8 @@ path:
       fr: ["Double cursus"]
       en: ["Dual degree"]
     summary:
-      fr: "Deux ans à l’IUT de Nantes, en double cursus avec le diplôme d’ingénieur de Polytech Nantes."
-      en: "Two years at IUT de Nantes, as a dual degree with the Polytech Nantes engineering degree."
+      fr: "Deux diplômes menés de front : pendant deux ans, le DUT Informatique à l’IUT de Nantes en même temps que le début du cycle d’ingénieur de Polytech Nantes."
+      en: "Two degrees at once: for two years, the DUT in computer science at IUT de Nantes together with the start of the Polytech Nantes engineering degree."
 
   - id: polytech-nantes
     kind: education
@@ -78,8 +78,8 @@ path:
       fr: ["Spécialité IDIA", "Data", "IA", "Double cursus", "Alternance"]
       en: ["IDIA major", "Data", "AI", "Dual degree", "Work-study"]
     summary:
-      fr: "Cinq ans de formation d’ingénieur, spécialité IDIA (Data & IA) : en double cursus avec le DUT, puis en alternance chez Enedis."
-      en: "Five years of engineering school, IDIA major (Data & AI): as a dual degree with the DUT, then in work-study at Enedis."
+      fr: "Cinq ans pour devenir ingénieur, avec la data et l’IA pour spécialité : les deux premiers en double cursus avec le DUT, les trois suivants en alternance chez Enedis, un pied à l’école et l’autre sur le terrain."
+      en: "Five years to become an engineer, majoring in data and AI: the first two as a dual degree with the DUT, the next three in work-study at Enedis, one foot at school and the other in the field."
     details:
       fr: ["De 2021 à 2023, double cursus avec le DUT Informatique.", "De 2023 à 2026, alternance chez Enedis."]
       en: ["From 2021 to 2023, dual degree with the DUT in computer science.", "From 2023 to 2026, work-study at Enedis."]
@@ -101,8 +101,8 @@ path:
       fr: ["Conseil client", "Identification des besoins"]
       en: ["Customer advice", "Needs assessment"]
     summary:
-      fr: "Seize mois en magasin de bricolage, toujours en parallèle des études."
-      en: "Sixteen months in a DIY store, still alongside my studies."
+      fr: "Seize mois dans les rayons d’un magasin de bricolage, à côté des études. J’y ai appris à écouter le besoin d’un client avant de parler produit, puis à le transformer en une vente juste : la bonne solution pour lui, une bonne affaire pour le magasin."
+      en: "Sixteen months on the floor of a DIY store, alongside my studies. I learned to listen to what a customer needs before talking products, then to turn it into a fair sale: the right solution for them, good business for the store."
     details:
       fr: ["Conseil client.", "Identification des besoins et proposition de solutions adaptées."]
       en: ["Customer advice.", "Understanding customers’ needs and suggesting the right solutions."]
@@ -122,11 +122,11 @@ path:
     scene: software
     it: true
     keywords:
-      fr: ["Analyse des besoins", "Conception", "Tests", "Maintenance applicative"]
-      en: ["Requirements analysis", "Design", "Testing", "Application maintenance"]
+      fr: ["Architecture microservices", "Migration technologique", "Analyse des besoins", "Conception", "Tests", "Maintenance applicative"]
+      en: ["Microservices architecture", "Technology migration", "Requirements analysis", "Design", "Testing", "Application maintenance"]
     summary:
-      fr: "Trois mois de stage chez un éditeur de logiciels ITSM, à concevoir et améliorer des fonctionnalités."
-      en: "A three-month internship at an ITSM software publisher, designing and improving features."
+      fr: "Mon premier poste d’analyste-programmeur, chez un éditeur de logiciels ITSM dont le produit était en pleine migration technologique. C’est là que j’ai appris à industrialiser mon code, au cœur d’une architecture microservices."
+      en: "My first position as an analyst-programmer, at an ITSM software publisher whose product was in the middle of a technology migration. This is where I learned to industrialise my code, at the heart of a microservices architecture."
     details:
       fr: ["Analyse des besoins, conception et amélioration de fonctionnalités.", "Correction d’anomalies, tests et maintenance applicative."]
       en: ["Requirements analysis, design and improvement of features.", "Bug fixing, testing and application maintenance."]
@@ -142,8 +142,8 @@ path:
       fr: ["Magasinier", "Industrie"]
       en: ["Warehouse work", "Manufacturing"]
     summary:
-      fr: "Un mois de mission comme magasinier en usine, juste avant le début de l’alternance chez Enedis."
-      en: "A one-month assignment as a warehouse worker in a factory, just before my work-study at Enedis began."
+      fr: "Entre Castorama et le premier jour chez Enedis, un mois de mission à l’usine comme magasinier : l’occasion de découvrir l’industrie de l’intérieur plutôt que de laisser un mois vide."
+      en: "Between Castorama and my first day at Enedis, a one-month assignment as a warehouse worker in a factory: a chance to see manufacturing from the inside rather than leave a month empty."
 
   - id: enedis-apprentice
     kind: job
@@ -164,8 +164,8 @@ path:
       fr: ["Alternance", "Pilotage de MonOrga", "Nuxt", "TypeScript", "AdonisJS", "PostgreSQL"]
       en: ["Work-study", "Leading MonOrga", "Nuxt", "TypeScript", "AdonisJS", "PostgreSQL"]
     summary:
-      fr: "Trois ans d’alternance, à piloter MonOrga : une application web interne d’accès à l’organisation et aux contacts de près de 40 000 collaborateurs."
-      en: "Three years of work-study, leading MonOrga: an internal web application giving access to the organisation and contacts of nearly 40,000 employees."
+      fr: "Trois ans d’alternance avec une application entre les mains : MonOrga, l’outil interne qui donne accès à l’organisation et aux contacts de près de 40 000 collaborateurs. Je l’ai pilotée de bout en bout, du besoin métier jusqu’à la mise en production, sans jamais lâcher le code."
+      en: "Three years of work-study with one application in my hands: MonOrga, the internal tool that gives access to the organisation and contacts of nearly 40,000 employees. I led it end to end, from the business need to production, without ever letting go of the code."
     details:
       fr:
         - "Recueil et analyse des besoins métier, traduction en fonctionnalités et suivi jusqu’au déploiement en production."
@@ -197,8 +197,8 @@ path:
       fr: ["Prospection", "Négociation", "Gestion", "Communication"]
       en: ["Prospecting", "Negotiation", "Management", "Communication"]
     summary:
-      fr: "Derrière les platines, en parallèle de Polytech et de l’alternance chez Enedis : une activité de DJ menée comme une petite entreprise. Aujourd’hui, elle continue à un rythme très réduit."
-      en: "Behind the decks, alongside Polytech and my work-study at Enedis: a DJ activity run as a small business. Today it goes on at a much slower pace."
+      fr: "Derrière les platines la nuit, chez Enedis et à Polytech le jour : une activité de DJ menée comme une petite entreprise, jusqu’à trois dates certaines semaines. Aujourd’hui, elle continue à un rythme très réduit."
+      en: "Behind the decks at night, at Enedis and Polytech by day: a DJ activity run as a small business, with up to three gigs some weeks. Today it goes on at a much slower pace."
     details:
       fr:
         - "Des scènes marquantes : le Warehouse à Nantes, le Prohibition pendant la Fête de la musique, l’after de Caballero & JeanJass."
@@ -229,8 +229,8 @@ path:
       fr: ["Stage en anglais", "Marketplace", "Conventions de code", "Tests"]
       en: ["Internship in English", "Marketplace", "Coding conventions", "Testing"]
     summary:
-      fr: "Trois mois en immersion à Miami, en anglais : développement d’une marketplace de réservation de prestations bien-être."
-      en: "Three months immersed in Miami, working in English: building a marketplace for booking wellness services."
+      fr: "Trois mois à Miami, loin de mes repères et entièrement en anglais : j’y ai construit une marketplace de réservation de prestations bien-être, et laissé derrière moi des conventions de code pour qu’elle reste facile à faire évoluer."
+      en: "Three months in Miami, far from home and entirely in English: I built a marketplace for booking wellness services there, and left behind coding conventions to keep it easy to evolve."
     details:
       fr: ["Analyse des besoins, développement de fonctionnalités, correction d’anomalies, tests.", "Mise en place de conventions de code pour améliorer la qualité et la maintenabilité."]
       en: ["Requirements analysis, feature development, bug fixing, testing.", "Introduced coding conventions to improve quality and maintainability."]
@@ -254,5 +254,5 @@ path:
       fr: ["Pilotage de projets", "Applications web internes"]
       en: ["Project management", "Internal web applications"]
     summary:
-      fr: "Dans la continuité de mon alternance : je pilote des projets d’applications web internes."
-      en: "Following on from my work-study: I lead internal web application projects."
+      fr: "La suite logique de trois ans d’alternance : diplôme d’ingénieur en poche, je suis resté chez Enedis, cette fois comme chef de projet, pour piloter des applications web internes."
+      en: "The natural next step after three years of work-study: with my engineering degree in hand, I stayed at Enedis, this time as a project manager, leading internal web application projects."
