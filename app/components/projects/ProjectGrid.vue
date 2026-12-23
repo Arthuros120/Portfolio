@@ -57,14 +57,17 @@ function detailsOf(id: string) {
 /**
  * The capture a card shows: the project's first visual, an image or a video's poster. A restricted project keeps its
  * drawing (no internal screenshot, Spec 05), as does a project without media (issue 173).
+ * A 1x screen gets the thumbnail, a 2x screen the full file (decision 83).
  * @param project The project.
- * @returns The file's URL, or undefined for the drawing.
+ * @returns The thumbnail's URL and the `srcset`, or undefined for the drawing.
  */
-function captureOf(project: Project): string | undefined {
+function captureOf(project: Project): { thumbnail: string, srcset: string } | undefined {
   if (project.restricted) return undefined
   const first = project.media[0]
   if (!first) return undefined
-  return 'image' in first ? first.image : first.poster
+  const full = 'image' in first ? first.image : first.poster
+  const thumbnail = thumbnailOf(full)
+  return { thumbnail, srcset: `${thumbnail} 1x, ${full} 2x` }
 }
 
 /**
@@ -105,7 +108,8 @@ function hasVideo(project: Project): boolean {
           <img
             v-if="captureOf(project)"
             class="project-card__capture"
-            :src="captureOf(project)"
+            :src="captureOf(project)?.thumbnail"
+            :srcset="captureOf(project)?.srcset"
             alt=""
             width="1600"
             height="1000"
