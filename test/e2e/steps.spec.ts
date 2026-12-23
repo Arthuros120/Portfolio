@@ -22,7 +22,8 @@ test.describe('without JavaScript', () => {
 test('a click anywhere on a card opens its step, and the boat stays at the port', async ({ page }) => {
   await gotoHydrated(page, '/')
   const card = page.locator('ol[aria-labelledby="steps-title"] > li').first()
-  await card.scrollIntoViewIfNeeded()
+  // At the top of the window: lower down, the cookie notice of a first visit can cover the card's lower left corner.
+  await card.evaluate(element => element.scrollIntoView({ block: 'start', behavior: 'instant' }))
   const box = (await card.boundingBox())!
   // Lower left of the card, away from its title: the whole card takes the click.
   await page.mouse.click(box.x + 12, box.y + box.height - 8)
