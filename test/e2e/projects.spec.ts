@@ -40,7 +40,9 @@ test('a card shows its project\'s capture, MonOrga and a project without media k
   await expect(cards.nth(1).locator('.project-card__capture')).toHaveCount(0)
   // CashBah opens on its video: the card shows the video's poster, loaded once it scrolls into view.
   const cashba = cards.filter({ hasText: 'CashBah' }).locator('.project-card__capture')
-  await expect(cashba).toHaveAttribute('src', '/projects/cashba/tour-poster.webp')
+  // Its small copy on a 1x screen, the full file on a 2x one (decision 83).
+  await expect(cashba).toHaveAttribute('src', '/projects/cashba/tour-poster.thumb.webp')
+  await expect(cashba).toHaveAttribute('srcset', '/projects/cashba/tour-poster.thumb.webp 1x, /projects/cashba/tour-poster.webp 2x')
   await cashba.scrollIntoViewIfNeeded()
   await expect.poll(() => cashba.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
 })

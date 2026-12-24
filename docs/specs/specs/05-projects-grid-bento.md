@@ -36,6 +36,7 @@ Projects appear as a responsive card grid. A card opens a **detail modal** with 
 - Card activate → project modal, URL becomes `?project=<id>` (Spec 02).
 - Image activate → lightbox above, URL becomes `?project=<id>&image=<n>` (1-based position in the bento); Esc/Back closes top layer first.
 - Empty media: graceful neutral tiles, not broken images. **Built (#33):** a project without media shows its card drawing in place of the bento.
+- **Thumbnails (Arthur, 2026-12-23, issue 193, decision 83):** every project image and video poster is WebP and has a `<name>.thumb.webp` copy beside it, 640 px wide at most, written by `scripts/media-thumbs.sh` (ffmpeg). The modal's tiles show the copy; a card shows it on a 1x screen and the full file on a 2x screen (`srcset`); the lightbox always shows the full file. A unit test fails when a file of `projects.yaml` has no copy.
 - **Built (#33):** the lightbox is a dialog nested in the project's, on the dark theme; its arrows (buttons and ←/→) change `image` without adding history entries, so Back closes the lightbox, then the project.
 - Images are optimised at build (modern formats, explicit dimensions, lazy-loaded below the fold; Spec 18).
 
