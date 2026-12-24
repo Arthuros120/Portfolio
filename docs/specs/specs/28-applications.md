@@ -1,0 +1,98 @@
+# Spec 28 — Applications: the private area as a tool to apply
+
+> Status: **V2 (Lot 2), awaiting Arthur’s review (2026-12-22).** Written from his message of 2026-12-22: “Vois vraiment la partie deux comme un outils de gestions pour postuler” (README decision 79). Reading of the pack, not confirmed by him: “la partie deux” is the V2, so the private area. It is built with small changes on what Specs 21, 22, 23 and 26 already describe: nothing of them is thrown away, the application becomes what holds them together. The same day, on the card “Choisir comment part la lettre quand tu postules par e-mail depuis le site”, he chose **“Texte dans l’e-mail, CV joint”**. Items marked **Recommendation (V2)** are this spec’s own choices. Visual reference: mockup V2, page “V2 : espace privé”, boards “Candidatures : la liste” and “Fiche d’une candidature”.
+
+## Final need
+The private area is first the place where Arthur runs his job search. Each position he aims at is one **application**, followed from the offer he spotted to the final answer, and what he produces for it hangs on it: the CV he sent, the cover letter, the e-mails, the people he talked to, the interviews. Opening the area answers one question: what do my applications need from me today?
+
+## Principles
+- **The application is the central object (Must).** A contact, a cover letter and an e-mail are no longer tools of their own: a letter and an e-mail always belong to one application and are reached from it; a contact is a person of one or several applications.
+- **He does the applying (Must).** The site never applies by itself: it sends nothing without his confirmation (Spec 22), reads no mailbox, visits no job board and fills no careers-site form. It prepares, reminds and keeps track; a status changes when he acts.
+- **Fast to feed (Must).** An application is created in one line, with a job title and a company; the rest can wait.
+- **Never invent facts** (GLOBAL content policy): what is said about him comes from the content files; offers, companies and people are typed or pasted by him.
+- **Not a recruiting suite:** no scoring, no statistics beyond the counts by status, no sharing. One person uses it.
+
+## What an application holds (Must)
+| Part | Content |
+|---|---|
+| The job | Title, company, place (a city or “remote”), contract (`cdi`, `cdd`, `freelance`, `interim`: the four of his availability line), and its kind: `offer` (he answers a published offer) or `spontaneous` (no offer, he approaches the company) |
+| The offer | For the kind `offer`: its reference, its address, where he found it, and its text, pasted (optional, plain text, 20,000 characters at most). Offers disappear from the web: the pasted text is what he re-reads before an interview, and what the letter draft of Spec 26 reads |
+| The people | No, one or several contacts (Spec 22), one of them the main one. An application sent through a form may have none |
+| The documents | The cover letter of the application (Spec 26, optional, one at most) and the CV he sent: which of the eight files (style, length, language) and the date of the build that made it (Spec 23). The file itself is not copied: the CVs change with each release, so the sheet records which one left |
+| How it left | `site-mail` (an e-mail sent from the area, Spec 22), `own-mail` (from his own mailbox), `form` (a careers site or a job board), `linkedin`, `other`. Only `site-mail` is done by the site; he records the others in one click |
+| The trail | Dated events, newest first: created, sent, follow-up, answer received, interview (date and time, by phone, by video or on site, with whom, a note), offer received, closed. An e-mail sent from the area and a letter exported add their own event |
+| What comes next | A next action in a few words and its date; notes in plain text (professional data only: no private address, no personal phone number) |
+
+- **An application sent by e-mail from the area (decided by Arthur on 2026-12-22):** the text of its cover letter is the body of the e-mail and the CV is attached (Spec 22, template `application`). The CV attached is whichever of the four variants he picks for that application (“Le cv peut être l’un des modèle”, the same day). The site makes and attaches no PDF of the letter, so no headless browser runs in production; for a careers site, the letter is saved as a PDF from the print view (Spec 26).
+- The address of an offer is stored and shown as a link (`http:` or `https:` only, `rel="noopener noreferrer"`). **The server never requests it (Must):** no preview, no fetch of the offer, so an address typed or pasted can make the server call nothing.
+
+## Statuses (Must)
+Six, in French in the screens, set by him:
+
+| Id | Label | Meaning |
+|---|---|---|
+| `to-prepare` | À préparer | Spotted; nothing sent yet |
+| `sent` | Envoyée | The application left |
+| `answered` | Réponse reçue | Someone answered; a next step is to arrange |
+| `interview` | Entretien | One interview at least is planned or done |
+| `offer` | Proposition | They made an offer |
+| `closed` | Close | Over, with its outcome: `accepted`, `refused` (by them), `declined` (by him), `no-answer`, `withdrawn` |
+
+- **Recommendation (V2):** these six and these outcomes; his call.
+- Sending the first e-mail of an application from the area sets it to `sent` and records the CV that was attached. Every other change is his click (“Marquer…”); any status can be set by hand, forwards or back, and each change adds an event.
+- **A follow-up is an event, not a status.** Seven days after an application was sent with no answer, it shows under “À relancer”; two follow-ups at most (Spec 22); seven days after the second, the area proposes to close it as “sans réponse”. Nothing is sent and nothing closes on its own.
+- **The statuses of the contacts disappear** (the six of the first version of Specs 21 and 22): the contacts table shows the status of the person’s latest application.
+
+## Screens (Must)
+French only, like the rest of the area (Spec 21).
+- **Tableau de bord:** “À relancer” (applications sent seven days ago or more with no answer, the oldest first), “Réponses et entretiens” (answers to handle and interviews to come, by date), the applications by status, then what was already there: the e-mails left today under the cap, the state of the CVs, the data about to be deleted.
+- **Candidatures:** the table of the applications (job, company, place and contract; status; date and way it left, follow-ups; main contact; next action), filtered by status, searched by job or company, sorted by the date of the next action. Quick add in one line: job, company, address of the offer, where he found it.
+- **Fiche d’une candidature:** the offer, how it left and the documents, the people, the trail. Its actions: “Écrire” opens the composer of Spec 22 with the contact and the right template (`application` or `first-contact` before the sending, `follow-up` after it, `thank-you` after an interview); “Lettre” opens the letter of this application (Spec 26); “Marquer…” changes the status; “Entretien” adds an interview; “Supprimer”.
+- **Carnet de contacts** and **Lettres** remain as lists, to find a person or a letter; each row leads to its application. A contact with no application is allowed (someone met, kept for later).
+- Keyboard first (Should): `C` new application, `/` search, and on an open sheet `E` write and `L` letter. On a phone the table becomes a list.
+- **Could, not in this round:** a board with one column per status and cards to drag (a list is faster to scan and to build, and works on a phone); a calendar file (`.ics`) for an interview; a few counts over time (applications sent per week, share of answers).
+
+## What changes in the other specs
+- **Spec 21:** the area is presented as the tool of his applications; the screens, the tables and the routes below; the statuses move from the contacts to the applications.
+- **Spec 22:** an e-mail belongs to an application; a fourth template, `application`, answers a published offer with the CV attached; the footer depends on the kind of the application; “who the mails are for first” is answered: applying.
+- **Spec 23:** the application records which CV was sent; the CV gains the sentence on paradigms (decision 80).
+- **Spec 26:** a letter belongs to an application, which gives it the company, the job, the reference and the person; the offer text is read from the application.
+
+## Data expected
+| Table | Holds |
+|---|---|
+| `applications` | job title, company, place, contract, kind, reference, address and source of the offer, offer text, status, outcome, way it left, date sent, CV sent (variant and build date), next action and its date, notes, created, updated |
+| `application_contacts` | application, contact, main one or not |
+| `application_events` | application, date, type, and what the type needs (the interview’s format and people, the id of the mail or of the letter) |
+
+- `mails` and `letters` (Specs 22 and 26) each gain a mandatory reference to their application.
+- Bounds, checked by the `zod` schemas of the routes: job title and company 120 characters each, an address 500, the offer text 20,000, the notes 5,000, a next action 140.
+- Indexes on `applications(status, next_action_at)` and `applications(sent_at)`: the dashboard stays one query (Spec 21, “Fast by construction”).
+- Routes under `/admin/candidatures` and `/api/admin/applications`, behind the middleware and the rules of Spec 21 like every route of the area; deleting an application asks for a fresh sign-in.
+
+## Personal data and security (Must)
+- An application is about a company and a job; the people are its contacts, under the rules of Specs 21 and 22. **Deleting a contact** (his choice, an objection, the three years) deletes the e-mails and the letters addressed to that person; the application stays, without the person, and its trail keeps the dates without the texts.
+- **Retention:** an application is deleted three years after its last change, with its trail, its e-mails and its letter (the period of Spec 21, to re-check when implementing). The dashboard counts what is about to go.
+- “Exporter” on a contact (Spec 21) also lists the applications the person belongs to, by job and company.
+- Text only, escaped at display. The offer text is untrusted: it is never rendered as HTML, and it leaves the server only for the letter draft he asks for (Spec 26, where it is passed as data).
+- Logs never hold the text of an offer or of a note. The endpoints of the applications join the security review of Spec 21.
+
+## Open questions (ask Arthur)
+- The reading of “la partie deux” (the V2), and how far “postuler” goes: jobs only, or freelance missions too (the contract `freelance` covers them here).
+- The six statuses, the outcomes, and the follow-up rhythm (seven days, two follow-ups).
+- The lighter footer of an e-mail that answers an offer (Spec 22, “Law”): this spec’s reading of the CNIL’s definition, to confirm.
+- Keeping the text of an offer until the application is deleted.
+- The board by status, the calendar file of an interview, a salary field: say if one is wanted.
+
+## Acceptance criteria
+- An application is created with a job title and a company only, in one line, and shows under “À préparer”.
+- An e-mail or a letter cannot exist without an application (a constraint of the database, tested).
+- Sending the first e-mail of an application sets it to `sent`, records the CV attached and adds the event; no other status changes without his click.
+- The e-mail of an application carries the text of its letter and one attachment, the CV; no route of the area makes or attaches a PDF of a letter.
+- An application sent seven days ago with no answer shows under “À relancer”; after two follow-ups no third is offered.
+- Creating or opening an application makes the server send no request to the address of its offer (test).
+- Deleting a contact deletes its e-mails and its letters and leaves the application without the person.
+- Without a session, every route of the applications answers 401 (the route-list test of Spec 21); axe finds nothing on the two screens; everything works with the keyboard and at 320 px; public pages get no extra JavaScript, request or cookie.
+
+## Dependencies
+Specs 13, 14, 17, 19, 21, 22, 23, 26.

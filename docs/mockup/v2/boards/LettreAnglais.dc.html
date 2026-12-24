@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lettre en anglais, style du site (A4)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0069a8}a:hover{color:#00598a}
+.r{--bg:#ffffff;--tx:#314158;--hi:#0f172b;--mu:#62748e;--bd:#e2e8f0;--bda:#cad5e2;--el:#f1f5f9;--pri:#00a6f4;--ptx:#0069a8;--pbg:#0069a8;--pon:#ffffff;--tint:#f3faff;--chip:#e4f3ff;--ac:#ffc233;--acTx:#0f172b;--deep:#0069a8;--sky:#f6fbff;--sky2:#dcf0ff;--sea1:#d8eefe;--sea2:#b3defd;--sea3:#88cbfb;--hull:#0f172b;--sail:#00a6f4;--jib:#9dd4fc;--win:#b1ddfd;--cloud:#e3f1fd;--coast:#bdd1e3;--gull:#62748e;--sun:#ffc233;--pile:#62748e;--warn:#7a4b00;--warnBg:#fff4d6;background:var(--bg);color:var(--tx);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;text-align:left}
+.r.dk,.r .dk{--bg:#0f172b;--tx:#e2e8f0;--hi:#ffffff;--mu:#90a1b9;--bd:#1d293d;--bda:#314158;--el:#1d293d;--pri:#00bcff;--ptx:#00bcff;--pbg:#00bcff;--pon:#0f172b;--tint:#121f36;--chip:#152b45;--ac:#ffc233;--acTx:#0f172b;--deep:#0a1222;--sky:#101b30;--sky2:#152b45;--sea1:#162e48;--sea2:#1b486a;--sea3:#1d6590;--hull:#ffffff;--sail:#00bcff;--jib:#1d638d;--win:#00bcff;--cloud:#182d48;--coast:#253a54;--gull:#90a1b9;--sun:#e2e8f0;--pile:#3b4d66;--warn:#ffd77a;--warnBg:#3a2c08}
+.r,.r *{box-sizing:border-box}
+.r a{color:var(--ptx)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
+.ch{margin:0;font-family:"Chewy",ui-rounded,system-ui,sans-serif;font-weight:400;letter-spacing:.005em;line-height:1.1;color:var(--hi)}
+.ub{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 16px;border:1px solid transparent;border-radius:9999px;background:transparent;color:var(--tx);font-family:inherit;font-size:14px;line-height:20px;font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer}
+.r a.ub{color:var(--tx)}
+.ub.out,.r a.ub.out{background:var(--bg);border-color:var(--bda)}
+.ub.pri,.r a.ub.pri{background:var(--pbg);color:var(--pon)}
+.ub.ac,.r a.ub.ac{background:var(--ac);color:var(--acTx);font-weight:600}
+.ub.sm{min-height:44px;padding:4px 12px;font-size:13px}
+.more,.r a.more{display:inline-flex;align-items:center;min-height:24px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ptx)}
+.ub[aria-disabled="true"]{opacity:.45}
+.card{border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border:1px solid var(--bda);border-radius:6px;background:var(--bg);color:var(--hi);font-size:12px;font-weight:500;line-height:20px;white-space:nowrap}
+.chip.b{border-color:transparent;background:var(--chip);color:var(--ptx)}
+.chip.y{border-color:transparent;background:var(--ac);color:var(--acTx)}
+.chip.g{border-color:transparent;background:var(--el);color:var(--tx)}
+.chip.k{border-color:var(--hi);background:var(--hi);color:var(--bg)}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wm{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--hi);text-decoration:none;white-space:nowrap}
+.r a.wm{color:var(--hi)}
+.wm b{color:var(--ptx)}
+.mu{color:var(--mu)}.hi{color:var(--hi)}
+.nt{display:flex;gap:12px;align-items:flex-start;margin:0;font-size:12px;line-height:1.5;color:var(--mu)}
+.nt b{flex:none;padding:0 6px;border:1px dashed var(--bda);border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:10.5px;font-weight:400;line-height:18px}
+.s-sail{fill:var(--sail)}.s-jib{fill:var(--jib)}.s-hull{fill:var(--hull)}.s-boom{fill:none;stroke:var(--hull);stroke-width:2.2;stroke-linecap:round}.s-win{fill:var(--win)}
+.s1{fill:var(--sea1)}.s2{fill:var(--sea2)}.s3{fill:var(--sea3)}.s-cloud{fill:var(--cloud)}.s-coast{fill:var(--coast)}.s-gull{fill:none;stroke:var(--gull);stroke-width:1.6;stroke-linecap:round}.s-sun{fill:var(--sun)}.s-pile{fill:var(--pile)}.s-deck{fill:var(--bg);stroke:var(--pile);stroke-width:2}
+.wl{display:block;width:100%;height:34px;overflow:visible}
+.wl path.l{fill:none;stroke:var(--pri);stroke-width:2;stroke-linecap:round}
+.wl path.g{fill:none;stroke:var(--bda);stroke-width:1.5;stroke-linecap:round}
+.sk{display:block;border-radius:6px;background:var(--el);animation:sk 1.6s ease-in-out infinite alternate}
+.sk.p{border-radius:9999px}
+@keyframes sk{from{opacity:1}to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.lt{position:relative;width:794px;height:1123px;overflow:hidden;background:#fff;font-size:14.7px;line-height:1.5}
+.lt p{margin:0}
+.lt .band{position:relative;height:112px;overflow:hidden}
+.lt .band .id{position:absolute;left:76px;top:22px;right:280px}
+.lt .band h1{font-size:34px;line-height:1}
+.lt .role{margin-top:3px;font-size:15.5px;font-weight:700;color:var(--ptx)}
+.lt .bd{padding:20px 76px 0}
+.lt .me{color:var(--mu)}
+.r .lt .me a,.lt .me a{color:var(--ptx);text-decoration:none}
+.lt .to{width:300px;margin:18px 0 0 auto;color:var(--hi)}
+.lt .to b{display:block}
+.lt .dt{width:300px;margin:16px 0 0 auto}
+.lt .sj{margin-top:22px;font-weight:700;color:var(--ptx)}
+.lt .gr{margin-top:20px}
+.lt .tx p{margin-top:11px}
+.lt .sg{margin-top:24px}
+.lt .sg svg{display:block;width:150px;height:8px;margin-bottom:8px}
+.lt .sg path{fill:none;stroke:var(--jib);stroke-width:1.6;stroke-linecap:round}
+.lt .sg b{font-family:"Chewy",ui-rounded,system-ui,sans-serif;font-size:22px;font-weight:400;line-height:1.1;color:var(--hi)}
+.lt .pj{margin-top:14px;color:var(--mu)}
+.lt .pg{position:absolute;left:76px;right:76px;bottom:40px;display:flex;justify-content:space-between;color:var(--mu)}
+.lt .ph{color:var(--warn);background:var(--warnBg);border-radius:4px;padding:0 4px}
+.lp{box-sizing:border-box;width:794px;height:1123px;overflow:hidden;padding:76px 76px 0;background:#fff;color:#000;font-family:"Atkinson Hyperlegible",Arial,Helvetica,sans-serif;font-size:14.7px;line-height:1.5}
+.lp *{box-sizing:border-box}
+.lp p{margin:0}
+.lp h1{margin:0;font-size:21px;line-height:1.25}
+.lp .to{margin-top:26px}
+.lp .dt{margin-top:20px}
+.lp .sj{margin-top:20px;font-weight:700}
+.lp .gr{margin-top:20px}
+.lp .tx p{margin-top:11px}
+.lp .sg{margin-top:26px}
+.lp .pj{margin-top:16px}
+.bn{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:10px 12px;border-radius:8px;background:var(--chip);color:var(--ptx);font-size:13.5px;line-height:1.45}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two h3{margin:0 0 6px;font-size:13px;color:var(--hi)}
+.two ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5}
+</style>
+</helmet>
+<div class="r lt" lang="en"><div class="band"><svg viewBox="0 0 794 112" width="794" height="112" aria-hidden="true" style="display:block"><defs><linearGradient id="sk35" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky)"></stop><stop offset="1" style="stop-color:var(--sky2)"></stop></linearGradient></defs><rect width="794" height="112" fill="url(#sk35)"></rect><circle class="s-sun" cx="548" cy="46" r="23.1" opacity=".18"></circle><circle class="s-sun" cx="548" cy="46" r="16.5" opacity=".3"></circle><circle class="s-sun" cx="548" cy="46" r="11"></circle><path class="s-cloud" transform="translate(619 25) scale(0.45)" d="M0 0a20 20 0 0 1 37-10 17 17 0 0 1 29 12 14 14 0 0 1-3 28H4a16 16 0 0 1-4-30z"></path><path class="s-cloud" transform="translate(746 44) scale(0.4)" d="M0 0a20 20 0 0 1 37-10 17 17 0 0 1 29 12 14 14 0 0 1-3 28H4a16 16 0 0 1-4-30z"></path><path class="s-gull" transform="translate(492 59)" d="M0 0q7-8 13 0q6-8 13 0M54 24q5-6 10 0q5-6 10 0"></path><path class="s1" d="M-40 84 q24.8125 -4 49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 V112 H-40 Z"></path><path class="s2" d="M-30 92.4 q19.85 -4 39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 V112 H-30 Z"></path><g transform="translate(676 99.68) scale(0.42)"><path class="s-sail" d="M2 -131 L2 -43.5 L-44 -41.5 C-37 -73 -20 -108 2 -131 Z"></path><path class="s-jib" d="M8 -119 L56 -23 C40 -22 22 -25 9 -31 C13 -60 12 -92 8 -119 Z"></path><rect class="s-hull" x="3.5" y="-137" width="2.6" height="127"></rect><path class="s-boom" d="M4.5 -43.2 L-45.5 -41.1"></path><path class="s-sail" d="M6.1 -137 L6.1 -146 Q13 -147 21 -142.5 Q13 -141 6.1 -139 Z"></path><path class="s-hull" d="M-20 -12 L-17 -25 Q-16.5 -27 -14 -27 L15 -27 Q18.5 -27 20 -24.5 L26 -12 Z"></path><path class="s-hull" d="M-52 -17 C-30 -11 20 -11 58 -23 C52 -8 34 8 6 10 C-20 12 -42 8 -49 -4 Z"></path><path class="s-win" d="M-8 -18.1 A2.5 2.5 0 0 1 -8 -23.1 L11 -23.1 A2.5 2.5 0 0 1 11 -18.1 Z"></path></g><path class="s3" d="M-20 101.36 q15.88 -4 31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 V112 H-20 Z"></path></svg><div class="id"><h1 class="ch">Arthur Hamelin</h1><p class="role">IT project manager</p></div></div><div class="bd"><p class="me">Nantes · <a href="#">arthur.hamelin12@icloud.com</a> · <a href="#">arthurhamelin.fr</a></p><p class="to"><b>Camille Martin</b>Head of Recruitment<br>Company A<br>Nantes</p><p class="dt">Nantes, 21 December 2026</p><p class="sj"><b>Re:</b> application for the position of IT project manager</p><p class="gr">Dear Hiring Manager,</p><div class="tx"><p>I am writing about the IT project manager position that Company A offers in Nantes: it is very close to what I do today.</p><p>I have been a project manager at Enedis since November 2026: following on from my work-study, I lead internal web application projects. During three years of work-study I led MonOrga, an internal web application giving access to the organisation and contacts of nearly 40,000 employees: gathering and analysing business needs, coordinating contributors, testing and acceptance, and following features through to production.</p><p>I trained in computer science at Polytech Nantes, IDIA major (Data &amp; AI), and I spent three months immersed in Miami, working in English, building a marketplace for booking wellness services.</p><p><span class="ph">[Your motivation for this job and this company: the paragraph to write for each letter.]</span></p><p>I will be available from 2 April 2027 and would be glad to meet you for an interview.</p><p>Yours sincerely,</p></div><div class="sg"><svg viewBox="0 0 150 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 q7.5 -5 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0"></path></svg><b>Arthur Hamelin</b></div><p class="pj">Enclosure: CV</p></div><p class="pg"><span>arthurhamelin.fr</span><span>Letter of 21 December 2026</span></p></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

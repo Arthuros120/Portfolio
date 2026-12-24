@@ -70,7 +70,7 @@ class Component extends DCLogic {
      à une bouée, la personne qui s'y agrippe. side : de quel côté du voilier elle se tient */
   spk(i) {
     const G = this.G, n = this.recsOf(i).length; if (!G || !n) return [];
-    if (this.buoy(i)) { const k = this.pinS() * 1.08, x = this.pinX(i) - 21 * k; return [{ x, y: G.base[this.K.RM] + (5.5 - 31) * k, side: x < G.fx ? -1 : 1 }]; }
+    if (this.buoy(i)) { const g = this.grip(this.kinds[i]); if (!g) return []; const k = this.pinS() * 1.08, h = 29.5 * G.bs * 0.6, a = -g[2] * g[5], x = this.pinX(i) + (g[0] + g[2] * g[3]) * k + h * Math.sin(a); /* la bulle part de sa tête et s'étend à l'opposé du mât, qu'elle ne cache jamais */ return [{ x, y: G.base[this.K.RM] + g[4] * k - h * Math.cos(a), side: g[2], rt: g[2] < 0, by: true }]; }
     const pg = this.pierG(), first = this.kinds.indexOf('port') === i, at = first ? [-0.7, 0.66, 0.87] : [-0.7, 0.635, 0.79, 0.925], y = G.base[this.K.RB] + 2 + pg.top - 32 * G.bs * 0.6;
     return at.slice(0, n).map((a) => ({ x: this.pierX(i) + pg.L * a, y, side: a < 0 ? -1 : 1 }));
   }
@@ -89,7 +89,7 @@ class Component extends DCLogic {
     const box = this.cv && this.cv.closest('.scene'), b = box && box.querySelector('[data-bub]'), a = this.spk(s.pos)[s.open]; if (!b || !a) return;
     const W = box.clientWidth, bw = Math.min(288, W - 16), put = (k, v) => box.style.setProperty('--' + k, Math.round(v) + 'px'); put('bw', bw);
     const h = b.offsetHeight, now = box.querySelector('.now'), lg = box.querySelector('.lg');
-    const lo = G.wide ? G.tx1 + 8 : 8, bl = Math.max(lo, Math.min(W - 8 - bw, a.side < 0 ? a.x + 30 - bw : a.x - 30)), bt = a.y - 13 - h;
+    const lo = G.wide ? G.tx1 + 8 : 8, bl = Math.max(lo, Math.min(W - 8 - bw, a.side < 0 ? a.x + 30 - bw : a.x - 30)), bt = a.y - 13 - (a.by ? 12 : 0) - h;
     const roof = G.wide ? (lg ? lg.offsetTop + lg.offsetHeight : 0) : (now ? now.offsetTop + now.offsetHeight : 0);
     if (bt < roof + 6 || a.x < bl + 14 || a.x > bl + bw - 14) { this.setState({ open: null, mini: true }); this.openAt(s.pos, null, true); return; }
     put('bl', bl); put('bt', bt); put('tl', a.x - bl);
@@ -125,8 +125,8 @@ class Component extends DCLogic {
       { kind: 'school', cat: 'Formation', short: 'Bac', title: 'Baccalauréat, spécialité informatique', org: 'Lycée La Colinière', dates: '2021', from: '2021', a: 2021.5, lane: 1, place: 'Nantes', tags: [], it: true, back: 'School',
         sum: 'Obtenu en 2021, avec la spécialité informatique.' },
       { kind: 'school', cat: 'Formation', short: 'DUT', title: 'DUT Informatique', org: 'IUT de Nantes', dates: '09/2021 – 06/2023', from: '09/2021', a: 2021.667, b: 2023.5, lane: 1, place: '', tags: ['Double cursus'], it: true, back: 'School',
-        sum: 'Deux ans à l’IUT de Nantes, en double cursus avec le diplôme d’ingénieur de Polytech Nantes.' },
-      { kind: 'school', cat: 'Formation', short: 'Polytech', title: 'Diplôme d’ingénieur informatique', org: 'Polytech Nantes', dates: '09/2021 – 10/2026', from: '09/2021', a: 2021.667, b: 2026.833, lane: 2, place: '', it: true, back: 'School',
+        sum: 'Deux ans à l’IUT de Nantes, en double cursus avec le cycle d’ingénieur de Polytech Nantes.' },
+      { kind: 'school', cat: 'Formation', short: 'Polytech', title: 'Formation d’ingénieur en informatique', org: 'Polytech Nantes', dates: '09/2021 – 10/2026', from: '09/2021', a: 2021.667, b: 2026.833, lane: 2, place: '', it: true, back: 'School',
         tags: ['Spécialité IDIA', 'Data', 'IA', 'Double cursus', 'Alternance'],
         sum: 'Cinq ans de formation d’ingénieur, spécialité IDIA (Data & IA)\u00a0: en double cursus avec le DUT, puis en alternance chez Enedis.',
         more: ['De 2021 à 2023, double cursus avec le DUT Informatique.', 'De 2023 à 2026, alternance chez Enedis.'] },

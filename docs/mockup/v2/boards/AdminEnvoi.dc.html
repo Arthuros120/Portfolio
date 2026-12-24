@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Confirmer l’envoi avec la clé d’accès</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0069a8}a:hover{color:#00598a}
+.r{--bg:#ffffff;--tx:#314158;--hi:#0f172b;--mu:#62748e;--bd:#e2e8f0;--bda:#cad5e2;--el:#f1f5f9;--pri:#00a6f4;--ptx:#0069a8;--pbg:#0069a8;--pon:#ffffff;--tint:#f3faff;--chip:#e4f3ff;--ac:#ffc233;--acTx:#0f172b;--deep:#0069a8;--sky:#f6fbff;--sky2:#dcf0ff;--sea1:#d8eefe;--sea2:#b3defd;--sea3:#88cbfb;--hull:#0f172b;--sail:#00a6f4;--jib:#9dd4fc;--win:#b1ddfd;--cloud:#e3f1fd;--coast:#bdd1e3;--gull:#62748e;--sun:#ffc233;--pile:#62748e;--warn:#7a4b00;--warnBg:#fff4d6;background:var(--bg);color:var(--tx);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;text-align:left}
+.r.dk,.r .dk{--bg:#0f172b;--tx:#e2e8f0;--hi:#ffffff;--mu:#90a1b9;--bd:#1d293d;--bda:#314158;--el:#1d293d;--pri:#00bcff;--ptx:#00bcff;--pbg:#00bcff;--pon:#0f172b;--tint:#121f36;--chip:#152b45;--ac:#ffc233;--acTx:#0f172b;--deep:#0a1222;--sky:#101b30;--sky2:#152b45;--sea1:#162e48;--sea2:#1b486a;--sea3:#1d6590;--hull:#ffffff;--sail:#00bcff;--jib:#1d638d;--win:#00bcff;--cloud:#182d48;--coast:#253a54;--gull:#90a1b9;--sun:#e2e8f0;--pile:#3b4d66;--warn:#ffd77a;--warnBg:#3a2c08}
+.r,.r *{box-sizing:border-box}
+.r a{color:var(--ptx)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
+.ch{margin:0;font-family:"Chewy",ui-rounded,system-ui,sans-serif;font-weight:400;letter-spacing:.005em;line-height:1.1;color:var(--hi)}
+.ub{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 16px;border:1px solid transparent;border-radius:9999px;background:transparent;color:var(--tx);font-family:inherit;font-size:14px;line-height:20px;font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer}
+.r a.ub{color:var(--tx)}
+.ub.out,.r a.ub.out{background:var(--bg);border-color:var(--bda)}
+.ub.pri,.r a.ub.pri{background:var(--pbg);color:var(--pon)}
+.ub.ac,.r a.ub.ac{background:var(--ac);color:var(--acTx);font-weight:600}
+.ub.sm{min-height:44px;padding:4px 12px;font-size:13px}
+.more,.r a.more{display:inline-flex;align-items:center;min-height:24px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ptx)}
+.ub[aria-disabled="true"]{opacity:.45}
+.card{border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border:1px solid var(--bda);border-radius:6px;background:var(--bg);color:var(--hi);font-size:12px;font-weight:500;line-height:20px;white-space:nowrap}
+.chip.b{border-color:transparent;background:var(--chip);color:var(--ptx)}
+.chip.y{border-color:transparent;background:var(--ac);color:var(--acTx)}
+.chip.g{border-color:transparent;background:var(--el);color:var(--tx)}
+.chip.k{border-color:var(--hi);background:var(--hi);color:var(--bg)}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wm{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--hi);text-decoration:none;white-space:nowrap}
+.r a.wm{color:var(--hi)}
+.wm b{color:var(--ptx)}
+.mu{color:var(--mu)}.hi{color:var(--hi)}
+.nt{display:flex;gap:12px;align-items:flex-start;margin:0;font-size:12px;line-height:1.5;color:var(--mu)}
+.nt b{flex:none;padding:0 6px;border:1px dashed var(--bda);border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:10.5px;font-weight:400;line-height:18px}
+.s-sail{fill:var(--sail)}.s-jib{fill:var(--jib)}.s-hull{fill:var(--hull)}.s-boom{fill:none;stroke:var(--hull);stroke-width:2.2;stroke-linecap:round}.s-win{fill:var(--win)}
+.s1{fill:var(--sea1)}.s2{fill:var(--sea2)}.s3{fill:var(--sea3)}.s-cloud{fill:var(--cloud)}.s-coast{fill:var(--coast)}.s-gull{fill:none;stroke:var(--gull);stroke-width:1.6;stroke-linecap:round}.s-sun{fill:var(--sun)}.s-pile{fill:var(--pile)}.s-deck{fill:var(--bg);stroke:var(--pile);stroke-width:2}
+.wl{display:block;width:100%;height:34px;overflow:visible}
+.wl path.l{fill:none;stroke:var(--pri);stroke-width:2;stroke-linecap:round}
+.wl path.g{fill:none;stroke:var(--bda);stroke-width:1.5;stroke-linecap:round}
+.sk{display:block;border-radius:6px;background:var(--el);animation:sk 1.6s ease-in-out infinite alternate}
+.sk.p{border-radius:9999px}
+@keyframes sk{from{opacity:1}to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.ad{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh;background:var(--tint)}
+.sb{position:relative;display:flex;flex-direction:column;padding:16px 12px 0;border-right:1px solid var(--bd);background:var(--bg);overflow:hidden}
+.sb .tag{margin:2px 0 16px 2px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:11.5px;color:var(--mu)}
+.sb nav{display:grid;gap:2px}
+.sb nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none}
+.r .sb nav a{color:var(--tx)}
+.r .sb nav a.cur{background:var(--chip);color:var(--ptx);font-weight:600}
+.sb nav .n{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:12px;color:var(--mu)}
+.sb nav .cur .n{color:var(--ptx)}
+.sb .ses{margin-top:auto;padding:0 2px 12px;font-size:12.5px;line-height:1.45;color:var(--mu)}
+.sb .sea{margin:0 -12px}
+.mn{min-width:0;padding:18px 28px 28px}
+.mn .hd1{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;min-height:46px}
+.mn h1.ch{font-size:30px}
+.mn .hd1 .act{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.mn .lead2{margin:2px 0 14px;font-size:14px;color:var(--mu)}
+.pn{padding:14px 16px 16px}
+.pn h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;color:var(--hi)}
+.pn h2 .n{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:12px;font-weight:400;color:var(--mu)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rw{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 0;border-top:1px solid var(--bd);font-size:14px}
+.rw .who{flex:1;min-width:0}
+.rw .who b{display:block;color:var(--hi)}
+.rw .who span{display:block;font-size:12.5px;color:var(--mu)}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.tile{padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);text-decoration:none}
+.tile b{display:block;font-family:"Chewy",ui-rounded,system-ui,sans-serif;font-size:26px;font-weight:400;line-height:1.1;color:var(--hi)}
+.tile span{font-size:12.5px;color:var(--mu)}
+.bar{display:block;height:8px;border-radius:9999px;background:var(--el);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9999px;background:var(--pri)}
+.fd{display:grid;gap:4px;margin:0 0 12px;font-size:13px;color:var(--hi)}
+.fd label,.fd .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600}
+.fd small{font-size:12px;color:var(--mu)}
+.in{display:block;width:100%;min-height:44px;margin:0;padding:8px 12px;border:1px solid var(--bda);border-radius:8px;background:var(--bg);font-family:inherit;font-size:14px;line-height:1.5;color:var(--hi)}
+.in::placeholder{color:var(--mu);opacity:1}
+textarea.in{resize:none}
+.box{padding:8px 12px;border:1px solid var(--bda);border-radius:8px;background:var(--el);font-size:14px;line-height:1.5;color:var(--hi)}
+.cnt{flex:none;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:11.5px;font-weight:400;white-space:nowrap;color:var(--mu)}
+.srch{position:relative;flex:0 1 300px}
+.srch .ic{position:absolute;left:12px;top:13px;color:var(--mu)}
+.srch .in{padding-left:38px;padding-right:36px}
+.srch .kb{position:absolute;right:10px;top:13px}
+.flt{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--bda);border-radius:9999px;background:var(--bg);font-family:inherit;font-size:13px;font-weight:500;color:var(--hi);cursor:pointer}
+.flt.on{border-color:var(--hi);background:var(--hi);color:var(--bg)}
+.flt .mono{font-size:12px;opacity:.8}
+.src{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.src+.src{margin-top:5px}
+.src .kb{flex:none}
+.seg{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--bda);border-radius:9999px;background:var(--bg)}
+.seg button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:9999px;background:transparent;font-family:inherit;font-size:13px;font-weight:500;color:var(--tx);cursor:pointer}
+.seg .on{background:var(--pbg);color:var(--pon)}
+.kb{padding:0 5px;border:1px solid var(--bda);border-radius:4px;background:var(--bg);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:11px;font-weight:400;line-height:16px;color:var(--mu)}
+.tb{width:100%;border:1px solid var(--bd);border-radius:10px;border-collapse:separate;border-spacing:0;overflow:clip;background:var(--bg);font-size:14px}
+.tb th{padding:9px 12px;border-bottom:1px solid var(--bd);background:var(--el);font-size:12px;font-weight:600;text-align:left;color:var(--tx)}
+.tb td{padding:9px 12px;border-bottom:1px solid var(--bd);vertical-align:middle}
+.tb tr:last-child td{border-bottom:0}
+.tb td b{display:block;color:var(--hi)}
+.tb td small{display:block;font-size:12.5px;color:var(--mu)}
+.ok{color:#0a7a4b}.dk .ok{color:#5fd6a2}
+.wn{color:var(--warn)}
+.ck{display:flex;gap:8px;align-items:flex-start;margin:0 0 6px;font-size:13.5px;line-height:1.45}
+.ck .ic{margin-top:1px;width:16px;height:16px}
+.tl{margin:0;padding:0;list-style:none}
+.tl li{position:relative;padding:0 0 14px 22px;font-size:14px}
+.tl li::before{content:"";position:absolute;left:4px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--pri)}
+.tl li::after{content:"";position:absolute;left:8px;top:18px;bottom:0;width:1px;background:var(--bda)}
+.tl li:last-child::after{display:none}
+.tl li.todo::before{background:var(--bg);border:2px solid var(--ac)}
+.tl small{display:block;font-size:12.5px;color:var(--mu)}
+.dl{display:grid;grid-template-columns:132px minmax(0,1fr);gap:8px 12px;margin:0;font-size:14px}
+.dl dt{font-size:12.5px;color:var(--mu);padding-top:2px}
+.dl dd{margin:0;color:var(--hi);overflow-wrap:anywhere}
+.pv{border:1px solid var(--bd);border-radius:12px;background:var(--el);overflow:hidden}
+.pv .tabs{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--bd);background:var(--bg)}
+.dim{position:absolute;inset:0;background:rgba(15,23,43,.5)}
+.dlg{position:absolute;left:50%;top:132px;width:520px;margin:0;padding:0;transform:translateX(-50%);border:1px solid var(--bda);border-radius:14px;background:var(--bg);color:var(--tx);overflow:hidden}
+.dlg .bdy{padding:18px 24px 22px}
+.lg{display:flex;flex-direction:column;min-height:100vh;background:var(--sky)}
+.lg .box{position:relative;z-index:1;width:min(100% - 32px,440px);margin:64px auto 0;padding:28px 28px 26px}
+.msg{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;padding:10px 12px;border-radius:8px;background:var(--warnBg);color:var(--warn);font-size:14px;line-height:1.45}
+.mb{display:flex;align-items:center;gap:8px;min-height:56px;padding:4px 12px;border-bottom:1px solid var(--bd);background:var(--bg)}
+@media (max-width:700px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.mn{padding:14px 14px 24px}.lg .box{margin-top:36px}}
+
+.app{max-width:712px;margin:0 auto}
+.app .hdm{padding:16px 20px;border:1px solid var(--bd);border-radius:14px;background:var(--bg)}
+.app .hdm h1{margin:0 0 12px;font-size:19px;line-height:1.3;color:var(--hi)}
+.app .who{display:flex;gap:12px;align-items:center;font-size:13.5px;line-height:1.45}
+.app .av{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--chip);color:var(--ptx);font-weight:700;font-size:14px}
+.app .pre{display:flex;gap:10px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--bd);font-size:13px;color:var(--mu)}
+.app .pre b{flex:none;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:11px;font-weight:400;line-height:20px}
+.m{width:600px;max-width:100%;margin:16px auto;border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--bg)}
+.m .top{padding:14px 32px}
+.m .bdy{padding:26px 32px 30px}
+.m p{margin:0 0 14px;font-size:16px;line-height:1.6}
+.m h2.ch{font-size:30px;margin:0 0 16px}
+.m .brief{margin:22px 0;padding:14px 18px 16px;border:1px solid var(--bd);border-radius:12px;background:var(--tint)}
+.m .brief h3{margin:0 0 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ptx)}
+.m .brief dl{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px 12px;margin:0;font-size:15px;line-height:1.5}
+.m .brief dt{padding-top:2px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:12px;color:var(--mu)}
+.m .brief dd{margin:0;color:var(--hi)}
+.m .cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:22px 0 26px}
+.m .btn,.r .m a.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:9999px;background:var(--ac);color:#0f172b;font-size:16px;font-weight:700;text-decoration:none}
+.m .files{display:grid;gap:8px;margin:20px 0 26px;padding:0;list-style:none}
+.m .files a{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border:1px solid var(--bda);border-radius:12px;text-decoration:none}
+.r .m .files a{color:var(--hi)}
+.m .files small{display:block;font-size:13px;color:var(--mu)}
+.m .sig{display:flex;gap:14px;align-items:center;padding-top:18px;border-top:1px solid var(--bd);font-size:14.5px;line-height:1.5}
+.m .sig svg{flex:none}
+.ln{display:block}
+.app .nt{color:var(--tx)}
+.m .ftm{padding:20px 32px 22px;background:var(--deep);color:#fff;font-size:14px;line-height:1.55}
+.m .ftm p{margin:0 0 8px;font-size:14px;line-height:1.55}
+.r .m .ftm a{color:#fff}
+.txt{margin:16px 0;padding:22px 24px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--hi);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:480px){.m .top{padding:12px 20px}.m .bdy{padding:22px 20px 26px}.m .ftm{padding:18px 20px 20px}.m h2.ch{font-size:27px}.m .brief dl{grid-template-columns:minmax(0,1fr);gap:2px}.m .brief dd{margin-bottom:8px}.m .btn{width:100%;justify-content:center}.app .who{align-items:flex-start}}
+</style>
+</helmet>
+<div class="r" style="position:relative;min-height:100vh"><div class="ad"><aside class="sb"><a class="wm" href="#" style="font-size:16px"><b>~/</b>arthur-hamelin</a><p class="tag">espace privé</p><nav aria-label="Espace privé"><a href="#" class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>Tableau de bord</a><a href="#" class="cur" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>Candidatures<span class="n">14</span></a><a href="#" class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Carnet de contacts<span class="n">17</span></a><a href="#" class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"></path></svg>Lettres<span class="n">3</span></a><a href="#" class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v5h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>CV<span class="n">8</span></a><a href="#" class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>Sécurité</a></nav><div class="ses"><p style="margin:0 0 8px">Session ouverte sur ce Mac.<span style="display:block">Expire dans 1 h 48 sans activité.</span></p><button type="button" class="ub out sm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path></svg>Se déconnecter</button></div><div class="sea"><svg viewBox="0 0 232 104" width="232" height="104" aria-hidden="true" style="display:block"><defs><linearGradient id="sk26" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky)"></stop><stop offset="1" style="stop-color:var(--sky2)"></stop></linearGradient></defs><rect width="232" height="104" fill="url(#sk26)"></rect><circle class="s-sun" cx="44" cy="30" r="21.0" opacity=".18"></circle><circle class="s-sun" cx="44" cy="30" r="15.0" opacity=".3"></circle><circle class="s-sun" cx="44" cy="30" r="10"></circle><path class="s-cloud" transform="translate(93 14) scale(0.45)" d="M0 0a20 20 0 0 1 37-10 17 17 0 0 1 29 12 14 14 0 0 1-3 28H4a16 16 0 0 1-4-30z"></path><path class="s-gull" transform="translate(144 28)" d="M0 0q7-8 13 0q6-8 13 0M54 24q5-6 10 0q5-6 10 0"></path><path class="s1" d="M-40 56 q14 -4 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 V104 H-40 Z"></path><path class="s2" d="M-30 70.4 q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 V104 H-30 Z"></path><rect class="s-pile" x="93" y="71" width="2.7" height="20"></rect><rect class="s-pile" x="150" y="71" width="2.7" height="20"></rect><rect class="s-pile" x="203" y="71" width="2.7" height="20"></rect><rect class="s-deck" x="81" y="66" width="139" height="3.5" rx="2"></rect><g transform="translate(150 81.68) scale(0.42)"><path class="s-sail" d="M2 -131 L2 -43.5 L-44 -41.5 C-37 -73 -20 -108 2 -131 Z"></path><path class="s-jib" d="M8 -119 L56 -23 C40 -22 22 -25 9 -31 C13 -60 12 -92 8 -119 Z"></path><rect class="s-hull" x="3.5" y="-137" width="2.6" height="127"></rect><path class="s-boom" d="M4.5 -43.2 L-45.5 -41.1"></path><path class="s-sail" d="M6.1 -137 L6.1 -146 Q13 -147 21 -142.5 Q13 -141 6.1 -139 Z"></path><path class="s-hull" d="M-20 -12 L-17 -25 Q-16.5 -27 -14 -27 L15 -27 Q18.5 -27 20 -24.5 L26 -12 Z"></path><path class="s-hull" d="M-52 -17 C-30 -11 20 -11 58 -23 C52 -8 34 8 6 10 C-20 12 -42 8 -49 -4 Z"></path><path class="s-win" d="M-8 -18.1 A2.5 2.5 0 0 1 -8 -23.1 L11 -23.1 A2.5 2.5 0 0 1 11 -18.1 Z"></path></g><path class="s3" d="M-20 85.75999999999999 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V104 H-20 Z"></path></svg></div></aside><main class="mn"><div class="hd1"><h1 class="ch">Écrire à Camille Martin</h1><div class="act"></div></div><p class="lead2"><a href="#">Candidatures</a> / <a href="#">Chef de projet IT · Entreprise A</a> / Nouvel e-mail</p><svg class="wl" viewBox="0 0 992 34" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="g" d="M50 26 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0 q9 -7 18 0 q9 7 18 0"></path><path class="l" d="M0 26 q9 -7 18 0 q9 7 18 0"></path><g transform="translate(49.6 27) scale(0.2)"><path class="s-sail" d="M2 -131 L2 -43.5 L-44 -41.5 C-37 -73 -20 -108 2 -131 Z"></path><path class="s-jib" d="M8 -119 L56 -23 C40 -22 22 -25 9 -31 C13 -60 12 -92 8 -119 Z"></path><rect class="s-hull" x="3.5" y="-137" width="2.6" height="127"></rect><path class="s-boom" d="M4.5 -43.2 L-45.5 -41.1"></path><path class="s-sail" d="M6.1 -137 L6.1 -146 Q13 -147 21 -142.5 Q13 -141 6.1 -139 Z"></path><path class="s-hull" d="M-20 -12 L-17 -25 Q-16.5 -27 -14 -27 L15 -27 Q18.5 -27 20 -24.5 L26 -12 Z"></path><path class="s-hull" d="M-52 -17 C-30 -11 20 -11 58 -23 C52 -8 34 8 6 10 C-20 12 -42 8 -49 -4 Z"></path><path class="s-win" d="M-8 -18.1 A2.5 2.5 0 0 1 -8 -23.1 L11 -23.1 A2.5 2.5 0 0 1 11 -18.1 Z"></path></g></svg><div style="margin-top:10px"><div style="display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:12px;align-items:start"><form class="card pn" action="#"><div class="fd"><label for="to">À</label><input class="in" id="to" type="text" readonly value="Camille Martin &lt;camille.martin@entreprise-a.example&gt;"></div><div class="fd"><span class="lb">Modèle</span><span><span class="seg"><button type="button" aria-pressed="false">Candidature</button><button type="button" class="on" aria-pressed="true">Premier contact</button><button type="button" aria-pressed="false">Relance</button><button type="button" aria-pressed="false">Merci</button></span></span></div><div class="fd"><span class="lb">Langue</span><span><span class="seg"><button type="button" class="on" aria-pressed="true">Français</button><button type="button" aria-pressed="false">English</button></span></span><small>Celle de la fiche du contact.</small></div><div class="fd"><label for="subject">Objet<span class="cnt">52 / 60</span></label><input class="in" id="subject" type="text" value="Chef de projet IT à Nantes, disponible en avril 2027"></div><div class="fd"><label for="preheader">Ligne d’aperçu<span class="cnt">67 / 90</span></label><textarea class="in" id="preheader" rows="2">Mon parcours, mes projets et mon CV tiennent sur un site : le voici.</textarea></div><div class="fd"><label for="body">Ton message</label><small>Texte simple : les sauts de ligne sont gardés, aucune mise en forme.</small><textarea class="in" id="body" rows="11">Je vous écris au sujet du poste de chef de projet IT que propose Entreprise A à Nantes : il ressemble de près à ce que je fais aujourd’hui.
+
+Je suis chef de projet IT chez Enedis depuis novembre 2026, après trois ans d’apprentissage comme ingénieur logiciel data et IA. Je serai disponible à partir du 2 avril 2027.
+
+Plutôt qu’un long message : mon site raconte mon parcours comme une traversée, étape par étape.</textarea></div><div class="fd" style="margin-bottom:14px"><span class="lb">Bloc « En bref »</span><small>Lu dans les fichiers de contenu, non modifiable ici.</small><div class="box"><span class="src">Chef de projet IT chez Enedis, à Nantes <span class="kb">path.yaml</span></span><span class="src">Polytech Nantes, informatique, spécialité IDIA <span class="kb">path.yaml</span></span><span class="src">TypeScript, Nuxt, Vue.js, PostgreSQL, Docker <span class="kb">skills.yaml</span></span></div></div><p class="ck ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>Adresse valide, aucune opposition connue.</span></p><p class="ck ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>Aucun champ entre crochets dans le message.</span></p><p class="ck"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span>Il reste 18 e-mails aujourd’hui.</span></p><p style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0"><button type="button" class="ub out">Envoyer un test</button><button type="button" class="ub pri"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4Z"></path></svg>Envoyer…</button></p></form><section class="pv" aria-label="Aperçu"><div class="tabs"><span class="seg"><button type="button" class="on" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>Ordinateur</button><button type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg>Téléphone</button><button type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>Sombre</button><button type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3"></path><path d="M9 20h6"></path><path d="M12 4v16"></path></svg>Texte</button></span></div><div style="padding:14px"><div style="width:480px;height:843px;margin:0 auto;overflow:hidden"><div style="width:600px;transform:scale(0.8);transform-origin:0 0"><article class="m" style="margin:0" lang="fr"><div class="top"><span class="wm"><b>~/</b>arthur-hamelin</span></div><svg viewBox="0 0 600 124" width="100%" height="124" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="display:block"><defs><linearGradient id="sk25" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky)"></stop><stop offset="1" style="stop-color:var(--sky2)"></stop></linearGradient></defs><rect width="600" height="124" fill="url(#sk25)"></rect><circle class="s-sun" cx="92" cy="40" r="27.3" opacity=".18"></circle><circle class="s-sun" cx="92" cy="40" r="19.5" opacity=".3"></circle><circle class="s-sun" cx="92" cy="40" r="13"></circle><path class="s-cloud" transform="translate(180 19) scale(0.6)" d="M0 0a20 20 0 0 1 37-10 17 17 0 0 1 29 12 14 14 0 0 1-3 28H4a16 16 0 0 1-4-30z"></path><path class="s-cloud" transform="translate(336 32) scale(0.5)" d="M0 0a20 20 0 0 1 37-10 17 17 0 0 1 29 12 14 14 0 0 1-3 28H4a16 16 0 0 1-4-30z"></path><path class="s-gull" transform="translate(264 27)" d="M0 0q7-8 13 0q6-8 13 0M54 24q5-6 10 0q5-6 10 0"></path><path class="s-coast" d="M504 68C540 42 576 38 612 50C648 34 690 38 600 52V68Z"></path><path class="s1" d="M-40 64 q18.75 -4 37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 V124 H-40 Z"></path><path class="s2" d="M-30 82.0 q15.0 -4 30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 t30.0 0 V124 H-30 Z"></path><g transform="translate(452 96.0) scale(0.5)"><path class="s-sail" d="M2 -131 L2 -43.5 L-44 -41.5 C-37 -73 -20 -108 2 -131 Z"></path><path class="s-jib" d="M8 -119 L56 -23 C40 -22 22 -25 9 -31 C13 -60 12 -92 8 -119 Z"></path><rect class="s-hull" x="3.5" y="-137" width="2.6" height="127"></rect><path class="s-boom" d="M4.5 -43.2 L-45.5 -41.1"></path><path class="s-sail" d="M6.1 -137 L6.1 -146 Q13 -147 21 -142.5 Q13 -141 6.1 -139 Z"></path><path class="s-hull" d="M-20 -12 L-17 -25 Q-16.5 -27 -14 -27 L15 -27 Q18.5 -27 20 -24.5 L26 -12 Z"></path><path class="s-hull" d="M-52 -17 C-30 -11 20 -11 58 -23 C52 -8 34 8 6 10 C-20 12 -42 8 -49 -4 Z"></path><path class="s-win" d="M-8 -18.1 A2.5 2.5 0 0 1 -8 -23.1 L11 -23.1 A2.5 2.5 0 0 1 11 -18.1 Z"></path></g><path class="s3" d="M-20 101.2 q12.0 -4 24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 t24.0 0 V124 H-20 Z"></path></svg><div class="bdy"><h2 class="ch">Bonjour Camille,</h2><p>Je vous écris au sujet du poste de chef de projet IT que propose Entreprise A à Nantes : il ressemble de près à ce que je fais aujourd’hui.</p><p>Je suis chef de projet IT chez Enedis depuis novembre 2026, après trois ans d’apprentissage comme ingénieur logiciel data et IA. Je serai disponible à partir du 2 avril 2027.</p><p>Plutôt qu’un long message : mon site raconte mon parcours comme une traversée, étape par étape.</p><div class="brief"><h3>En bref</h3><dl><dt>Aujourd’hui</dt><dd>Chef de projet IT chez Enedis, à Nantes</dd><dt>Formation</dt><dd>Polytech Nantes, informatique, spécialité IDIA (Data &amp; IA)</dd><dt>Outils</dt><dd>TypeScript, Nuxt, Vue.js, PostgreSQL, Docker</dd></dl></div><p class="cta"><a class="btn" href="#">Voir mon parcours</a><a href="#">Télécharger mon CV (PDF)</a></p><div class="sig"><svg viewBox="-60 -150 124 166" width="42" height="56" aria-hidden="true"><g transform="translate(0 0) scale(1)"><path class="s-sail" d="M2 -131 L2 -43.5 L-44 -41.5 C-37 -73 -20 -108 2 -131 Z"></path><path class="s-jib" d="M8 -119 L56 -23 C40 -22 22 -25 9 -31 C13 -60 12 -92 8 -119 Z"></path><rect class="s-hull" x="3.5" y="-137" width="2.6" height="127"></rect><path class="s-boom" d="M4.5 -43.2 L-45.5 -41.1"></path><path class="s-sail" d="M6.1 -137 L6.1 -146 Q13 -147 21 -142.5 Q13 -141 6.1 -139 Z"></path><path class="s-hull" d="M-20 -12 L-17 -25 Q-16.5 -27 -14 -27 L15 -27 Q18.5 -27 20 -24.5 L26 -12 Z"></path><path class="s-hull" d="M-52 -17 C-30 -11 20 -11 58 -23 C52 -8 34 8 6 10 C-20 12 -42 8 -49 -4 Z"></path><path class="s-win" d="M-8 -18.1 A2.5 2.5 0 0 1 -8 -23.1 L11 -23.1 A2.5 2.5 0 0 1 11 -18.1 Z"></path></g></svg><div><span class="mu ln">À bientôt,</span><b class="hi ln">Arthur Hamelin</b><span class="ln">Chef de projet IT · Nantes</span><span class="ln"><a href="#">arthurhamelin.fr</a> · <a href="#">LinkedIn</a> · <a href="#">GitHub</a></span></div></div></div><div class="ftm"><p>Pourquoi ce message ? J’ai trouvé votre adresse sur l’offre publiée par Entreprise A. Je ne m’en sers que pour vous écrire à ce sujet.</p><p>Arthur Hamelin · [statut] · SIRET [SIRET]</p><p style="margin:0"><a href="#">Ne plus recevoir mes e-mails</a> · <a href="#">Mentions légales</a></p></div></article></div></div></div></section></div><div style="margin-top:18px"><p class="nt"><b>maquette</b><span>Confirmation d’envoi : le destinataire est écrit en entier, et l’envoi redemande la clé d’accès (Touch ID, Face ID) si la dernière vérification a plus de cinq minutes. Rien ne part sans cette étape.</span></p></div></div></main></div><div class="dim" aria-hidden="true"></div><dialog open class="dlg" aria-labelledby="send-title"><svg viewBox="0 0 520 34" width="520" height="34" aria-hidden="true" style="display:block"><rect width="520" height="34" style="fill:var(--sky2)"></rect><path class="s1" d="M-40 12 q16 -4 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 V34 H-40 Z"></path><path class="s2" d="M-30 20 q13 -4 26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 V34 H-30 Z"></path><path class="s3" d="M-20 27 q10 -3 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V34 H-20 Z"></path></svg><div class="bdy"><h2 class="ch" id="send-title" style="font-size:26px;margin-bottom:12px">Envoyer cet e-mail ?</h2><dl class="dl" style="grid-template-columns:84px minmax(0,1fr)"><dt>À</dt><dd><b>Camille Martin</b><span style="display:block">camille.martin@entreprise-a.example</span></dd><dt>Objet</dt><dd>Chef de projet IT à Nantes, disponible en avril 2027</dd><dt>Modèle</dt><dd>Premier contact, en français</dd><dt>Depuis</dt><dd>bonjour@arthurhamelin.fr</dd><dt>Réponses</dt><dd>arthur.hamelin12@icloud.com</dd></dl><p style="margin:14px 0 4px;font-size:14px">Ce sera le 3<sup>e</sup> e-mail du jour sur 20. Une fois parti, il ne peut pas être rappelé.</p><p style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0"><button type="button" class="ub pri"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"></path><path d="m21 2-9.6 9.6"></path><circle cx="7.5" cy="15.5" r="5.5"></circle></svg>Confirmer avec ma clé d’accès</button><button type="button" class="ub out">Annuler</button></p></div></dialog></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1375}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

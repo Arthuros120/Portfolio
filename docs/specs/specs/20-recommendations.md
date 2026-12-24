@@ -19,7 +19,7 @@ People Arthur worked with recommend him, and the visitor meets these recommendat
 - **Letters:** the full letter is a **public PDF only when its author agrees**. Without that agreement, the link is replaced by the mention “lettre sur demande” / “letter on request” (Arthur's choice, 2026-12-14).
 
 ## In the scene (Recommendation)
-- A recommendation belongs to **one step** of the path, and each recommendation has **its own speaker**. At a **port** (kind `job`, Spec 04): the crew member next to the harbour office first, then the crewmates on the other side of the pier, in the order of the data. At a **buoy** (any other kind): one character in the water, waist-deep, holding on to the buoy with one arm up; it is drawn only when the step has a recommendation, it **must grip the buoy’s flag pole** (Arthur, 2026-12-14: the prototype does not, see Spec 04, Points to watch), and carries the first one (any other stays in the step details and the section).
+- A recommendation belongs to **one step** of the path, and each recommendation has **its own speaker**. At a **port** (kind `job`, Spec 04): the crew member next to the harbour office first, then the crewmates on the other side of the pier, in the order of the data. At a **buoy** (any other kind): one character **standing on the buoy**, a hand closed on its **flag pole** (Arthur, 2026-12-14: it “must grip the buoy’s flag pole”; see “Character at a buoy” below); it is drawn only when the step has a recommendation and carries the first one (any other stays in the step details and the section).
 - Speakers speak once the boat has arrived (moored at a port, stopped at a buoy). Everything closes as soon as the boat leaves.
 - **Small bubble (rhythm of the prototype):** above each speaker’s head, three dots that hop one after the other, in a loop; until the visitor has opened a recommendation once, the bubble also wiggles, tilts and scales between about 0.9 and 1.2, a short burst every 2.8 s.
 - **Invitation:** on hover or keyboard focus, the small bubble widens into one line of text instead of the dots; the first speaker also shows it by itself once, about a second after arrival, for about four seconds. Wording of the prototype (**Recommendation**, to adapt in the i18n files): “J’ai deux mots à vous dire. Cliquez !” for a quote, “J’ai une lettre pour vous. Cliquez !” for a letter alone (in “vous” since 2026-12-16, GLOBAL). The bubble opens towards the side away from the boat.
@@ -31,7 +31,31 @@ People Arthur worked with recommend him, and the visitor meets these recommendat
 - **Reduced motion:** no hop, no wiggle, no scale: the small bubble is still, the full bubble appears and disappears without animation.
 - Style: the tokens of the scene's step text (day/night), 1px border, card radius, no shadow (Spec 12). **Must (Arthur, 2026-12-17 21:10): no shadow under the recommendations** (“remove the ugly shadow underneath” in “Paroles d’équipage”, added by the mockup v8).
 
-- **Character at a buoy, as built (Arthur, 2026-12-24: "retravaille le bonhomme pour faire en sorte qu'il soit accroché au mât de la bouée"; issue 205, decision 89):** the pier sailor without a cap, at 0.6 of the boat, in `crew-1`, standing on the float (aboard the skiff, legs hidden by the gunwale, at a business step), leaning against the buoy, the hand closed on the pole, on the side away from the pennant, drawn after the buoy. Grips per buoy from the mockup of 2026-12-24 (`grip` and `cling`). Not done yet: the small bubble following the swell, stopping short of the pole and wrapping on a phone.
+## Character at a buoy (Arthur, 2026-12-24)
+His words, with a capture of the mockup where the character floated beside buoy 5 and its bubble was cut by the edge of a phone: “retravaille le bonhomme pour faire en sorte qui soit accrhoché au mat de la boué”. Redrawn in the mockup the same day (the 31 boards that run the scene); the site follows it.
+
+- **Must:** the character holds the buoy’s flag pole, at every buoy shape, by day and by night, on a phone as on a desktop.
+- **The drawing (Recommendation, mockup of 2026-12-24):**
+  - The shapes of the pier sailor, **without a cap** (the cap is Arthur’s alone), at 0.6 of the boat’s scale, in the first crew colour (`crew-1`).
+  - **Standing on the float**, leaning against the buoy, one arm up, the hand on the pole. At a business step it is **aboard the skiff**, behind the mast; the gunwale hides the legs.
+  - Always on the side **away from the pennant**, so the pennant stays readable.
+  - Drawn in the buoy’s own frame and **after the buoy’s shapes**: it rises, falls and tilts with the buoy, and the hand passes in front of the pole.
+  - The grip of each buoy, in the buoy’s units (x across from the buoy’s axis, y up from the waterline as negative values):
+
+| Step kind | Pole (x) | Hand on the pole (y) | Feet, distance from the pole | Feet (y) | Lean towards the pole |
+|---|---|---|---|---|---|
+| Student job | 0 | −38.5 | 15.5 | −6.6 | 0.12 rad |
+| Education | 0 | −40.7 | 15 | −6.8 | 0.14 rad |
+| Internship | 0 | −46.6 | 15.5 | −7 | 0.20 rad |
+| Business (skiff) | −7 | −31 | 11 | −10 | 0.06 rad |
+
+- **Its bubble (Recommendation, mockup of 2026-12-24):**
+  - The small bubble **follows the character in the swell**, its tail on the head. The buoy rides about 20 px either way around its rest level (measured in the mockup): a bubble that stays still covers the character or drifts off it.
+  - It extends **away from the pole** and stops a few pixels past the head: pole, pennant, arm and hand stay visible.
+  - The invitation **wraps onto a second line** when the scene is too narrow; it is never cut by the edge of the screen.
+  - The edge of the tail takes the colour of the bubble’s border in every state.
+  - The full bubble does not move with the swell: it opens above the character, 12 px higher than at a port.
+- **As built on the site (issue 205, decision 89):** the pier sailor without a cap, at 0.6 of the boat, in `crew-1`, standing on the float (aboard the skiff, legs hidden by the gunwale, at a business step), leaning against the buoy, the hand closed on the pole, on the side away from the pennant, drawn after the buoy. Grips per buoy from the mockup of 2026-12-24 (`grip` and `cling`). Not done yet: the small bubble following the swell, stopping short of the pole and wrapping on a phone.
 
 ## In the site (Recommendation)
 - **Step details** (modal of Spec 02): a “recommandations” block after the keywords, listing every recommendation of the step.
@@ -87,7 +111,7 @@ Recommendations are stored **in their step's entry** of the single path file (Sp
 ## Acceptance criteria
 - A recommendation = one entry under its step; the scene, the step details, the step card and the section all follow, with no component edit.
 - On arrival at a step with recommendations, each speaker shows the animated “...” bubble; hover or focus shows the invitation; click, tap or Enter opens the full bubble above that speaker; it never covers the step text; everything disappears when the boat leaves.
-- Two recommendations at a port show on two different characters. A buoy step with a recommendation shows the character clinging to the buoy.
+- Two recommendations at a port show on two different characters. A buoy step with a recommendation shows the character standing on the buoy, a hand on its flag pole; its small bubble follows it in the swell, hides neither the pole nor the hand, and is not cut on a phone.
 - Tablet and phone show the same bubbles, opened by a tap.
 - A letter without the author's agreement is never downloadable; the mention “on request” replaces the link everywhere.
 - No recommendation, no section, no bubble, no count: the site shows nothing empty.

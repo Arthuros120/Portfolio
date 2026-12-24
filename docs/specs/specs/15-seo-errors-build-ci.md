@@ -23,6 +23,7 @@ Production-ready static output, solid SEO, friendly errors, and CI that builds, 
 - Legal notice page and error pages: `noindex`.
 - **Recommendation:** once the domain is live, verify it in Google Search Console and Bing Webmaster Tools by DNS record (no verification file or meta tag in the repo) and submit the sitemap. That is Arthur’s action, outside CI.
 - Performance budgets of Spec 18 are part of SEO (Core Web Vitals). **Lighthouse SEO = 100.**
+- **V2 (Spec 29, awaiting Arthur’s review, 2026-12-22):** a shared link to a project or to a step shows the preview of that view (its title and description, and for a project its own image) while its canonical stays the home page; the rules for titles and meta descriptions cover every public view; the private area and the objection page expose nothing. Until he validates it, the lines above stand.
 
 ## Errors
 - Error pages on-brand (sober, sailing-compatible), in the active language, with a pill button home.

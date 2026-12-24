@@ -282,6 +282,12 @@ body{margin:0;background:#ffffff}
 .bub.mini:hover .dd,.bub.mini:focus-visible .dd,.bub.mini.tz .dd{display:none}
 .bub.mini:hover,.bub.mini:focus-visible,.bub.mini.tz{scale:1.05;border-color:var(--ptx)}
 .bub.mini.call:hover,.bub.mini.call:focus-visible,.bub.mini.call.tz{animation:none}
+.bub.mini.tz::after{border-color:var(--ptx)}
+.bub.mini:hover,.bub.mini:focus-visible,.bub.mini.tz{height:auto;min-height:1.65rem;padding:.2rem .5rem;white-space:normal;text-align:left;line-height:1.3}
+.bub.mini.by{margin-top:var(--bob,0px);margin-left:-6px;border-bottom-left-radius:2px;transform-origin:7px calc(100% + 6px)}
+.bub.mini.by::after{left:2px}
+.bub.mini.by.rt{margin-left:0;margin-right:-6px;border-bottom-left-radius:.5rem;border-bottom-right-radius:2px;transform-origin:calc(100% - 7px) calc(100% + 6px)}
+.bub.mini.by.rt::after{left:auto;right:2px}
 .dd i{width:4px;height:4px;border-radius:50%;background:currentColor;animation:dd 1.2s ease-in-out infinite}
 .dd i:nth-child(2){animation-delay:.15s}.dd i:nth-child(3){animation-delay:.3s}
 @keyframes dd{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-3px);opacity:1}}
@@ -2479,7 +2485,7 @@ class Component extends DCLogic {
      à une bouée, la personne qui s'y agrippe. side : de quel côté du voilier elle se tient */
   spk(i) {
     const G = this.G, n = this.recsOf(i).length; if (!G || !n) return [];
-    if (this.buoy(i)) { const k = this.pinS() * 1.08, x = this.pinX(i) - 21 * k; return [{ x, y: G.base[this.K.RM] + (5.5 - 31) * k, side: x < G.fx ? -1 : 1 }]; }
+    if (this.buoy(i)) { const g = this.grip(this.kinds[i]); if (!g) return []; const k = this.pinS() * 1.08, h = 29.5 * G.bs * 0.6, a = -g[2] * g[5], x = this.pinX(i) + (g[0] + g[2] * g[3]) * k + h * Math.sin(a); /* la bulle part de sa tête et s'étend à l'opposé du mât, qu'elle ne cache jamais */ return [{ x, y: G.base[this.K.RM] + g[4] * k - h * Math.cos(a), side: g[2], rt: g[2] < 0, by: true }]; }
     const pg = this.pierG(), first = this.kinds.indexOf('port') === i, at = first ? [-0.7, 0.66, 0.87] : [-0.7, 0.635, 0.79, 0.925], y = G.base[this.K.RB] + 2 + pg.top - 32 * G.bs * 0.6;
     return at.slice(0, n).map((a) => ({ x: this.pierX(i) + pg.L * a, y, side: a < 0 ? -1 : 1 }));
   }
@@ -2498,7 +2504,7 @@ class Component extends DCLogic {
     const box = this.cv && this.cv.closest('.scene'), b = box && box.querySelector('[data-bub]'), a = this.spk(s.pos)[s.open]; if (!b || !a) return;
     const W = box.clientWidth, bw = Math.min(288, W - 16), put = (k, v) => box.style.setProperty('--' + k, Math.round(v) + 'px'); put('bw', bw);
     const h = b.offsetHeight, now = box.querySelector('.now'), lg = box.querySelector('.lg');
-    const lo = G.wide ? G.tx1 + 8 : 8, bl = Math.max(lo, Math.min(W - 8 - bw, a.side < 0 ? a.x + 30 - bw : a.x - 30)), bt = a.y - 13 - h;
+    const lo = G.wide ? G.tx1 + 8 : 8, bl = Math.max(lo, Math.min(W - 8 - bw, a.side < 0 ? a.x + 30 - bw : a.x - 30)), bt = a.y - 13 - (a.by ? 12 : 0) - h;
     const roof = G.wide ? (lg ? lg.offsetTop + lg.offsetHeight : 0) : (now ? now.offsetTop + now.offsetHeight : 0);
     if (bt < roof + 6 || a.x < bl + 14 || a.x > bl + bw - 14) { this.setState({ open: null, mini: true }); this.openAt(s.pos, null, true); return; }
     put('bl', bl); put('bt', bt); put('tl', a.x - bl);
@@ -2534,8 +2540,8 @@ class Component extends DCLogic {
       { kind: 'school', cat: 'Formation', short: 'Bac', title: 'Baccalauréat, spécialité informatique', org: 'Lycée La Colinière', dates: '2021', from: '2021', a: 2021.5, lane: 1, place: 'Nantes', tags: [], it: true, back: 'School',
         sum: 'Obtenu en 2021, avec la spécialité informatique.' },
       { kind: 'school', cat: 'Formation', short: 'DUT', title: 'DUT Informatique', org: 'IUT de Nantes', dates: '09/2021 – 06/2023', from: '09/2021', a: 2021.667, b: 2023.5, lane: 1, place: '', tags: ['Double cursus'], it: true, back: 'School',
-        sum: 'Deux ans à l’IUT de Nantes, en double cursus avec le diplôme d’ingénieur de Polytech Nantes.' },
-      { kind: 'school', cat: 'Formation', short: 'Polytech', title: 'Diplôme d’ingénieur informatique', org: 'Polytech Nantes', dates: '09/2021 – 10/2026', from: '09/2021', a: 2021.667, b: 2026.833, lane: 2, place: '', it: true, back: 'School',
+        sum: 'Deux ans à l’IUT de Nantes, en double cursus avec le cycle d’ingénieur de Polytech Nantes.' },
+      { kind: 'school', cat: 'Formation', short: 'Polytech', title: 'Formation d’ingénieur en informatique', org: 'Polytech Nantes', dates: '09/2021 – 10/2026', from: '09/2021', a: 2021.667, b: 2026.833, lane: 2, place: '', it: true, back: 'School',
         tags: ['Spécialité IDIA', 'Data', 'IA', 'Double cursus', 'Alternance'],
         sum: 'Cinq ans de formation d’ingénieur, spécialité IDIA (Data & IA)\u00a0: en double cursus avec le DUT, puis en alternance chez Enedis.',
         more: ['De 2021 à 2023, double cursus avec le DUT Informatique.', 'De 2023 à 2026, alternance chez Enedis.'] },
@@ -3575,6 +3581,21 @@ class Component extends DCLogic {
      Formation : une tourelle, son feu sous un toit. Job étudiant : un bidon et son fanion. Stage : un cône et son voyant.
      Blanche avant le passage du voilier, coiffée de bleu après, toute bleue pour l'étape en cours. Son feu s'allume au passage du voilier,
      puis clignote */
+  /* la prise qu'offre chaque bouée, dans son repère : [abscisse du mât, hauteur où la main le serre, côté où se tient la personne (-1 à gauche),
+     distance de ses pieds au mât, hauteur de ses pieds, inclinaison du corps vers le mât en radians].
+     Toujours du côté opposé au fanion. Bidon, tourelle, cône : debout sur le flotteur. Barque : à bord, à l'arrière du mât */
+  grip(kind) { return { job: [0, -38.5, -1, 15.5, -6.6, 0.12], school: [0, -40.7, -1, 15, -6.8, 0.14], intern: [0, -46.6, -1, 15.5, -7, 0.2], biz: [-7, -31, -1, 11, -10, 0.06] }[kind] || null; }
+  /* la personne accrochée à une bouée qui parle (point à surveiller de la Spec 04) : le marin des quais, à sa taille (0,6 du voilier) et à sa couleur,
+     debout sur la bouée, penché contre elle, un bras levé, la main refermée sur le mât. Pas de casquette : c'est celle du marin du voilier.
+     Dessinée dans le repère de la bouée : elle monte, descend et penche avec elle. À bord de la barque, le bordé cache ses jambes */
+  cling(c, i, kind, k, p) {
+    const g = this.grip(kind); if (!g) return;
+    const z = this.G.bs * 0.6 / k, x = g[0] + g[2] * g[3], a = -g[2] * g[5], vx = (g[0] - x) / z, vy = (g[1] - g[4]) / z, ca = Math.cos(a), sa = Math.sin(a);
+    c.save();
+    if (kind === 'biz') { c.beginPath(); c.moveTo(-40, -90); c.lineTo(40, -90); c.lineTo(40, -22.15); c.lineTo(-40, -18.8); c.closePath(); c.clip(); }
+    this.mate(c, x, g[4], z, p.crew[0], -g[2], 1, i * 1.3, p, [vx * ca + vy * sa, vy * ca - vx * sa, a]);
+    c.restore();
+  }
   pin(c, i) {
     if (!this.buoy(i)) return;
     const G = this.G, S = this.S, p = this.pal(), P = this.P2, R = this.K.RM, x = this.pinX(i), kind = this.kinds[i], T = 6.283185307;
@@ -3587,8 +3608,7 @@ class Component extends DCLogic {
     c.rotate(this.clamp(Math.atan(sl) * 0.3, -0.09, 0.09) + Math.sin(S.t * 1.5 + i * 1.9) * 0.035); c.scale(k, k);
     const body = st === 2 ? p.pinOn : p.pin, cap = st === 2 ? p.pin : st ? p.pinOn : p.band, lamp = st ? p.pinOn : p.lamp, lit = st && kind !== 'job' && kind !== 'biz' ? this.blink(i, kind) : 0;
     let ty = -19.4, ry = 0, rr = 8.6;
-    /* une recommandation à cette bouée : quelqu'un s'y agrippe, dans l'eau jusqu'à la taille, un bras levé vers le flotteur */
-    if (this.recsOf(i).length) { c.save(); c.beginPath(); c.rect(-60, -80, 120, 83); c.clip(); this.mate(c, -21, 4, 1, p.crew[1 % p.crew.length], 1, 1, i * 1.3, p); c.restore(); }
+    const rec = this.recsOf(i).length > 0;
     c.fillStyle = p.hull; if (kind !== 'biz') c.fill(P.float);
     if (kind === 'school') {
       c.fillStyle = body; c.fill(P.can); c.fillStyle = cap; c.fill(P.cap);
@@ -3616,6 +3636,10 @@ class Component extends DCLogic {
       if (lit > 0.01) { c.globalAlpha = lit; c.fillStyle = p.glow; c.fill(); c.globalAlpha = 1; }
       ty = -17; ry = -55.4; rr = 7;
     }
+    /* une recommandation à cette bouée : quelqu'un s'y accroche, dessiné après elle pour que sa main passe devant le mât */
+    if (rec) this.cling(c, i, kind, k, p);
+    /* sa petite bulle la suit dans la houle : la pointe reste sur sa tête, la main et le mât restent visibles */
+    if (rec && st === 2) { const box = this.cv && this.cv.closest('.scene'), b = box && box.querySelector('.bub.mini.by'); if (b) b.style.setProperty('--bob', (y + 1.5 * s - G.base[R]).toFixed(1) + 'px'); }
     if (st === 2 && ry && lit > 0.02) {
       /* le feu de l'étape en cours : quatre rayons nets, qui s'allument et s'éteignent avec lui */
       c.strokeStyle = p.glow; c.lineWidth = 1.8; c.lineCap = 'round';
@@ -3927,12 +3951,14 @@ class Component extends DCLogic {
   }
   /* un marin debout sur le quai. coat : la couleur de sa veste, ou rien pour la silhouette en pointillé. look : de quel côté il regarde.
      e : son bras levé, de 0 à 1. ph : son rythme à lui */
-  mate(c, x, y, g, coat, look, e, ph, p) {
+  mate(c, x, y, g, coat, look, e, ph, p, hold) {
     const S = this.S, T = 6.283185307, rm = this.state.reduced, br = rm ? 0 : Math.sin(S.t * 1.6 + ph) * 0.25;
-    c.save(); c.translate(x, y); c.scale(g, g); if (!rm) c.rotate(Math.sin(S.t * 0.9 + ph) * 0.018);
+    c.save(); c.translate(x, y); c.scale(g, g); if (hold) c.rotate(hold[2]); else if (!rm) c.rotate(Math.sin(S.t * 0.9 + ph) * 0.018);
     c.lineCap = 'round'; c.lineJoin = 'round';
     const body = () => { c.beginPath(); c.moveTo(-5.1, -6.4); c.lineTo(-4.3, -18.2 - br); c.quadraticCurveTo(-4, -21.6 - br, 0, -21.6 - br); c.quadraticCurveTo(4, -21.6 - br, 4.3, -18.2 - br); c.lineTo(5.1, -6.4); c.closePath(); };
     const arm = () => {
+      /* une main qui tient : le bras va droit de l'épaule à la prise, sans saluer */
+      if (hold) { c.beginPath(); c.moveTo(look * 3.3, -18.6 - br); c.lineTo(hold[0], hold[1]); return hold; }
       if (e < 0.02) return false;
       const a = 1.5708 - look * this.smooth(e) * (2.55 + (rm ? 0 : 0.36 * Math.sin(S.t * 11 + ph))), sx = look * 3.3, sy = -18.6 - br;
       c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + Math.cos(a) * 8.6, sy + Math.sin(a) * 8.6); return [sx + Math.cos(a) * 8.6, sy + Math.sin(a) * 8.6];
@@ -4784,8 +4810,8 @@ class Component extends DCLogic {
     const rl = this.recsOf(s.pos), speaks = rl.length > 0 && s.said === s.pos && !s.mini, pts = speaks ? this.spk(s.pos) : [], rb = speaks && s.open != null ? rl[s.open] : null;
     const bub = { ...(rb ? recOf(rb) : {}), ...(rb && !rb.q ? { q: 'Lettre de recommandation' } : {}), full: !!rb, cls: rb && s.fit === s.pos + ':' + s.open ? 'on' : 'pre', many: false, hasAct: !!(rb && rb.letter),
       into: () => {}, out: () => {}, key: (e) => this.bubKey(e), shut: () => this.bubShut(true),
-      spk: pts.map((a, k) => ({ cls: (a.side > 0 ? 'rt ' : '') + (s.open === k ? 'gone' : (s.heard ? '' : 'call') + (k === 0 && s.tease && s.open == null ? ' tz' : '')),
-        st: (a.side > 0 ? 'right:' + Math.round(this.G.W - a.x) : 'left:' + Math.round(a.x)) + 'px;top:' + Math.round(a.y) + 'px', exp: s.open === k ? 'true' : 'false',
+      spk: pts.map((a, k) => ({ cls: ((a.rt != null ? a.rt : a.side > 0) ? 'rt ' : '') + (a.by ? 'by ' : '') + (s.open === k ? 'gone' : (s.heard ? '' : 'call') + (k === 0 && s.tease && s.open == null ? ' tz' : '')),
+        st: ((a.rt != null ? a.rt : a.side > 0) ? 'right:' + Math.round(this.G.W - a.x) + 'px;max-width:' + Math.round(a.x + (a.by ? -2 : 9)) : 'left:' + Math.round(a.x) + 'px;max-width:' + Math.round(this.G.W - a.x + (a.by ? -2 : 9))) + 'px;top:' + Math.round(a.y) + 'px', exp: s.open === k ? 'true' : 'false',
         tease: rl[k].q ? 'J’ai deux mots à vous dire. Cliquez !' : 'J’ai une lettre pour vous. Cliquez !', label: 'Recommandation de ' + (rl[k].by || rl[k].role) + ', afficher', tap: () => this.bubTap(k), key: (e) => this.bubKey(e) })) };
     /* le contenu de la halte en cours, posé dans le ciel : nature, rang, titre, organisation, dates, lieu, mots clés. À l'escale, une phrase
        et le contact. Au port de départ, c'est le nom qui tient le ciel : ce texte s'efface (nowOff), et dès que le voilier y retourne */
