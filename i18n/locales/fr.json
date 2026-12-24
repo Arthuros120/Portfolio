@@ -344,7 +344,7 @@
   },
   "seo": {
     "title": "{name} — {role} à {location}",
-    "description": "{name}, {role} à {location}, ingénieur Polytech Nantes (data et IA) : mon parcours, mes projets et mes outils, du besoin à la mise en production.",
+    "description": "{name}, {role} à {location}, formé à Polytech Nantes (data et IA) : mon parcours, mes projets et mes outils, du besoin à la mise en production.",
     "imageAlt": "Arthur Hamelin, son bateau et la traversée de son parcours"
   }
 }

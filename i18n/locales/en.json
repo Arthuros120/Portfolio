@@ -344,7 +344,7 @@
   },
   "seo": {
     "title": "{name} — {role} in {location}",
-    "description": "{name}, {role} in {location}, Polytech Nantes engineer (data and AI): my path, my projects and my tools, from the need to going live.",
+    "description": "{name}, {role} in {location}, trained at Polytech Nantes (data and AI): my path, my projects and my tools, from the need to going live.",
     "imageAlt": "Arthur Hamelin, his boat and the voyage of his path"
   }
 }
