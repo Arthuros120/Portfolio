@@ -93,7 +93,7 @@ The board **“Couleurs de référence”** of the mockup (page “Système de d
 | Footer, ground of the sea | `#0069a8` | `#0a1222` | `--site-deep` |
 
 - The scene colours are not restated here: `app/assets/css/main.css` holds them as hex already, and the board lists them all.
-- **Recommendation (2026-12-24, waiting for Arthur):** the site **pins the `sky` scale to the hex values above**, so that HTML, SVG and canvas show one blue on every screen. Route to verify at implementation: override `--color-sky-50` to `--color-sky-950` in the `@theme` block of `main.css`. The other choice, not recommended: keep the wide-gamut blue everywhere, which means repainting the scene and redoing the mockup in it.
+- **Retained on 2026-12-24, as an application of his rule of 2026-12-18** (the site looks like the mockup “dans les icônes mais aussi les couleurs”): the site **pins the `sky` scale to the hex values above**, so that HTML, SVG and canvas show one blue on every screen. Route to verify at implementation: override `--color-sky-50` to `--color-sky-950` in the `@theme` block of `main.css`. **Arthur has not answered on this point himself**; it is cheap to undo, and the other choice stays his: keep the wide-gamut blue everywhere, which means repainting the scene and redoing the mockup in it.
 - **Must, how to compare:** with the value the browser computes (`getComputedStyle`), or the token source. Never with a colour picker on a screenshot: a capture taken on a Mac is stored in Display P3, where `#00a6f4` reads about `#4aa3ee`.
 
 ## Interactions & states
@@ -113,7 +113,7 @@ The board **“Couleurs de référence”** of the mockup (page “Système de d
 
 ## Acceptance criteria
 - No one-off colours outside tokens without reason.
-- The primary button, a link and the sail of the scene compute to the reference hex of “Colour reference” in both themes; a test holds the expected values (once Arthur confirms the recommendation).
+- The primary button, a link and the sail of the scene compute to the reference hex of “Colour reference” in both themes; a test holds the expected values.
 - Light and dark both pass AA contrast for text and buttons.
 - Switching a token (font, size, contrast) updates the whole site.
 
