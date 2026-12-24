@@ -95,7 +95,7 @@ The board **“Couleurs de référence”** of the mockup (page “Système de d
 | Footer, ground of the sea | `#0069a8` | `#0a1222` | `--site-deep` |
 
 - The scene colours are not restated here: `app/assets/css/main.css` holds them as hex already, and the board lists them all.
-- **Retained on 2026-12-24, as an application of his rule of 2026-12-18** (the site looks like the mockup “dans les icônes mais aussi les couleurs”): the site **pins the `sky` scale to the hex values above**, so that HTML, SVG and canvas show one blue on every screen. Built on the site the same day (issue 205, README decision 89): the scale is declared in `main.css` (`@theme static`) and a unit test holds the values. **Arthur has not answered on this point himself**; it is cheap to undo, and the other choice stays his: keep the wide-gamut blue everywhere, which means repainting the scene and redoing the mockup in it.
+- **Retained on 2026-12-24, as an application of his rule of 2026-12-18** (the site looks like the mockup “dans les icônes mais aussi les couleurs”): the site **pins the `sky` scale to the hex values above**, so that HTML, SVG and canvas show one blue on every screen. Built on the site the same day (issue 205, README decision 89): the scale is declared in `main.css` (`@theme static`) and a unit test holds the values. **Confirmed by Arthur the same day**, in the project chat: “Je veut les couleurs de la maquette que l'on bosse ensemble depuis un moment”.
 - **Must, how to compare:** with the value the browser computes (`getComputedStyle`), or the token source. Never with a colour picker on a screenshot: a capture taken on a Mac is stored in Display P3, where `#00a6f4` reads about `#4aa3ee`.
 
 ## Interactions & states

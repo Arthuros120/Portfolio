@@ -70,7 +70,7 @@ class Component extends DCLogic {
      à une bouée, la personne qui s'y agrippe. side : de quel côté du voilier elle se tient */
   spk(i) {
     const G = this.G, n = this.recsOf(i).length; if (!G || !n) return [];
-    if (this.buoy(i)) { const g = this.grip(this.kinds[i]); if (!g) return []; const k = this.pinS() * 1.08, h = 29.5 * G.bs * 0.6, a = -g[2] * g[5], x = this.pinX(i) + (g[0] + g[2] * g[3]) * k + h * Math.sin(a); /* la bulle part de sa tête et s'étend à l'opposé du mât, qu'elle ne cache jamais */ return [{ x, y: G.base[this.K.RM] + g[4] * k - h * Math.cos(a), side: g[2], rt: g[2] < 0, by: true }]; }
+    if (this.buoy(i)) { const g = this.seat(this.kinds[i]); if (!g) return []; const k = this.pinS() * 1.08, h = 23.1 * G.bs * 0.6, a = -g[2] * g[3], x = this.pinX(i) + g[0] * k + h * Math.sin(a); /* la bulle part de sa tête et s'étend à l'opposé du mât, qu'elle ne cache jamais */ return [{ x, y: G.base[this.K.RM] + g[1] * k - h * Math.cos(a), side: g[2], rt: g[2] < 0, by: true }]; }
     const pg = this.pierG(), first = this.kinds.indexOf('port') === i, at = first ? [-0.7, 0.66, 0.87] : [-0.7, 0.635, 0.79, 0.925], y = G.base[this.K.RB] + 2 + pg.top - 32 * G.bs * 0.6;
     return at.slice(0, n).map((a) => ({ x: this.pierX(i) + pg.L * a, y, side: a < 0 ? -1 : 1 }));
   }

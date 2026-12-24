@@ -130,19 +130,29 @@
      Formation : une tourelle, son feu sous un toit. Job étudiant : un bidon et son fanion. Stage : un cône et son voyant.
      Blanche avant le passage du voilier, coiffée de bleu après, toute bleue pour l'étape en cours. Son feu s'allume au passage du voilier,
      puis clignote */
-  /* la prise qu'offre chaque bouée, dans son repère : [abscisse du mât, hauteur où la main le serre, côté où se tient la personne (-1 à gauche),
-     distance de ses pieds au mât, hauteur de ses pieds, inclinaison du corps vers le mât en radians].
-     Toujours du côté opposé au fanion. Bidon, tourelle, cône : debout sur le flotteur. Barque : à bord, à l'arrière du mât */
-  grip(kind) { return { job: [0, -38.5, -1, 15.5, -6.6, 0.12], school: [0, -40.7, -1, 15, -6.8, 0.14], intern: [0, -46.6, -1, 15.5, -7, 0.2], biz: [-7, -31, -1, 11, -10, 0.06] }[kind] || null; }
-  /* la personne accrochée à une bouée qui parle (point à surveiller de la Spec 04) : le marin des quais, à sa taille (0,6 du voilier) et à sa couleur,
-     debout sur la bouée, penché contre elle, un bras levé, la main refermée sur le mât. Pas de casquette : c'est celle du marin du voilier.
-     Dessinée dans le repère de la bouée : elle monte, descend et penche avec elle. À bord de la barque, le bordé cache ses jambes */
-  cling(c, i, kind, k, p) {
-    const g = this.grip(kind); if (!g) return;
-    const z = this.G.bs * 0.6 / k, x = g[0] + g[2] * g[3], a = -g[2] * g[5], vx = (g[0] - x) / z, vy = (g[1] - g[4]) / z, ca = Math.cos(a), sa = Math.sin(a);
-    c.save();
-    if (kind === 'biz') { c.beginPath(); c.moveTo(-40, -90); c.lineTo(40, -90); c.lineTo(40, -22.15); c.lineTo(-40, -18.8); c.closePath(); c.clip(); }
-    this.mate(c, x, g[4], z, p.crew[0], -g[2], 1, i * 1.3, p, [vx * ca + vy * sa, vy * ca - vx * sa, a]);
+  /* la place qu'offre chaque bouée à qui l'enfourche, dans son repère : [abscisse de l'assise, sa hauteur, côté où elle se trouve (-1 à gauche du mât),
+     inclinaison du buste vers le mât en radians, abscisse où la main serre le mât, sa hauteur, 1 si la jambe pend sur un bordé clair].
+     Toujours du côté opposé au fanion. Bidon, tourelle, cône : à cheval sur le bout du flotteur. Barque : à cheval sur le plat-bord, à l'arrière du mât */
+  seat(kind) { const f = (y) => [-17.2, -7.2, -1, 0.06, -0.6, y, 0]; return { job: f(-36.2), school: f(-40.7), intern: f(-46.6), biz: [-16.5, -19.5, -1, 0.05, -7.6, -31, 1] }[kind] || null; }
+  /* la personne à une bouée qui parle (point à surveiller de la Spec 04) : le marin des quais, à sa taille (0,6 du voilier) et à sa couleur, sans casquette
+     (c'est celle du marin du voilier). À cheval sur la bouée : le buste droit, une jambe pliée qui pend devant, l'autre cachée derrière. Une main serre le mât,
+     l'autre fait coucou quand le voilier arrive ou passe, puis de temps en temps tant qu'il reste là. Sa jambe prend la teinte qui se détache de ce qu'elle
+     enjambe : celle des feux éteints sur un flotteur, celle des coques sur le bordé clair de la barque. Animations réduites : le bras levé, immobile,
+     à l'étape en cours. Dessinée dans le repère de la bouée : elle monte, descend et penche avec elle */
+  ride(c, i, kind, k, p, st) {
+    const g = this.seat(kind); if (!g) return;
+    const S = this.S, T = 6.283185307, rm = this.state.reduced, z = this.G.bs * 0.6 / k, d = g[2], a = -d * g[3], ca = Math.cos(a), sa = Math.sin(a);
+    const ph = i * 1.3, br = rm ? 0 : Math.sin(S.t * 1.6 + ph) * 0.25, sy = -12.2 - br, coat = p.crew[0], vx = (g[4] - g[0]) / z, vy = (g[5] - g[1]) / z;
+    const env = (q, n) => this.smooth(Math.min(q / 0.22, (n - q) / 0.3)), u = S.t - (S.pop[i] != null ? S.pop[i] : 0);
+    let e = rm ? (st === 2 ? 1 : 0) : S.pop[i] != null ? env(u - 0.3, 2.2) : 0; if (!rm && st === 2 && u > 3.6) e = Math.max(e, env((u - 3.6) % 5.2, 1.6));
+    c.save(); c.translate(g[0], g[1]); c.rotate(a); c.scale(z, z); c.lineCap = 'round'; c.lineJoin = 'round';
+    c.fillStyle = coat; c.beginPath(); c.moveTo(-5.1, 0); c.lineTo(-4.3, -11.8 - br); c.quadraticCurveTo(-4, -15.2 - br, 0, -15.2 - br); c.quadraticCurveTo(4, -15.2 - br, 4.3, -11.8 - br); c.lineTo(5.1, 0); c.closePath(); c.fill();
+    /* la jambe : la cuisse vers le mât, le genou plié, le pied qui pend */
+    c.strokeStyle = g[6] ? p.hull : p.lamp; c.lineWidth = 3; c.beginPath(); c.moveTo(-d * 0.6, -0.4); c.lineTo(-d * 3.4, 3); c.lineTo(-d * 2, 7.2); c.stroke();
+    c.fillStyle = p.head; c.beginPath(); c.arc(0, -19.6 - br, 4.3, 0, T); c.fill();
+    const arm = (x0, x1, y1) => { c.strokeStyle = coat; c.lineWidth = 2.9; c.beginPath(); c.moveTo(x0, sy); c.lineTo(x1, y1); c.stroke(); c.fillStyle = p.head; c.beginPath(); c.arc(x1, y1, 1.35, 0, T); c.fill(); };
+    arm(-d * 3.3, vx * ca + vy * sa, vy * ca - vx * sa);
+    if (e > 0.02) { const w = 1.5708 - d * this.smooth(e) * (2.55 + (rm ? 0 : 0.36 * Math.sin(S.t * 11 + ph))); arm(d * 3.3, d * 3.3 + Math.cos(w) * 8.6, sy + Math.sin(w) * 8.6); }
     c.restore();
   }
   pin(c, i) {
@@ -185,8 +195,8 @@
       if (lit > 0.01) { c.globalAlpha = lit; c.fillStyle = p.pinOn; c.fill(); c.globalAlpha = 1; }
       ty = -17; ry = -55.4; rr = 7;
     }
-    /* une recommandation à cette bouée : quelqu'un s'y accroche, dessiné après elle pour que sa main passe devant le mât */
-    if (rec) this.cling(c, i, kind, k, p);
+    /* une recommandation à cette bouée : quelqu'un l'enfourche, dessiné après elle pour que sa jambe pende devant et que sa main passe devant le mât */
+    if (rec) this.ride(c, i, kind, k, p, st);
     /* sa petite bulle la suit dans la houle : la pointe reste sur sa tête, la main et le mât restent visibles */
     if (rec && st === 2) { const box = this.cv && this.cv.closest('.scene'), b = box && box.querySelector('.bub.mini.by'); if (b) b.style.setProperty('--bob', (y + 1.5 * s - G.base[R]).toFixed(1) + 'px'); }
     if (st === 2 && ry && lit > 0.02) {
@@ -500,14 +510,12 @@
   }
   /* un marin debout sur le quai. coat : la couleur de sa veste, ou rien pour la silhouette en pointillé. look : de quel côté il regarde.
      e : son bras levé, de 0 à 1. ph : son rythme à lui */
-  mate(c, x, y, g, coat, look, e, ph, p, hold) {
+  mate(c, x, y, g, coat, look, e, ph, p) {
     const S = this.S, T = 6.283185307, rm = this.state.reduced, br = rm ? 0 : Math.sin(S.t * 1.6 + ph) * 0.25;
-    c.save(); c.translate(x, y); c.scale(g, g); if (hold) c.rotate(hold[2]); else if (!rm) c.rotate(Math.sin(S.t * 0.9 + ph) * 0.018);
+    c.save(); c.translate(x, y); c.scale(g, g); if (!rm) c.rotate(Math.sin(S.t * 0.9 + ph) * 0.018);
     c.lineCap = 'round'; c.lineJoin = 'round';
     const body = () => { c.beginPath(); c.moveTo(-5.1, -6.4); c.lineTo(-4.3, -18.2 - br); c.quadraticCurveTo(-4, -21.6 - br, 0, -21.6 - br); c.quadraticCurveTo(4, -21.6 - br, 4.3, -18.2 - br); c.lineTo(5.1, -6.4); c.closePath(); };
     const arm = () => {
-      /* une main qui tient : le bras va droit de l'épaule à la prise, sans saluer */
-      if (hold) { c.beginPath(); c.moveTo(look * 3.3, -18.6 - br); c.lineTo(hold[0], hold[1]); return hold; }
       if (e < 0.02) return false;
       const a = 1.5708 - look * this.smooth(e) * (2.55 + (rm ? 0 : 0.36 * Math.sin(S.t * 11 + ph))), sx = look * 3.3, sy = -18.6 - br;
       c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + Math.cos(a) * 8.6, sy + Math.sin(a) * 8.6); return [sx + Math.cos(a) * 8.6, sy + Math.sin(a) * 8.6];

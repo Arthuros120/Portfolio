@@ -32,30 +32,35 @@ People Arthur worked with recommend him, and the visitor meets these recommendat
 - Style: the tokens of the scene's step text (day/night), 1px border, card radius, no shadow (Spec 12). **Must (Arthur, 2026-12-17 21:10): no shadow under the recommendations** (“remove the ugly shadow underneath” in “Paroles d’équipage”, added by the mockup v8).
 
 ## Character at a buoy (Arthur, 2026-12-24)
-His words, with a capture of the mockup where the character floated beside buoy 5 and its bubble was cut by the edge of a phone: “retravaille le bonhomme pour faire en sorte qui soit accrhoché au mat de la boué”. Redrawn in the mockup the same day (the 31 boards that run the scene); the site follows it.
+His words, with a capture of the mockup where the character floated beside buoy 5 and its bubble was cut by the edge of a phone: “retravaille le bonhomme pour faire en sorte qui soit accrhoché au mat de la boué”. It was redrawn standing on the buoy, a hand on the pole. On that drawing, at 14:23: “Fait en sorte qu'il soit a cheval sur la bouée et qu'il fasse coucou”. Redrawn again the same day (the 31 boards that run the scene); the site follows it.
 
-- **Must:** the character holds the buoy’s flag pole, at every buoy shape, by day and by night, on a phone as on a desktop.
-- **The drawing (Recommendation, mockup of 2026-12-24):**
+- **Must:** the character sits **astride the buoy** and **waves**, at every buoy shape, by day and by night, on a phone as on a desktop.
+- **Kept from his first ask (reading to confirm with him):** one hand stays on the buoy’s flag pole.
+- **The drawing (Recommendation, mockup of 2026-12-24, second version):**
   - The shapes of the pier sailor, **without a cap** (the cap is Arthur’s alone), at 0.6 of the boat’s scale, in the first crew colour (`crew-1`).
-  - **Standing on the float**, leaning against the buoy, one arm up, the hand on the pole. At a business step it is **aboard the skiff**, behind the mast; the gunwale hides the legs.
+  - **Seated astride the end of the float**, the torso upright and barely leaning towards the pole. **One bent leg hangs in front of the float** (the thigh towards the pole, the knee bent, the foot hanging); the other is behind the float and is not drawn. At a business step it sits **astride the gunwale of the skiff**, behind the mast.
+  - **The leg stands out from what it hangs over:** the colour of the unlit lights (`lamp`) over a float, which has the colour of the hulls and of the sailors’ legs; the colour of the hulls (`hull`) over the light side of the skiff.
+  - **One hand on the pole:** a straight arm from the shoulder on the pole’s side to the grip.
+  - **The other arm waves**, with the gesture of the pier sailors (raised by up to 2.55 rad, beating by 0.36 rad at 11 rad/s). It waves for 2.2 s when the boat reaches or passes the buoy, starting 0.3 s after, then for 1.6 s every 5.2 s while the boat stays at this step (first time 3.6 s after the arrival). Between two waves the arm is not drawn, as for the pier sailors. **Reduced motion:** nothing moves; the arm is raised and still at the current step, not drawn elsewhere.
   - Always on the side **away from the pennant**, so the pennant stays readable.
-  - Drawn in the buoy’s own frame and **after the buoy’s shapes**: it rises, falls and tilts with the buoy, and the hand passes in front of the pole.
-  - The grip of each buoy, in the buoy’s units (x across from the buoy’s axis, y up from the waterline as negative values):
+  - Drawn in the buoy’s own frame and **after the buoy’s shapes**: it rises, falls and tilts with the buoy, the leg hangs in front of the float and the hand passes in front of the pole.
+  - The figure, in its own units (origin at the hips, y negative upwards; one unit is 0.6 of the boat’s scale): the pier sailor’s torso, hips at 0 and shoulders at −15.2; shoulder joints at ±3.3, −12.2; head of radius 4.3 centred at −19.6; leg 3 wide through (0.6, −0.4), the knee (3.4, 3) and the foot (2, 7.2), x counted towards the pole; arms 2.9 wide, hands of radius 1.35, the waving arm 8.6 long.
+  - The seat of each buoy, in the buoy’s units (x across from the buoy’s axis, y negative above the waterline):
 
-| Step kind | Pole (x) | Hand on the pole (y) | Feet, distance from the pole | Feet (y) | Lean towards the pole |
-|---|---|---|---|---|---|
-| Student job | 0 | −38.5 | 15.5 | −6.6 | 0.12 rad |
-| Education | 0 | −40.7 | 15 | −6.8 | 0.14 rad |
-| Internship | 0 | −46.6 | 15.5 | −7 | 0.20 rad |
-| Business (skiff) | −7 | −31 | 11 | −10 | 0.06 rad |
+| Step kind | Seat (x, y) | Lean towards the pole | Hand on the pole (x, y) | Leg colour |
+|---|---|---|---|---|
+| Student job | −17.2, −7.2 | 0.06 rad | −0.6, −36.2 | `lamp` |
+| Education | −17.2, −7.2 | 0.06 rad | −0.6, −40.7 | `lamp` |
+| Internship | −17.2, −7.2 | 0.06 rad | −0.6, −46.6 | `lamp` |
+| Business (skiff) | −16.5, −19.5 | 0.05 rad | −7.6, −31 | `hull` |
 
 - **Its bubble (Recommendation, mockup of 2026-12-24):**
-  - The small bubble **follows the character in the swell**, its tail on the head. The buoy rides about 20 px either way around its rest level (measured in the mockup): a bubble that stays still covers the character or drifts off it.
+  - The small bubble **follows the character in the swell**, its tail on the head: it starts at the top of the head, 23.1 of the figure’s units above the seat. The buoy rides about 20 px either way around its rest level (measured in the mockup): a bubble that stays still covers the character or drifts off it.
   - It extends **away from the pole** and stops a few pixels past the head: pole, pennant, arm and hand stay visible.
   - The invitation **wraps onto a second line** when the scene is too narrow; it is never cut by the edge of the screen.
   - The edge of the tail takes the colour of the bubble’s border in every state.
   - The full bubble does not move with the swell: it opens above the character, 12 px higher than at a port.
-- **As built on the site (issue 205, decision 89):** the pier sailor without a cap, at 0.6 of the boat, in `crew-1`, standing on the float (aboard the skiff, legs hidden by the gunwale, at a business step), leaning against the buoy, the hand closed on the pole, on the side away from the pennant, drawn after the buoy. Grips per buoy from the mockup of 2026-12-24 (`grip` and `cling`). Not done yet: the small bubble following the swell, stopping short of the pole and wrapping on a phone.
+- **As built on the site (issue 205, decision 89):** the pier sailor without a cap, at 0.6 of the boat, in `crew-1`, standing on the float (aboard the skiff, legs hidden by the gunwale, at a business step), leaning against the buoy, the hand closed on the pole, on the side away from the pennant, drawn after the buoy. Grips per buoy from the first drawing of 2026-12-24 (`grip` and `cling`). **The site is to be brought in line with the seated, waving character above** (`seat` and `ride` in `docs/mockup/scene-source/5-boat.js`). Not done yet: the small bubble following the swell, stopping short of the pole and wrapping on a phone.
 
 ## In the site (Recommendation)
 - **Step details** (modal of Spec 02): a “recommandations” block after the keywords, listing every recommendation of the step.
@@ -111,7 +116,7 @@ Recommendations are stored **in their step's entry** of the single path file (Sp
 ## Acceptance criteria
 - A recommendation = one entry under its step; the scene, the step details, the step card and the section all follow, with no component edit.
 - On arrival at a step with recommendations, each speaker shows the animated “...” bubble; hover or focus shows the invitation; click, tap or Enter opens the full bubble above that speaker; it never covers the step text; everything disappears when the boat leaves.
-- Two recommendations at a port show on two different characters. A buoy step with a recommendation shows the character standing on the buoy, a hand on its flag pole; its small bubble follows it in the swell, hides neither the pole nor the hand, and is not cut on a phone.
+- Two recommendations at a port show on two different characters. A buoy step with a recommendation shows the character seated astride the buoy, a hand on its flag pole, waving when the boat arrives; its small bubble follows it in the swell, hides neither the pole nor the hand, and is not cut on a phone.
 - Tablet and phone show the same bubbles, opened by a tap.
 - A letter without the author's agreement is never downloadable; the mention “on request” replaces the link everywhere.
 - No recommendation, no section, no bubble, no count: the site shows nothing empty.
