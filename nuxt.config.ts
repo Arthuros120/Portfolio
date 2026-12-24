@@ -1,36 +1,19 @@
-import { micromark } from 'micromark'
-import { measureCv, type CvEntry } from './shared/content/cv'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { parse } from 'yaml'
-import { renderErrorPage, staticStyles } from './shared/errors/staticPages'
-import { ERROR_BANDS, ERROR_CODES } from './app/utils/errorPages'
-import { dirname, join } from 'node:path'
+import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { execSync } from 'node:child_process'
+import { contentLastChange } from './config/contentLastChange'
+import { inlineScripts } from './config/inlineScripts'
+import { security } from './config/security'
 import { OG_IMAGE, SITE_URL } from './shared/seo'
 
-/** E2E fixture pages, test/fixtures/<Name>Fixture.vue served at /e2e/<name>. */
-const fixtures = ['modal', 'anchors', 'bubbles', 'projects', 'recommendations', 'posts']
-
 export default defineNuxtConfig({
+  // The site's own modules, in modules/, are added by Nuxt after these.
   modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org', 'nuxt-umami', 'nuxt-security', 'nuxt-svgo'],
   // Components are sorted in folders by domain (layout, scene, sections…); their names stay the file names.
   components: [{ path: '~/components', pathPrefix: false }],
   app: {
     head: {
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
-      // Accessibility panel settings before first paint (Spec 13), like the theme. Same logic as
-      // app/composables/useA11y.ts. Spec 19's CSP must allow it by hash.
-      script: [{
-        tagPosition: 'head',
-        innerHTML: `try{var settings=JSON.parse(localStorage.getItem('a11y')||'{}'),classes=document.documentElement.classList;settings.dys&&classes.add('dys');settings.size===1&&classes.add('fs1');settings.size===2&&classes.add('fs2');settings.hc&&classes.add('hc');settings.rm===true&&classes.add('reduce-motion')}catch{}`,
-      }, {
-        // The page's first Intl formatter loads the browser's locale data: about 35 ms on a slow phone, which used to
-        // land inside the first hydration's long task. Paid here in a task of its own, under the 50 ms that count as
-        // blocking (Spec 18, issue 147).
-        tagPosition: 'head',
-        innerHTML: `setTimeout(function(){try{new Intl.DateTimeFormat(document.documentElement.lang).format(0)}catch(error){}})`,
-      }],
+      script: inlineScripts,
     },
   },
   css: ['~/assets/css/main.css', '~/assets/scss/site.scss'],
@@ -71,81 +54,11 @@ export default defineNuxtConfig({
     // (GreenIT, issue 49): nothing compresses in front of the container.
     compressPublicAssets: { gzip: true, brotli: true },
     prerender: {
-      routes: ['/', '/en', '/mentions-legales', '/en/legal-notice', ...(process.env.E2E_FIXTURES === 'true' ? fixtures.map(fixture => `/e2e/${fixture}`) : [])],
+      routes: ['/', '/en', '/mentions-legales', '/en/legal-notice'],
     },
   },
   typescript: {
     strict: true,
-  },
-  hooks: {
-    /**
-     * Puts the static error pages' handler before Nuxt's own (server/error-pages.ts): Nuxt sets its handler before
-     * this hook runs, and Nitro tries the handlers in order.
-     * @param config The Nitro config being built.
-     */
-    'nitro:config'(config) {
-      const handler = fileURLToPath(new URL('./server/error-pages.ts', import.meta.url))
-      config.errorHandler = [handler, ...[config.errorHandler ?? []].flat()]
-    },
-    // Test pages for the e2e suite, built only when E2E_FIXTURES=true (CI preview build), never in production.
-    /**
-     * Adds the fixture pages of the e2e suite.
-     * @param pages The pages Nuxt found in `app/pages`.
-     */
-    'pages:extend'(pages) {
-      if (process.env.E2E_FIXTURES !== 'true') return
-      for (const fixture of fixtures) {
-        const file = `${fixture[0]!.toUpperCase()}${fixture.slice(1)}Fixture.vue`
-        pages.push({ name: `e2e-${fixture}`, path: `/e2e/${fixture}`, file: fileURLToPath(new URL(`./test/fixtures/${file}`, import.meta.url)) })
-      }
-    },
-    /**
-     * Gives the e2e build a stand-in CV where `cv.yaml` points, so the smoke test can follow the link (Spec 16). Never in
-     * production: there the content guard requires Arthur's real files.
-     * @param nitro The Nitro instance, which knows the output folder.
-     */
-    'nitro:build:public-assets'(nitro) {
-      writeErrorPages(nitro.options.output.publicDir)
-      if (process.env.E2E_FIXTURES !== 'true') return
-      for (const locale of ['fr', 'en']) {
-        const file = join(nitro.options.output.publicDir, 'cv', `arthur-hamelin-cv-${locale}.pdf`)
-        mkdirSync(dirname(file), { recursive: true })
-        writeFileSync(file, '%PDF-1.4\n% E2E stand-in, not a CV\n%%EOF\n')
-      }
-    },
-    /**
-     * Keeps the scene's worker out of the page's preloads: only the worker loads it, after the first paint, and a
-     * module preload would fetch and compile it on the main thread before the LCP (Specs 04, 18). No chunk is
-     * prefetched: the parts hydrated at idle fetch their own chunk then, and the details, the dialogs and the drawings
-     * load with their first opening. A prefetch hint costs a head node and, for a chunk used later, a second request
-     * (EcoIndex, #146; Spec 18).
-     * @param manifest The client build's manifest.
-     */
-    'build:manifest'(manifest) {
-      for (const chunk of Object.values(manifest)) {
-        if (chunk.file.includes('worker-')) chunk.preload = false
-        chunk.prefetch = false
-      }
-    },
-    /**
-     * Turns the Markdown of the project descriptions into HTML at build (Spec 05: headings and styled text, no Markdown
-     * parser shipped to the browser). micromark escapes raw HTML, so the YAML cannot inject markup. Drops the consent
-     * date of every recommendation: it proves the author's agreement to Arthur and never reaches a page (Spec 20).
-     * Measures the CV files for their download label (Spec 16).
-     * @param context The parsed file of Nuxt Content.
-     */
-    'content:file:afterParse'(context) {
-      if (context.collection.name === 'cv') measureCv(context.content as unknown as Record<'fr' | 'en', CvEntry>, fileURLToPath(new URL('./public', import.meta.url)))
-      if (context.collection.name === 'path') {
-        for (const step of (context.content as { path?: { recommendations?: { consent?: string }[] }[] }).path ?? []) {
-          for (const recommendation of step.recommendations ?? []) delete recommendation.consent
-        }
-      }
-      if (context.collection.name !== 'projects') return
-      for (const project of (context.content as { projects?: { description: Record<string, string> }[] }).projects ?? []) {
-        project.description = Object.fromEntries(Object.entries(project.description).map(([locale, text]) => [locale, micromark(text)]))
-      }
-    },
   },
   eslint: {
     config: {
@@ -201,62 +114,9 @@ export default defineNuxtConfig({
   },
   // Only the nodes of shared/content/jsonLd.ts, with the identifiers of Spec 06, and on the home pages only.
   schemaOrg: { defaults: false },
-  // Spec 19: strict CSP with the hashes of the inline scripts, computed at prerender. It is written in each page's
-  // <meta> (for any static host) and, through Nitro's route rules, sent as a header by the server (#47), which adds the
-  // directives a <meta> cannot carry (frame-ancestors). Every origin here has a reason in Spec 19.
-  security: {
-    // Pages rendered on request (the 404) carry a nonce; prerendered pages keep their hashes (decision 53).
-    nonce: true,
-    sri: true,
-    ssg: { meta: true, hashScripts: true, hashStyles: false, nitroHeaders: true, exportToPresets: false },
-    // A static site with no form and no API: the request middlewares have nothing to guard.
-    rateLimiter: false,
-    requestSizeLimiter: false,
-    xssValidator: false,
-    corsHandler: false,
-    allowedMethodsRestricter: false,
-    removeLoggers: false,
-    headers: {
-      contentSecurityPolicy: {
-        'default-src': ['\'none\''],
-        'script-src': ['\'self\'', '\'strict-dynamic\'', '\'nonce-{{nonce}}\''],
-        'script-src-attr': ['\'none\''],
-        // Trade-off accepted by Arthur (Spec 19): Vue and Nuxt UI set inline styles.
-        'style-src': ['\'self\'', '\'unsafe-inline\''],
-        'img-src': ['\'self\'', 'data:'],
-        'font-src': ['\'self\''],
-        // Project videos (Spec 05) are self-hosted files.
-        'media-src': ['\'self\''],
-        'connect-src': ['\'self\'', 'https://gateway.umami.is'],
-        'worker-src': ['\'self\''],
-        'frame-src': ['\'none\''],
-        'manifest-src': ['\'self\''],
-        'base-uri': ['\'none\''],
-        'object-src': ['\'none\''],
-        'form-action': ['\'none\''],
-        'frame-ancestors': ['\'none\''],
-        // No upgrade-insecure-requests: every address is relative and HSTS already keeps the site on HTTPS, while
-        // WebKit applies it to http://localhost too, which broke every test page in Safari.
-        'upgrade-insecure-requests': false,
-      },
-      strictTransportSecurity: { maxAge: 63072000, includeSubdomains: true },
-      xContentTypeOptions: 'nosniff',
-      referrerPolicy: 'strict-origin-when-cross-origin',
-      // fullscreen stays allowed for the site itself: the lightbox's videos use it.
-      permissionsPolicy: { 'fullscreen': ['self'], 'camera': [], 'microphone': [], 'geolocation': [], 'payment': [], 'usb': [], 'browsing-topics': [] },
-      crossOriginOpenerPolicy: 'same-origin',
-      crossOriginResourcePolicy: 'same-origin',
-      // Not set on purpose (Spec 19): no cross-origin isolation needed, X-XSS-Protection is deprecated. interest-cohort
-      // (FLoC) is gone from browsers and from the module's types.
-      crossOriginEmbedderPolicy: false,
-      xXSSProtection: false,
-      xFrameOptions: 'DENY',
-    },
-  },
+  security,
   // One sitemap per locale, with hreflang alternates, listed in sitemap.xml.
   sitemap: { exclude: [/^\/(en\/)?e2e\//] },
-  // Umami Cloud, cookieless (Spec 17): on in a production build given UMAMI_WEBSITE_ID (a public value) only, never in
-  // dev or preview. No script is downloaded: the module sends to Umami Cloud's endpoint itself.
   // The static drawings are SVG files of app/assets/svg/, inlined as components (they follow the theme's CSS variables,
   // which an <img> cannot) and optimised by SVGO at build. Their ids, classes and groups carry the bands' gradients and
   // animations (bands.css), so SVGO keeps them.
@@ -272,6 +132,8 @@ export default defineNuxtConfig({
       }],
     },
   },
+  // Umami Cloud, cookieless (Spec 17): on in a production build given UMAMI_WEBSITE_ID (a public value) only, never in
+  // dev or preview. No script is downloaded: the module sends to Umami Cloud's endpoint itself.
   umami: {
     enabled: !!process.env.UMAMI_WEBSITE_ID && process.env.ALLOW_PLACEHOLDERS !== 'true' && process.env.NODE_ENV === 'production',
     id: process.env.UMAMI_WEBSITE_ID ?? '',
@@ -281,41 +143,3 @@ export default defineNuxtConfig({
     excludeQueryParams: true,
   },
 })
-
-/**
- * Writes the static error pages the server sends by itself (Spec 15, issue 41): `errors/<lang>/<code>.html` for 404,
- * 500, 403 and 503 in both languages, self-contained, from the in-app page's drawings, tokens and words.
- * @param publicDir The output folder of the public files.
- */
-function writeErrorPages(publicDir: string) {
-  /**
-   * Reads a file of the repository.
-   * @param path The file's path from the repository's root.
-   * @returns Its text.
-   */
-  const read = (path: string) => readFileSync(fileURLToPath(new URL(path, import.meta.url)), 'utf8')
-  const styles = staticStyles(read('./app/assets/css/main.css'), read('./app/assets/css/bands.css'))
-  const email = parse(read('./content/legal.yaml')).publisher.email as string
-  for (const lang of ['fr', 'en'] as const) {
-    const { error } = JSON.parse(read(`./i18n/locales/${lang}.json`))
-    for (const code of ERROR_CODES) {
-      const words = { code: error.code.replace('{code}', code), title: error[code].title, text: error[code].text.replace('{email}', email), action: error[code].action, home: error.home }
-      const file = join(publicDir, 'errors', lang, `${code}.html`)
-      mkdirSync(dirname(file), { recursive: true })
-      writeFileSync(file, renderErrorPage({ code, lang, words, art: read(`./app/assets/svg/bands/${ERROR_BANDS[code]}.svg`), home: lang === 'fr' ? '/' : '/en', styles }))
-    }
-  }
-}
-
-/**
- * The date of the content's last change, for the sitemap's lastmod (Spec 15).
- * @returns The ISO date of the last commit that touched `content/`, or today outside a git checkout.
- */
-function contentLastChange() {
-  try {
-    return execSync('git log -1 --format=%cs -- content', { encoding: 'utf8' }).trim() || new Date().toISOString().slice(0, 10)
-  }
-  catch {
-    return new Date().toISOString().slice(0, 10)
-  }
-}
