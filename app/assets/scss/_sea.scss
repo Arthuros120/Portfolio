@@ -10,6 +10,13 @@
   pointer-events: none;
 }
 
+// The header's room for the docked wave line, not inherited: its change must not restyle every link and button of the header.
+@property --hp-room {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
 // The first wave line docked under the header (useHeaderDock, mockup v7): only one line remains.
 html.hp-on {
   .hp {
@@ -20,12 +27,13 @@ html.hp-on {
     border-bottom-color: transparent;
 
     @media (min-width: 40rem) {
-      padding-bottom: calc(13px * var(--hp-o, 1));
-      margin-bottom: calc(-13px * var(--hp-o, 1));
+      padding-bottom: calc(13px * var(--hp-room));
+      margin-bottom: calc(-13px * var(--hp-room));
     }
   }
 
-  .sh > * {
-    visibility: hidden;
+  // Not `visibility`, which is inherited, nor `.sh > *`: both restyle far more than the lines when they dock (Spec 18).
+  .sh {
+    opacity: 0;
   }
 }

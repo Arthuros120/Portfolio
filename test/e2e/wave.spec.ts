@@ -10,7 +10,7 @@ test.use({ locale: 'fr-FR' })
  * @returns The `--hp-p` value, from 0 to 1.
  */
 const progress = (page: import('@playwright/test').Page) =>
-  page.evaluate(() => Number(document.documentElement.style.getPropertyValue('--hp-p')))
+  page.evaluate(() => Number(document.querySelector<HTMLElement>('.hp')!.style.getPropertyValue('--hp-p')))
 
 for (const width of [1280, 360]) {
   test(`docks and follows the scroll at ${width}px`, async ({ page }) => {
@@ -26,3 +26,43 @@ for (const width of [1280, 360]) {
     await expect(page.locator('html')).not.toHaveClass(/hp-on/)
   })
 }
+
+test('scrolls without restyling the page nor reading its layout (#225)', async ({ page }) => {
+  await gotoHydrated(page, '/e2e/anchors')
+  await page.evaluate(() => scrollTo(0, 800))
+  await expect(page.locator('html')).toHaveClass(/hp-on/)
+  const early = await progress(page)
+  const cost = await page.evaluate(async () => {
+    let reads = 0
+    let rootWrites = 0
+    const read = Element.prototype.getBoundingClientRect
+    Element.prototype.getBoundingClientRect = function () {
+      reads++
+      return read.call(this)
+    }
+    const watch = new MutationObserver(records => rootWrites += records.length)
+    watch.observe(document.documentElement, { attributes: true })
+    for (let step = 1; step <= 30; step++) {
+      scrollTo(0, 800 + step * 50)
+      await new Promise(requestAnimationFrame)
+    }
+    Element.prototype.getBoundingClientRect = read
+    watch.disconnect()
+    return { reads, rootWrites }
+  })
+  expect(cost).toEqual({ reads: 0, rootWrites: 0 })
+  expect(await progress(page)).toBeGreaterThan(early)
+})
+
+test('docks at the right place after the page changed size', async ({ page }) => {
+  await gotoHydrated(page, '/e2e/anchors')
+  await page.evaluate(() => scrollTo(0, 800))
+  await expect(page.locator('html')).toHaveClass(/hp-on/)
+  await page.evaluate(() => {
+    const block = document.createElement('div')
+    block.style.height = '2000px'
+    document.querySelector('[data-wave-first]')!.before(block)
+    scrollTo(0, 800)
+  })
+  await expect(page.locator('html')).not.toHaveClass(/hp-on/)
+})

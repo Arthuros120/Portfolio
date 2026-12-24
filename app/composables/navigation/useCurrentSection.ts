@@ -12,36 +12,27 @@ const READING_LINE = 150
 export function useCurrentSection() {
   const annex = useAnnexPage()
   const current = ref<string | null>(null)
-  let frame = 0
+  let tops: { id: string, top: number }[] = []
+
+  /**
+   * Reads where each section starts in the page.
+   * @returns False when the page has no section.
+   */
+  function measure(): boolean {
+    tops = annex.value
+      ? []
+      : SECTIONS.flatMap((id) => {
+          const section = document.getElementById(id)
+          return section ? [{ id, top: section.getBoundingClientRect().top + scrollY }] : []
+        })
+    return tops.length > 0
+  }
 
   /** Finds the section being read; the path while the page sits above every other one. */
   function spy() {
-    frame = 0
-    if (annex.value) {
-      current.value = null
-      return
-    }
-    let found: string | null = null
-    for (const id of SECTIONS) {
-      const section = document.getElementById(id)
-      if (section && (found === null || section.getBoundingClientRect().top < READING_LINE)) found = id
-    }
-    current.value = found
+    current.value = tops.findLast(({ top }, index) => index === 0 || top - scrollY < READING_LINE)?.id ?? null
   }
 
-  /** Spies once per frame at most while the page scrolls. */
-  const onScroll = () => {
-    if (!frame) frame = requestAnimationFrame(spy)
-  }
-
-  onMounted(() => {
-    addEventListener('scroll', onScroll, { passive: true })
-    spy()
-  })
-  onBeforeUnmount(() => {
-    removeEventListener('scroll', onScroll)
-    cancelAnimationFrame(frame)
-  })
-  watch(annex, () => nextTick(spy))
+  useScrollFrame(measure, spy)
   return current
 }
