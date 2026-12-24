@@ -119,7 +119,7 @@ Per step: step type among education / student job / internship / job / own busin
 ## Points to watch in the final build (Must, Arthur, 2026-12-14)
 Arthur reviewed prototype version 19 as “almost perfect” and stopped prototype work there: these two details are **not fixed in the prototype** and must be right in the site.
 - **Start control “Naviguer”: vertical position.** It must sit centred in height between the bottom of the boat and the bottom of the window (the visible bottom of the hero), at every screen size. In the prototype it is not.
-- **Character at a buoy** (recommendations, Spec 20): the character must hold on to the buoy’s **flag pole**. In the prototype it floats beside the buoy without gripping the pole.
+- **Character at a buoy** (recommendations, Spec 20): the character must hold on to the buoy’s **flag pole**. In the prototype it floats beside the buoy without gripping the pole. **Arthur, 2026-12-24 (“retravaille le bonhomme pour faire en sorte qui soit accrhoché au mat de la boué”): redrawn in the mockup that day.** The character now **stands on the buoy** (aboard the skiff at a business step), leans against it and closes a hand on the pole, on the side away from the pennant; it rides and tilts with the buoy. Drawing and bubble rules: Spec 20, “Character at a buoy”.
 
 ## Acceptance criteria
 - On first load the scene is at its starting step with the identity layer and a single “Naviguer” control; using it moves the boat to the first step in place, and the identity layer stays behind at the port.

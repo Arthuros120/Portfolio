@@ -50,6 +50,52 @@ Arthur’s words: keep the maritime art direction, less of an “AI”, very gen
 - Icons: the mockup’s, i.e. Lucide (stroke 2) everywhere, social links included (`lucide:linkedin`, `github`, `instagram`, not the filled brand logos); a drawing Lucide lacks lives in `app/assets/icons/` as the local `site` collection (the accessibility button: a person in a circle). Brand logos (`simple-icons`) only where the mockup shows logos (tools, Spec 07).
 - Custom CSS is SCSS: `app/assets/scss/` (partials) and `<style lang="scss" scoped>` in components, nested, with variables for repeated values. Tailwind 4 does not run through Sass, so its entry, `@theme` and the tokens stay in `main.css`, and SCSS blocks use the CSS variables (`--ui-*`, `--site-*`), never `@apply`.
 
+## Colour reference (Arthur, 2026-12-24: “Spécifie bien les couleurs car mon developpement réel erend pas pareil”)
+The board **“Couleurs de référence”** of the mockup (page “Système de design”) holds every value: the roles of the interface in both themes, the eleven steps of the blue scale and the 78 colours of the scene by day and by night, each under the name of the site token that carries it.
+
+**What was found (2026-12-24, staging site against the mockup, token by token):**
+- The **values are the same.** The 78 scene tokens of each theme (`--scene-day-*`, `--scene-night-*`) and the whole slate scale are, hex for hex, values of the mockup. One gap is deliberate: muted text (see “Styles and icons”).
+- The **writing differs.** Nuxt UI and Tailwind 4 serve the `sky` scale as `oklch()`, and six of its steps lie slightly **outside sRGB**. A browser on a wide-gamut screen (Display P3: a Mac, an iPhone) shows them more saturated than the hex value of the mockup; on an sRGB screen they are identical. The scene is painted on its canvas from hex tokens, so on such a screen the blue of the buttons, links and mini-map is no longer the blue of the sail, which the mockup shows as one colour.
+
+| Step | Reference (sRGB hex) | Written by the site today | Inside sRGB | Used for |
+|---|---|---|---|---|
+| sky-50 | `#f0f9ff` | `oklch(97.7% 0.013 236.62)` | yes (to the rounding) | |
+| sky-100 | `#dff2fe` | `oklch(95.1% 0.026 236.824)` | yes | |
+| sky-200 | `#b8e6fe` | `oklch(90.1% 0.058 230.902)` | yes | |
+| sky-300 | `#74d4ff` | `oklch(82.8% 0.111 230.318)` | **no** | |
+| sky-400 | `#00bcff` | `oklch(74.6% 0.16 232.661)` | **no** | accent, links and sail in the dark theme |
+| sky-500 | `#00a6f4` | `oklch(68.5% 0.169 237.323)` | **no** | accent, sail (`--site-sail`) |
+| sky-600 | `#0084d1` | `oklch(58.8% 0.158 241.966)` | **no** | ghost boat |
+| sky-700 | `#0069a8` | `oklch(50% 0.134 242.749)` | **no** | links, primary button (`--ui-primary`), footer (`--site-deep`) |
+| sky-800 | `#00598a` | `oklch(44.3% 0.11 240.79)` | **no** | hovered link |
+| sky-900 | `#024a70` | `oklch(39.1% 0.09 240.876)` | yes | |
+| sky-950 | `#052f4a` | `oklch(29.3% 0.066 243.157)` | yes | |
+
+- **Must:** a colour is specified by its **sRGB hex value**, in the mockup and in the specs. The interface roles:
+
+| Role | Light | Dark | Site token |
+|---|---|---|---|
+| Page ground | `#ffffff` | `#0f172b` | `--ui-bg` |
+| Tag ground, hover | `#f1f5f9` | `#1d293d` | `--ui-bg-elevated` |
+| Tinted ground | `#f3faff` | `#121f36` | `--site-tint` |
+| Chip | `#e4f3ff` | `#152b45` | `--site-chip` |
+| Light band of a section | `#e6f4ff` | `#14263f` | `--site-wash` |
+| Card border | `#e2e8f0` | `#1d293d` | `--ui-border` |
+| Marked border | `#cad5e2` | `#314158` | `--ui-border-accented` |
+| Tinted border | `#a3d0f3` | `#275d81` | `--site-stage-border` |
+| Muted text | `#45556c` (mockup `#62748e`: the deliberate gap) | `#90a1b9` | `--ui-text-muted` |
+| Body text | `#314158` | `#e2e8f0` | `--ui-text` |
+| Titles | `#0f172b` | `#ffffff` | `--ui-text-highlighted` |
+| Chosen button, tooltip | `#0f172b` | `#ffffff` | `--ui-bg-inverted` |
+| Accent, sail | `#00a6f4` | `#00bcff` | `--site-sail` |
+| Links, accent text, primary button | `#0069a8` | `#00bcff` | `--ui-primary` |
+| Accent of light | `#ffc233` | `#ffc233` | `--site-accent` |
+| Footer, ground of the sea | `#0069a8` | `#0a1222` | `--site-deep` |
+
+- The scene colours are not restated here: `app/assets/css/main.css` holds them as hex already, and the board lists them all.
+- **Recommendation (2026-12-24, waiting for Arthur):** the site **pins the `sky` scale to the hex values above**, so that HTML, SVG and canvas show one blue on every screen. Route to verify at implementation: override `--color-sky-50` to `--color-sky-950` in the `@theme` block of `main.css`. The other choice, not recommended: keep the wide-gamut blue everywhere, which means repainting the scene and redoing the mockup in it.
+- **Must, how to compare:** with the value the browser computes (`getComputedStyle`), or the token source. Never with a colour picker on a screenshot: a capture taken on a Mac is stored in Display P3, where `#00a6f4` reads about `#4aa3ee`.
+
 ## Interactions & states
 - Hover/focus/active states obvious but calm.
 - Modal and menu transitions short (≈150–250 ms) and tasteful, CSS-only where possible.
@@ -67,6 +113,7 @@ Arthur’s words: keep the maritime art direction, less of an “AI”, very gen
 
 ## Acceptance criteria
 - No one-off colours outside tokens without reason.
+- The primary button, a link and the sail of the scene compute to the reference hex of “Colour reference” in both themes; a test holds the expected values (once Arthur confirms the recommendation).
 - Light and dark both pass AA contrast for text and buttons.
 - Switching a token (font, size, contrast) updates the whole site.
 

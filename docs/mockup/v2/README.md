@@ -1,10 +1,10 @@
-# Site mockup V2 (2026-12-21; cover letters, applications and link previews added on 2026-12-22)
+# Site mockup V2 (2026-12-21; cover letters, applications and link previews added on 2026-12-22; finishing touches of 2026-12-24)
 
 Visual reference of the V2 (Lot 2): loading skeletons, outreach e-mails, the private area, the generated CVs, the cover letters,
 the boat scrollbar and the link previews. Live canvas: <https://claude.ai/artifact/H7hirMR3wGDJZhcPorkUjW> (private to Arthur). The behaviour is in
 Specs 21 to 26, 28 and 29. The brand kit (Spec 27) has no board on this canvas yet.
 
-Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 66, 69 to 74, 78 to 80 and 82, and open topics). Nothing of the V2 is to be
+Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 66, 69 to 74, 78 to 80, 82, 87 and 88, and open topics). Nothing of the V2 is to be
 coded before he validates it, the skeletons of Spec 24 excepted. Choices marked **Recommendation (V2)** in the specs are
 the specs' own and wait for his confirmation.
 
@@ -21,13 +21,27 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
 | V2 : lettres | `AdminLettres`, `AdminLettre`, `AdminLettreIA`, `LettreSite`, `LettreSobre`, `LettreAnglais` | 21, 26 |
 | V2 : ascenseur | `Ascenseur`, `AscenseurMobile`, `AscenseurEtats`, `AscenseurChoix` | 12, 25 |
 | V2 : partage | `PartageImages`, `PartageApercus`, `PartageProjet`, `PartageGoogle`, `PartagePrive` | 15, 27, 29 |
+| Système de design (existing page, one board added) | `Couleurs` | 12 |
 
-- `boards/`: the 49 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
-  whole V2 canvas (83 boards, 11 pages, the notes). Open a board in a browser to look at it.
+- `boards/`: the 50 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
+  whole V2 canvas (84 boards, 11 pages, the notes). Open a board in a browser to look at it.
 - The 34 boards of the site are not duplicated here: `../boards/` holds them as of version 10. On the canvas they are
   those of version 11, unchanged but for four texts of the legal page, brought in line with decisions taken since (the
   language cookie is named `lang` and lasts one year; the host is Scaleway SAS, with no known phone number). The scene
-  and its physics are untouched.
+  and its physics are untouched, the character at a buoy excepted (finishing touches of 2026-12-24, below).
+
+## Finishing touches of 2026-12-24
+
+Three asks of Arthur that day (README decisions 87 and 88), applied to the canvas by text replacement:
+
+- **Character at a buoy.** On the 31 boards that run the scene, the person who recommends him stands on the buoy, a hand on
+  its flag pole (aboard the skiff at a business step); the small bubble follows in the swell, leaves the pole visible and
+  wraps instead of being cut on a phone. Specs 04 and 20. `../boards/` and `../scene-source/` carry the same change.
+- **Colours.** New board `Couleurs` on the page “Système de design”: every value of the interface, of the blue scale and of
+  the scene, by day and by night, read from the tokens the staging site served that day, and a swatch that shows on a
+  wide-gamut screen why the site looks more vivid than the mockup. Spec 12, “Colour reference”.
+- **Degree.** No board gives the engineering degree as obtained any more (CVs, letters, e-mails, link previews, the
+  Polytech step); the studies stay. Spec 23.
 
 ## Reading the boards
 

@@ -15,6 +15,7 @@ The CV is no longer a file Arthur redraws: it is built from the same YAML files 
 
 - All in `public/cv/`, A4 portrait. The one-page site style keeps the names of Spec 16: it stays the file behind “Télécharger le CV”.
 - **Never invent facts (Must):** every line comes from `profile.yaml`, `path.yaml`, `skills.yaml`, `projects.yaml`, `contact.yaml`, `interests.yaml` and the CV block below. A placeholder (`[TO PROVIDE]`) reaching a CV fails the production build (Spec 14).
+- **A degree is stated only once obtained (Must, Arthur, 2026-12-24: “Enlève diplôme d’ingénieur en poche, J'attend d'avoir mon Toeic pour le confirmer”):** an education step is printed as a degree only when `path.yaml` marks it `awarded: true`. Without the mark the CV prints the step’s own title, its school and its dates as studies, and no line, heading, pill or summary calls it a degree or him a graduate. Today that is the engineering course at Polytech Nantes: the studies stay on every CV, and the degree comes back when Arthur confirms it. The same rule binds the e-mails (Spec 22), the letters (Spec 26) and the descriptions (Spec 29).
 - **Privacy (Must, as Spec 16):** no postal address, no personal phone number, no birth date; the public contact e-mail, the city, the site, LinkedIn and GitHub. No photo (**Recommendation (V2)**: none is provided, and it weighs on the file and on the reading; his call).
 
 ## Site style (Must)

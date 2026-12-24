@@ -40,7 +40,7 @@ A link to the site says what it leads to before anyone clicks. In a LinkedIn pos
 ## Titles and meta descriptions (Must)
 - One title and one description per public view and per locale; no two views share the same text.
 - Every text comes from the content files or from the i18n keys and says what the view holds. Nothing is written for a search engine only, and no list of keywords (GLOBAL, content policy; Google asks for the same).
-- **Home:** owned by V1 (issue #189, README decision 77: name, role and city in the title; role, city and degree in the description). This spec does not restate its wording.
+- **Home:** owned by V1 (issue #189, README decision 77: name, role and city in the title; role, city and studies in the description; since 2026-12-24 it no longer gives the engineering degree as obtained, decision 88). This spec does not restate its wording.
 - **Inner views:** the specific part first, then “ · `<name>`”: `MonOrga — Application web interne · Arthur Hamelin`. The project’s `title` and `kind`, the step’s `title`, the page’s heading: all exist already.
 - **Lengths (Recommendation (V2)):** 60 characters at most for a title, between 120 and 160 for a description (the range Spec 15 gives the home page). Google states no limit for either and cuts to the width of the device; these thresholds are the pack’s own, chosen so that a text is rarely cut. The indexed pages (the two home pages) **must** meet them. The views that are not indexed on their own (a project, a step) **should**: beyond them the build lists the view and goes on, because a project summary is written for its card, not for a snippet.
 - A long summary is left whole in the tags: each platform cuts it its own way.
