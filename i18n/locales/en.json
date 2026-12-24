@@ -154,8 +154,9 @@
       "frameworks": "Frameworks",
       "data": "Data",
       "devops": "DevOps and tools",
+      "cloud": "Cloud and hosting",
       "quality": "Quality and security",
-      "project-management": "Project management",
+      "project-management": "Project management and design",
       "ai": "AI",
       "architecture": "Architecture and methods"
     }

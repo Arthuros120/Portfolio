@@ -258,7 +258,7 @@ skills:
     since: "2023-10"
     projects: [monorga]
   - id: aws
-    category: devops
+    category: cloud
     label: "AWS"
     blurb: { fr: "L’hébergement de MonOrga : ECS, ECR, RDS.", en: "Where MonOrga runs: ECS, ECR, RDS." }
     icon: aws
@@ -278,7 +278,7 @@ skills:
     since: "2024-12"
     projects: [cashba, setai, runningmap]
   - id: azure
-    category: devops
+    category: cloud
     label: "Azure"
     blurb: { fr: "L’hébergement de l’API de RunningMap.", en: "Where the RunningMap API runs." }
     icon: azure
@@ -324,14 +324,14 @@ skills:
     blurb: { fr: "Le reverse proxy qui route le trafic vers les conteneurs.", en: "The reverse proxy that routes traffic to containers." }
     icon: traefik
   - id: scaleway
-    category: devops
+    category: cloud
     label: "Scaleway"
     # Arthur, 2026-12-22: "scaleway ce projet". Dates are his to give.
     blurb: { fr: "L’hébergement de ce site, décrit en Terraform.", en: "Where this site runs, described in Terraform." }
     icon: scaleway
     projects: [portfolio]
   - id: railway
-    category: devops
+    category: cloud
     label: "Railway"
     # Arthur, 2026-12-22. The sentence says what the tool is, not what he did with it (no source yet); dates are his to give.
     blurb: { fr: "La plateforme pour déployer des applications et leurs bases.", en: "The platform for deploying apps and their databases." }
@@ -479,7 +479,7 @@ skills:
     blurb: { fr: "Dans un projet personnel, une API où le client demande exactement ce dont il a besoin.", en: "In a personal project, an API where the client asks for exactly what it needs." }
     icon: graphql
   - id: normal-forms
-    category: architecture
+    category: data
     label: "3NF / BCNF"
     blurb: { fr: "Les formes normales qui évitent la redondance dans une base relationnelle.", en: "The normal forms that keep redundancy out of a relational database." }
     icon: normal-forms
