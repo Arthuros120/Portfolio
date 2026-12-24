@@ -58,11 +58,11 @@ path:
       en: ["Dual degree"]
     summary:
       fr: "Pendant deux ans, j’ai suivi le DUT Informatique en même temps que le début du cycle d’ingénieur de Polytech Nantes. À l’IUT, j’ai appris les bases de l’informatique industrielle."
-      en: "For two years, I took the DUT in computer science together with the start of the Polytech Nantes engineering degree. At the IUT, I learned the basics of industrial computing."
+      en: "For two years, I took the DUT in computer science together with the start of the Polytech Nantes engineering programme. At the IUT, I learned the basics of industrial computing."
 
   - id: polytech-nantes
     kind: education
-    title: { fr: "Diplôme d’ingénieur informatique, spécialité IDIA (Data & IA)", en: "Computer science engineering degree, IDIA major (Data & AI)" }
+    title: { fr: "Formation d’ingénieur en informatique, spécialité IDIA (Data & IA)", en: "Engineering programme in computer science, IDIA major (Data & AI)" }
     short: { fr: "Polytech", en: "Polytech" }
     organization:
       name: Polytech Nantes
@@ -72,14 +72,13 @@ path:
     start: "2021-09"
     end: "2026-10"
     it: true
-    awarded: true
     highlight: true
     keywords:
       fr: ["Spécialité IDIA", "Data", "IA", "Double cursus", "Alternance"]
       en: ["IDIA major", "Data", "AI", "Dual degree", "Work-study"]
     summary:
-      fr: "Cinq ans pour devenir ingénieur, avec la data et l’IA pour spécialité. J’y ai pris des méthodes pour apprendre, partager et être solide sur la théorie. J’y ai aussi appris à chercher la solution la plus efficace et la plus ingénieuse quand le cadre est contraint."
-      en: "Five years to become an engineer, majoring in data and AI. It gave me methods for learning, sharing and being solid on theory. I also learned to look for the most efficient and ingenious solution when the constraints are tight."
+      fr: "Cinq ans de formation d’ingénieur, avec la data et l’IA pour spécialité. J’y ai pris des méthodes pour apprendre, partager et être solide sur la théorie. J’y ai aussi appris à chercher la solution la plus efficace et la plus ingénieuse quand le cadre est contraint."
+      en: "Five years of engineering school, majoring in data and AI. It gave me methods for learning, sharing and being solid on theory. I also learned to look for the most efficient and ingenious solution when the constraints are tight."
     details:
       fr: ["De 2021 à 2023, double cursus avec le DUT Informatique.", "De 2023 à 2026, alternance chez Enedis."]
       en: ["From 2021 to 2023, dual degree with the DUT in computer science.", "From 2023 to 2026, work-study at Enedis."]
@@ -254,5 +253,5 @@ path:
       fr: ["Pilotage de projets", "Applications web internes"]
       en: ["Project management", "Internal web applications"]
     summary:
-      fr: "Après trois ans d’alternance, diplôme d’ingénieur en poche, je suis resté chez Enedis, cette fois comme chef de projet. Je pilote des applications web internes."
-      en: "After three years of work-study, with my engineering degree in hand, I stayed at Enedis, this time as a project manager. I lead internal web application projects."
+      fr: "Après trois ans d’alternance, je suis resté chez Enedis, cette fois comme chef de projet. Je pilote des applications web internes."
+      en: "After three years of work-study, I stayed at Enedis, this time as a project manager. I lead internal web application projects."
