@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ascenseur : avec ou sans la barre du navigateur</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0069a8}a:hover{color:#00598a}
+.r{--bg:#ffffff;--tx:#314158;--hi:#0f172b;--mu:#62748e;--bd:#e2e8f0;--bda:#cad5e2;--el:#f1f5f9;--pri:#00a6f4;--ptx:#0069a8;--pbg:#0069a8;--pon:#ffffff;--tint:#f3faff;--chip:#e4f3ff;--ac:#ffc233;--acTx:#0f172b;--deep:#0069a8;--sky:#f6fbff;--sky2:#dcf0ff;--sea1:#d8eefe;--sea2:#b3defd;--sea3:#88cbfb;--hull:#0f172b;--sail:#00a6f4;--jib:#9dd4fc;--win:#b1ddfd;--cloud:#e3f1fd;--coast:#bdd1e3;--gull:#62748e;--sun:#ffc233;--pile:#62748e;--warn:#7a4b00;--warnBg:#fff4d6;background:var(--bg);color:var(--tx);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;text-align:left}
+.r.dk,.r .dk{--bg:#0f172b;--tx:#e2e8f0;--hi:#ffffff;--mu:#90a1b9;--bd:#1d293d;--bda:#314158;--el:#1d293d;--pri:#00bcff;--ptx:#00bcff;--pbg:#00bcff;--pon:#0f172b;--tint:#121f36;--chip:#152b45;--ac:#ffc233;--acTx:#0f172b;--deep:#0a1222;--sky:#101b30;--sky2:#152b45;--sea1:#162e48;--sea2:#1b486a;--sea3:#1d6590;--hull:#ffffff;--sail:#00bcff;--jib:#1d638d;--win:#00bcff;--cloud:#182d48;--coast:#253a54;--gull:#90a1b9;--sun:#e2e8f0;--pile:#3b4d66;--warn:#ffd77a;--warnBg:#3a2c08}
+.r,.r *{box-sizing:border-box}
+.r a{color:var(--ptx)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
+.ch{margin:0;font-family:"Chewy",ui-rounded,system-ui,sans-serif;font-weight:400;letter-spacing:.005em;line-height:1.1;color:var(--hi)}
+.ub{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 16px;border:1px solid transparent;border-radius:9999px;background:transparent;color:var(--tx);font-family:inherit;font-size:14px;line-height:20px;font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer}
+.r a.ub{color:var(--tx)}
+.ub.out,.r a.ub.out{background:var(--bg);border-color:var(--bda)}
+.ub.pri,.r a.ub.pri{background:var(--pbg);color:var(--pon)}
+.ub.ac,.r a.ub.ac{background:var(--ac);color:var(--acTx);font-weight:600}
+.ub.sm{min-height:44px;padding:4px 12px;font-size:13px}
+.more,.r a.more{display:inline-flex;align-items:center;min-height:24px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ptx)}
+.ub[aria-disabled="true"]{opacity:.45}
+.card{border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border:1px solid var(--bda);border-radius:6px;background:var(--bg);color:var(--hi);font-size:12px;font-weight:500;line-height:20px;white-space:nowrap}
+.chip.b{border-color:transparent;background:var(--chip);color:var(--ptx)}
+.chip.y{border-color:transparent;background:var(--ac);color:var(--acTx)}
+.chip.g{border-color:transparent;background:var(--el);color:var(--tx)}
+.chip.k{border-color:var(--hi);background:var(--hi);color:var(--bg)}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wm{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--hi);text-decoration:none;white-space:nowrap}
+.r a.wm{color:var(--hi)}
+.wm b{color:var(--ptx)}
+.mu{color:var(--mu)}.hi{color:var(--hi)}
+.nt{display:flex;gap:12px;align-items:flex-start;margin:0;font-size:12px;line-height:1.5;color:var(--mu)}
+.nt b{flex:none;padding:0 6px;border:1px dashed var(--bda);border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:10.5px;font-weight:400;line-height:18px}
+.s-sail{fill:var(--sail)}.s-jib{fill:var(--jib)}.s-hull{fill:var(--hull)}.s-boom{fill:none;stroke:var(--hull);stroke-width:2.2;stroke-linecap:round}.s-win{fill:var(--win)}
+.s1{fill:var(--sea1)}.s2{fill:var(--sea2)}.s3{fill:var(--sea3)}.s-cloud{fill:var(--cloud)}.s-coast{fill:var(--coast)}.s-gull{fill:none;stroke:var(--gull);stroke-width:1.6;stroke-linecap:round}.s-sun{fill:var(--sun)}.s-pile{fill:var(--pile)}.s-deck{fill:var(--bg);stroke:var(--pile);stroke-width:2}
+.wl{display:block;width:100%;height:34px;overflow:visible}
+.wl path.l{fill:none;stroke:var(--pri);stroke-width:2;stroke-linecap:round}
+.wl path.g{fill:none;stroke:var(--bda);stroke-width:1.5;stroke-linecap:round}
+.sk{display:block;border-radius:6px;background:var(--el);animation:sk 1.6s ease-in-out infinite alternate}
+.sk.p{border-radius:9999px}
+@keyframes sk{from{opacity:1}to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;min-height:64px;padding:4px 16px;border-bottom:1px solid var(--bd);background:var(--bg)}
+.hd nav{display:flex;gap:4px}
+.hd nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:6px;font-size:14px;font-weight:500;text-decoration:none}
+.r .hd nav a{color:var(--mu)}
+.r .hd nav a.cur{color:var(--hi);background:var(--el)}
+.hd .tl{flex:1 1 auto;display:flex;align-items:center;justify-content:flex-end;gap:4px 12px}
+.wrap{width:min(100%,1280px);margin-inline:auto;padding-inline:16px}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid #a3d0f3;background:var(--sky)}
+.hero .art{position:absolute;inset:auto 0 0 0}
+.hero .id{position:relative;padding:72px 16px 0}
+.hero .ctl{position:absolute;display:flex;gap:12px}
+.kick{margin:0 0 6px;font-size:15px;color:var(--ptx)}
+.lead{max-width:44rem;margin:0 0 20px;line-height:1.6}
+.sec{padding-block:40px 8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.st{overflow:hidden}
+.st .top{display:flex;align-items:center;gap:10px;padding:8px 10px 14px;background:var(--chip);font-size:11.5px;color:var(--tx)}
+.st .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--bg);color:var(--hi);font-weight:700}
+.st .bd{padding:4px 12px 14px}
+.st h3{margin:0 0 4px;font-size:15px;color:var(--hi)}
+.st p{margin:0;font-size:12.5px;line-height:1.5}
+.ft{position:relative;margin-top:48px;padding:28px 0 24px;background:var(--deep);color:#fff}
+.ft .wm{color:#fff}.ft .wm b{color:var(--ac)}
+.r .ft a{color:#fff}
+@media (max-width:700px){.hd nav,.hd .wide{display:none}.grid3{grid-template-columns:minmax(0,1fr)}.hero .id{padding-top:28px}}
+
+.hd.on{position:relative;padding-bottom:17px;border-bottom-color:transparent}
+.dln{position:absolute;left:0;right:0;bottom:0;height:12px}
+.dln>svg{display:block;overflow:visible}
+.dln>svg svg{overflow:hidden}
+.dln .wg{fill:none;stroke:var(--bda);stroke-width:1.5;stroke-linecap:round}
+.dln .wp{fill:none;stroke:var(--pri);stroke-width:2;stroke-linecap:round}
+.dln .by{fill:var(--bg);stroke:var(--ptx);stroke-width:1.5}
+.dln .by.ok{fill:var(--pri)}
+.dln .bm{fill:none;stroke:var(--ptx);stroke-width:1.5;stroke-linecap:round}
+.dln .gh{opacity:.35}
+.dln .ar{fill:none;stroke:var(--ptx);stroke-width:1.5;stroke-dasharray:3 4;stroke-linecap:round}
+.dln .fg{fill:var(--pri);opacity:.22;stroke:var(--ptx);stroke-width:1}
+.dln .hit{fill:none;stroke:var(--ptx);stroke-width:1;stroke-dasharray:2 3}
+.dln .lb{position:absolute;top:var(--lb,17px);transform:translateX(-50%);z-index:3}
+.dln .cu{position:absolute;width:22px;height:22px;z-index:4;color:var(--hi)}
+.dln .cu .ic{width:22px;height:22px;fill:var(--bg);stroke-width:1.6}
+.nsb{position:absolute;top:0;right:0;bottom:0;width:15px;border-left:1px solid var(--bd);background:var(--el)}
+.nsb i{position:absolute;left:3px;right:3px;border-radius:8px;background:var(--bda)}
+.zo{position:relative;height:172px;overflow:hidden;border:1px solid var(--bd);border-radius:8px;background:var(--tint)}
+.zo .in{position:absolute;left:0;top:0;width:50%;transform:scale(2);transform-origin:0 0}
+.zo .hd{min-height:0;padding:4px 10px 17px}
+.zo .hd nav a{min-height:30px;font-size:12px}
+.st2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.st2 h2{margin:14px 0 4px;font-size:17px;color:var(--hi)}
+.st2 p{margin:0;font-size:14px;line-height:1.55}
+kbd{display:inline-block;min-width:24px;padding:1px 6px;border:1px solid var(--bda);border-bottom-width:2px;border-radius:5px;background:var(--el);color:var(--hi);font-family:inherit;font-size:12px;line-height:18px;text-align:center}
+.vp{position:relative;height:300px;overflow:hidden;border:1px solid var(--bda);border-radius:10px;background:var(--bg)}
+.vp .hd{min-height:52px;flex-wrap:nowrap}
+.ls{margin:12px 0 0;padding:0 0 0 18px;font-size:14px;line-height:1.55}
+.ls li{margin-bottom:4px}
+.band{position:relative;height:31px;background:var(--bg)}
+</style>
+</helmet>
+<div class="r" style="padding:32px 32px 28px"><h1 class="ch" style="font-size:34px;margin-bottom:6px">Avec ou sans la barre du navigateur</h1><p class="lead" style="margin-bottom:20px">Dans les deux cas le voilier se tire, la ligne se clique et tout le reste marche pareil. Seule la barre de droite change.</p><div class="st2" style="gap:32px"><div><h2 class="ch" style="font-size:24px;margin-bottom:10px">Le voilier en plus de la barre du navigateur</h2><p style="margin:-4px 0 10px"><span class="chip y">Ton choix du 21/12</span></p><div class="vp" aria-hidden="true"><div style="position:relative;height:100%;padding-right:15px"><header class="hd on"><a class="wm" href="#"><b>~/</b>arthur-hamelin</a><nav aria-label="Sections"><a href="#" class="">Parcours</a><a href="#" class="cur">Projets</a><a href="#" class="">Compétences</a></nav><div class="tl"><button class="ub sm" aria-label="Thème"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button></div><div class="dln" aria-hidden="true"><svg width="585" height="12" viewBox="0 0 585 12"><path class="wg" d="M16 7 q12.5 -6 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0"></path><svg x="16" y="-2" width="174.7" height="16" viewBox="16 -2 174.7 16"><path class="wp" d="M16 7 q12.5 -6 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0"></path></svg><g transform="translate(190.748 9) scale(0.149)"><path class="s-sail" d="M2 -131 L2 -43.5 L-44 -41.5 C-37 -73 -20 -108 2 -131 Z"></path><path class="s-jib" d="M8 -119 L56 -23 C40 -22 22 -25 9 -31 C13 -60 12 -92 8 -119 Z"></path><rect class="s-hull" x="3.5" y="-137" width="2.6" height="127"></rect><path class="s-boom" d="M4.5 -43.2 L-45.5 -41.1"></path><path class="s-sail" d="M6.1 -137 L6.1 -146 Q13 -147 21 -142.5 Q13 -141 6.1 -139 Z"></path><path class="s-hull" d="M-20 -12 L-17 -25 Q-16.5 -27 -14 -27 L15 -27 Q18.5 -27 20 -24.5 L26 -12 Z"></path><path class="s-hull" d="M-52 -17 C-30 -11 20 -11 58 -23 C52 -8 34 8 6 10 C-20 12 -42 8 -49 -4 Z"></path><path class="s-win" d="M-8 -18.1 A2.5 2.5 0 0 1 -8 -23.1 L11 -23.1 A2.5 2.5 0 0 1 11 -18.1 Z"></path></g></svg></div></header><div style="padding:22px 16px"><span class="sk" style="height:26px;width:52%;animation:none"></span><span class="sk" style="height:12px;width:92%;margin-top:12px;animation:none"></span><span class="sk" style="height:12px;width:86%;margin-top:12px;animation:none"></span><span class="sk" style="height:12px;width:90%;margin-top:12px;animation:none"></span><span class="sk" style="height:12px;width:64%;margin-top:12px;animation:none"></span></div><div class="nsb" aria-hidden="true"><i style="top:28%;height:16%"></i></div></div></div><ul class="ls"><li>Deux façons de se déplacer : la barre habituelle à droite, et le voilier.</li><li>Aucune habitude cassée, aucun réglage à prévoir.</li><li>Sur Mac et sur téléphone la barre du navigateur est déjà cachée au repos : on y voit surtout le voilier.</li></ul></div><div><h2 class="ch" style="font-size:24px;margin-bottom:10px">Le voilier à la place de la barre</h2><p style="margin:-4px 0 10px"><span class="chip g">Non retenu</span></p><div class="vp" aria-hidden="true"><div style="position:relative;height:100%;padding-right:0px"><header class="hd on"><a class="wm" href="#"><b>~/</b>arthur-hamelin</a><nav aria-label="Sections"><a href="#" class="">Parcours</a><a href="#" class="cur">Projets</a><a href="#" class="">Compétences</a></nav><div class="tl"><button class="ub sm" aria-label="Thème"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button></div><div class="dln" aria-hidden="true"><svg width="600" height="12" viewBox="0 0 600 12"><path class="wg" d="M16 7 q12.5 -6 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0"></path><svg x="16" y="-2" width="179.5" height="16" viewBox="16 -2 179.5 16"><path class="wp" d="M16 7 q12.5 -6 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0"></path></svg><g transform="translate(195.488 9) scale(0.149)"><path class="s-sail" d="M2 -131 L2 -43.5 L-44 -41.5 C-37 -73 -20 -108 2 -131 Z"></path><path class="s-jib" d="M8 -119 L56 -23 C40 -22 22 -25 9 -31 C13 -60 12 -92 8 -119 Z"></path><rect class="s-hull" x="3.5" y="-137" width="2.6" height="127"></rect><path class="s-boom" d="M4.5 -43.2 L-45.5 -41.1"></path><path class="s-sail" d="M6.1 -137 L6.1 -146 Q13 -147 21 -142.5 Q13 -141 6.1 -139 Z"></path><path class="s-hull" d="M-20 -12 L-17 -25 Q-16.5 -27 -14 -27 L15 -27 Q18.5 -27 20 -24.5 L26 -12 Z"></path><path class="s-hull" d="M-52 -17 C-30 -11 20 -11 58 -23 C52 -8 34 8 6 10 C-20 12 -42 8 -49 -4 Z"></path><path class="s-win" d="M-8 -18.1 A2.5 2.5 0 0 1 -8 -23.1 L11 -23.1 A2.5 2.5 0 0 1 11 -18.1 Z"></path></g></svg></div></header><div style="padding:22px 16px"><span class="sk" style="height:26px;width:52%;animation:none"></span><span class="sk" style="height:12px;width:92%;margin-top:12px;animation:none"></span><span class="sk" style="height:12px;width:86%;margin-top:12px;animation:none"></span><span class="sk" style="height:12px;width:90%;margin-top:12px;animation:none"></span><span class="sk" style="height:12px;width:64%;margin-top:12px;animation:none"></span></div></div></div><ul class="ls"><li>Le voilier est le seul ascenseur visible : c’est la demande « si ça pouvait être l’ascenseur ».</li><li>Sous Windows à la souris, plus de barre à droite : il faut découvrir le voilier. La molette, le clavier et le doigt marchent comme avant.</li><li>La barre du navigateur revient toute seule tant que la ligne n’est pas rangée (en haut de page), sans JavaScript, en contraste élevé du système, et par un réglage du panneau d’accessibilité.</li><li>Les pages sans ligne rangée (mentions légales, erreurs) et les fenêtres gardent leur barre.</li></ul></div></div><div style="margin-top:24px"><p class="nt"><b>maquette</b><span>Décidé le 21/12 : le voilier s’ajoute à la barre du navigateur, qui reste telle quelle. La colonne de droite est gardée pour mémoire.</span></p></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":830}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

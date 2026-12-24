@@ -75,7 +75,7 @@ The first hydration is kept short: the header, the step list and the footer are 
 - **Recommendation:** also a local script (`pnpm lighthouse`) for checking before pushing; not in a git hook (too slow).
 
 ## Definition of done (every feature)
-Lint, typecheck, placeholder guard, build, Playwright, and Lighthouse budgets pass; works in fr/en, light/dark, keyboard only, reduced motion, 320 px width; the code follows the code standards above (doctrine); the PR title is in Conventional Commits.
+Lint, typecheck, placeholder guard, build, Playwright, and Lighthouse budgets pass; works in fr/en, light/dark, keyboard only, reduced motion, 320 px width; the code follows the code standards above (doctrine); the PR title is in Conventional Commits. **Lot 2:** a pull request that touches the private area, the database, the sending of mails, the CI or `infra/` also carries its security review, and the area is switched on only after the big one (Spec 21, “Security review with Fable”).
 
 ## Dependencies
 GLOBAL; applies to all specs; Specs 13, 14, 15, 17.

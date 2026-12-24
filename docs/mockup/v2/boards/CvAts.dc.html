@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CV, style ATS, une page (A4)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0069a8}a:hover{color:#00598a}
+.r{--bg:#ffffff;--tx:#314158;--hi:#0f172b;--mu:#62748e;--bd:#e2e8f0;--bda:#cad5e2;--el:#f1f5f9;--pri:#00a6f4;--ptx:#0069a8;--pbg:#0069a8;--pon:#ffffff;--tint:#f3faff;--chip:#e4f3ff;--ac:#ffc233;--acTx:#0f172b;--deep:#0069a8;--sky:#f6fbff;--sky2:#dcf0ff;--sea1:#d8eefe;--sea2:#b3defd;--sea3:#88cbfb;--hull:#0f172b;--sail:#00a6f4;--jib:#9dd4fc;--win:#b1ddfd;--cloud:#e3f1fd;--coast:#bdd1e3;--gull:#62748e;--sun:#ffc233;--pile:#62748e;--warn:#7a4b00;--warnBg:#fff4d6;background:var(--bg);color:var(--tx);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;text-align:left}
+.r.dk,.r .dk{--bg:#0f172b;--tx:#e2e8f0;--hi:#ffffff;--mu:#90a1b9;--bd:#1d293d;--bda:#314158;--el:#1d293d;--pri:#00bcff;--ptx:#00bcff;--pbg:#00bcff;--pon:#0f172b;--tint:#121f36;--chip:#152b45;--ac:#ffc233;--acTx:#0f172b;--deep:#0a1222;--sky:#101b30;--sky2:#152b45;--sea1:#162e48;--sea2:#1b486a;--sea3:#1d6590;--hull:#ffffff;--sail:#00bcff;--jib:#1d638d;--win:#00bcff;--cloud:#182d48;--coast:#253a54;--gull:#90a1b9;--sun:#e2e8f0;--pile:#3b4d66;--warn:#ffd77a;--warnBg:#3a2c08}
+.r,.r *{box-sizing:border-box}
+.r a{color:var(--ptx)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
+.ch{margin:0;font-family:"Chewy",ui-rounded,system-ui,sans-serif;font-weight:400;letter-spacing:.005em;line-height:1.1;color:var(--hi)}
+.ub{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 16px;border:1px solid transparent;border-radius:9999px;background:transparent;color:var(--tx);font-family:inherit;font-size:14px;line-height:20px;font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer}
+.r a.ub{color:var(--tx)}
+.ub.out,.r a.ub.out{background:var(--bg);border-color:var(--bda)}
+.ub.pri,.r a.ub.pri{background:var(--pbg);color:var(--pon)}
+.ub.ac,.r a.ub.ac{background:var(--ac);color:var(--acTx);font-weight:600}
+.ub.sm{min-height:44px;padding:4px 12px;font-size:13px}
+.more,.r a.more{display:inline-flex;align-items:center;min-height:24px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ptx)}
+.ub[aria-disabled="true"]{opacity:.45}
+.card{border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border:1px solid var(--bda);border-radius:6px;background:var(--bg);color:var(--hi);font-size:12px;font-weight:500;line-height:20px;white-space:nowrap}
+.chip.b{border-color:transparent;background:var(--chip);color:var(--ptx)}
+.chip.y{border-color:transparent;background:var(--ac);color:var(--acTx)}
+.chip.g{border-color:transparent;background:var(--el);color:var(--tx)}
+.chip.k{border-color:var(--hi);background:var(--hi);color:var(--bg)}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wm{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--hi);text-decoration:none;white-space:nowrap}
+.r a.wm{color:var(--hi)}
+.wm b{color:var(--ptx)}
+.mu{color:var(--mu)}.hi{color:var(--hi)}
+.nt{display:flex;gap:12px;align-items:flex-start;margin:0;font-size:12px;line-height:1.5;color:var(--mu)}
+.nt b{flex:none;padding:0 6px;border:1px dashed var(--bda);border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:10.5px;font-weight:400;line-height:18px}
+.s-sail{fill:var(--sail)}.s-jib{fill:var(--jib)}.s-hull{fill:var(--hull)}.s-boom{fill:none;stroke:var(--hull);stroke-width:2.2;stroke-linecap:round}.s-win{fill:var(--win)}
+.s1{fill:var(--sea1)}.s2{fill:var(--sea2)}.s3{fill:var(--sea3)}.s-cloud{fill:var(--cloud)}.s-coast{fill:var(--coast)}.s-gull{fill:none;stroke:var(--gull);stroke-width:1.6;stroke-linecap:round}.s-sun{fill:var(--sun)}.s-pile{fill:var(--pile)}.s-deck{fill:var(--bg);stroke:var(--pile);stroke-width:2}
+.wl{display:block;width:100%;height:34px;overflow:visible}
+.wl path.l{fill:none;stroke:var(--pri);stroke-width:2;stroke-linecap:round}
+.wl path.g{fill:none;stroke:var(--bda);stroke-width:1.5;stroke-linecap:round}
+.sk{display:block;border-radius:6px;background:var(--el);animation:sk 1.6s ease-in-out infinite alternate}
+.sk.p{border-radius:9999px}
+@keyframes sk{from{opacity:1}to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.ats{box-sizing:border-box;width:794px;height:1123px;overflow:hidden;padding:46px 54px 0;background:#fff;color:#000;font-family:"Atkinson Hyperlegible",Arial,Helvetica,sans-serif;font-size:14px;line-height:1.36}
+.ats *{box-sizing:border-box}
+.ats h1{margin:0;font-size:22px;line-height:1.2}
+.ats h2{margin:13px 0 5px;padding-bottom:2px;border-bottom:1px solid #000;font-size:14.5px;line-height:1.2;text-transform:uppercase;letter-spacing:.03em}
+.ats h3{margin:6px 0 0;font-size:14px}
+.ats p{margin:0}
+.ats ul{margin:2px 0 0;padding-left:18px}
+.ats li{margin:0}
+</style>
+</helmet>
+<div class="ats"><h1>Arthur Hamelin</h1><p><b>Chef de projet IT</b></p><p>Nantes, France · arthur.hamelin12@icloud.com</p><p>https://arthurhamelin.fr · https://www.linkedin.com/in/arthur-hamelin</p><p>https://github.com/Arthuros120</p><h2>Profil</h2><p>[Accroche : deux lignes à fournir dans cv.yaml] Disponible à partir du 2 avril 2027 : CDI, CDD, freelance, intérim.</p><h2>Expérience professionnelle</h2><h3>Chef de projet</h3><p>Enedis, Nantes | 11/2026 – aujourd’hui</p><p>Dans la continuité de mon alternance : je pilote des projets d’applications web internes.</p><h3>Apprenti Ingénieur Logiciel Data IA</h3><p>Enedis, Nantes | 10/2023 – 09/2026</p><ul><li>Recueil et analyse des besoins métier, traduction en fonctionnalités et suivi jusqu’au déploiement en production.</li><li>Coordination des contributeurs et encadrement de développeurs, suivi des priorités.</li><li>Tests et recette : tests automatisés, validation avant mise en production.</li></ul><div style="margin-top:6px"><p><b>Software Engineer Intern</b>, LifespanningRx, Miami | 08/2025 – 10/2025</p><p><b>Stagiaire Analyste-Programmeur</b>, Isilog, Nantes | 04/2023 – 06/2023</p><p><b>DJ et entrepreneur</b>, À mon compte, Nantes | 01/2025 – aujourd’hui</p><p><b>Emplois étudiants</b>, Jules &amp; John, Castorama La Beaujoire, intérim en usine | 09/2020 – 09/2023</p></div><h2>Formation</h2><p><b>Formation d’ingénieur en informatique, spécialité IDIA (Data &amp; IA)</b>, Polytech Nantes | 09/2021 – 10/2026</p><p><b>DUT Informatique</b>, IUT de Nantes | 09/2021 – 06/2023</p><p><b>Baccalauréat, spécialité informatique</b>, Lycée La Colinière, Nantes | 2021</p><h2>Compétences</h2><p>À l’aise sur plusieurs technos : je m’appuie sur les paradigmes, pas sur un langage en particulier.</p><p><b>Langages :</b> TypeScript, JavaScript, PHP</p><p><b>Frameworks :</b> Nuxt, Vue.js, AdonisJS, Node.js, Symfony</p><p><b>Données :</b> PostgreSQL</p><p><b>DevOps et outils :</b> Docker, Git, GitLab CI/CD, AWS, GitHub Actions, Terraform, Azure, Azure DevOps</p><p><b>Qualité et sécurité :</b> SonarQube, Checkmarx</p><p><b>Gestion de projet :</b> Jira, Confluence</p><p><b>IA :</b> Claude, Codex, Grok Build, n8n, CrewAI, PyTorch, RAG, ub-mode</p><h2>Projets</h2><p><b>MonOrga</b>, application web interne : Nuxt, Vue.js, TypeScript, AdonisJS, PostgreSQL, Docker, GitLab CI/CD, AWS</p><p><b>Ce portfolio</b>, site web : Nuxt, TypeScript</p><p><b>Lifespanning</b>, marketplace de réservation : Symfony, PHP, PostgreSQL, GitHub Actions</p><h2>Langues</h2><p>[Langues parlées et niveaux : à fournir dans cv.yaml]</p><h2>Centres d’intérêt</h2><p>Voile, sports de combat, escalade, entrepreneuriat, DJ</p></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

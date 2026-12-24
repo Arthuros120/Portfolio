@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CV, style du site, une page (A4)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0069a8}a:hover{color:#00598a}
+.r{--bg:#ffffff;--tx:#314158;--hi:#0f172b;--mu:#62748e;--bd:#e2e8f0;--bda:#cad5e2;--el:#f1f5f9;--pri:#00a6f4;--ptx:#0069a8;--pbg:#0069a8;--pon:#ffffff;--tint:#f3faff;--chip:#e4f3ff;--ac:#ffc233;--acTx:#0f172b;--deep:#0069a8;--sky:#f6fbff;--sky2:#dcf0ff;--sea1:#d8eefe;--sea2:#b3defd;--sea3:#88cbfb;--hull:#0f172b;--sail:#00a6f4;--jib:#9dd4fc;--win:#b1ddfd;--cloud:#e3f1fd;--coast:#bdd1e3;--gull:#62748e;--sun:#ffc233;--pile:#62748e;--warn:#7a4b00;--warnBg:#fff4d6;background:var(--bg);color:var(--tx);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;text-align:left}
+.r.dk,.r .dk{--bg:#0f172b;--tx:#e2e8f0;--hi:#ffffff;--mu:#90a1b9;--bd:#1d293d;--bda:#314158;--el:#1d293d;--pri:#00bcff;--ptx:#00bcff;--pbg:#00bcff;--pon:#0f172b;--tint:#121f36;--chip:#152b45;--ac:#ffc233;--acTx:#0f172b;--deep:#0a1222;--sky:#101b30;--sky2:#152b45;--sea1:#162e48;--sea2:#1b486a;--sea3:#1d6590;--hull:#ffffff;--sail:#00bcff;--jib:#1d638d;--win:#00bcff;--cloud:#182d48;--coast:#253a54;--gull:#90a1b9;--sun:#e2e8f0;--pile:#3b4d66;--warn:#ffd77a;--warnBg:#3a2c08}
+.r,.r *{box-sizing:border-box}
+.r a{color:var(--ptx)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
+.ch{margin:0;font-family:"Chewy",ui-rounded,system-ui,sans-serif;font-weight:400;letter-spacing:.005em;line-height:1.1;color:var(--hi)}
+.ub{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 16px;border:1px solid transparent;border-radius:9999px;background:transparent;color:var(--tx);font-family:inherit;font-size:14px;line-height:20px;font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer}
+.r a.ub{color:var(--tx)}
+.ub.out,.r a.ub.out{background:var(--bg);border-color:var(--bda)}
+.ub.pri,.r a.ub.pri{background:var(--pbg);color:var(--pon)}
+.ub.ac,.r a.ub.ac{background:var(--ac);color:var(--acTx);font-weight:600}
+.ub.sm{min-height:44px;padding:4px 12px;font-size:13px}
+.more,.r a.more{display:inline-flex;align-items:center;min-height:24px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ptx)}
+.ub[aria-disabled="true"]{opacity:.45}
+.card{border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border:1px solid var(--bda);border-radius:6px;background:var(--bg);color:var(--hi);font-size:12px;font-weight:500;line-height:20px;white-space:nowrap}
+.chip.b{border-color:transparent;background:var(--chip);color:var(--ptx)}
+.chip.y{border-color:transparent;background:var(--ac);color:var(--acTx)}
+.chip.g{border-color:transparent;background:var(--el);color:var(--tx)}
+.chip.k{border-color:var(--hi);background:var(--hi);color:var(--bg)}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wm{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--hi);text-decoration:none;white-space:nowrap}
+.r a.wm{color:var(--hi)}
+.wm b{color:var(--ptx)}
+.mu{color:var(--mu)}.hi{color:var(--hi)}
+.nt{display:flex;gap:12px;align-items:flex-start;margin:0;font-size:12px;line-height:1.5;color:var(--mu)}
+.nt b{flex:none;padding:0 6px;border:1px dashed var(--bda);border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:10.5px;font-weight:400;line-height:18px}
+.s-sail{fill:var(--sail)}.s-jib{fill:var(--jib)}.s-hull{fill:var(--hull)}.s-boom{fill:none;stroke:var(--hull);stroke-width:2.2;stroke-linecap:round}.s-win{fill:var(--win)}
+.s1{fill:var(--sea1)}.s2{fill:var(--sea2)}.s3{fill:var(--sea3)}.s-cloud{fill:var(--cloud)}.s-coast{fill:var(--coast)}.s-gull{fill:none;stroke:var(--gull);stroke-width:1.6;stroke-linecap:round}.s-sun{fill:var(--sun)}.s-pile{fill:var(--pile)}.s-deck{fill:var(--bg);stroke:var(--pile);stroke-width:2}
+.wl{display:block;width:100%;height:34px;overflow:visible}
+.wl path.l{fill:none;stroke:var(--pri);stroke-width:2;stroke-linecap:round}
+.wl path.g{fill:none;stroke:var(--bda);stroke-width:1.5;stroke-linecap:round}
+.sk{display:block;border-radius:6px;background:var(--el);animation:sk 1.6s ease-in-out infinite alternate}
+.sk.p{border-radius:9999px}
+@keyframes sk{from{opacity:1}to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.cv{position:relative;width:794px;height:1123px;overflow:hidden;background:#fff;font-size:12.7px;line-height:1.38}
+.cv.big{font-size:13.4px;line-height:1.46}
+.cv.big section{margin-bottom:13px}
+.cv.big .e{margin-bottom:11px}
+.cv.big .one{margin-bottom:5px}
+.cv.big .e h3{font-size:14.4px}
+.cv.big aside{line-height:1.38}
+.cv.big aside section{margin-bottom:10px}
+.cv.big aside .fam{margin-bottom:5px}
+.cv p{margin:0}
+.cv .band{position:relative;height:150px;overflow:hidden}
+.cv .band .id{position:absolute;left:40px;top:40px;right:300px}
+.cv .band h1{font-size:40px;line-height:1}
+.cv .role{margin-top:4px;font-size:17px;font-weight:700;color:var(--ptx)}
+.cv .hl{padding:10px 40px 0;font-size:1.06em;color:var(--hi)}
+.cv .strip{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:40px 40px 10px;border-bottom:1px solid var(--bd)}
+.cv .cols{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:26px;padding:12px 40px 0}
+.cv h2{display:flex;align-items:center;gap:10px;margin:0 0 7px;font-family:"Chewy",ui-rounded,system-ui,sans-serif;font-size:19px;font-weight:400;line-height:1.1;color:var(--ptx)}
+.cv h2 svg{flex:1;height:8px;min-width:0}
+.cv h2 path{fill:none;stroke:var(--jib);stroke-width:1.6;stroke-linecap:round}
+.cv section{margin:0 0 12px}
+.cv .e{margin:0 0 8px}
+.cv .e h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;font-size:13.6px;line-height:1.3;color:var(--hi)}
+.cv .w{display:flex;justify-content:space-between;gap:10px;color:var(--mu)}
+.cv .w b{font-weight:600;color:var(--tx)}
+.cv ul{margin:3px 0 0;padding-left:15px}
+.cv li{margin:0 0 1px}
+.cv li::marker{color:var(--pri)}
+.cv .now{padding:0 7px;border-radius:9999px;background:var(--ac);color:#0f172b;font-size:12px;font-weight:700;line-height:17px}
+.cv .kw{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.cv .kw span{padding:0 7px;border-radius:9999px;background:var(--chip);color:var(--ptx);font-size:12px;font-weight:600;line-height:18px;white-space:nowrap}
+.cv .one{display:flex;justify-content:space-between;gap:10px;margin:0 0 3px}
+.cv .one b{color:var(--hi)}
+.cv .one span:last-child{flex:none;color:var(--mu)}
+.cv aside{align-self:start;padding:14px 14px 4px;border-radius:12px;background:var(--tint)}
+.cv aside p{margin:0 0 3px;overflow-wrap:anywhere}
+.cv aside .fam{margin:0 0 6px}
+.cv aside .fam b{display:block;color:var(--hi)}
+.cv aside .sn{margin:0 0 7px;font-style:italic}
+.cv .r a,.cv a{color:var(--ptx);text-decoration:none}
+.cv .flow{columns:2;column-gap:28px;padding:12px 40px 0}
+.cv .flow .e,.cv .flow h2{break-inside:avoid}
+.cv .flow h2{break-after:avoid}
+.cv .pg{position:absolute;left:40px;right:40px;bottom:40px;display:flex;justify-content:space-between;color:var(--mu)}
+.cv .ph{color:var(--warn);background:var(--warnBg);border-radius:4px;padding:0 4px}
+</style>
+</helmet>
+<div class="r cv big"><div class="band"><svg viewBox="0 0 794 150" width="794" height="150" aria-hidden="true" style="display:block"><defs><linearGradient id="sk12" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky)"></stop><stop offset="1" style="stop-color:var(--sky2)"></stop></linearGradient></defs><rect width="794" height="150" fill="url(#sk12)"></rect><circle class="s-sun" cx="520" cy="62" r="29.400000000000002" opacity=".18"></circle><circle class="s-sun" cx="520" cy="62" r="21.0" opacity=".3"></circle><circle class="s-sun" cx="520" cy="62" r="14"></circle><path class="s-cloud" transform="translate(603 34) scale(0.55)" d="M0 0a20 20 0 0 1 37-10 17 17 0 0 1 29 12 14 14 0 0 1-3 28H4a16 16 0 0 1-4-30z"></path><path class="s-cloud" transform="translate(738 56) scale(0.5)" d="M0 0a20 20 0 0 1 37-10 17 17 0 0 1 29 12 14 14 0 0 1-3 28H4a16 16 0 0 1-4-30z"></path><path class="s-gull" transform="translate(476 81)" d="M0 0q7-8 13 0q6-8 13 0M54 24q5-6 10 0q5-6 10 0"></path><path class="s1" d="M-40 112 q24.8125 -4 49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 t49.625 0 V150 H-40 Z"></path><path class="s2" d="M-30 123.4 q19.85 -4 39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 t39.7 0 V150 H-30 Z"></path><g transform="translate(664 133.24) scale(0.56)"><path class="s-sail" d="M2 -131 L2 -43.5 L-44 -41.5 C-37 -73 -20 -108 2 -131 Z"></path><path class="s-jib" d="M8 -119 L56 -23 C40 -22 22 -25 9 -31 C13 -60 12 -92 8 -119 Z"></path><rect class="s-hull" x="3.5" y="-137" width="2.6" height="127"></rect><path class="s-boom" d="M4.5 -43.2 L-45.5 -41.1"></path><path class="s-sail" d="M6.1 -137 L6.1 -146 Q13 -147 21 -142.5 Q13 -141 6.1 -139 Z"></path><path class="s-hull" d="M-20 -12 L-17 -25 Q-16.5 -27 -14 -27 L15 -27 Q18.5 -27 20 -24.5 L26 -12 Z"></path><path class="s-hull" d="M-52 -17 C-30 -11 20 -11 58 -23 C52 -8 34 8 6 10 C-20 12 -42 8 -49 -4 Z"></path><path class="s-win" d="M-8 -18.1 A2.5 2.5 0 0 1 -8 -23.1 L11 -23.1 A2.5 2.5 0 0 1 11 -18.1 Z"></path></g><path class="s3" d="M-20 135.56 q15.88 -4 31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 t31.76 0 V150 H-20 Z"></path></svg><div class="id"><h1 class="ch">Arthur Hamelin</h1><p class="role">Chef de projet IT</p></div></div><p class="hl"><span class="ph">[Accroche : deux lignes à fournir dans cv.yaml]</span></p><div class="cols"><div><section><h2>Expérience<svg viewBox="0 0 300 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 q7.5 -5 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0"></path></svg></h2><div class="e"><h3>Chef de projet<span class="now">en cours</span></h3><p class="w"><b>Enedis, Nantes</b><span>11/2026 – aujourd’hui</span></p><p>Dans la continuité de mon alternance : je pilote des projets d’applications web internes.</p><p class="kw"><span>Pilotage de projets</span><span>Applications web internes</span></p></div><div class="e"><h3>Apprenti Ingénieur Logiciel Data IA</h3><p class="w"><b>Enedis, Nantes</b><span>10/2023 – 09/2026</span></p><p>Trois ans d’alternance, à piloter MonOrga : une application web interne d’accès à l’organisation et aux contacts de près de 40 000 collaborateurs.</p><ul><li>Recueil et analyse des besoins métier, traduction en fonctionnalités et suivi jusqu’au déploiement en production.</li><li>Coordination des contributeurs et encadrement de développeurs, suivi des priorités.</li><li>Tests et recette : tests automatisés, validation avant mise en production.</li></ul><p class="kw"><span>Alternance</span><span>Pilotage de MonOrga</span><span>Nuxt</span><span>TypeScript</span><span>AdonisJS</span><span>PostgreSQL</span></p></div><p class="one"><span><b>Software Engineer Intern</b> · LifespanningRx, Miami</span><span>08/2025 – 10/2025</span></p><p class="one"><span><b>Stagiaire Analyste-Programmeur</b> · Isilog, Nantes</span><span>04/2023 – 06/2023</span></p><p class="one"><span><b>DJ et entrepreneur</b> · À mon compte, Nantes</span><span>01/2025 – aujourd’hui</span></p><p class="one"><span><b>Emplois étudiants</b> · Jules &amp; John, Castorama La Beaujoire, intérim en usine</span><span>09/2020 – 09/2023</span></p></section><section><h2>Formation<svg viewBox="0 0 300 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 q7.5 -5 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0"></path></svg></h2><p class="one"><span><b>Formation d’ingénieur en informatique, spécialité IDIA (Data &amp; IA)</b> · Polytech Nantes</span><span>09/2021 – 10/2026</span></p><p class="one"><span><b>DUT Informatique</b> · IUT de Nantes</span><span>09/2021 – 06/2023</span></p><p class="one"><span><b>Baccalauréat, spécialité informatique</b> · Lycée La Colinière, Nantes</span><span>2021</span></p><p class="kw"><span>Spécialité IDIA</span><span>Data</span><span>IA</span><span>Double cursus</span><span>Alternance</span></p></section><section><h2>Projets<svg viewBox="0 0 300 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 q7.5 -5 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0"></path></svg></h2><p style="margin:0 0 3px"><b class="hi">MonOrga</b> · Application web interne · <span class="mu">Nuxt, Vue.js, TypeScript, AdonisJS, PostgreSQL, Docker, GitLab CI/CD, AWS</span></p><p style="margin:0 0 3px"><b class="hi">Ce portfolio</b> · Site web · <span class="mu">Nuxt, TypeScript</span></p><p style="margin:0 0 3px"><b class="hi">Lifespanning</b> · Marketplace de réservation · <span class="mu">Symfony, PHP, PostgreSQL, GitHub Actions</span></p></section></div><aside><section><h2>Contact<svg viewBox="0 0 300 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 q7.5 -5 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0"></path></svg></h2><p>Nantes</p><p><a href="#">arthur.hamelin12@icloud.com</a></p><p><a href="#">arthurhamelin.fr</a></p><p><a href="#">linkedin.com/in/arthur-hamelin</a></p><p><a href="#">github.com/Arthuros120</a></p><p style="margin-top:5px;color:var(--hi)"><b>Disponible à partir du 2 avril 2027 : CDI, CDD, freelance, intérim.</b></p></section><section><h2>Compétences<svg viewBox="0 0 300 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 q7.5 -5 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0"></path></svg></h2><p class="sn">À l’aise sur plusieurs technos : je m’appuie sur les paradigmes, pas sur un langage en particulier.</p><p class="fam"><b>Langages</b>TypeScript, JavaScript, PHP</p><p class="fam"><b>Frameworks</b>Nuxt, Vue.js, AdonisJS, Node.js, Symfony</p><p class="fam"><b>Données</b>PostgreSQL</p><p class="fam"><b>DevOps et outils</b>Docker, Git, GitLab CI/CD, AWS, GitHub Actions, Terraform, Azure, Azure DevOps</p><p class="fam"><b>Qualité et sécurité</b>SonarQube, Checkmarx</p><p class="fam"><b>Gestion de projet</b>Jira, Confluence</p><p class="fam"><b>IA</b>Claude, Codex, Grok Build, n8n, CrewAI, PyTorch, RAG, ub-mode</p></section><section><h2>Langues<svg viewBox="0 0 300 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 q7.5 -5 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0"></path></svg></h2><p><span class="ph">[Langues parlées et niveaux : à fournir dans cv.yaml]</span></p></section><section><h2>Centres d’intérêt<svg viewBox="0 0 300 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 q7.5 -5 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0"></path></svg></h2><p>Voile, sports de combat, escalade, entrepreneuriat, DJ</p></section></aside></div><p class="pg"><span>arthurhamelin.fr</span><span>Mis à jour le [date du build]</span></p></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

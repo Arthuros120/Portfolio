@@ -277,8 +277,8 @@
     const rl = this.recsOf(s.pos), speaks = rl.length > 0 && s.said === s.pos && !s.mini, pts = speaks ? this.spk(s.pos) : [], rb = speaks && s.open != null ? rl[s.open] : null;
     const bub = { ...(rb ? recOf(rb) : {}), ...(rb && !rb.q ? { q: 'Lettre de recommandation' } : {}), full: !!rb, cls: rb && s.fit === s.pos + ':' + s.open ? 'on' : 'pre', many: false, hasAct: !!(rb && rb.letter),
       into: () => {}, out: () => {}, key: (e) => this.bubKey(e), shut: () => this.bubShut(true),
-      spk: pts.map((a, k) => ({ cls: (a.side > 0 ? 'rt ' : '') + (s.open === k ? 'gone' : (s.heard ? '' : 'call') + (k === 0 && s.tease && s.open == null ? ' tz' : '')),
-        st: (a.side > 0 ? 'right:' + Math.round(this.G.W - a.x) : 'left:' + Math.round(a.x)) + 'px;top:' + Math.round(a.y) + 'px', exp: s.open === k ? 'true' : 'false',
+      spk: pts.map((a, k) => ({ cls: ((a.rt != null ? a.rt : a.side > 0) ? 'rt ' : '') + (a.by ? 'by ' : '') + (s.open === k ? 'gone' : (s.heard ? '' : 'call') + (k === 0 && s.tease && s.open == null ? ' tz' : '')),
+        st: ((a.rt != null ? a.rt : a.side > 0) ? 'right:' + Math.round(this.G.W - a.x) + 'px;max-width:' + Math.round(a.x + (a.by ? -2 : 9)) : 'left:' + Math.round(a.x) + 'px;max-width:' + Math.round(this.G.W - a.x + (a.by ? -2 : 9))) + 'px;top:' + Math.round(a.y) + 'px', exp: s.open === k ? 'true' : 'false',
         tease: rl[k].q ? 'J’ai deux mots à te dire. Clique !' : 'J’ai une lettre pour toi. Clique !', label: 'Recommandation de ' + (rl[k].by || rl[k].role) + ', afficher', tap: () => this.bubTap(k), key: (e) => this.bubKey(e) })) };
     /* le contenu de la halte en cours, posé dans le ciel : nature, rang, titre, organisation, dates, lieu, mots clés. À l'escale, une phrase
        et le contact. Au port de départ, c'est le nom qui tient le ciel : ce texte s'efface (nowOff), et dès que le voilier y retourne */
