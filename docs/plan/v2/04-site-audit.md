@@ -15,8 +15,8 @@ branch: chore/222-site-audit
 **Specs:** 01 to 20. **Depends on:** V2-02 Compare each screen with its board in CI.
 
 ## Scope
-- Manifest entries for the boards of the site: `Main`, `MainSombre`, `Tablette`, the phone boards, the states and windows, the legal page and the error pages.
-- `docs/mockup/AUDIT-V1.md`: one row per difference, with the image, the measure, and its kind: wanted (decision of the README quoted), content (real texts replacing the examples), or defect.
+- Manifest entries for the boards of the site: `Main`, `MainSombre`, `Tablette`, the phone boards, the states and windows, the legal page and the error pages. They are the boards of 2026-12-24 evening (decision 99).
+- `docs/mockup/AUDIT-V1.md`: one row per difference, with the image, the measure, and its kind: wanted (decision of the README quoted), content (real texts replacing the examples), planned (the language control, the text sizes and the unfolding of the projects: V2-46, V2-47, V2-48), or defect.
 - The boat scene is compared at rest, at the port and at three steps, with a fixed simulation time.
 - Arthur reads the list once and says which differences he keeps.
 

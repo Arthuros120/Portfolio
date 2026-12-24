@@ -21,7 +21,7 @@ branch: fix/223-site-fixes
 **Files:** decided by the audit; no new component expected
 
 ## Acceptance criteria
-- [ ] Every row marked “defect” is closed and the `mockup` job passes on the 34 boards.
+- [ ] Every row marked “defect” is closed and the `mockup` job passes on the 34 boards, the “planned” rows excepted.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
 
 ## Pull request

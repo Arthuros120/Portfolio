@@ -1,8 +1,8 @@
 # Development plan of the V2 (Lot 2)
 
-45 issues in nine phases, for Specs 21 to 29. **One issue = one branch = one pull request to `dev`**, merged in the order of the dependencies, as for the V1 (`PLAN.md`). Specs: `docs/specs/`. Mockup: `docs/mockup/v2/`.
+48 issues in nine phases, for Specs 21 to 30. **One issue = one branch = one pull request to `dev`**, merged in the order of the dependencies, as for the V1 (`PLAN.md`). Specs: `docs/specs/`. Mockup: `docs/mockup/v2/`.
 
-Status: **validated by Arthur on 2026-12-24, Specs 21 to 29 with it** (README decision 95), and published the same day: issues #219 to #263, milestone “Lot 2”. `V2-01` to `V2-45` are the numbers of this plan; the tables give those of GitHub. The points he still has to decide are in “Decisions expected from Arthur”.
+Status: **validated by Arthur on 2026-12-24, Specs 21 to 29 with it** (README decision 95), and published the same day: issues #219 to #263, milestone “Lot 2”. The same evening he validated Spec 30 and the new boards of the site (decisions 97, 99 and 100): V2-46 to V2-48 were added and V2-41 became the “Ressources” screen. `V2-01` to `V2-48` are the numbers of this plan; the tables give those of GitHub. The points he still has to decide are in “Decisions expected from Arthur”.
 
 ## What Arthur asked for (2026-12-24)
 - “Rajoute une grosse partie d'optimisation […] le site rame trop, c'est pas normal”: phase 1, with Safari on his Mac as the device of reference (his answer the same day).
@@ -11,7 +11,7 @@ Status: **validated by Arthur on 2026-12-24, Specs 21 to 29 with it** (README de
 ## Why the V1 drifted from its mockup, and what changes
 | What happened | What the V2 does |
 |---|---|
-| The boards of the site do not draw outside the canvas: `support.js` is missing from the repository, `Main` shows its variables instead of the page. Nobody could look at the reference while coding. | Reference images made by a command (V2-01). The 50 boards of the V2 draw without that file: checked one by one. |
+| The boards of the site do not draw outside the canvas: `support.js` is missing from the repository, `Main` shows its variables instead of the page. Nobody could look at the reference while coding. | Reference images made by a command (V2-01). 51 of the 53 boards of `docs/mockup/v2/boards/` draw without that file (checked); the other two are exported with those of the site. |
 | The issues named their specs, never their boards. | Each issue with a screen lists its boards, and the coverage table below shows that none is forgotten. |
 | The first side-by-side comparison came after four phases, when Arthur said the colours were wrong (decision 43). | The comparison runs on every pull request (V2-02). |
 | The tokens had the right values but were used in the wrong places, then the blue was written in a form that a Mac shows brighter (decision 89). | CI measures the colour, size, type and position of the elements themselves, not only the tokens. |
@@ -103,7 +103,7 @@ Built first, so that every V2 screen is compared with its board before its merge
 |---|---|---|---|---|---|---|
 | V2-01 | #219 | [Render the mockup boards as reference images](v2/01-mockup-render.md) | chore | 12, 18 | nothing | `chore/219-mockup-render` |
 | V2-02 | #220 | [Compare each screen with its board in CI](v2/02-mockup-compare.md) | chore | 12, 13, 18 | V2-01 | `chore/220-mockup-compare` |
-| V2-03 | #221 | [Draw the screens the mockup does not show yet](v2/03-missing-boards.md) | docs | 21, 22, 27, 28 | nothing | `docs/221-missing-boards` |
+| V2-03 | #221 | [Draw the screens the mockup does not show yet](v2/03-missing-boards.md) | docs | 21, 22, 28 | nothing | `docs/221-missing-boards` |
 | V2-04 | #222 | [Compare the public site with its 34 boards](v2/04-site-audit.md) | chore | 01 to 20 | V2-02 | `chore/222-site-audit` |
 | V2-05 | #223 | [Fix the differences found on the public site](v2/05-site-fixes.md) | feature | 12 | V2-04 | `fix/223-site-fixes` |
 
@@ -190,7 +190,10 @@ Can start after phase 1, beside the private area.
 | V2-38 | #256 | [Previews of a link to a project or a step](v2/38-link-previews.md) | feature | 02, 15, 29 | nothing | `feat/256-link-previews` |
 | V2-39 | #257 | [A sharing image per project](v2/39-project-images.md) | feature | 27, 29 | V2-38 | `feat/257-project-images` |
 | V2-40 | #258 | [Still scene while the page loads](v2/40-scene-skeleton.md) | feature | 04, 24 | V2-02, V2-09 | `feat/258-scene-skeleton` |
-| V2-41 | #259 | [Finish the brand kit and its screen](v2/41-brand-kit.md) | feature | 21, 27 | V2-03, V2-19 | `feat/259-brand-kit` |
+| V2-41 | #259 | [Finish the brand kit and the Resources screen](v2/41-brand-kit.md) | feature | 21, 23, 27, 30 | V2-03, V2-19, V2-28 | `feat/259-brand-kit` |
+| V2-46 | #273 | [Show both languages in the header](v2/46-language-control.md) | feature | 01, 11, 12, 13 | V2-02 | `feat/273-language-control` |
+| V2-47 | #274 | [Name the three text sizes](v2/47-text-size.md) | feature | 12, 13 | V2-02 | `feat/274-text-size` |
+| V2-48 | #275 | [Unfold the projects without a jump](v2/48-projects-unfold.md) | feature | 05, 12, 18 | V2-02, V2-07 | `feat/275-projects-unfold` |
 
 ## Phase 8: Final checks and release
 
@@ -198,7 +201,7 @@ Nothing goes online before the three checks: fidelity, smoothness, security.
 
 | Id | GitHub | Issue | Type | Specs | Depends on | Branch |
 |---|---|---|---|---|---|---|
-| V2-42 | #260 | [Final comparison with the mockup](v2/42-fidelity-final.md) | chore | 12, 13, 18 | V2-05, V2-20, V2-24, V2-29, V2-33, V2-35, V2-36, V2-37, V2-39, V2-40, V2-41 | `chore/260-fidelity-final` |
+| V2-42 | #260 | [Final comparison with the mockup](v2/42-fidelity-final.md) | chore | 12, 13, 18 | V2-05, V2-20, V2-24, V2-29, V2-33, V2-35, V2-36, V2-37, V2-39, V2-40, V2-41, V2-46, V2-47, V2-48 | `chore/260-fidelity-final` |
 | V2-43 | #261 | [Final smoothness check](v2/43-perf-final.md) | chore | 18, 21 | V2-14, V2-42 | `chore/261-perf-final` |
 | V2-44 | #262 | [The big security review](v2/44-security-final.md) | chore | 21 | V2-25, V2-42 | `chore/262-security-final` |
 | V2-45 | #263 | [Release and switch on](v2/45-release-v2.md) | chore | 15, 21 | V2-43, V2-44 | `chore/263-release-v2` |
@@ -229,7 +232,7 @@ Work goes on with the default; the issue named is the last moment to change it.
 What the specs leave out of this round: a board of applications with cards to drag, a calendar file, a Word version of the CV, a CV made for one offer, a page per project, e-mails written by a model.
 
 ## Coverage of the mockup
-Every board of the V2 and the issue that must match it. “New” boards are drawn by V2-03. The 34 boards of the site belong to V2-04 and V2-05.
+Every board of the V2 and the issue that must match it. “New” boards are drawn by V2-03. The 34 boards of the site belong to V2-04 and V2-05; those listed here carry a change of 2026-12-24 that has its own issue.
 
 | Page of the canvas | Board | Issue |
 |---|---|---|
@@ -237,12 +240,15 @@ Every board of the V2 and the issue that must match it. “New” boards are dra
 | New | `AdminCandidaturesMobile` | V2-21 |
 | New | `AdminContactMobile` | V2-23 |
 | New | `AdminErreur` | V2-19 |
-| New | `AdminKit` | V2-41 |
 | New | `AdminLettreMobile` | V2-35 |
 | New | `AdminMailMobile` | V2-32 |
 | New | `AdminVide` | V2-21 |
 | New | `Installation` | V2-19 |
 | New | `MailCandidature` | V2-31 |
+| Site (`docs/mockup/boards/`) | `EtatAccessibilite` | V2-46, V2-47 |
+| Site (`docs/mockup/boards/`) | `MainSombre` | V2-46 |
+| Site (`docs/mockup/boards/`) | `MobileAccessibilite` | V2-47 |
+| Site (`docs/mockup/boards/`) | `Tablette` | V2-46 |
 | Système de design | `Couleurs` (measured by the token tests) | V2-05 |
 | V2 : CV | `CvAts` | V2-27 |
 | V2 : CV | `CvAtsComplet1` | V2-27 |
@@ -277,6 +283,7 @@ Every board of the V2 and the issue that must match it. “New” boards are dra
 | V2 : espace privé | `AdminEnvoi` | V2-32 |
 | V2 : espace privé | `AdminMail` | V2-32 |
 | V2 : espace privé | `AdminMobile` | V2-24 |
+| V2 : espace privé | `AdminRessources` | V2-41 |
 | V2 : espace privé | `AdminSecurite` | V2-20 |
 | V2 : espace privé | `AdminSombre` | V2-24 |
 | V2 : espace privé | `AdminTableau` | V2-24 |
@@ -293,3 +300,5 @@ Every board of the V2 and the issue that must match it. “New” boards are dra
 | V2 : partage | `PartageImages` | V2-39 |
 | V2 : partage | `PartagePrive` | V2-38 |
 | V2 : partage | `PartageProjet` | V2-38 |
+| États et fenêtres | `EtatProjets` | V2-48 |
+| États et fenêtres | `MobileProjets` | V2-48 |
