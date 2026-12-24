@@ -66,7 +66,7 @@ security: {
 
 **As built (#47, decision 53):** pages rendered on request (the 404 of an unknown address) have no hashes, so `nuxt-security` gives them a nonce (`'nonce-…'` in `script-src`, the same value on each `<script>`); prerendered pages keep their hashes and carry no nonce. `scripts/check-image.sh` checks both on the running image, with HSTS and the cache rules.
 
-## Private area and objection page (V2, Specs 21 and 22; awaiting Arthur’s review, 2026-12-21)
+## Private area and objection page (V2, Specs 21 and 22; validated on 2026-12-24)
 Pages rendered on request, so they take the nonce policy of decision 53. Nothing here loosens the policy of the public pages.
 - `/admin/**` and `/api/admin/**`: `Cache-Control: no-store`, `X-Robots-Tag: noindex, nofollow, noarchive`, `Referrer-Policy: no-referrer`. CSP as the public pages, with `script-src 'self' 'nonce-…' 'strict-dynamic'`, `connect-src 'self'` (no Umami there: the area is not measured), `form-action 'self'`, `frame-src 'self'` and `img-src 'self' data: blob:` for the e-mail and CV previews. A preview frame is `sandbox`ed without `allow-scripts` nor `allow-same-origin`.
 - Session cookie `__Host-session`: `HttpOnly; Secure; SameSite=Strict; Path=/`.

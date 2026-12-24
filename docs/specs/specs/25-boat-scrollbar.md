@@ -1,6 +1,6 @@
 # Spec 25 — The boat as the page’s scrollbar
 
-> Status: **awaiting Arthur’s review (2026-12-21); one point decided the same day: the boat comes on top of the browser’s scrollbar (decision 70).** Written from his message of 2026-12-21: “Dans la V2 fait en sorte que le bateau qui défile soit comme un ascenseur de la page, il permet de monter et descendre de droite à gauche comme l’ascenseur d’une page, si ça pouvait être l’ascenseur cela serait cool”. V2: nothing of it is coded before he validates it. The mockup V2 (page “V2 : ascenseur”) gives the look. Items marked **Recommendation (V2)** are this spec’s own choices: follow them unless he says otherwise.
+> Status: **validated by Arthur on 2026-12-24 with the V2 plan (decision 95; written on 2026-12-21); one point decided the same day: the boat comes on top of the browser’s scrollbar (decision 70).** Written from his message of 2026-12-21: “Dans la V2 fait en sorte que le bateau qui défile soit comme un ascenseur de la page, il permet de monter et descendre de droite à gauche comme l’ascenseur d’une page, si ça pouvait être l’ascenseur cela serait cool”. V2. The mockup V2 (page “V2 : ascenseur”) gives the look. Items marked **Recommendation (V2)** are this spec’s own choices: follow them unless he says otherwise.
 
 ## Final need
 The small boat that follows the page under the header (Spec 12, “The boat that follows the page”) stops being a picture of the scroll position and becomes a way to change it: pulling it to the right goes down the page, to the left goes back up, as a scrollbar would.
