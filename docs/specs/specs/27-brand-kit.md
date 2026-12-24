@@ -15,7 +15,7 @@ Wherever Arthur appears (LinkedIn, GitHub, an e-mail, a document), people recogn
 | Profile picture frame | 800 × 800 px | PNG; the photo is Arthur’s |
 | Mark: the sailing boat | vector | SVG and PNG; light, dark, one colour |
 | Wordmark: name in the title typeface | vector | SVG and PNG; light, dark, one colour |
-| Business card, front and back (added 2026-12-24) | 85 × 55 mm, plus 3 mm of bleed on each side | PDF for the printer (vector, trim box set), PNG and SVG; front in French and English, one back |
+| Business card, front and back (added 2026-12-24) | 85 × 55 mm, plus 3 mm of bleed on each side | PDF for the printer (vector, trim box set), PNG and SVG; one card for both languages |
 | E-mail signature | 600 px wide at most | HTML and plain text |
 | Usage sheet | A4, one or two pages | PDF |
 
@@ -24,11 +24,11 @@ Sizes are to be checked against each platform’s own help pages when implementi
 **V2 (Spec 29, validated on 2026-12-24):** the sharing images gain one image per project and per locale, drawn with the same shapes. Their rules (size, weight, text, no screenshot, alternative text) and the tags that point to them are in Spec 29.
 
 ## Visual rules (Must)
-- Everything comes from the scene and the tokens (Specs 04, 12): sky and slate, the accent for light only, Chewy for the name. No new colour, shape or typeface; no grain, no neon, no stock picture.
+- Everything comes from the scene and the tokens (Specs 04, 12): sky and slate, the accent for light only, Chewy for the name. No new colour, shape or typeface (one exception: the contact lines of the business card, below); no grain, no neon, no stock picture.
 - **LinkedIn banner:** the boat at sea, the name’s role line and the site address. The profile photo covers the lower left corner, and phones crop the edges: the text stays in the centre right, and nothing needed sits in those zones.
 - Text on an image is short and meets the AA contrast. Each image comes with its alternative text, in French and in English.
 - **Never invent facts (Must):** the role and the availability come from the content files. **Recommendation (V2):** no date on the banner, so it does not go out of date.
-- **Business card (2026-12-24):** the front holds the name, the role and the boat by day; the back, by night, holds the site address, the public e-mail, the LinkedIn address, the city and a QR code to the site. Arthur wants his phone number on the printed card: it is given when the PDF is made (`CARD_PHONE`) and never written in the repository. Text and QR code stay at least 4 mm inside the cut. The QR code is dark on a white panel with its quiet zone, and is read by a decoder before the files are delivered.
+- **Business card (validated by Arthur, 2026-12-24):** one card for French and English. Both sides show the same night of the scene, on the same horizon. The front holds the name, the role in both languages, the boat and the moon. On the back, the lighthouse throws the QR code of the site on the sky, in a round pool of light; beside it, the site address, the public e-mail, the LinkedIn address and the city. **Must:** keep the art direction of the site (a plain version without the scene was rejected), one scene only, no animals. The name, the role and the site address are in Chewy, the contact lines in Figtree so that they read well at this size. Text and QR code stay at least 4 mm inside the cut, and the QR code is read by a decoder before the files are delivered. Arthur wants his phone number on the printed card: it is given when the PDF is made (`CARD_PHONE`) and never written in the repository.
 - Nothing suggests an endorsement by Enedis or another company: no third-party logo.
 
 ## How it is built
