@@ -156,7 +156,8 @@
       "devops": "DevOps and tools",
       "quality": "Quality and security",
       "project-management": "Project management",
-      "ai": "AI"
+      "ai": "AI",
+      "architecture": "Architecture and methods"
     }
   },
   "recs": {

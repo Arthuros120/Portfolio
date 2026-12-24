@@ -1,7 +1,7 @@
 /**
  * The CV download in the visitor's language (Spec 16): its file, the label with format and size, the update date. The
  * size and the file's language come from the build (shared/content/cv.ts).
- * @returns The CV as a computed, or null before the content is there.
+ * @returns The CV as a computed, or null before the content is there and while no CV is offered.
  */
 export function useCv() {
   const { locale, t } = useI18n()
@@ -9,7 +9,7 @@ export function useCv() {
   return computed(() => {
     const lang = locale.value as 'fr' | 'en'
     const entry = cv.value?.[lang]
-    if (!entry) return null
+    if (!entry || cv.value?.offered === false) return null
     const parts = [entry.language && entry.language !== lang ? t('cv.pdfIn', { language: t(`cv.language.${entry.language}`) }) : 'PDF']
     if (entry.size) parts.push(new Intl.NumberFormat(lang, { style: 'unit', unit: 'kilobyte', maximumFractionDigits: 0 }).format(Math.max(1, Math.round(entry.size / 1000))))
     const details = parts.join(', ')

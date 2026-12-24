@@ -59,14 +59,14 @@ export function findMissingLetters(content: Content, rootDir: string): string[] 
 }
 
 /**
- * Files a production build needs: the CV and the sharing image of each locale.
+ * Files a production build needs: the CV of each locale, while one is offered, and the sharing images.
  * @param content The validated content.
  * @param rootDir The project root, where `public/` is.
  * @returns One message per missing file.
  */
 export function findMissingFiles(content: Content, rootDir: string): string[] {
   const missing = (['fr', 'en'] as const)
-    .filter(locale => !existsSync(join(rootDir, 'public', content.cv[locale].file)))
+    .filter(locale => content.cv.offered !== false && !existsSync(join(rootDir, 'public', content.cv[locale].file)))
     .map(locale => `content/cv.yaml: ${locale}.file: ${content.cv[locale].file} does not exist`)
   // The sharing images are static files too (Spec 15), at fixed paths.
   const images = Object.values(OG_IMAGE)
