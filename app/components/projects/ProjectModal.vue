@@ -128,7 +128,7 @@ function lightboxOf(index: number) {
               :aria-label="t('video' in item ? 'projectModal.openVideo' : 'projectModal.openImage', { alt: item.alt[lang] })"
             >
               <img
-                :src="'video' in item ? item.poster : item.image"
+                :src="thumbnailOf('video' in item ? item.poster : item.image)"
                 alt=""
                 loading="lazy"
                 decoding="async"
