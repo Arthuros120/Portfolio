@@ -1,21 +1,23 @@
 """Brand kit of the portfolio: composes the visuals from the shapes of the boat scene.
 
-Usage: python3 build.py <chewy.woff2> <output folder>, then node render.cjs <output folder>.
-Needs fonttools and brotli. Titles are written as outlines, so the SVG files need no font installed.
+Usage: python3 build.py <chewy.woff2> <figtree-500.woff2> <output folder>, then node render.cjs <output folder>.
+Needs fonttools, brotli and segno (QR code). Texts are written as outlines, so the SVG files need no font installed.
 The drawings (boat, sailor, lighthouse, buoy) are copied from assets/illustrations.
 """
+import math
+import os
 import random
+import re
 import sys
 from pathlib import Path
 
+import segno
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
-FONT = TTFont(sys.argv[1])
-OUT = Path(sys.argv[2])
-GLYPHS, CMAP, HMTX = FONT.getGlyphSet(), FONT.getBestCmap(), FONT['hmtx']
-UNITS = FONT['head'].unitsPerEm
+CHEWY, FIGTREE = TTFont(sys.argv[1]), TTFont(sys.argv[2])  # titles; contact lines of the business card
+OUT = Path(sys.argv[3])
 
 DAY = dict(
     sky=('#f9fcff', '#f0f8ff', '#dcf0ff'), cloud='#e3f1fd', far='#bdd1e3', near='#97b0c9', bird='#62748e',
@@ -28,17 +30,20 @@ NIGHT = dict(
     tower='#cad5e2', ring='#45556c', buoy='#0f172b', buoyTop='#45556c', foam=.45, streak=.5,
     sea=(('#162e48', '#14263f'), ('#183a58', '#162f4a'), ('#1b486a', '#183a58'), ('#1c567c', '#1a4466'), ('#1e6593', '#1c4f75')))
 LIGHT = '#ffc233'
+POOL = '#ffe9b3'  # the same light, spread: pale enough for a QR code
 
 
-def text(string, pos_x, pos_y, size, fill, anchor='start'):
-    """Writes a line in Chewy as one outlined path; pos_y is the baseline."""
-    scale, pen, cursor = size / UNITS, SVGPathPen(GLYPHS, ntos=lambda number: f'{number:.1f}'.rstrip('0').rstrip('.')), 0
-    names = [CMAP[ord(letter)] for letter in string]
-    width = sum(HMTX[glyph][0] for glyph in names) * scale
+def text(string, pos_x, pos_y, size, fill, anchor='start', font=CHEWY):
+    """Writes a line as one outlined path, in Chewy unless told otherwise; pos_y is the baseline."""
+    glyphs, characters, metrics = font.getGlyphSet(), font.getBestCmap(), font['hmtx']
+    scale, cursor = size / font['head'].unitsPerEm, 0
+    pen = SVGPathPen(glyphs, ntos=lambda number: f'{number:.2f}'.rstrip('0').rstrip('.') if font is FIGTREE else f'{number:.1f}'.rstrip('0').rstrip('.'))
+    names = [characters[ord(letter)] for letter in string]
+    width = sum(metrics[glyph][0] for glyph in names) * scale
     pos_x -= {'start': 0, 'middle': width / 2, 'end': width}[anchor]
     for name in names:
-        GLYPHS[name].draw(TransformPen(pen, (scale, 0, 0, -scale, pos_x + cursor, pos_y)))
-        cursor += HMTX[name][0] * scale
+        glyphs[name].draw(TransformPen(pen, (scale, 0, 0, -scale, pos_x + cursor, pos_y)))
+        cursor += metrics[name][0] * scale
     return f'<path d="{pen.getCommands()}" fill="{fill}"/>'
 
 
@@ -137,6 +142,8 @@ WORDS = {
     'en': dict(line=('From gathering needs', 'to going live'), job='IT project manager', place='IT project manager in Nantes'),
 }
 SITE = 'arthurhamelin.fr'
+EMAIL = 'arthur.hamelin12@icloud.com'
+LINKEDIN = 'linkedin.com/in/arthur-hamelin'
 
 
 def linkedin(theme, lang, site):
@@ -191,6 +198,55 @@ def mark(theme):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-92 -161 190 190">{boat(theme, 0, 0, sailor=False)}</svg>'
 
 
+def qr_code(address, pos_x, pos_y, size):
+    """The QR code of an address, dark modules only: it needs a light ground at least three modules wider all round."""
+    modules = [list(line) for line in segno.make(address, error='m', micro=False).matrix]
+    step = size / len(modules)
+    squares = ''.join(f'M{pos_x+column*step:.2f} {pos_y+line*step:.2f}h{step+.02:.2f}v{step+.02:.2f}h-{step+.02:.2f}z'
+                      for line, cells in enumerate(modules) for column, dark in enumerate(cells) if dark)
+    return f'<path d="{squares}" fill="{DAY["ink"]}"/>'
+
+
+def dots(*points):
+    """Stars placed by hand, as (x, y, radius): one on the cut or behind the text would look like a printing flaw."""
+    return ''.join(f'<circle cx="{pos_x}" cy="{pos_y}" r="{radius}" fill="#cad5e2"/>' for pos_x, pos_y, radius in points)
+
+
+def spotlight(lamp_x, lamp_y, centre_x, centre_y, radius):
+    """The light of the lighthouse thrown on the sky: a cone that touches a round pool of light."""
+    direction = math.atan2(centre_y - lamp_y, centre_x - lamp_x) + math.pi
+    spread = math.acos(radius / math.hypot(centre_x - lamp_x, centre_y - lamp_y))
+    (first_x, first_y), (last_x, last_y) = ((centre_x + radius * math.cos(angle), centre_y + radius * math.sin(angle)) for angle in (direction + spread, direction - spread))
+    return (f'<linearGradient id="ray" gradientUnits="userSpaceOnUse" x1="{lamp_x}" y1="{lamp_y}" x2="{centre_x}" y2="{centre_y}"><stop stop-color="{LIGHT}"/><stop offset="1" stop-color="{POOL}"/></linearGradient>'
+            f'<circle cx="{centre_x}" cy="{centre_y}" r="{radius+5}" fill="{LIGHT}" opacity=".14"/>'
+            f'<path d="M{lamp_x} {lamp_y}L{first_x:.1f} {first_y:.1f}L{centre_x} {centre_y}L{last_x:.1f} {last_y:.1f}Z" fill="url(#ray)" opacity=".95"/>'
+            f'<circle cx="{centre_x}" cy="{centre_y}" r="{radius}" fill="{POOL}"/>')
+
+
+# Business card: 85 x 55 mm, plus 3 mm to cut off on each side; 4 scene units per millimetre. Both sides show the same
+# night, on the same horizon. The texts and the QR code stand at least 4 mm inside the cut.
+CARD = dict(out_width=1092, out_height=732, horizon=174, scale=3, quiet=(-1, -1, 400, 174))
+
+
+def card_front(theme):
+    """The front of the card: the name, the job in French and in English, the boat."""
+    sky = (dots((30, 30, 1), (96, 26, 1.5), (150, 44, .8), (196, 24, 1.2), (262, 58, .8), (338, 40, 1.4), (330, 104, .8), (214, 128, .8))
+           + star(theme, 232, 44, 9) + isle(theme, -40, 174, 210, 20, 'i1') + text('Arthur Hamelin', 31.7, 88.8, 34.9, theme['ink'])
+           + text(WORDS['fr']['job'], 32.8, 116.5, 15.9, theme['soft']) + text(WORDS['en']['job'], 32.8, 136.6, 15.9, theme['soft']))
+    return scene(theme, sky=sky, afloat={2: boat(theme, 284, 216, 1.02, tilt=-2)}, **CARD)
+
+
+def card_back(theme, phone=''):
+    """The back of the card: the lighthouse throws the site's QR code on the sky. The phone takes a line only when given."""
+    lines = [line for line in (phone, EMAIL, LINKEDIN) if line]
+    contacts = ''.join(text(line, 31.7, 79.8 + 18 * index, 11.64, theme['ink'], font=FIGTREE) for index, line in enumerate(lines))
+    tower = re.sub('<linearGradient.*?</linearGradient><path.*?/>', '', lighthouse(theme, 224, 167, .7))  # its usual beam gives way to the cone
+    sky = (dots((24, 28, 1), (172, 24, 1.4), (206, 40, .8), (196, 76, 1), (20, 150, .8), (338, 150, 1), (262, 150, .8), (150, 150, .8))
+           + isle(theme, 156, 175, 170, 22, 'i1', True) + spotlight(224, 109.25, 288, 75, 51) + tower + qr_code(f'https://{SITE}', 256, 43, 64)
+           + text(SITE, 31.7, 51.7, 20.1, theme['ink']) + contacts + text('Nantes, France', 31.7, 79.8 + 18 * len(lines), 11.64, theme['soft'], font=FIGTREE))
+    return scene(theme, sky=sky, afloat={1: boat(theme, 140, 198, .4, tilt=-2)}, **CARD)
+
+
 for name_suffix, colours in (('clair', DAY), ('sombre', NIGHT)):
     for lang in WORDS:
         save(f'linkedin/banniere-{lang}-{name_suffix}', linkedin(colours, lang, False))
@@ -201,3 +257,8 @@ for name_suffix, colours in (('clair', DAY), ('sombre', NIGHT)):
     save(f'visio/fond-visio-{name_suffix}', call(colours))
     save(f'logo/logo-{name_suffix}', logo(colours))
     save(f'logo/voilier-{name_suffix}', mark(colours))
+
+# One card for both languages. The repository is public: the phone number is never written here, it comes from the
+# CARD_PHONE variable when the files for the printer are made.
+save('carte/carte-recto', card_front(NIGHT))
+save('carte/carte-verso', card_back(NIGHT, os.environ.get('CARD_PHONE', '')))
