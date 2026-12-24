@@ -1,0 +1,212 @@
+<script setup lang="ts">
+// Site header (Spec 01, mockup boards Main and MobileMenu): wordmark, three direct links,
+// the others under "Plus", then the controls. Below 75rem a menu button opens a panel
+// that traps focus; the "Plus" disclosure and the theme panel do not.
+const { t } = useI18n()
+const cvLink = useCv()
+const anchor = useHomeAnchor()
+
+const direct = ['path', 'projects', 'skills'] as const
+const more = useShownSections(['about', 'recommendations', 'posts'] as const)
+useHeaderDock(useTemplateRef<HTMLElement>('header'))
+const moreOpen = ref(false)
+// The section being read: its link is marked, and "Plus" when it holds it (mockup board Main, issue 180).
+const current = useCurrentSection()
+const moreCurrent = computed(() => more.value.some(id => id === current.value))
+</script>
+
+<template>
+  <a
+    href="#content"
+    class="fixed -top-16 left-4 z-60 rounded-full bg-inverted px-4 py-2.5 text-sm font-semibold text-inverted focus:top-2.5"
+  >{{ t('header.skip') }}</a>
+  <header
+    ref="header"
+    class="site-header relative z-20 border-b border-default bg-(--site-header) sm:sticky sm:backdrop-blur-sm sm:top-0"
+  >
+    <div class="mx-auto flex min-h-14 w-full max-w-7xl flex-wrap items-center gap-x-2 gap-y-1 px-3 py-0.5 lg:min-h-16 lg:gap-x-6 lg:px-4">
+      <a
+        :href="anchor('top')"
+        class="inline-flex min-h-11 items-center font-mono text-[1.0625rem] font-semibold tracking-tight whitespace-nowrap text-highlighted"
+        :aria-label="t('header.home')"
+      ><span
+        class="text-primary"
+        aria-hidden="true"
+      >~/</span>arthur-hamelin</a>
+
+      <nav
+        class="hidden gap-1 nav-full:flex"
+        :aria-label="t('nav.label')"
+      >
+        <a
+          v-for="id in direct"
+          :key="id"
+          :href="anchor(id)"
+          class="nav-link"
+          :class="{ 'is-current': current === id }"
+          :aria-current="current === id ? 'true' : undefined"
+        >{{ t(`nav.${id}`) }}</a>
+        <UPopover v-model:open="moreOpen">
+          <button
+            type="button"
+            class="nav-link gap-1"
+            :class="{ 'is-open': moreOpen, 'is-current': moreCurrent }"
+          >
+            {{ t('nav.more') }}
+            <UIcon
+              name="i-lucide-chevron-down"
+              class="size-4 transition-transform motion-reduce:transition-none"
+              :class="{ 'rotate-180': moreOpen }"
+            />
+          </button>
+          <template #content>
+            <div
+              role="group"
+              :aria-label="t('nav.moreLabel')"
+              class="flex w-52 flex-col gap-0.5 p-1.5"
+            >
+              <a
+                v-for="id in more"
+                :key="id"
+                :href="anchor(id)"
+                class="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium hover:bg-elevated hover:text-highlighted"
+                :class="{ 'bg-elevated text-highlighted': current === id }"
+                :aria-current="current === id ? 'true' : undefined"
+                @click="moreOpen = false"
+              >{{ t(`nav.${id}`) }}</a>
+            </div>
+          </template>
+        </UPopover>
+      </nav>
+
+      <div class="flex flex-1 flex-wrap items-center justify-end gap-1 lg:gap-x-3">
+        <div class="hidden items-center gap-1 nav-full:flex">
+          <UButton
+            to="#contact"
+            variant="outline"
+            color="neutral"
+            :label="t('nav.contact')"
+          />
+          <UButton
+            v-if="cvLink"
+            :to="cvLink.file"
+            external
+            :download="cvLink.fileName"
+            variant="ghost"
+            color="neutral"
+            icon="i-lucide-download"
+            :title="cvLink.label"
+            :aria-label="cvLink.label"
+            :label="t('header.cv')"
+          />
+        </div>
+        <LangSwitch class="hidden nav-full:inline-flex" />
+        <ThemeSwitch />
+        <LazyA11yPanel hydrate-on-interaction />
+        <LazyMobileMenu hydrate-on-interaction />
+      </div>
+    </div>
+    <div
+      class="hp"
+      aria-hidden="true"
+    >
+      <div class="hp-in">
+        <WaveStroke class="block w-full" />
+        <span class="hp-d"><WaveStroke done /></span>
+        <span class="hp-b"><SvgoBoat class="block" /></span>
+      </div>
+    </div>
+  </header>
+</template>
+
+<style lang="scss" scoped>
+// The docked wave line (mockup v7 `.hp`), driven by useHeaderDock.
+$wave: 12px;
+$along: calc(4% + var(--hp-p, 0) * 92%);
+
+.hp {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 31px;
+  pointer-events: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ui-bg);
+    opacity: var(--hp-o, 1);
+  }
+
+  @media (min-width: 40rem) {
+    position: absolute;
+    top: auto;
+    bottom: 0;
+    height: 14px;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+.hp-in {
+  position: absolute;
+  bottom: 0;
+  left: var(--hp-x, 1rem);
+  width: var(--hp-w, calc(100% - 2rem));
+  height: $wave;
+  transform: translateY(var(--hp-y, 0px));
+
+  @media (min-width: 40rem) {
+    transform: translateY(calc(var(--hp-y, 0px) + 13px * (1 - var(--hp-o, 1))));
+  }
+}
+
+.hp-d {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: $along;
+  height: $wave;
+  overflow: hidden;
+
+  :deep(svg) {
+    display: block;
+    width: 100vw;
+  }
+}
+
+.hp-b {
+  position: absolute;
+  bottom: 1px;
+  left: $along;
+  width: 2.1rem;
+  margin-left: -1.05rem;
+  transform-origin: 50% 100%;
+  transform: scale(var(--hp-k, 0.55));
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.625rem;
+  border-radius: var(--radius-md);
+  color: var(--ui-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  cursor: pointer;
+
+  &:hover,
+  &.is-open,
+  &.is-current {
+    background: var(--ui-bg-elevated);
+    color: var(--ui-text-highlighted);
+  }
+}
+</style>

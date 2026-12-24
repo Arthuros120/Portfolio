@@ -1,0 +1,109 @@
+# Infrastructure of infra/ (issue #106). Checks every change, comments the production plan on pull
+# requests, and applies only from main after Arthur's approval on the "production" environment.
+name: Terraform
+
+on:
+  pull_request:
+    paths: ['infra/**', 'mise.toml', '.github/workflows/terraform.yml']
+  push:
+    branches: [main]
+    paths: ['infra/**', '.github/workflows/terraform.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraform-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TF_IN_AUTOMATION: 'true'
+  TF_INPUT: 'false'
+
+defaults:
+  run:
+    working-directory: infra
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: terraform tflint trivy
+      - name: Format
+        run: terraform fmt -recursive -check -diff
+      - name: Validate every configuration
+        run: |
+          for dir in bootstrap environments/production environments/staging environments/mail modules/*; do
+            echo "::group::$dir"
+            terraform -chdir="$dir" init -backend=false
+            terraform -chdir="$dir" validate
+            echo "::endgroup::"
+          done
+      - name: Lint
+        run: |
+          tflint --init --config="$PWD/.tflint.hcl"
+          tflint --recursive --config="$PWD/.tflint.hcl"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Security scan
+        run: trivy config --severity HIGH,CRITICAL --exit-code 1 .
+
+  plan:
+    needs: checks
+    # Secrets are not given to pull requests from forks; nothing to plan until the cloud keys exist.
+    if: >-
+      github.event_name == 'pull_request'
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && vars.PRODUCTION_IMAGE != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    env: &cloud
+      SCW_ACCESS_KEY: ${{ secrets.SCW_ACCESS_KEY }}
+      SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
+      TF_VAR_project_id: ${{ secrets.SCW_PROJECT_ID }}
+      # The S3 backend reads AWS variable names; they hold the same Scaleway key.
+      AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
+      TF_VAR_image: ${{ vars.PRODUCTION_IMAGE }}
+      TF_VAR_enable_private_area: ${{ vars.ENABLE_PRIVATE_AREA || 'false' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: terraform tflint trivy
+      - run: terraform -chdir=environments/production init
+      - name: Plan
+        run: |
+          set -o pipefail
+          terraform -chdir=environments/production plan -no-color -lock-timeout=5m | tee "$RUNNER_TEMP/plan.txt"
+      - name: Comment the plan on the pull request
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const plan = require('fs').readFileSync(`${process.env.RUNNER_TEMP}/plan.txt`, 'utf8');
+            const body = `### Terraform plan (production)\n\n\`\`\`\n${plan.slice(-60000)}\n\`\`\``;
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+
+  apply:
+    needs: checks
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PRODUCTION_IMAGE != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # The "production" environment requires Arthur's approval before this job runs.
+    environment: production
+    env: *cloud
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: terraform tflint trivy
+      - run: terraform -chdir=environments/production init
+      - run: terraform -chdir=environments/production apply -auto-approve -lock-timeout=5m

@@ -22,7 +22,7 @@ Provide the persistent site chrome: header, main landmark, footer, language cont
 - Mobile: collapse links into an accessible menu (button, focus trap while open, Esc closes, restore focus).
 - Theme: Light / Dark / System; persist choice; respect system until user overrides; avoid FOUC.
 - Language switch keeps the user on the equivalent localized URL, anchor, and open modal query (**Must**, see Spec 11).
-- Theme, language, and accessibility preferences are stored locally (localStorage or a functional cookie); no consent banner is needed for these.
+- Theme and accessibility preferences are stored in localStorage, the language in the functional cookie `lang` (Spec 11, Spec 17); no consent banner is needed for these.
 - Skip-to-content link visible on focus.
 
 ## Mobile / touch / keyboard

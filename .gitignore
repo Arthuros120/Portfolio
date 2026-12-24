@@ -3,8 +3,9 @@ node_modules/
 .nuxt/
 .output/
 .data/
-dist/
+dist
 .cache/
+.turbo/
 coverage/
 
 # Tests

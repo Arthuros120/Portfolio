@@ -1,0 +1,526 @@
+# Tools of Spec 07, grouped as in the mockup (v8). Sentences and dates come from Arthur's interview of 2026-12-21, his
+# CVs and his repositories. A tool without `since` was used briefly, or its start is not known.
+# Order matters: tools show in this order, their marks loading group by group behind a skeleton (decision 76).
+skills:
+  - id: typescript
+    category: languages
+    label: "TypeScript"
+    blurb: { fr: "Le langage de MonOrga, du navigateur au serveur.", en: "The language of MonOrga, from the browser to the server." }
+    icon: typescript
+    since: "2023-10"
+    projects: [monorga, portfolio]
+  - id: javascript
+    category: languages
+    label: "JavaScript"
+    blurb: { fr: "Appris au DUT, puis utilisé côté navigateur comme côté serveur.", en: "Learnt during my DUT, then used in the browser and on the server." }
+    icon: javascript
+    since: "2021-09"
+  - id: php
+    category: languages
+    label: "PHP"
+    # Arthur, 2026-12-24: "j'en ai fait beaucoup à Enedis également".
+    blurb: { fr: "De Casporama, au DUT, à CashBah, en passant par Miami, et beaucoup chez Enedis.", en: "From Casporama, during my DUT, to CashBah, by way of Miami, and a lot at Enedis." }
+    icon: php
+    since: "2022"
+    projects: [studies, lifespanning, cashba]
+  - id: python
+    category: languages
+    label: "Python"
+    blurb: { fr: "Analyse de données avec Polars et Jupyter, à Polytech puis au travail.", en: "Data analysis with Polars and Jupyter, at Polytech and then at work." }
+    icon: python
+    since: "2021"
+    projects: [studies]
+  - id: sql
+    category: languages
+    label: "SQL"
+    blurb: { fr: "Au DUT, à Polytech, puis à chaque expérience, d’Oracle à PostgreSQL.", en: "During my DUT, at Polytech, then in every job, from Oracle to PostgreSQL." }
+    icon: sql
+    since: "2021-09"
+    projects: [studies, monorga]
+  # Arthur, 2026-12-24: HTML, CSS, SCSS and Less "chacun individuellement". SCSS and Less: what the tool is, his use
+  # is his to give.
+  - id: html
+    category: languages
+    label: "HTML"
+    blurb: { fr: "Partout, avec l’œil sur les standards du W3C.", en: "Everywhere, with an eye on W3C standards." }
+    icon: html
+    since: "2021-09"
+    projects: [portfolio]
+  - id: css
+    category: languages
+    label: "CSS"
+    blurb: { fr: "Partout, pour la mise en page de chaque interface.", en: "Everywhere, for the layout of every interface." }
+    icon: css
+    since: "2021-09"
+    projects: [portfolio]
+  - id: scss
+    category: languages
+    label: "SCSS"
+    blurb: { fr: "Le CSS avec variables, imbrication et mixins.", en: "CSS with variables, nesting and mixins." }
+    icon: scss
+  - id: less
+    category: languages
+    label: "Less"
+    blurb: { fr: "Le préprocesseur CSS aux variables et aux mixins.", en: "The CSS preprocessor with variables and mixins." }
+    icon: less
+  - id: go
+    category: languages
+    label: "Go"
+    blurb: { fr: "wolRasp : allumer un PC à distance avec un Raspberry Pi.", en: "wolRasp: powering on a PC remotely with a Raspberry Pi." }
+    icon: go
+    since: "2022"
+    projects: [personal]
+  - id: kotlin
+    category: languages
+    label: "Kotlin"
+    blurb: { fr: "Un jeu d’échecs en réseau et des applications Android.", en: "A networked chess game and Android apps." }
+    icon: kotlin
+    since: "2022"
+    projects: [studies]
+  - id: java
+    category: languages
+    label: "Java"
+    blurb: { fr: "ExiledArkanoid, un casse-briques avec libGDX.", en: "ExiledArkanoid, a brick breaker built with libGDX." }
+    icon: java
+    since: "2024-04"
+    projects: [studies]
+  - id: rust
+    category: languages
+    label: "Rust"
+    blurb: { fr: "L’agent de bureau de SetAi, et deux autres applications Tauri restées à quai.", en: "SetAi’s desktop agent, and two other Tauri apps that never left the harbour." }
+    icon: rust
+    since: "2025-12"
+    projects: [setai]
+  - id: csharp
+    category: languages
+    label: "C#"
+    blurb: { fr: "Mon stage chez Isilog, sur un logiciel de gestion.", en: "My internship at Isilog, on management software." }
+    icon: csharp
+  - id: r
+    category: languages
+    label: "R"
+    blurb: { fr: "Comparer des méthodes d’évaluation de modèles prédictifs, à Polytech.", en: "Comparing evaluation methods for predictive models, at Polytech." }
+    icon: r
+    projects: [studies]
+  - id: zsh
+    category: languages
+    label: "Zsh"
+    blurb: { fr: "ark, ma boîte à outils pour macOS.", en: "ark, my toolbox for macOS." }
+    icon: zsh
+    projects: [personal]
+  - id: nuxt
+    category: frameworks
+    label: "Nuxt"
+    blurb: { fr: "L’interface de MonOrga.", en: "The interface of MonOrga." }
+    icon: nuxt
+    since: "2023-10"
+    projects: [monorga, portfolio]
+  - id: symfony
+    category: frameworks
+    label: "Symfony"
+    blurb: { fr: "Découvert chez Enedis, puis utilisé à Miami et pour CashBah.", en: "Discovered at Enedis, then used in Miami and for CashBah." }
+    icon: symfony
+    since: "2023-10"
+    projects: [lifespanning, cashba]
+  - id: adonisjs
+    category: frameworks
+    label: "AdonisJS"
+    blurb: { fr: "L’API de MonOrga.", en: "The API of MonOrga." }
+    icon: adonisjs
+    since: "2023-10"
+    projects: [monorga]
+  - id: vue
+    category: frameworks
+    label: "Vue.js"
+    blurb: { fr: "Les composants de l’interface de MonOrga.", en: "The interface components of MonOrga." }
+    icon: vue
+    since: "2023-10"
+    projects: [monorga]
+  - id: nodejs
+    category: frameworks
+    label: "Node.js"
+    blurb: { fr: "D’abord avec Express sur des projets personnels, puis pour mes API.", en: "First with Express on personal projects, then for my APIs." }
+    icon: nodejs
+    projects: [meet-kiosk]
+  - id: react
+    category: frameworks
+    label: "React"
+    blurb: { fr: "Projets personnels et d’école, jusqu’à l’application mobile RunningMap en React Native.", en: "Personal and school projects, up to the RunningMap mobile app in React Native." }
+    icon: react
+    projects: [runningmap]
+  - id: django
+    category: frameworks
+    label: "Django"
+    blurb: { fr: "Cerise-Basilic, le site d’un primeur de Morlaix.", en: "Cerise-Basilic, the website of a greengrocer in Morlaix." }
+    icon: django
+    since: "2022-03"
+    projects: [studies]
+  - id: tauri
+    category: frameworks
+    label: "Tauri"
+    blurb: { fr: "L’agent de bureau de SetAi, qui analyse la musique.", en: "SetAi’s desktop agent, which analyses music." }
+    icon: tauri
+    since: "2025-12"
+    projects: [setai]
+  # Arthur, 2026-12-24: ".net, asp à Isilog", then "Rajoute next" (what the tool is: his use is his to give).
+  - id: dotnet
+    category: frameworks
+    label: ".NET"
+    blurb: { fr: "Mon stage chez Isilog, avec C#.", en: "My internship at Isilog, with C#." }
+    icon: dotnet
+  - id: aspnet
+    category: frameworks
+    label: "ASP.NET"
+    blurb: { fr: "Le framework web de .NET, pendant mon stage chez Isilog.", en: "The web framework of .NET, during my internship at Isilog." }
+    icon: dotnet
+  - id: nextjs
+    category: frameworks
+    label: "Next.js"
+    blurb: { fr: "Le framework React du rendu côté serveur.", en: "The React framework for server-side rendering." }
+    icon: nextjs
+  - id: postgresql
+    category: data
+    label: "PostgreSQL"
+    blurb: { fr: "La base de données de MonOrga, et PostGIS pour les données géographiques.", en: "The database of MonOrga, and PostGIS for geographic data." }
+    icon: postgresql
+    since: "2023-10"
+    projects: [monorga]
+  - id: duckdb
+    category: data
+    label: "DuckDB"
+    blurb: { fr: "Explorer et croiser des fichiers de données, à Polytech puis au travail.", en: "Exploring and joining data files, at Polytech and then at work." }
+    icon: duckdb
+  - id: dbt
+    category: data
+    label: "dbt"
+    blurb: { fr: "Transformer les données par couches, du brut au rapport.", en: "Transforming data layer by layer, from raw to report." }
+    icon: dbt
+    since: "2025-05"
+    projects: [studies]
+  - id: evidence
+    category: data
+    label: "Evidence"
+    blurb: { fr: "Des rapports écrits en SQL et en Markdown.", en: "Reports written in SQL and Markdown." }
+    icon: evidence
+    since: "2025-05"
+    projects: [studies]
+  - id: snowflake
+    category: data
+    label: "Snowflake"
+    blurb: { fr: "L’entrepôt de données de mon projet DataOps.", en: "The data warehouse of my DataOps project." }
+    icon: snowflake
+    projects: [studies]
+  - id: redis
+    category: data
+    label: "Redis"
+    blurb: { fr: "Cache et files de traitement de SetAi.", en: "SetAi’s cache and processing queues." }
+    icon: redis
+    projects: [setai]
+  - id: spark
+    category: data
+    label: "Spark"
+    blurb: { fr: "Le traitement de données distribué, vu à Polytech.", en: "Distributed data processing, studied at Polytech." }
+    icon: spark
+  - id: supabase
+    category: data
+    label: "Supabase"
+    # Arthur, 2026-12-22: "Rajoute railway, supabase Scaleway", then "supabase projet perso" (which project: his to say). Dates are his to give.
+    blurb: { fr: "La base de données d’un projet personnel.", en: "The database of a personal project." }
+    icon: supabase
+  - id: neo4j
+    category: data
+    label: "Neo4j"
+    blurb: { fr: "Les bases de données en graphe, vues à Polytech.", en: "Graph databases, studied at Polytech." }
+    icon: neo4j
+  # Arthur, 2026-12-24: "MangoDB, S3". What the tool is: his use is his to give.
+  - id: mongodb
+    category: data
+    label: "MongoDB"
+    blurb: { fr: "La base de données orientée documents.", en: "The document database." }
+    icon: mongodb
+  - id: s3
+    category: data
+    label: "S3"
+    blurb: { fr: "Le stockage objet, compatible chez la plupart des hébergeurs.", en: "Object storage, compatible across most hosts." }
+    icon: s3
+  - id: docker
+    category: devops
+    label: "Docker"
+    blurb: { fr: "Les images qui partent en production.", en: "The images that go to production." }
+    icon: docker
+    since: "2023-10"
+    projects: [monorga]
+  - id: gitlab-ci
+    category: devops
+    label: "GitLab CI/CD"
+    blurb: { fr: "Tests, analyses et déploiements automatisés, avec Renovate pour les dépendances.", en: "Automated tests, scans and deployments, with Renovate for dependencies." }
+    icon: gitlab-ci
+    since: "2023-10"
+    projects: [monorga]
+  - id: aws
+    category: devops
+    label: "AWS"
+    blurb: { fr: "L’hébergement de MonOrga : ECS, ECR, RDS.", en: "Where MonOrga runs: ECS, ECR, RDS." }
+    icon: aws
+    since: "2023-10"
+    projects: [monorga]
+  - id: git
+    category: devops
+    label: "Git"
+    blurb: { fr: "Depuis le lycée, tous les jours : branches, commits conventionnels et revues de code.", en: "Every day since high school: branches, conventional commits and code reviews." }
+    icon: git
+    since: "2019"
+  - id: github-actions
+    category: devops
+    label: "GitHub Actions"
+    blurb: { fr: "Tests et images Docker de mes projets personnels.", en: "Tests and Docker images for my personal projects." }
+    icon: github-actions
+    since: "2024-12"
+    projects: [cashba, setai, runningmap]
+  - id: azure
+    category: devops
+    label: "Azure"
+    blurb: { fr: "L’hébergement de l’API de RunningMap.", en: "Where the RunningMap API runs." }
+    icon: azure
+    since: "2026-08"
+    projects: [runningmap]
+  - id: azure-devops
+    category: devops
+    label: "Azure DevOps"
+    blurb: { fr: "Le suivi du code et des tâches pendant mon stage chez Isilog.", en: "Tracking code and tasks during my internship at Isilog." }
+    icon: azure-devops
+  - id: terraform
+    category: devops
+    label: "Terraform"
+    blurb: { fr: "L’infrastructure de RunningMap et de mon projet DataOps.", en: "The infrastructure of RunningMap and of my DataOps project." }
+    icon: terraform
+    since: "2025-05"
+    projects: [runningmap, studies]
+  - id: kubernetes
+    category: devops
+    label: "Kubernetes"
+    blurb: { fr: "Mes premiers déploiements, sur des projets personnels.", en: "My first deployments, on personal projects." }
+    icon: kubernetes
+  - id: linux
+    category: devops
+    label: "Linux"
+    blurb: { fr: "Sur mes serveurs et dans mes conteneurs, réseau compris.", en: "On my servers and in my containers, networking included." }
+    icon: linux
+  # Arthur, 2026-12-24: Caddy and Nginx, Prometheus and Grafana, each on its own tile.
+  - id: caddy
+    category: devops
+    label: "Caddy"
+    blurb: { fr: "Servir mes applications, avec FrankenPHP pour Symfony.", en: "Serving my applications, with FrankenPHP for Symfony." }
+    icon: caddy
+  - id: nginx
+    category: devops
+    label: "Nginx"
+    blurb: { fr: "Le serveur web et reverse proxy devant mes applications.", en: "The web server and reverse proxy in front of my applications." }
+    icon: nginx
+  - id: traefik
+    category: devops
+    label: "Traefik"
+    # Arthur, 2026-12-22: "Rajoute aussi traefik". The sentence says what the tool is (no source yet on his use); dates are his to give.
+    blurb: { fr: "Le reverse proxy qui route le trafic vers les conteneurs.", en: "The reverse proxy that routes traffic to containers." }
+    icon: traefik
+  - id: scaleway
+    category: devops
+    label: "Scaleway"
+    # Arthur, 2026-12-22: "scaleway ce projet". Dates are his to give.
+    blurb: { fr: "L’hébergement de ce site, décrit en Terraform.", en: "Where this site runs, described in Terraform." }
+    icon: scaleway
+    projects: [portfolio]
+  - id: railway
+    category: devops
+    label: "Railway"
+    # Arthur, 2026-12-22. The sentence says what the tool is, not what he did with it (no source yet); dates are his to give.
+    blurb: { fr: "La plateforme pour déployer des applications et leurs bases.", en: "The platform for deploying apps and their databases." }
+    icon: railway
+  - id: prometheus
+    category: devops
+    label: "Prometheus"
+    blurb: { fr: "Les métriques de la marketplace, à Miami.", en: "The marketplace’s metrics, in Miami." }
+    icon: prometheus
+    since: "2025-09"
+    projects: [lifespanning]
+  - id: grafana
+    category: devops
+    label: "Grafana"
+    blurb: { fr: "Les tableaux de bord de supervision de la marketplace, à Miami.", en: "The marketplace’s monitoring dashboards, in Miami." }
+    icon: grafana
+    since: "2025-09"
+    projects: [lifespanning]
+  - id: sonarqube
+    category: quality
+    label: "SonarQube"
+    blurb: { fr: "Pour suivre la qualité du code de mes projets, à chaque version.", en: "For tracking the code quality of my projects, at every version." }
+    icon: sonarqube
+  - id: checkmarx
+    category: quality
+    label: "Checkmarx"
+    blurb: { fr: "Pour chercher les failles dans le code avant la mise en production.", en: "For finding security flaws in the code before it goes to production." }
+    icon: checkmarx
+  - id: playwright
+    category: quality
+    label: "Playwright"
+    blurb: { fr: "Pour tester les parcours utilisateur dans un vrai navigateur.", en: "For testing user journeys in a real browser." }
+    icon: playwright
+    since: "2025-09"
+    projects: [lifespanning, portfolio]
+  - id: bruno
+    category: quality
+    label: "Bruno"
+    blurb: { fr: "Pour documenter et tester les routes de mes API.", en: "For documenting and testing the routes of my APIs." }
+    icon: bruno
+    projects: [setai, lifespanning]
+  - id: oidc
+    category: quality
+    label: "OIDC / Entra ID"
+    blurb: { fr: "La connexion unique des applications d’entreprise.", en: "Single sign-on for business applications." }
+    icon: oidc
+  - id: jira
+    category: project-management
+    label: "Jira"
+    blurb: { fr: "Pour suivre mes projets, du ticket à la mise en production.", en: "For tracking my projects, from ticket to production." }
+    icon: jira
+  - id: confluence
+    category: project-management
+    label: "Confluence"
+    blurb: { fr: "La documentation du projet, tenue à jour avec le code.", en: "Project documentation, kept up to date with the code." }
+    icon: confluence
+  - id: figma
+    category: project-management
+    label: "Figma"
+    blurb: { fr: "Lire les maquettes et préparer les écrans, à Miami puis au travail.", en: "Reading mockups and preparing screens, in Miami and then at work." }
+    icon: figma
+  # Arthur, 2026-12-22: "Rajoute odoo", then "Odoo pour le dj". Dates are his to give.
+  - id: odoo
+    category: project-management
+    label: "Odoo"
+    blurb: { fr: "La gestion de mon activité de DJ.", en: "Running my DJ business." }
+    icon: odoo
+  - id: claude
+    category: ai
+    label: "Claude"
+    blurb: { fr: "Mon assistant de développement au quotidien, y compris pour ce site.", en: "My everyday development assistant, including for this site." }
+    icon: claude
+    since: "2026-09"
+    projects: [portfolio]
+  - id: codex
+    category: ai
+    label: "Codex"
+    blurb: { fr: "D’abord ChatGPT en simple conversation, puis Codex comme agent.", en: "First ChatGPT as a plain chat, then Codex as an agent." }
+    icon: codex
+    since: "2024-12"
+  - id: cursor
+    category: ai
+    label: "Cursor"
+    blurb: { fr: "Mon éditeur de Miami à septembre 2026, avant de passer à Claude.", en: "My editor from Miami until September 2026, before I moved to Claude." }
+    icon: cursor
+  - id: pytorch
+    category: ai
+    label: "PyTorch"
+    blurb: { fr: "Réseaux de neurones, en cours à Polytech.", en: "Neural networks, in class at Polytech." }
+    icon: pytorch
+  - id: rag
+    category: ai
+    label: "RAG"
+    blurb: { fr: "Faire répondre un modèle à partir de documents, en cours à Polytech.", en: "Making a model answer from documents, in class at Polytech." }
+    icon: rag
+  - id: ub-mode
+    category: ai
+    label: "ub-mode"
+    blurb: { fr: "Une compétence d’agent qui oblige l’IA à travailler avec la rigueur d’un développeur quand elle écrit ou modifie du code.", en: "An agent skill that makes AI work with a developer’s rigour when it writes or changes code." }
+    icon: ub-mode
+  # Arthur, 2026-12-24 (issue 201): "En IA tu peut rajouter MCP, BMAD Mehtod". Neutral sentences until he says where he used them.
+  - id: mcp
+    category: ai
+    label: "MCP"
+    blurb: { fr: "Le protocole qui relie un modèle d’IA à des outils et à des données.", en: "The protocol that connects an AI model to tools and data." }
+    icon: mcp
+  - id: bmad
+    category: ai
+    label: "BMAD Method"
+    blurb: { fr: "Une méthode agile où des agents d’IA tiennent les rôles de l’équipe.", en: "An agile method where AI agents play the team's roles." }
+    icon: bmad
+  # Arthur, 2026-12-24 (issue 201): "Rajoute peut être une rubrique pour mettre MCV, CleanArchitecture, MicroService, 3Tier APP,
+  # Rest, GraphQL, 3NFBC, DDD, Event drivent developpment, Design Pattern, TDD, Deploymen as not event". Neutral sentences
+  # He then said where (same day, his answers): Clean Architecture at Isilog, DDD and event-driven at Enedis, TDD at Isilog,
+# Miami and Enedis, GraphQL in a personal project; "3NFBC" = 3NF and BCNF; deployment as a non-event = "travailler de façon
+# à ce que le déploiement ne soit plus stressant"; SOLID and hexagonal added. The others keep a sentence on what they are.
+  - id: mvc
+    category: architecture
+    label: "MVC"
+    blurb: { fr: "Séparer le modèle, la vue et le contrôleur.", en: "Keeping model, view and controller apart." }
+    icon: mvc
+  - id: clean-architecture
+    category: architecture
+    label: "Clean Architecture"
+    blurb: { fr: "Pendant mon stage chez Isilog : le métier au centre, les frameworks en périphérie.", en: "During my internship at Isilog: business rules at the centre, frameworks at the edge." }
+    icon: clean-architecture
+  - id: microservices
+    category: architecture
+    label: "Microservices"
+    blurb: { fr: "Découper une application en services déployés séparément.", en: "Splitting an application into services deployed on their own." }
+    icon: microservices
+  - id: three-tier
+    category: architecture
+    label: "3-tier"
+    blurb: { fr: "Présentation, logique métier et données sur trois couches distinctes.", en: "Presentation, business logic and data on three separate layers." }
+    icon: three-tier
+  - id: rest
+    category: architecture
+    label: "REST"
+    blurb: { fr: "Des API construites sur les ressources et les verbes HTTP.", en: "APIs built on resources and HTTP verbs." }
+    icon: rest
+  - id: graphql
+    category: architecture
+    label: "GraphQL"
+    blurb: { fr: "Dans un projet personnel, une API où le client demande exactement ce dont il a besoin.", en: "In a personal project, an API where the client asks for exactly what it needs." }
+    icon: graphql
+  - id: normal-forms
+    category: architecture
+    label: "3NF / BCNF"
+    blurb: { fr: "Les formes normales qui évitent la redondance dans une base relationnelle.", en: "The normal forms that keep redundancy out of a relational database." }
+    icon: normal-forms
+  - id: ddd
+    category: architecture
+    label: "DDD"
+    blurb: { fr: "Chez Enedis, modéliser le logiciel au plus près du métier et de son vocabulaire.", en: "At Enedis, modelling the software on the business and its vocabulary." }
+    icon: ddd
+  - id: event-driven
+    category: architecture
+    label: "Event-driven"
+    blurb: { fr: "Chez Enedis, des composants qui communiquent par événements plutôt que par appels directs.", en: "At Enedis, components that talk through events rather than direct calls." }
+    icon: event-driven
+  - id: design-patterns
+    category: architecture
+    label: "Design patterns"
+    blurb: { fr: "Singleton, Factory, Builder, Adapter, Decorator, Strategy, Observer, Command, State, Repository et l’injection de dépendances.", en: "Singleton, Factory, Builder, Adapter, Decorator, Strategy, Observer, Command, State, Repository and dependency injection." }
+    icon: design-patterns
+  - id: tdd
+    category: architecture
+    label: "TDD"
+    blurb: { fr: "Écrire le test avant le code, chez Isilog, à Miami et chez Enedis.", en: "Writing the test before the code, at Isilog, at Miami and at Enedis." }
+    icon: tdd
+  - id: solid
+    category: architecture
+    label: "SOLID"
+    blurb: { fr: "Les cinq principes de la conception orientée objet.", en: "The five principles of object-oriented design." }
+    icon: solid
+  - id: hexagonal
+    category: architecture
+    label: "Hexagonal architecture"
+    blurb: { fr: "Le métier isolé derrière des ports et des adaptateurs.", en: "Business logic kept behind ports and adapters." }
+    icon: hexagonal
+  # Arthur, 2026-12-24, after the meaning was explained to him: "Met le". He did not say where: neutral sentence.
+  - id: cqrs
+    category: architecture
+    label: "CQRS"
+    blurb: { fr: "Séparer le code qui modifie les données de celui qui les lit.", en: "Keeping the code that changes data apart from the code that reads it." }
+    icon: cqrs
+  - id: deployment-non-event
+    category: architecture
+    label: "Deployment as a non-event"
+    blurb: { fr: "Travailler de façon à ce qu’un déploiement ne soit plus stressant.", en: "Working so that a deployment is no longer stressful." }
+    icon: deployment-non-event

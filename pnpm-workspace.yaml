@@ -1,0 +1,11 @@
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: true
+  vue-demi: false
+permissions:
+  '@nuxtjs/robots':
+    skills: true
+  '@nuxtjs/sitemap':
+    skills: true
+  nuxt-schema-org:
+    skills: true

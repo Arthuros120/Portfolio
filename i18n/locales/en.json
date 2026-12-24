@@ -1,0 +1,351 @@
+{
+  "hero": {
+    "roleIn": "{role} in {city}",
+    "projects": "View projects",
+    "contact": "Contact me",
+    "cv": "Download the CV",
+    "sail": "Sail"
+  },
+  "theme": {
+    "title": "Theme",
+    "label": "Theme: {mode}",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "nav": {
+    "label": "Sections",
+    "path": "Path",
+    "projects": "Projects",
+    "skills": "Skills",
+    "more": "More",
+    "moreLabel": "Other sections",
+    "about": "About",
+    "recommendations": "Recommendations",
+    "posts": "Posts",
+    "contact": "Contact",
+    "menu": "Menu",
+    "openMenu": "Open the menu",
+    "language": "Language"
+  },
+  "header": {
+    "skip": "Skip to content",
+    "home": "Arthur Hamelin, back to the scene",
+    "cv": "CV",
+    "contactMe": "Contact me"
+  },
+  "lang": {
+    "to": {
+      "fr": "FR, passer en français",
+      "en": "EN, switch to English"
+    }
+  },
+  "footer": {
+    "social": "Social",
+    "newTab": "new tab",
+    "legal": "Legal notice",
+    "legalPath": "/en/legal-notice",
+    "source": "Source code",
+    "sourceHint": "on GitHub, new tab",
+    "backToScene": "Back to the scene",
+    "copyright": "© {year} Arthur Hamelin. Static site, one cookie only: your language."
+  },
+  "modal": {
+    "close": "Close"
+  },
+  "a11y": {
+    "title": "Accessibility",
+    "close": "Close the accessibility settings",
+    "dys": "Dyslexia-friendly font",
+    "size": "Text size",
+    "sizes": [
+      "Normal size",
+      "Large size",
+      "Extra large size"
+    ],
+    "sizeNotes": [
+      "100%",
+      "112.5%",
+      "125%"
+    ],
+    "hc": "Stronger contrast",
+    "rm": "Reduced motion",
+    "rmSystem": "Requested by your browser",
+    "rmNote": "The scene stays still",
+    "reset": "Reset settings"
+  },
+  "cookie": {
+    "title": "Just one cookie on board",
+    "text": "It remembers your language, nothing else: no tracking, no ads.",
+    "ok": "Got it",
+    "more": "More about this cookie"
+  },
+  "scene": {
+    "today": "today",
+    "previous": "Previous step",
+    "next": "Next step",
+    "atPort": "Departure port",
+    "atCall": "Port of call to come",
+    "atStep": "Step {index} of {total}: {title}",
+    "map": "Mini-map of the path",
+    "beside": "alongside the step shown",
+    "start": "Departure",
+    "call": "Port of call",
+    "rank": "step {index} of {total}",
+    "moreAbout": " about “{title}”",
+    "voices": ", {n} recommendation | , {n} recommendations"
+  },
+  "kind": {
+    "education": "education",
+    "student-job": "student job",
+    "internship": "internship",
+    "job": "job",
+    "business": "business"
+  },
+  "legend": {
+    "duration": "length of a step",
+    "parallel": "alongside"
+  },
+  "steps": {
+    "title": "All the steps",
+    "lead": "From fast food to project management, every port of call.",
+    "more": "Learn more",
+    "parallel": "Alongside: {list}",
+    "keywords": "Keywords",
+    "keywordList": "Keywords: {list}",
+    "callKind": "Next port of call",
+    "callTitle": "What if my next port of call were yours?",
+    "callLine": "For a position or an assignment as an IT project manager.",
+    "sector": "Sector: {sector}"
+  },
+  "projectGrid": {
+    "title": "What I brought safely to port… or not",
+    "lead": "Some are still sailing, others never left the harbour.",
+    "open": "Open the project",
+    "restricted": "restricted audience",
+    "video": "Video",
+    "stack": "Technologies",
+    "more": "See all projects ({count})"
+  },
+  "projectModal": {
+    "step": "See the “{name}” step in the path",
+    "media": "Images and video of the project",
+    "openImage": "Enlarge the image: {alt}",
+    "openVideo": "Play the video: {alt}",
+    "restrictedNote": "Internal company project: no screenshot, illustrations only."
+  },
+  "lightbox": {
+    "label": "Viewer",
+    "close": "Close the viewer",
+    "previous": "Previous",
+    "next": "Next",
+    "count": "{index} of {total}",
+    "captions": "Captions"
+  },
+  "skillSection": {
+    "title": "My on-board tools",
+    "lead": "The toolbox I take on every crossing.",
+    "learning": "in progress",
+    "since": "Since {date}",
+    "duration": "Duration",
+    "projects": "Projects",
+    "groups": {
+      "languages": "Languages",
+      "frameworks": "Frameworks",
+      "data": "Data",
+      "devops": "DevOps and tools",
+      "quality": "Quality and security",
+      "project-management": "Project management",
+      "ai": "AI",
+      "architecture": "Architecture and methods"
+    }
+  },
+  "recs": {
+    "title": "recommendation | recommendations",
+    "quote": "“{quote}”",
+    "letterOnly": "Letter of recommendation",
+    "readLetter": "Read the letter (PDF)",
+    "readLetterIn": "Read the letter (PDF, in {language})",
+    "onRequest": "Letter on request",
+    "profile": "{name}'s profile",
+    "inviteQuote": "I have a word for you. Click!",
+    "inviteLetter": "I have a letter for you. Click!",
+    "speaker": "Recommendation from {name}",
+    "close": "Close the recommendation",
+    "count": "{n} recommendation | {n} recommendations"
+  },
+  "about": {
+    "title": "Beyond code and project management",
+    "interests": "Interests",
+    "photos": "Photos of Arthur",
+    "carousel": "carousel",
+    "photo": "Photo",
+    "count": "{current} / {total}",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "photoToProvide": "Photo {number} to come",
+    "seeStep": "See this step in the path",
+    "instagram": "Instagram: {handle}"
+  },
+  "recsSection": {
+    "title": "Words from the crew",
+    "lead": "I am handing the helm to the people who sailed with me.",
+    "step": "See the “{name}” step"
+  },
+  "availability": {
+    "from": "Available from {date}: {kinds}",
+    "now": "Available now: {kinds}",
+    "interim": "temping",
+    "freelance": "freelance",
+    "cdd": "fixed-term",
+    "cdi": "permanent"
+  },
+  "posts": {
+    "title": "Logbook",
+    "lead": "What I note along the way, to read on LinkedIn.",
+    "pinnedHeading": "Pinned",
+    "recentHeading": "Latest posts",
+    "pinned": "Pinned",
+    "read": "Read on LinkedIn",
+    "readHint": "read on LinkedIn, new tab"
+  },
+  "contact": {
+    "title": "Next port of call: yours?",
+    "mission": "On assignment until {date}.",
+    "countdown": "Available in {n} day. | Available in {n} days.",
+    "now": "Available now.",
+    "kinds": "Contract types",
+    "kind": {
+      "interim": "Temping",
+      "freelance": "Freelance",
+      "cdd": "Fixed-term",
+      "cdi": "Permanent"
+    },
+    "writeTo": "Write to me",
+    "write": "Write an e-mail",
+    "copy": "Copy the address",
+    "copied": "Address copied",
+    "draft": "Your mail app opens on this draft",
+    "to": "To",
+    "subject": "Subject"
+  },
+  "cv": {
+    "label": "Download the CV ({details})",
+    "pdfIn": "PDF in {language}",
+    "language": {
+      "fr": "French",
+      "en": "English"
+    },
+    "updated": "Updated on {date}"
+  },
+  "legal": {
+    "title": "Legal notice",
+    "lead": "The ship's papers: who publishes this site, who hosts it, and what it does with your data.",
+    "updated": "Last updated: {date}",
+    "facts": {
+      "cookie": "Just one cookie",
+      "cookieText": "It remembers your language. Everything else stays on your device.",
+      "form": "No form",
+      "formText": "“Write an e-mail” opens your own mail app.",
+      "tracking": "No tracking",
+      "trackingText": "Visits are counted without cookies or personal data."
+    },
+    "toc": "On this page",
+    "publisher": {
+      "title": "Publisher",
+      "name": "Name",
+      "individual": "{name}, sole trader (EI)",
+      "status": "Status",
+      "siret": "SIRET",
+      "address": "Address",
+      "email": "E-mail",
+      "phone": "Phone",
+      "director": "Publication",
+      "directorText": "{name}, director of publication"
+    },
+    "host": {
+      "title": "Host",
+      "company": "Company",
+      "address": "Address",
+      "phone": "Phone",
+      "noPhone": "No known phone number"
+    },
+    "rights": {
+      "title": "Intellectual property",
+      "code": "The site's code",
+      "codeTag": "MIT licence",
+      "codeText": "It is public: you may read and reuse it, keeping the licence notice.",
+      "works": "Texts, photos and illustrations",
+      "worksTag": "All rights reserved",
+      "worksText": "They remain Arthur Hamelin's property and may not be reused without his consent.",
+      "logos": "Logos",
+      "logosText": "Technology and employer logos belong to their owners."
+    },
+    "privacy": {
+      "title": "Personal data and cookies",
+      "intro": "This site sets a single cookie, to remember your language, and has no form. “Write an e-mail” opens your own mail app: nothing is sent from the site.",
+      "delete": "To delete it, use your browser's settings: the site will follow your browser's language on your next visit.",
+      "device": "What stays on your device",
+      "deviceTheme": "the theme",
+      "deviceA11y": "the accessibility settings",
+      "deviceNotice": "the cookie notice, once closed",
+      "deviceNote": "These settings never leave your device: they are not cookies.",
+      "counted": "What the site counts",
+      "countedViews": "page views",
+      "countedCv": "CV downloads",
+      "countedMail": "clicks on “Write an e-mail”",
+      "countedProject": "project openings",
+      "countedSocial": "clicks to a social network",
+      "countedNote": "With Umami, without cookies or personal data.",
+      "blocked": "The site works the same if this counting is blocked, and it respects your browser's “Do Not Track” setting."
+    },
+    "cookie": {
+      "name": "Name",
+      "role": "Purpose",
+      "roleText": "Remember the site's language, French or English.",
+      "lifetime": "Lifetime",
+      "lifetimeText": "One year.",
+      "consent": "Consent",
+      "consentText": "Not asked: the CNIL exempts cookies that keep an interface choice, such as the language.",
+      "recipient": "Recipient",
+      "recipientText": "This site only, no third party."
+    },
+    "recommendations": {
+      "title": "Recommendations",
+      "text": "The names, roles, quotes and letters of the people who recommend me are published with their written consent, in the form they chose. Each of them may withdraw it at any time: their recommendation and letter then leave the site within 30 days at most."
+    },
+    "question": {
+      "title": "A question?",
+      "text": "About your data, a recommendation or this site: write to {email}.",
+      "write": "Write an e-mail",
+      "home": "Back to home"
+    }
+  },
+  "error": {
+    "code": "Error {code}",
+    "home": "Back to home",
+    "404": {
+      "title": "Lost bearings",
+      "text": "This page is on no chart: its address has changed, or it never existed."
+    },
+    "500": {
+      "title": "Damage aboard",
+      "text": "The site ran into an error on its side. Reload the page; if the error comes back, write to me at {email}.",
+      "action": "Reload the page"
+    },
+    "403": {
+      "title": "Restricted waters",
+      "text": "This page is not open to the public."
+    },
+    "503": {
+      "title": "In dry dock",
+      "text": "The site is under maintenance, usually for a few minutes. Try again a little later.",
+      "action": "Try again"
+    }
+  },
+  "seo": {
+    "title": "{name} — {role} in {location}",
+    "description": "{name}, {role} in {location}, trained at Polytech Nantes (data and AI): my path, my projects and my tools, from the need to going live.",
+    "imageAlt": "Arthur Hamelin, his boat and the voyage of his path"
+  }
+}

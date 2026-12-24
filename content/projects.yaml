@@ -1,0 +1,449 @@
+# MonOrga (Enedis) is restricted public content: no internal screenshot, no employer logo (Spec 05).
+# The first project is the wide card of the grid. Texts come from his CV, the mockup and the project repositories.
+# Media live in public/projects/<id>/: captures use demo data only, MonOrga uses illustrations.
+projects:
+  - id: monorga
+    restricted: true
+    title: { fr: "MonOrga", en: "MonOrga" }
+    kind: { fr: "Application web interne", en: "Internal web application" }
+    cover: directory
+    summary:
+      fr: "L’organisation et les contacts de près de 40 000 collaborateurs d’Enedis, dans une application que j’ai pilotée du besoin à la mise en production."
+      en: "The organisation and contacts of nearly 40,000 Enedis employees, in an application I led from the first need to production."
+    description:
+      fr: |
+        Application web interne d’accès à l’organisation et aux contacts de près de 40 000 collaborateurs, pilotée pendant mes trois ans d’alternance chez Enedis.
+
+        - Recueil et analyse des besoins métier, traduction en fonctionnalités et suivi jusqu’au déploiement en production.
+        - Coordination des contributeurs et encadrement de développeurs, suivi des priorités.
+        - Tests et recette : tests automatisés, validation avant mise en production.
+        - Accompagnement des utilisateurs et conduite du changement.
+        - Full-stack Nuxt, Vue.js, TypeScript, AdonisJS, PostgreSQL ; industrialisation Docker, GitLab CI/CD, AWS (ECS, ECR, RDS).
+      en: |
+        An internal web application giving access to the organisation and contacts of nearly 40,000 employees, which I led during my three years of work-study at Enedis.
+
+        - Gathering and analysing business needs, turning them into features and following them through to production.
+        - Coordinating contributors, supervising developers and keeping track of priorities.
+        - Testing and acceptance: automated tests, sign-off before each release.
+        - Supporting users and leading the change.
+        - Full-stack Nuxt, Vue.js, TypeScript, AdonisJS, PostgreSQL; industrialisation with Docker, GitLab CI/CD, AWS (ECS, ECR, RDS).
+    stack: [nuxt, vue, typescript, adonisjs, postgresql, docker, gitlab-ci, aws]
+    step: enedis-apprentice
+    media:
+      - image: /projects/monorga/annuaire.svg
+        alt: { fr: "Un annuaire dessiné : la recherche, les fiches et les filtres.", en: "A drawn directory: the search, the profile cards and the filters." }
+      - image: /projects/monorga/organigramme.svg
+        alt: { fr: "Un organigramme dessiné en arbre.", en: "An organisation chart drawn as a tree." }
+      - image: /projects/monorga/pilotage.svg
+        alt: { fr: "Le tableau qui suit les priorités, en illustration.", en: "The board that tracks priorities, as an illustration." }
+      - image: /projects/monorga/livraison.svg
+        alt: { fr: "Le chemin du code jusqu’à la production, en illustration.", en: "The path of the code to production, as an illustration." }
+  - id: portfolio
+    title: { fr: "Ce portfolio", en: "This portfolio" }
+    kind: { fr: "Site web", en: "Website" }
+    frame: { fr: "code public", en: "public code" }
+    cover: sailboat
+    summary:
+      fr: "Le site que vous parcourez : une page statique, rapide et accessible, ouverte par une scène de voile dessinée sur un canvas."
+      en: "The site you are browsing: a fast, accessible static page that opens on a sailing scene drawn on a canvas."
+    description:
+      fr: |
+        Mon parcours raconté comme une traversée, avec un voilier qui avance d’étape en étape.
+
+        - Une scène de voile dessinée sur un canvas, animée hors du fil principal pour garder la page fluide.
+        - En français et en anglais, en thème clair ou sombre.
+        - Des réglages d’accessibilité : police adaptée à la dyslexie, taille du texte, contraste, animations réduites.
+        - Une page légère : budgets de performance vérifiés à chaque livraison, EcoIndex B.
+        - Nuxt, TypeScript et Nuxt UI ; contenu en YAML, tests Playwright et Lighthouse.
+      en: |
+        My path told as a voyage, with a sailing boat moving from step to step.
+
+        - A sailing scene drawn on a canvas, animated off the main thread to keep the page smooth.
+        - In French and English, with a light or dark theme.
+        - Accessibility settings: dyslexia-friendly font, text size, contrast, reduced motion.
+        - A light page: performance budgets checked at every release, EcoIndex B.
+        - Nuxt, TypeScript and Nuxt UI; content in YAML, tests with Playwright and Lighthouse.
+    stack: [nuxt, typescript]
+    media: []
+  - id: lifespanning
+    title: { fr: "Lifespanning", en: "Lifespanning" }
+    kind: { fr: "Marketplace de réservation", en: "Booking marketplace" }
+    frame: { fr: "stage à Miami", en: "internship in Miami" }
+    cover: booking
+    summary:
+      fr: "Une marketplace de réservation de prestations bien-être. J’y ai travaillé en anglais pendant mon stage : analyse des besoins, fonctionnalités, correction d’anomalies et tests."
+      en: "A marketplace for booking wellness services. I worked on it in English during my internship: requirements analysis, features, bug fixing and testing."
+    description:
+      fr: |
+        Développement d’une marketplace de réservation de prestations bien-être, pendant trois mois de stage à Miami, en anglais.
+
+        - Analyse des besoins, développement de fonctionnalités, correction d’anomalies, tests.
+        - Mise en place de conventions de code pour améliorer la qualité et la maintenabilité.
+
+        Les captures viennent d’une démonstration locale : lieux et comptes fictifs, fond de carte OpenStreetMap à la place de Google Maps.
+      en: |
+        Building a marketplace for booking wellness services, during a three-month internship in Miami, in English.
+
+        - Requirements analysis, feature development, bug fixing, testing.
+        - Introduced coding conventions to improve quality and maintainability.
+
+        The screenshots come from a local demo: fictional locations and accounts, OpenStreetMap basemap in place of Google Maps.
+    stack: [symfony, php, postgresql, github-actions]
+    step: lifespanningrx
+    media:
+      - video: /projects/lifespanning/tour.mp4
+        poster: /projects/lifespanning/tour-poster.webp
+        captions: { fr: /projects/lifespanning/tour.fr.vtt, en: /projects/lifespanning/tour.en.vtt }
+        alt: { fr: "On cherche un lieu de soins sur la carte, on ouvre sa fiche et on filtre. Puis on se connecte avec un code pour voir l’administration et l’espace gérant.", en: "Finding a treatment location on the map, opening its card and filtering. Then signing in with a code to see the administration and the manager area." }
+      - image: /projects/lifespanning/treatment-map.webp
+        alt: { fr: "La carte des lieux de soins et leurs remises. Les lieux sont fictifs, sur un fond OpenStreetMap.", en: "The map of treatment locations and their discounts. The locations are fictional, on an OpenStreetMap basemap." }
+      - image: /projects/lifespanning/location-card.webp
+        alt: { fr: "Un clic sur une épingle ouvre la fiche du lieu et mène à ses soins.", en: "A click on a pin opens the location’s card and leads to its treatments." }
+      - image: /projects/lifespanning/treatment-filters.webp
+        alt: { fr: "On filtre la carte par type de soin.", en: "Filtering the map by type of treatment." }
+      - image: /projects/lifespanning/sign-in.webp
+        alt: { fr: "La page de connexion.", en: "The sign-in page." }
+      - image: /projects/lifespanning/two-factor.webp
+        alt: { fr: "Un code à six chiffres confirme la connexion.", en: "A six-digit code confirms the sign-in." }
+      - image: /projects/lifespanning/admin-dashboard.webp
+        alt: { fr: "Le tableau de bord d’administration : lieux, soins et remise moyenne, avec des données fictives.", en: "The administration dashboard: locations, treatments and average discount, with fictional data." }
+      - image: /projects/lifespanning/admin-locations.webp
+        alt: { fr: "La liste des lieux, côté administration.", en: "The list of locations, on the administration side." }
+      - image: /projects/lifespanning/admin-listing.webp
+        alt: { fr: "On cherche des lieux par type et par rayon, et la carte montre la zone.", en: "Searching for locations by type and radius, with the area shown on the map." }
+      - image: /projects/lifespanning/manager-dashboard.webp
+        alt: { fr: "Ce que voit un gérant : son tableau de bord et ses lieux.", en: "What a manager sees: their dashboard and their locations." }
+  - id: cashba
+    title: { fr: "CashBah", en: "CashBah" }
+    kind: { fr: "Application web (PWA)", en: "Web application (PWA)" }
+    frame: { fr: "projet personnel", en: "personal project" }
+    summary:
+      fr: "Les dépenses partagées d’un foyer de deux personnes : qui doit quoi à qui, les avances, les remboursements et les échéances récurrentes."
+      en: "Shared expenses for a two-person household: who owes what to whom, advances, repayments and recurring due dates."
+    description:
+      fr: |
+        Application de gestion des dépenses partagées d’un foyer, intégrée à ma plateforme personnelle « 102 ».
+
+        - Solde « qui doit quoi à qui », avances et remboursements.
+        - Échéances récurrentes, statistiques et prévisions.
+        - Connexion par passkey ou par code reçu par e-mail.
+        - PWA utilisable hors ligne, notifications push, e-mails MJML.
+        - Symfony, PostgreSQL, Docker ; refonte de l’interface terminée en décembre 2026.
+
+        Les captures utilisent un foyer fictif.
+      en: |
+        An app to manage a household's shared expenses, part of my personal “102” platform.
+
+        - A “who owes what to whom” balance, advances and repayments.
+        - Recurring due dates, statistics and forecasts.
+        - Sign-in with a passkey or an e-mailed code.
+        - An offline-ready PWA, push notifications, MJML e-mails.
+        - Symfony, PostgreSQL, Docker; the interface redesign was finished in December 2026.
+
+        The screenshots use a fictional household.
+    stack: [symfony, php, postgresql, docker, github-actions]
+    media:
+      - video: /projects/cashba/tour.mp4
+        poster: /projects/cashba/tour-poster.webp
+        captions: { fr: /projects/cashba/tour.fr.vtt, en: /projects/cashba/tour.en.vtt }
+        alt: { fr: "Un tour de CashBah : le solde, l’activité, les échéances et les statistiques, puis une dépense qu’on ajoute, et la version mobile.", en: "A tour of CashBah: the balance, the activity, the due dates and the statistics, then adding an expense, and the mobile version." }
+      - image: /projects/cashba/desktop-home.webp
+        alt: { fr: "L’accueil, avec le solde du foyer et les dernières dépenses.", en: "The home page, with the household balance and the latest expenses." }
+      - image: /projects/cashba/desktop-activity.webp
+        alt: { fr: "Tout ce qui s’est passé dans le foyer.", en: "Everything that happened in the household." }
+      - image: /projects/cashba/desktop-add.webp
+        alt: { fr: "On ajoute une dépense.", en: "Adding an expense." }
+      - image: /projects/cashba/desktop-schedule.webp
+        alt: { fr: "Les échéances qui reviennent.", en: "The recurring due dates." }
+      - image: /projects/cashba/desktop-stats.webp
+        alt: { fr: "Les statistiques et les prévisions.", en: "The statistics and the forecasts." }
+      - image: /projects/cashba/mobile-home.webp
+        alt: { fr: "L’accueil sur un téléphone.", en: "The home page on a phone." }
+      - image: /projects/cashba/mobile-add.webp
+        alt: { fr: "On ajoute une dépense depuis un téléphone.", en: "Adding an expense from a phone." }
+  - id: lexis
+    title: { fr: "Lexis", en: "Lexis" }
+    kind: { fr: "Application web", en: "Web application" }
+    frame: { fr: "projet personnel", en: "personal project" }
+    summary:
+      fr: "Mon simulateur de TOEIC : des tests blancs importés, corrigés et débriefés, et un entraînement au vocabulaire par thèmes, dans un design façon carnet."
+      en: "My TOEIC simulator: imported practice tests with correction and debrief, and vocabulary training by theme, in a notebook-style design."
+    description:
+      fr: |
+        Lexis est mon simulateur de TOEIC : une application Nuxt 4 avec une API AdonisJS 7.
+
+        - Tests blancs : import en CSV, séries de questions de grammaire et de compréhension écrite, correction importée et débrief à copier dans un assistant IA.
+        - Vocabulaire : révision par thèmes en mode jeu, fiche du mot puis questions, et suivi des mots en cours d’acquisition.
+        - Design system façon carnet : papier crème, encre nuit et surligneur safran.
+
+        Les captures montrent un compte et des questions de démonstration.
+      en: |
+        Lexis is my TOEIC simulator: a Nuxt 4 app with an AdonisJS 7 API.
+
+        - Practice tests: CSV import, series of grammar and reading questions, imported correction and a debrief to copy into an AI assistant.
+        - Vocabulary: drills by theme in game mode, a word card then questions, and tracking of the words being learnt.
+        - A notebook-style design system: cream paper, night ink and a saffron highlighter.
+
+        The screenshots show a demo account and demo questions.
+    stack: [nuxt, vue, typescript, adonisjs, postgresql, redis, docker]
+    media:
+      - video: /projects/lexis/tour.mp4
+        poster: /projects/lexis/tour-poster.webp
+        captions: { fr: /projects/lexis/tour.fr.vtt, en: /projects/lexis/tour.en.vtt }
+        alt: { fr: "Une série de questions TOEIC, sa correction, puis le vocabulaire en mode jeu.", en: "A series of TOEIC questions, its correction, then vocabulary in game mode." }
+      - image: /projects/lexis/sign-in.webp
+        alt: { fr: "La page de connexion, en papier crème, avec son bouton safran.", en: "The sign-in page, in cream paper, with its saffron button." }
+      - image: /projects/lexis/question.webp
+        alt: { fr: "Une question de grammaire et ses quatre choix.", en: "A grammar question and its four choices." }
+      - image: /projects/lexis/reading.webp
+        alt: { fr: "Une question de compréhension écrite, avec son texte.", en: "A reading question, with its text." }
+      - image: /projects/lexis/results.webp
+        alt: { fr: "Le résultat d’une série corrigée, avec le débrief à copier.", en: "The result of a corrected series, with the debrief to copy." }
+      - image: /projects/lexis/vocabulary.webp
+        alt: { fr: "Les thèmes de vocabulaire et la série en cours.", en: "The vocabulary themes and the series in progress." }
+      - image: /projects/lexis/word-card.webp
+        alt: { fr: "En mode jeu, on voit la fiche du mot avant la question.", en: "In game mode, the word’s card comes before the question." }
+      - image: /projects/lexis/vocabulary-dashboard.webp
+        alt: { fr: "Le tableau de bord du vocabulaire et les mots en cours d’acquisition.", en: "The vocabulary dashboard and the words being learnt." }
+  - id: runningmap
+    title: { fr: "RunningMap", en: "RunningMap" }
+    kind: { fr: "Application mobile GPS", en: "GPS mobile app" }
+    frame: { fr: "preuve de concept", en: "proof of concept" }
+    summary:
+      fr: "Une application iOS de course à pied qui génère des boucles autour de vous et vous guide pour rentrer à temps."
+      en: "An iOS running app that generates loops around you and guides you back home in time."
+    description:
+      fr: |
+        Preuve de concept d’application de course à pied guidée par GPS.
+
+        - Application iOS en Expo / React Native : carte MapLibre, stockage local SQLite avec Drizzle.
+        - API AdonisJS avec PostGIS ; génération de boucles via openrouteservice.
+        - Navigation avec marge de retour, pour rentrer dans le temps prévu.
+        - Monorepo pnpm / Turborepo, déploiement de l’API sur Azure, contrôles Terraform.
+
+        Les captures viennent de la version web de l’application, faute de simulateur iOS : carte dessinée par MapLibre GL JS sur un fond OpenStreetMap, service d’itinéraires de substitution et course simulée à Nantes. Les trois dernières images sont des maquettes du design system.
+      en: |
+        A proof of concept for a GPS-guided running app.
+
+        - iOS app in Expo / React Native: MapLibre map, local SQLite storage with Drizzle.
+        - AdonisJS API with PostGIS; loop generation through openrouteservice.
+        - Navigation with a return margin, to get back within the planned time.
+        - pnpm / Turborepo monorepo, API deployed on Azure, Terraform checks.
+
+        The screenshots come from the app's web build, for lack of an iOS simulator: map drawn by MapLibre GL JS on an OpenStreetMap basemap, a stand-in routing service and a simulated run in Nantes. The last three images are design system mockups.
+    stack: [typescript, adonisjs, postgresql, azure, terraform, github-actions]
+    media:
+      - video: /projects/runningmap/tour.mp4
+        poster: /projects/runningmap/tour-poster.webp
+        captions: { fr: /projects/runningmap/tour.fr.vtt, en: /projects/runningmap/tour.en.vtt }
+        alt: { fr: "On choisit une distance, l’application propose une boucle et guide la course jusqu’au résumé. La course est simulée.", en: "Pick a distance, and the app suggests a loop and guides the run through to its summary. The run is simulated." }
+      - image: /projects/runningmap/app-home.webp
+        alt: { fr: "L’accueil, avec l’état de la localisation et le bouton pour régler la sortie.", en: "The home screen, with the location status and the button to set up the run." }
+      - image: /projects/runningmap/app-configure.webp
+        alt: { fr: "On choisit la distance et le type de parcours.", en: "Choosing the distance and the type of route." }
+      - image: /projects/runningmap/app-validate.webp
+        alt: { fr: "La boucle proposée, avec sa distance réelle, l’écart et la durée estimée.", en: "The suggested loop, with its actual distance, the difference and the estimated time." }
+      - image: /projects/runningmap/app-run-exploration.webp
+        alt: { fr: "Pendant la course : la carte, la distance, la durée, l’allure et la marge d’exploration.", en: "During the run: the map, the distance, the time, the pace and the exploration margin." }
+      - image: /projects/runningmap/app-run-return.webp
+        alt: { fr: "La prochaine indication, et à quelle distance elle se trouve.", en: "The next direction, and how far away it is." }
+      - image: /projects/runningmap/app-summary.webp
+        alt: { fr: "Le résumé de la sortie : le tracé, la distance, la durée et l’allure moyenne.", en: "The run’s summary: the route, the distance, the time and the average pace." }
+      - image: /projects/runningmap/design-overview.webp
+        alt: { fr: "La maquette du design system : les couleurs, la typographie et un aperçu des écrans.", en: "The design system mockup: the colours, the typography and a preview of the screens." }
+      - image: /projects/runningmap/design-screens.webp
+        alt: { fr: "Les écrans de l’application, en maquette.", en: "The app’s screens, as mockups." }
+      - image: /projects/runningmap/design-components.webp
+        alt: { fr: "Les composants de l’interface, en maquette.", en: "The interface components, as mockups." }
+  - id: setai
+    title: { fr: "SetAi", en: "SetAi" }
+    kind: { fr: "Plateforme web et application de bureau", en: "Web platform and desktop app" }
+    frame: { fr: "projet personnel", en: "personal project" }
+    summary:
+      fr: "Une plateforme pour les DJ et les événements : profils d’artistes, import de bibliothèques Rekordbox et analyse musicale avec un agent de bureau."
+      en: "A platform for DJs and events: artist profiles, Rekordbox library import and music analysis with a desktop agent."
+    description:
+      fr: |
+        Monorepo d’une plateforme musique et événements.
+
+        - API REST AdonisJS 6, PostgreSQL et Redis ; temps réel avec Transmit.
+        - Application web Nuxt 4 et Nuxt UI : profils DJ, import de bibliothèques Rekordbox, file d’analyse, administration des files de traitement.
+        - Agent de bureau Tauri 2 / Nuxt : lit les fichiers sur le poste, calcule les empreintes et les envoie à l’API (correspondance par checksum).
+        - Tests et build Docker en GitHub Actions.
+
+        Les captures sont en thème sombre, avec un compte et une bibliothèque de démonstration.
+      en: |
+        A monorepo for a music and events platform.
+
+        - AdonisJS 6 REST API, PostgreSQL and Redis; real time with Transmit.
+        - Nuxt 4 and Nuxt UI web app: DJ profiles, Rekordbox library import, analysis queue, administration of the processing queues.
+        - Tauri 2 / Nuxt desktop agent: reads the files on the computer, computes checksums and sends them to the API for matching.
+        - Tests and Docker builds in GitHub Actions.
+
+        The screenshots use the dark theme, with a demo account and a demo library.
+    stack: [nuxt, vue, typescript, adonisjs, postgresql, docker, github-actions]
+    media:
+      - video: /projects/setai/tour.mp4
+        poster: /projects/setai/tour-poster.webp
+        captions: { fr: /projects/setai/tour.fr.vtt, en: /projects/setai/tour.en.vtt }
+        alt: { fr: "On se connecte, on choisit les playlists à analyser et on suit les files de traitement. À la fin, le profil DJ.", en: "Signing in, choosing the playlists to analyse and following the processing queues. The DJ profile comes last." }
+      - video: /projects/setai/sign-in-animation.mp4
+        poster: /projects/setai/sign-in-animation-poster.webp
+        alt: { fr: "Les particules de la page de connexion s’animent, puis on entre avec le compte de démonstration.", en: "The particles of the sign-in page move, then the demo account signs in." }
+      - image: /projects/setai/sign-in.webp
+        alt: { fr: "La page de connexion et ses particules.", en: "The sign-in page and its particles." }
+      - image: /projects/setai/music-analysis.webp
+        alt: { fr: "On choisit les playlists à analyser dans une bibliothèque Rekordbox de démonstration.", en: "Choosing the playlists to analyse in a demo Rekordbox library." }
+      - image: /projects/setai/analysis-queue.webp
+        alt: { fr: "On lance l’analyse : les files d’attente et les agents de bureau.", en: "Starting the analysis: the queues and the desktop agents." }
+      - image: /projects/setai/dj-profile.webp
+        alt: { fr: "On modifie le profil DJ.", en: "Editing the DJ profile." }
+      - image: /projects/setai/admin.webp
+        alt: { fr: "Le tableau de bord d’administration.", en: "The administration dashboard." }
+      - image: /projects/setai/queues.webp
+        alt: { fr: "Où en sont les files de traitement.", en: "Where the processing queues stand." }
+  - id: meet-kiosk
+    title: { fr: "Kiosque visio", en: "Video kiosk" }
+    kind: { fr: "Borne de visioconférence", en: "Video-conferencing kiosk" }
+    frame: { fr: "projet d’école", en: "school project" }
+    summary:
+      fr: "Un client de borne pour La Suite Meet, piloté à distance par un serveur WebSocket et une machine à états."
+      en: "A kiosk client for La Suite Meet, remotely controlled by a WebSocket server and a state machine."
+    description:
+      fr: |
+        Projet de Polytech Nantes : transformer un poste en borne de visioconférence.
+
+        - Client en mode kiosque Chromium pour La Suite Meet (LiveKit).
+        - Serveur de contrôle WebSocket en TypeScript et machine à états de la borne.
+        - Prise en charge de plusieurs écrans.
+        - Rapport rédigé en LaTeX.
+
+        Les captures viennent d’un appel local avec des participants dessinés ; les démonstrations filmées, qui montrent des personnes, ne sont pas publiées.
+      en: |
+        A Polytech Nantes project: turning a computer into a video-conferencing kiosk.
+
+        - Chromium kiosk-mode client for La Suite Meet (LiveKit).
+        - TypeScript WebSocket control server and the kiosk's state machine.
+        - Multi-screen support.
+        - Report written in LaTeX.
+
+        The screenshots come from a local call with drawn participants; the recorded demos, which show people, are not published.
+    stack: [typescript, nodejs]
+    step: polytech-nantes
+    media:
+      - video: /projects/meet-kiosk/tour.mp4
+        poster: /projects/meet-kiosk/tour-poster.webp
+        captions: { fr: /projects/meet-kiosk/tour.fr.vtt, en: /projects/meet-kiosk/tour.en.vtt }
+        alt: { fr: "La borne obéit aux commandes : elle rejoint une réunion, affiche un intervenant, ouvre son micro, puis montre un partage d’écran.", en: "The kiosk follows commands: it joins a meeting, shows a speaker, opens its microphone, then shows a screen share." }
+      - image: /projects/meet-kiosk/participant.webp
+        alt: { fr: "Un intervenant en plein écran, le micro de la salle ouvert. Le participant est un dessin, l’appel est local.", en: "A speaker full screen, with the room’s microphone on. The participant is a drawing, the call is local." }
+      - image: /projects/meet-kiosk/screen-share.webp
+        alt: { fr: "La borne affiche un partage d’écran, ici une diapositive de démonstration.", en: "The kiosk shows a screen share, here a demo slide." }
+      - image: /projects/meet-kiosk/architecture.webp
+        alt: { fr: "Comment la borne, le serveur de contrôle et la visioconférence se parlent.", en: "How the kiosk, the control server and the video conference talk to each other." }
+      - image: /projects/meet-kiosk/state-machine.webp
+        alt: { fr: "Les états de la borne et les passages de l’un à l’autre.", en: "The kiosk’s states and how it moves between them." }
+  - id: studies
+    title: { fr: "Études", en: "Studies" }
+    kind: { fr: "Projets d’école", en: "School projects" }
+    summary:
+      fr: "Les projets de mes études : e-commerce, site vitrine, data engineering, aide à la décision, machine learning, jeux."
+      en: "Projects from my studies: e-commerce, a showcase site, data engineering, decision support, machine learning, games."
+    description:
+      fr: |
+        ### Casporama
+        Site e-commerce d’articles de sport réalisé en équipe (2022–2023) : CodeIgniter 3, PHP, MariaDB avec des procédures en mode Oracle.
+
+        ### Cerise-Basilic
+        Site Django pour un primeur de Morlaix (2022) : catalogue de produits et actualités.
+
+        ### DataOps
+        Chaîne de données sur Snowflake en couches bronze, silver et gold, transformée avec dbt, infrastructure en Terraform, rapport Evidence et GitLab CI. Réalisé en binôme (2025).
+
+        ### Aide à la décision
+        Étude de cas Enedis (2026) : méthodes ELECTRE I et II, TOPSIS et méta-analyse de Borda dans des notebooks Python.
+
+        ### Analyse prédictive
+        Feature engineering pour un scoring bancaire dans un notebook Python, puis validation croisée en R.
+
+        ### ExiledArkanoid
+        Casse-briques en Java avec libGDX (2024).
+
+        ### Échecs en réseau
+        Jeu d’échecs en réseau en Kotlin, conçu avec UML (2022).
+      en: |
+        ### Casporama
+        A team-built sports e-commerce site (2022–2023): CodeIgniter 3, PHP, MariaDB with Oracle-mode procedures.
+
+        ### Cerise-Basilic
+        A Django site for a greengrocer in Morlaix (2022): product catalogue and news.
+
+        ### DataOps
+        A Snowflake data pipeline in bronze, silver and gold layers, transformed with dbt, infrastructure in Terraform, an Evidence report and GitLab CI. Built in a pair (2025).
+
+        ### Decision support
+        An Enedis case study (2026): ELECTRE I and II, TOPSIS and a Borda meta-analysis in Python notebooks.
+
+        ### Predictive analytics
+        Feature engineering for bank scoring in a Python notebook, then cross-validation in R.
+
+        ### ExiledArkanoid
+        A brick breaker in Java with libGDX (2024).
+
+        ### Networked chess
+        A networked chess game in Kotlin, designed with UML (2022).
+    stack: [php, terraform, gitlab-ci]
+    media:
+      - image: /projects/studies/cover.webp
+        alt: { fr: "Trois projets d’école : Casporama, Cerise et Basilic et ExiledArkanoid.", en: "Three school projects: Casporama, Cerise et Basilic and ExiledArkanoid." }
+      - image: /projects/studies/casporama-football.webp
+        alt: { fr: "Le rayon football de Casporama.", en: "The football section of Casporama." }
+      - image: /projects/studies/casporama-login.webp
+        alt: { fr: "La page de connexion de Casporama.", en: "The Casporama sign-in page." }
+      - image: /projects/studies/cerise-basilic-home.webp
+        alt: { fr: "L’accueil de Cerise-Basilic.", en: "The Cerise-Basilic home page." }
+      - image: /projects/studies/cerise-basilic-products.webp
+        alt: { fr: "Les produits de Cerise-Basilic.", en: "The Cerise-Basilic products." }
+      - image: /projects/studies/dataops-evidence.webp
+        alt: { fr: "Le rapport Evidence du projet DataOps, construit sur la couche gold.", en: "The DataOps project’s Evidence report, built on the gold layer." }
+      - image: /projects/studies/decision-topsis.webp
+        alt: { fr: "Aide à la décision : la méthode TOPSIS comparée avec trois distances.", en: "Decision support: the TOPSIS method compared with three distances." }
+      - image: /projects/studies/decision-electre.webp
+        alt: { fr: "Aide à la décision : le graphe ELECTRE I et son noyau.", en: "Decision support: the ELECTRE I graph and its kernel." }
+      - image: /projects/studies/predictive-amounts.webp
+        alt: { fr: "Analyse prédictive : comment se répartit une variable du jeu de données.", en: "Predictive analytics: how one variable of the dataset is distributed." }
+      - image: /projects/studies/predictive-roc.webp
+        alt: { fr: "Analyse prédictive : la courbe ROC du modèle.", en: "Predictive analytics: the model’s ROC curve." }
+      - image: /projects/studies/arkanoid.webp
+        alt: { fr: "Une partie d’ExiledArkanoid.", en: "A game of ExiledArkanoid." }
+      - image: /projects/studies/chess-uml.webp
+        alt: { fr: "Le diagramme de classes UML du jeu d’échecs en réseau.", en: "The UML class diagram of the networked chess game." }
+  - id: personal
+    title: { fr: "Personnel", en: "Personal" }
+    kind: { fr: "Projets personnels", en: "Personal projects" }
+    summary:
+      fr: "Mes outils du quotidien : une boîte à outils zsh pour macOS et un réveil à distance de PC par Raspberry Pi."
+      en: "My everyday tools: a zsh toolbox for macOS and remote PC wake-up through a Raspberry Pi."
+    description:
+      fr: |
+        ### ark
+        Boîte à outils zsh pour macOS (v0.3.0), organisée en modules, avec un diagnostic (`ark doctor`) et un module `awake`.
+
+        ### wolRasp
+        Client et serveur TCP en Go qui allument un PC à distance via les GPIO d’un Raspberry Pi (2022).
+      en: |
+        ### ark
+        A zsh toolbox for macOS (v0.3.0), organised in modules, with a diagnostic (`ark doctor`) and an `awake` module.
+
+        ### wolRasp
+        A Go TCP client and server that power on a PC remotely through a Raspberry Pi's GPIO (2022).
+    stack: [zsh, go]
+    media:
+      - image: /projects/personal/cover.webp
+        alt: { fr: "L’aide d’ark dans un terminal, et le code Go de wolRasp.", en: "ark’s help in a terminal, and wolRasp’s Go code." }
+      - image: /projects/personal/ark-help.webp
+        alt: { fr: "L’aide d’ark dans le terminal.", en: "ark’s help in the terminal." }
+      - image: /projects/personal/ark-doctor.webp
+        alt: { fr: "Le diagnostic lancé par ark doctor.", en: "The diagnostic run by ark doctor." }
+      - image: /projects/personal/wolrasp-server.webp
+        alt: { fr: "Le code Go de wolRasp qui gère une connexion, côté serveur.", en: "wolRasp’s Go code handling a connection, on the server." }

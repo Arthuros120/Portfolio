@@ -19,6 +19,7 @@ The site is one landing experience. Richer views open as modals. URLs are **repr
 - Locale prefix composes naturally: `/en?project=monorga&image=2`.
 - Unknown or invalid ids: do not open anything, remove the invalid parameter with `replace` (no new history entry), no error, no crash.
 - Canonical URL of the page ignores modal parameters (Spec 15).
+- **V2 (Spec 29, awaiting Arthur’s review, 2026-12-22):** a deep link keeps its address and gains its own preview when it is shared (the title and the summary of the project or of the step, and for a project its own image). Nothing above changes.
 
 ## Interactions & states
 - **Must:** opening a detail view uses a modal, not a separate content page.
@@ -36,6 +37,7 @@ The site is one landing experience. Richer views open as modals. URLs are **repr
 - **Should:** a second activation or Esc ends the travel at once, at its destination.
 - Reduced motion (system setting or the panel’s toggle, Spec 13): no travel, an instant jump, same focus rule.
 - Transform and opacity only, no layout animation, no added library (Spec 18).
+- **Built (issue 180, decision 75, mockup board Main `travel` and `.totop`):** the scene's own anchor (`#path`, the “Parcours” link) is a return to the scene too, so it raises the sea as well. On the home page, once the path section is above the screen, a floating “Retour à la scène” pill shows at the bottom right (boat and label; the boat alone on phones, the name kept for assistive technology) and travels back to `#path`. Dialogs and menus open as in the mockup (`.ovl`, `.dlg`, `.pp`): the backdrop fades in and the panel rises a little in 0.16 s; a tool's tip slides up (`.sk-tip`). Everything stops under reduced motion. The header marks the link of the section being read (`.navl.cur`, `aria-current`; “Plus” when the section is under it); the floating return steps aside over the footer, which has its own link.
 
 ## Mobile / touch / keyboard
 - Full-screen sheet under a breakpoint (**Recommendation**).

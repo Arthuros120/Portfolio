@@ -1,6 +1,6 @@
 ---
 title: "Complete the smoke suite"
-labels: [phase-5, chore]
+labels: [phase-6, chore]
 milestone: "Lot 1"
 depends_on: [10, 26, 33, 38, 39, 44]
 branch: chore/46-e2e-suite
@@ -18,7 +18,7 @@ branch: chore/46-e2e-suite
 
 ## Acceptance criteria
 - [ ] Suite green in CI, under the pre-push time budget
-- [ ] Definition of done of Spec 18: lint, typecheck, placeholder guard, build, Playwright and Lighthouse budgets pass; checked in fr/en, light/dark, keyboard only, reduced motion, 320 px
+- [ ] Definition of done of Spec 18: lint, typecheck, placeholder guard, build, Playwright and Lighthouse budgets pass; checked in fr/en, light/dark, keyboard only, reduced motion, 320 px; code standards of Spec 18 (real-word names, JSDoc on every function, comments that say why, ≤ 500 lines per file, complexity ≤ 15, no hard-coded colour, texts in i18n)
 
 ## Pull request
-One PR from the branch above, titled like this issue, closing it.
+One PR from the branch above to `dev`, titled in Conventional Commits (e.g. `chore(e2e): complete the smoke suite (#46)`), closing it.

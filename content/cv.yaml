@@ -1,0 +1,9 @@
+# Arthur, 2026-12-24: "Retire le téléchargement en attendant" (his TOEIC): the CVs say he holds the degree, which he does
+# not yet. Set `offered: true` and put the corrected PDFs back in public/cv/ to bring the download back (Spec 16).
+offered: false
+fr:
+  file: /cv/arthur-hamelin-cv-fr.pdf
+  updated: "2026-12-22"
+en:
+  file: /cv/arthur-hamelin-cv-en.pdf
+  updated: "2026-12-22"

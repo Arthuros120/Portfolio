@@ -37,7 +37,7 @@ No dedicated “freelance services” section. Instead, a clear statement of ope
 - **Simple code:** readable components, no clever abstractions, no premature generalisation. A newcomer should understand a component in one read.
 - **Do not reinvent the wheel:** use Nuxt UI components, official Nuxt modules, and platform features (native `<dialog>` semantics, CSS, `mailto`) before writing custom code. Add a dependency only when it removes more complexity than it brings.
 - **Accessibility from day one** (Spec 13): designed in, not retrofitted.
-- **Privacy by default:** no cookies requiring consent, no third-party iframes, cookieless analytics only (Spec 17).
+- **Privacy by default:** no cookies requiring consent, no third-party iframes, cookieless analytics only (Spec 17). Only strictly necessary cookies: the language (Spec 11) and, in the private area, the session (Spec 21).
 
 ## Design direction
 - **Premium quality bar: Apple-level design and motion.** Sober, clear, professional; nothing that looks cheap or templated.
@@ -53,16 +53,16 @@ No dedicated “freelance services” section. Instead, a clear statement of ope
 ## Technical intent
 **Stack:**
 - Nuxt (Vue) + TypeScript (strict) + Nuxt UI + Tailwind CSS
-- Static generation (`nuxt generate` or current equivalent)
-- Content in **YAML**, typed and validated at build; no runtime backend/DB/API
+- **Hybrid rendering (Arthur, 2026-12-18, README decision 32):** one Nuxt app on a Nitro server. Every public page is **prerendered at build** (`routeRules`), so SEO, performance and GreenIT are those of a static site; the server only adds what a static host cannot: the language redirect of the root (Spec 11) and, in a later lot, the **private area** (Spec 21: automatic CVs and cover letters behind a login). Nothing may move a public page off prerendering.
+- Content in **YAML**, typed and validated at build; public pages need no runtime database or API
 - Nuxt i18n: **fr** (default) + **en**, browser-language detection with redirect, user choice always wins (Spec 11)
 - Nuxt Icon with icons **bundled** (no runtime icon CDN)
 - Images optimised at build (Nuxt Image or equivalent)
 - Contact: **pre-filled `mailto` only**; CV as a static PDF (Spec 16)
 - Analytics: **Umami Cloud, Hobby plan**, cookieless (Spec 17)
 - Public GitHub repository; no secrets in repo
-- CI builds the site, runs quality gates (lint, typecheck, Playwright, Lighthouse) and publishes a versioned container image to GHCR
-- **Out of scope:** deployment orchestration and reverse-proxy configuration, which live in a separate deployment repository
+- CI builds the site, runs quality gates (lint, typecheck, Playwright, Lighthouse) and publishes a versioned container image to GHCR (Nitro `node-server` output, Spec 15)
+- **Hosting (Arthur, 2026-12-19, decision 38):** Scaleway in Paris, described as Terraform code in `infra/` of this repository (issue #106): Serverless Container running the GHCR image, domain and DNS at Scaleway (transferred from OVHcloud, whose zone has no ALIAS for the apex and whose external DNS hosting costs about 5 € a month), and for lot 2 a Serverless SQL Database and Transactional Email (not for the outreach e-mails: its rules exclude them, they leave from his own mailbox on the domain, decision 66). Nothing is applied without Arthur's explicit request
 
 **Versions:** inspect the live repository and keep current compatible versions; do not copy pinned versions from documents.
 
@@ -85,6 +85,7 @@ No dedicated “freelance services” section. Instead, a clear statement of ope
 - **Site mockup, version 5 (2026-12-17):** built from Arthur’s reviews of versions 3 and 4 (his eleven comments on version 3 and his messages of that day). His decisions are written in the specs with their date. What the mockups chose by themselves is marked **Recommendation (mockup v3)**, **(mockup v4)** or **(mockup v5)** and waits for his review: header entries, hero role line, licence wording (v3); wording of the catchphrases (v4); which elements take the accent colour in the scene and on the site, its default yellow, the light wash bands (v5). The title typeface is his to pick among those the mockup offers (he likes Chewy). Settled on 2026-12-17: Grok Build replaces Cursor. **Version 6 (same day)** answers his next asks: the Grok Build tile takes the Cursor logo (Spec 07); the error illustrations are redrawn with the scene’s shapes and the legal page is reworked (Specs 12, 15, 17); every illustration is on one board of the design system and exported; a board proposes text typefaces to pair with Chewy. Marked **Recommendation (mockup v6)** and waiting for his review: the text typeface (Figtree advised), the band layout of the page illustrations, the layout of the legal page. **Version 7 (same evening):** the wave line that opens the first section docks under the header and its boat follows the scroll (Spec 12); the rain and the lightning of the 500 scene are redrawn (Spec 15). Marked **Recommendation (mockup v7)**: how the line docks, and its place at the top of the screen on phones. **Version 8 (same evening, his messages of 20:22 and 20:23):** textures and opacity against the flat look (Spec 12), contact gaps tightened (Spec 09), interest illustrations redrawn with the scene’s shapes (Spec 08), tools in several columns with eight tools added to test (Spec 07), step cards with a clear hover and a wave line of their own (Spec 04). Marked **Recommendation (mockup v8)**: every means chosen, his words name the goals only. **Version 9 (his message of 21:10):** grain removed (Spec 12), no boat and no overlap in the step cards, which get a band of sea and their summary (Spec 04), modals in solid paper with the same band (Spec 02), interest illustrations tried again as ink stamps (Spec 08), no shadow under the recommendations (Spec 20); marked **Recommendation (mockup v9)**. **Version 10 (his message of 21:48):** the interest illustrations become one simple object each, drawn like the scene’s sailing boat (Spec 08); marked **Recommendation (mockup v10)**. **Analysis (his message of 22:29, “analyse the mockup, update the spec”):** the pack was read against the mockup v10, spec by spec; texts layered over the versions now state the current mockup (Specs 02, 04, 05, 08, 09, 12), what the mockup showed without the pack saying it was added as **Recommendation** (Specs 03, 05, 09, 12), and the title candidates he asked for at 22:16 are in Spec 12 with their licences. The list of what waits for his decision is in the README, open topics.
 - **Legal notice:** the phone number is settled (2026-12-17); the “EI” mention and whether the number goes in the structured data are to confirm (Spec 17).
 - **Recommendations in a public repository:** how a withdrawn recommendation leaves the repository history (Spec 20).
+- **V2 (Lot 2), 2026-12-21:** private area for Arthur alone, outreach e-mails, CVs generated from the content files, cover letters and a brand kit (both asked on 2026-12-22), loading skeletons, the docked boat as the page’s scrollbar; since 2026-12-22 the private area is first his tool to apply, the application holding the contact, the e-mails, the letter and the CV sent (Spec 28); link previews and the rules for titles and meta descriptions, asked on 2026-12-22 (Spec 29): Specs 21 to 29 and the mockup V2, awaiting his review (README decisions 66, 69 to 74, 78 to 80 and 82).
 
 ## Legend used in feature specs
 - **Must** — validated need

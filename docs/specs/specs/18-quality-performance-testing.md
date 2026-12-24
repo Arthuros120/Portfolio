@@ -6,6 +6,16 @@ The site is **fast, light, and simple**, and stays that way. Performance is a **
 ## Doctrine (Must)
 - **Simple code, no needless complexity.** Small readable components, explicit props, no generic frameworks-within-the-framework, no premature abstraction. Prefer deleting code to adding options.
 - **Do not reinvent the wheel.** Use, in this order: platform features (HTML, CSS), Nuxt / Nuxt UI built-ins, official Nuxt modules, then a well-maintained small library. Custom implementations of modals, tooltips, i18n, image optimisation, SEO tags, or history management are not accepted without a written reason.
+- **Code standards (Arthur, 2026-12-18, README decision 34).** Simple code is also documented code:
+  - names are real words, never a single letter (loop variables, arrow-function parameters and destructured values included);
+  - every function has a JSDoc block: purpose, parameters, return value;
+  - comments explain why (a constraint, a workaround, a spec rule), never what the next line does;
+  - in a class, public methods come before private ones;
+  - 500 lines at most per file, cyclomatic complexity of 15 at most per function;
+  - no hard-coded colour in components, pages or styles: design tokens or the Nuxt UI theme (tests asserting token values excepted);
+  - user-visible text through i18n keys, never written in a component;
+  - pull request titles in Conventional Commits, in English (`feat(scene): port the canvas engine (#23)`): PRs are squash-merged, so the title is the commit.
+  ESLint enforces names, file length and complexity (`id-length` with the only exceptions `t`, vue-i18n's translation function, and `x`, `y`, canvas coordinates; `max-lines`; `complexity`) and JSDoc on every named function (`jsdoc/require-jsdoc`, from `eslint-plugin-jsdoc` that `@nuxt/eslint` already ships; inline callbacks excepted); a Vitest test fails on a colour literal in `app/components` and `app/pages`.
 - **Every dependency is justified** (what it replaces, its weight). No animation library for what CSS can do.
 - **GreenIT:** minimise bytes, requests, DOM size, and CPU work. Static first, JavaScript only where interaction needs it. No autoplay media, no polling, no third-party scripts except Umami (Spec 17).
 
@@ -19,14 +29,18 @@ The site is **fast, light, and simple**, and stays that way. Performance is a **
 | Largest Contentful Paint | ≤ 1.8 s |
 | Cumulative Layout Shift | ≤ 0.05 |
 | Total Blocking Time | ≤ 150 ms |
-| JavaScript on first load (compressed) | ≤ 150 KB |
+| JavaScript on first load (compressed) | ≤ 220 KB (raised from 150 KB with Arthur’s agreement, 2026-12-18, README decision 30) |
 | Total first-load transfer (compressed, above the fold) | ≤ 500 KB |
 | Requests on first load | ≤ 30 |
 
 These are starting budgets: they may only be **tightened**, or loosened with Arthur’s explicit agreement.
 
+The first hydration is kept short: the header, the step list and the footer are server-rendered as usual but hydrate in tasks of their own, once the browser is idle or at the first interaction with them (`app/utils/hydrateWhenIdle.ts`, README decision 37). Nuxt UI generates CSS only for the components the app uses, without its prose theme.
+
 ## GreenIT target
+- **Blocking time (#147, decision 59):** the page's first `Intl` formatter loads the browser's locale data, about 35 ms at 4× CPU, and it used to run inside the first hydration's long task (the hero's availability line). A head script pays it in a `setTimeout` task of its own, under the 50 ms that count as blocking; the CSP allows it by hash like the other inline scripts (Spec 19).
 - **EcoIndex grade A target, B minimum** on the landing page (measured with the EcoIndex CLI or GreenIT-Analysis).
+- **Measured (#49, 2026-12-19, decision 57):** EcoIndex 5.9 formula (`ecoindex_compute`) on the Nitro server, 1920×1080, after load, 3 s, scroll to the bottom, 3 s; `data:` images not counted as requests. Before compression: landing 1 032 DOM nodes, 28 requests, 1 251 KB, **D (47)**. With `nitro.compressPublicAssets` (Brotli and gzip written at build): landing 1 032 nodes, 28 requests, 332 KB, **D (55)**; `/en` the same; legal notice 256 nodes, 29 requests, 309 KB, **A (81)**. The landing misses the B minimum on its DOM size alone (path section 422 nodes, skills 205, projects 163): at 28 requests and 332 KB it would need about 500 nodes for B. **Arthur, 2026-12-19:** the landing ships at D for v1; issue 146 lightens its HTML after the release (B minimum stays the target). Later that evening he brought #146 forward to regain margin under the TBT budget. With the scene's chrome created on departure and each step card's hidden facts in one line (decision 58), the landing has 818 nodes, 28 requests and 330 KB: **C (60)**. Reaching B means taking visible content out of the first screen, which is his call. **2026-12-21 (Arthur asked for a better EcoIndex and a skeleton, decision 62):** no chunk is prefetched (each hint was a head node and, for a chunk used later, a second request), the component styles inlined in the head are merged into one element, and the step, project and skill cards lose their wrapper and decorative elements (numbers and cue pills drawn in CSS): 648 nodes, 16 requests, 279 KB, **C (68)**. With 16 requests and 279 KB, B needs at most about 560 nodes. With the projects behind “Voir tous les projets” (decision 63): 544 nodes, **B (71)**; the real about text and photos will add a few. Without prefetch, Lighthouse counts the page's own chunk as script (it filed the prefetched 27 KB under “other”): 232.5 KB, over the 220 KB budget; Arthur kept the budget (decision 64) and the first JavaScript lost the accessibility settings, Nuxt UI's toaster, the app manifest and the code of the tools and about sections (loaded at first interaction): **215.7 KB**.
 - Images: AVIF/WebP via build-time optimisation, responsive sizes, explicit width/height, lazy below the fold.
 - Fonts: system stack or ≤ 2 self-hosted subsetted `woff2` families, `font-display: swap`; dyslexia font loaded only on demand (Spec 13).
 - Icons bundled, only those used.
@@ -48,18 +62,20 @@ These are starting budgets: they may only be **tightened**, or loosened with Art
   9. No request to third-party domains except Umami in production mode; no non-functional cookie.
   10. Accessibility scan with `@axe-core/playwright`: no violations on the landing, both themes.
 - Tests are short, readable, and avoid brittle selectors (use roles and labels, which also validates accessibility).
+- **As built (#46):** 1 `landing.spec.ts`, 2 `anchors.spec.ts`, 3 `projects.spec.ts`, 4 `scene.spec.ts`, 5 `theme.spec.ts`, 6 `i18n.spec.ts`, 7 `contact.spec.ts`, 8 `cv.spec.ts`, 9 `privacy.spec.ts` (Umami is off in the preview build CI tests, so no third-party request at all), 10 `axe.spec.ts` (WCAG 2.2 AA tags, both themes, both languages). The other specs cover the sections, the legal notice, the errors, SEO and the CSP.
 
 ### Husky git hooks
 - **pre-commit:** `lint-staged` (ESLint + formatter on staged files only). Must stay fast (a few seconds).
 - **pre-push:** typecheck, placeholder guard (report mode), static build, Playwright smoke suite. Target under ~2 minutes; if it grows beyond that, trim tests rather than skip the hook.
+- **Turborepo** (`turbo.jsonc`, decision 67) runs the pre-push checks and those of CI, and replays the ones whose files did not change since they last passed. Lighthouse always measures again, and the release and preview images are always fresh builds.
 - Hooks must not be bypassed as a habit; CI runs the same checks anyway.
 
 ### Lighthouse CI
-- `@lhci/cli` (Lighthouse CI) in GitHub Actions against the static output, mobile preset, several runs median, **assertions on the budgets above**; a regression fails the pipeline.
+- `@lhci/cli` (Lighthouse CI) in GitHub Actions against the static output (its own build, without the e2e test pages), mobile preset, several runs median, **assertions on the budgets above**; a regression fails the pipeline.
 - **Recommendation:** also a local script (`pnpm lighthouse`) for checking before pushing; not in a git hook (too slow).
 
 ## Definition of done (every feature)
-Lint, typecheck, placeholder guard, build, Playwright, and Lighthouse budgets pass; works in fr/en, light/dark, keyboard only, reduced motion, 320 px width.
+Lint, typecheck, placeholder guard, build, Playwright, and Lighthouse budgets pass; works in fr/en, light/dark, keyboard only, reduced motion, 320 px width; the code follows the code standards above (doctrine); the PR title is in Conventional Commits. **Lot 2:** a pull request that touches the private area, the database, the sending of mails, the CI or `infra/` also carries its security review, and the area is switched on only after the big one (Spec 21, “Security review with Fable”).
 
 ## Dependencies
 GLOBAL; applies to all specs; Specs 13, 14, 15, 17.

@@ -130,6 +130,37 @@
      Formation : une tourelle, son feu sous un toit. Job étudiant : un bidon et son fanion. Stage : un cône et son voyant.
      Blanche avant le passage du voilier, coiffée de bleu après, toute bleue pour l'étape en cours. Son feu s'allume au passage du voilier,
      puis clignote */
+  /* la place de qui se tient à une bouée, dans le repère de celle-ci : [abscisse de l'assise, sa hauteur, inclinaison du buste vers le mât en radians,
+     1 s'il est assis contre une tourelle]. z : la taille du personnage dans ce repère, pour qu'il reste contre le mât sur un téléphone comme sur un
+     ordinateur. Toujours du côté opposé au fanion. Bidon : assis dessus, le mât entre les jambes. Barque : assis sur le plat-bord, le mât entre les jambes.
+     Tourelle, cône : pas de mât à enserrer, assis sur le bout du flotteur, contre la tourelle */
+  seat(kind, z) {
+    if (kind === 'job') return [-5.6 * z, -34, 0, 0];
+    if (kind === 'biz') return [-7 - 5.6 * z, -19.9, 0, 0];
+    if (kind !== 'school' && kind !== 'intern') return null;
+    const x = (kind === 'school' ? -12.5 : -13.8) - 4.9 * z, q = Math.min(0, x + 13);
+    return [x, -1.4 - Math.sqrt(Math.max(0, 49 - q * q)), 0.05, 1];
+  }
+  /* la personne à une bouée qui parle (point à surveiller de la Spec 04) : le marin des quais, à sa taille (0,6 du voilier) et à sa couleur, sans casquette
+     (c'est celle du marin du voilier). Assise contre le mât, les genoux relevés, les jambes autour de lui et les pieds posés au-delà : pas de grand bras
+     tendu. Une main, tout près, tient le mât ; l'autre fait coucou quand le voilier arrive ou passe, puis de temps en temps tant qu'il reste là.
+     Contre une tourelle, les pieds et la main s'y appuient. Animations réduites : le bras levé, immobile, à l'étape en cours.
+     Dessinée dans le repère de la bouée : elle monte, descend et penche avec elle */
+  ride(c, i, kind, k, p, st) {
+    const S = this.S, T = 6.283185307, rm = this.state.reduced, z = this.G.bs * 0.6 / k, g = this.seat(kind, z); if (!g) return;
+    const ph = i * 1.3, br = rm ? 0 : Math.sin(S.t * 1.6 + ph) * 0.25, sy = -12.2 - br, coat = p.crew[0];
+    const env = (q, n) => this.smooth(Math.min(q / 0.22, (n - q) / 0.3)), u = S.t - (S.pop[i] != null ? S.pop[i] : 0);
+    let e = rm ? (st === 2 ? 1 : 0) : S.pop[i] != null ? env(u - 0.3, 2.2) : 0; if (!rm && st === 2 && u > 3.6) e = Math.max(e, env((u - 3.6) % 5.2, 1.6));
+    c.save(); c.translate(g[0], g[1]); c.rotate(g[2]); c.scale(z, z); c.lineCap = 'round'; c.lineJoin = 'round';
+    c.fillStyle = coat; c.beginPath(); c.moveTo(-5.1, 0); c.lineTo(-4.3, -11.8 - br); c.quadraticCurveTo(-4, -15.2 - br, 0, -15.2 - br); c.quadraticCurveTo(4, -15.2 - br, 4.3, -11.8 - br); c.lineTo(5.1, 0); c.closePath(); c.fill();
+    /* les jambes : la cuisse monte vers le mât, le genou plié devant lui, le pied posé de l'autre côté (contre la tourelle pour une bouée à feu) */
+    c.strokeStyle = p.hull; c.lineWidth = 3; c.beginPath(); c.moveTo(1.2, -1); if (g[3]) { c.lineTo(4.8, -4.4); c.lineTo(7, -0.8); } else { c.lineTo(5.4, -4.2); c.lineTo(8.2, -0.4); } c.stroke();
+    c.fillStyle = p.head; c.beginPath(); c.arc(0, -19.6 - br, 4.3, 0, T); c.fill();
+    const arm = (x0, x1, y1) => { c.strokeStyle = coat; c.lineWidth = 2.9; c.beginPath(); c.moveTo(x0, sy); c.lineTo(x1, y1); c.stroke(); c.fillStyle = p.head; c.beginPath(); c.arc(x1, y1, 1.35, 0, T); c.fill(); };
+    arm(3.3, g[3] ? 6.3 : 5, g[3] ? -10.2 : -10.4);
+    if (e > 0.02) { const w = 1.5708 + this.smooth(e) * (2.55 + (rm ? 0 : 0.36 * Math.sin(S.t * 11 + ph))); arm(-3.3, -3.3 + Math.cos(w) * 8.6, sy + Math.sin(w) * 8.6); }
+    c.restore();
+  }
   pin(c, i) {
     if (!this.buoy(i)) return;
     const G = this.G, S = this.S, p = this.pal(), P = this.P2, R = this.K.RM, x = this.pinX(i), kind = this.kinds[i], T = 6.283185307;
@@ -142,8 +173,7 @@
     c.rotate(this.clamp(Math.atan(sl) * 0.3, -0.09, 0.09) + Math.sin(S.t * 1.5 + i * 1.9) * 0.035); c.scale(k, k);
     const body = st === 2 ? p.pinOn : p.pin, cap = st === 2 ? p.pin : st ? p.pinOn : p.band, lamp = st ? p.pinOn : p.lamp, lit = st && kind !== 'job' && kind !== 'biz' ? this.blink(i, kind) : 0;
     let ty = -19.4, ry = 0, rr = 8.6;
-    /* une recommandation à cette bouée : quelqu'un s'y agrippe, dans l'eau jusqu'à la taille, un bras levé vers le flotteur */
-    if (this.recsOf(i).length) { c.save(); c.beginPath(); c.rect(-60, -80, 120, 83); c.clip(); this.mate(c, -21, 4, 1, p.crew[1 % p.crew.length], 1, 1, i * 1.3, p); c.restore(); }
+    const rec = this.recsOf(i).length > 0;
     c.fillStyle = p.hull; if (kind !== 'biz') c.fill(P.float);
     if (kind === 'school') {
       c.fillStyle = body; c.fill(P.can); c.fillStyle = cap; c.fill(P.cap);
@@ -171,6 +201,10 @@
       if (lit > 0.01) { c.globalAlpha = lit; c.fillStyle = p.pinOn; c.fill(); c.globalAlpha = 1; }
       ty = -17; ry = -55.4; rr = 7;
     }
+    /* une recommandation à cette bouée : quelqu'un s'y tient, dessiné après elle pour que ses jambes et sa main passent devant le mât */
+    if (rec) this.ride(c, i, kind, k, p, st);
+    /* sa petite bulle la suit dans la houle : la pointe reste sur sa tête, la main et le mât restent visibles */
+    if (rec && st === 2) { const box = this.cv && this.cv.closest('.scene'), b = box && box.querySelector('.bub.mini.by'); if (b) b.style.setProperty('--bob', (y + 1.5 * s - G.base[R]).toFixed(1) + 'px'); }
     if (st === 2 && ry && lit > 0.02) {
       /* le feu de l'étape en cours : quatre rayons nets, qui s'allument et s'éteignent avec lui */
       c.strokeStyle = p.pinOn; c.lineWidth = 1.8; c.lineCap = 'round';

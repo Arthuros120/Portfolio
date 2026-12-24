@@ -1,16 +1,16 @@
 ---
 title: "Feed the scene from `path.yaml`"
-labels: [phase-2, feature]
+labels: [phase-3, feature]
 milestone: "Lot 1"
-depends_on: [5, 23]
+depends_on: [87, 88, 89]
 branch: feat/24-scene-data
 ---
 
 # Feed the scene from `path.yaml`
 
-**Goal.** The scene draws what the content says.
+**Goal.** The scene draws what the content says. Split into #87 (markers), #88 (period lines) and #89 (sector islands), one PR each.
 
-**Specs:** 04, 06 (in `docs/specs/`). **Depends on:** #5 Path content model (`path.yaml`), #23 Port the canvas engine of the boat scene.
+**Specs:** 04, 06 (in `docs/specs/`). **Depends on:** #5 Path content model (`path.yaml`), #80 Scene engine core and sea, #81 Sky, coast and far landscape of the scene.
 
 ## Scope
 - Markers by kind (three buoys, ports with crew, the moored business boat)
@@ -19,7 +19,7 @@ branch: feat/24-scene-data
 
 ## Acceptance criteria
 - [ ] Adding or removing a step in `path.yaml` updates the scene with no code change
-- [ ] Definition of done of Spec 18: lint, typecheck, placeholder guard, build, Playwright and Lighthouse budgets pass; checked in fr/en, light/dark, keyboard only, reduced motion, 320 px
+- [ ] Definition of done of Spec 18: lint, typecheck, placeholder guard, build, Playwright and Lighthouse budgets pass; checked in fr/en, light/dark, keyboard only, reduced motion, 320 px; code standards of Spec 18 (real-word names, JSDoc on every function, comments that say why, ≤ 500 lines per file, complexity ≤ 15, no hard-coded colour, texts in i18n)
 
 ## Pull request
-One PR from the branch above, titled like this issue, closing it.
+No PR of its own: closed by hand once #87, #88 and #89 are merged.

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ascenseur : le voilier survolé, pendant la lecture</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0069a8}a:hover{color:#00598a}
+.r{--bg:#ffffff;--tx:#314158;--hi:#0f172b;--mu:#62748e;--bd:#e2e8f0;--bda:#cad5e2;--el:#f1f5f9;--pri:#00a6f4;--ptx:#0069a8;--pbg:#0069a8;--pon:#ffffff;--tint:#f3faff;--chip:#e4f3ff;--ac:#ffc233;--acTx:#0f172b;--deep:#0069a8;--sky:#f6fbff;--sky2:#dcf0ff;--sea1:#d8eefe;--sea2:#b3defd;--sea3:#88cbfb;--hull:#0f172b;--sail:#00a6f4;--jib:#9dd4fc;--win:#b1ddfd;--cloud:#e3f1fd;--coast:#bdd1e3;--gull:#62748e;--sun:#ffc233;--pile:#62748e;--warn:#7a4b00;--warnBg:#fff4d6;background:var(--bg);color:var(--tx);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;text-align:left}
+.r.dk,.r .dk{--bg:#0f172b;--tx:#e2e8f0;--hi:#ffffff;--mu:#90a1b9;--bd:#1d293d;--bda:#314158;--el:#1d293d;--pri:#00bcff;--ptx:#00bcff;--pbg:#00bcff;--pon:#0f172b;--tint:#121f36;--chip:#152b45;--ac:#ffc233;--acTx:#0f172b;--deep:#0a1222;--sky:#101b30;--sky2:#152b45;--sea1:#162e48;--sea2:#1b486a;--sea3:#1d6590;--hull:#ffffff;--sail:#00bcff;--jib:#1d638d;--win:#00bcff;--cloud:#182d48;--coast:#253a54;--gull:#90a1b9;--sun:#e2e8f0;--pile:#3b4d66;--warn:#ffd77a;--warnBg:#3a2c08}
+.r,.r *{box-sizing:border-box}
+.r a{color:var(--ptx)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
+.ch{margin:0;font-family:"Chewy",ui-rounded,system-ui,sans-serif;font-weight:400;letter-spacing:.005em;line-height:1.1;color:var(--hi)}
+.ub{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 16px;border:1px solid transparent;border-radius:9999px;background:transparent;color:var(--tx);font-family:inherit;font-size:14px;line-height:20px;font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer}
+.r a.ub{color:var(--tx)}
+.ub.out,.r a.ub.out{background:var(--bg);border-color:var(--bda)}
+.ub.pri,.r a.ub.pri{background:var(--pbg);color:var(--pon)}
+.ub.ac,.r a.ub.ac{background:var(--ac);color:var(--acTx);font-weight:600}
+.ub.sm{min-height:44px;padding:4px 12px;font-size:13px}
+.more,.r a.more{display:inline-flex;align-items:center;min-height:24px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ptx)}
+.ub[aria-disabled="true"]{opacity:.45}
+.card{border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border:1px solid var(--bda);border-radius:6px;background:var(--bg);color:var(--hi);font-size:12px;font-weight:500;line-height:20px;white-space:nowrap}
+.chip.b{border-color:transparent;background:var(--chip);color:var(--ptx)}
+.chip.y{border-color:transparent;background:var(--ac);color:var(--acTx)}
+.chip.g{border-color:transparent;background:var(--el);color:var(--tx)}
+.chip.k{border-color:var(--hi);background:var(--hi);color:var(--bg)}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wm{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--hi);text-decoration:none;white-space:nowrap}
+.r a.wm{color:var(--hi)}
+.wm b{color:var(--ptx)}
+.mu{color:var(--mu)}.hi{color:var(--hi)}
+.nt{display:flex;gap:12px;align-items:flex-start;margin:0;font-size:12px;line-height:1.5;color:var(--mu)}
+.nt b{flex:none;padding:0 6px;border:1px dashed var(--bda);border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:10.5px;font-weight:400;line-height:18px}
+.s-sail{fill:var(--sail)}.s-jib{fill:var(--jib)}.s-hull{fill:var(--hull)}.s-boom{fill:none;stroke:var(--hull);stroke-width:2.2;stroke-linecap:round}.s-win{fill:var(--win)}
+.s1{fill:var(--sea1)}.s2{fill:var(--sea2)}.s3{fill:var(--sea3)}.s-cloud{fill:var(--cloud)}.s-coast{fill:var(--coast)}.s-gull{fill:none;stroke:var(--gull);stroke-width:1.6;stroke-linecap:round}.s-sun{fill:var(--sun)}.s-pile{fill:var(--pile)}.s-deck{fill:var(--bg);stroke:var(--pile);stroke-width:2}
+.wl{display:block;width:100%;height:34px;overflow:visible}
+.wl path.l{fill:none;stroke:var(--pri);stroke-width:2;stroke-linecap:round}
+.wl path.g{fill:none;stroke:var(--bda);stroke-width:1.5;stroke-linecap:round}
+.sk{display:block;border-radius:6px;background:var(--el);animation:sk 1.6s ease-in-out infinite alternate}
+.sk.p{border-radius:9999px}
+@keyframes sk{from{opacity:1}to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;min-height:64px;padding:4px 16px;border-bottom:1px solid var(--bd);background:var(--bg)}
+.hd nav{display:flex;gap:4px}
+.hd nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:6px;font-size:14px;font-weight:500;text-decoration:none}
+.r .hd nav a{color:var(--mu)}
+.r .hd nav a.cur{color:var(--hi);background:var(--el)}
+.hd .tl{flex:1 1 auto;display:flex;align-items:center;justify-content:flex-end;gap:4px 12px}
+.wrap{width:min(100%,1280px);margin-inline:auto;padding-inline:16px}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid #a3d0f3;background:var(--sky)}
+.hero .art{position:absolute;inset:auto 0 0 0}
+.hero .id{position:relative;padding:72px 16px 0}
+.hero .ctl{position:absolute;display:flex;gap:12px}
+.kick{margin:0 0 6px;font-size:15px;color:var(--ptx)}
+.lead{max-width:44rem;margin:0 0 20px;line-height:1.6}
+.sec{padding-block:40px 8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.st{overflow:hidden}
+.st .top{display:flex;align-items:center;gap:10px;padding:8px 10px 14px;background:var(--chip);font-size:11.5px;color:var(--tx)}
+.st .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--bg);color:var(--hi);font-weight:700}
+.st .bd{padding:4px 12px 14px}
+.st h3{margin:0 0 4px;font-size:15px;color:var(--hi)}
+.st p{margin:0;font-size:12.5px;line-height:1.5}
+.ft{position:relative;margin-top:48px;padding:28px 0 24px;background:var(--deep);color:#fff}
+.ft .wm{color:#fff}.ft .wm b{color:var(--ac)}
+.r .ft a{color:#fff}
+@media (max-width:700px){.hd nav,.hd .wide{display:none}.grid3{grid-template-columns:minmax(0,1fr)}.hero .id{padding-top:28px}}
+
+.hd.on{position:relative;padding-bottom:17px;border-bottom-color:transparent}
+.dln{position:absolute;left:0;right:0;bottom:0;height:12px}
+.dln>svg{display:block;overflow:visible}
+.dln>svg svg{overflow:hidden}
+.dln .wg{fill:none;stroke:var(--bda);stroke-width:1.5;stroke-linecap:round}
+.dln .wp{fill:none;stroke:var(--pri);stroke-width:2;stroke-linecap:round}
+.dln .by{fill:var(--bg);stroke:var(--ptx);stroke-width:1.5}
+.dln .by.ok{fill:var(--pri)}
+.dln .bm{fill:none;stroke:var(--ptx);stroke-width:1.5;stroke-linecap:round}
+.dln .gh{opacity:.35}
+.dln .ar{fill:none;stroke:var(--ptx);stroke-width:1.5;stroke-dasharray:3 4;stroke-linecap:round}
+.dln .fg{fill:var(--pri);opacity:.22;stroke:var(--ptx);stroke-width:1}
+.dln .hit{fill:none;stroke:var(--ptx);stroke-width:1;stroke-dasharray:2 3}
+.dln .lb{position:absolute;top:var(--lb,17px);transform:translateX(-50%);z-index:3}
+.dln .cu{position:absolute;width:22px;height:22px;z-index:4;color:var(--hi)}
+.dln .cu .ic{width:22px;height:22px;fill:var(--bg);stroke-width:1.6}
+.nsb{position:absolute;top:0;right:0;bottom:0;width:15px;border-left:1px solid var(--bd);background:var(--el)}
+.nsb i{position:absolute;left:3px;right:3px;border-radius:8px;background:var(--bda)}
+.zo{position:relative;height:172px;overflow:hidden;border:1px solid var(--bd);border-radius:8px;background:var(--tint)}
+.zo .in{position:absolute;left:0;top:0;width:50%;transform:scale(2);transform-origin:0 0}
+.zo .hd{min-height:0;padding:4px 10px 17px}
+.zo .hd nav a{min-height:30px;font-size:12px}
+.st2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.st2 h2{margin:14px 0 4px;font-size:17px;color:var(--hi)}
+.st2 p{margin:0;font-size:14px;line-height:1.55}
+kbd{display:inline-block;min-width:24px;padding:1px 6px;border:1px solid var(--bda);border-bottom-width:2px;border-radius:5px;background:var(--el);color:var(--hi);font-family:inherit;font-size:12px;line-height:18px;text-align:center}
+.vp{position:relative;height:300px;overflow:hidden;border:1px solid var(--bda);border-radius:10px;background:var(--bg)}
+.vp .hd{min-height:52px;flex-wrap:nowrap}
+.ls{margin:12px 0 0;padding:0 0 0 18px;font-size:14px;line-height:1.55}
+.ls li{margin-bottom:4px}
+.band{position:relative;height:31px;background:var(--bg)}
+</style>
+</helmet>
+<div class="r" style="min-height:100vh"><div style="position:relative;padding-right:15px"><header class="hd on"><a class="wm" href="#"><b>~/</b>arthur-hamelin</a><nav aria-label="Sections"><a href="#" class="cur">Parcours</a><a href="#" class="">Projets</a><a href="#" class="">Compétences</a><a href="#" class="">Plus</a></nav><div class="tl"><a class="ub out sm wide" href="#">Contact</a><a class="ub sm wide" href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></svg>CV</a><a class="ub sm wide" href="#">EN</a><button class="ub sm" aria-label="Thème"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><button class="ub sm" aria-label="Accessibilité"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 7.5h.01"></path><path d="m7.5 10.5 4.5 1 4.5-1"></path><path d="M12 11.5v3l-2 3.5"></path><path d="m12 14.5 2 3.5"></path></svg></button></div><div class="dln" aria-hidden="true"><svg width="1265" height="12" viewBox="0 0 1265 12"><path class="wg" d="M16 7 q12.5 -6 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0"></path><svg x="16" y="-2" width="151.4" height="16" viewBox="16 -2 151.4 16"><path class="wp" d="M16 7 q12.5 -6 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0"></path></svg><g transform="translate(65.3 7)"><path class="bm" d="M0 -3V-8"></path><circle class="by ok" r="3.2"></circle></g><g transform="translate(258.2 7)"><path class="bm" d="M0 -3V-8"></path><circle class="by" r="3.2"></circle></g><g transform="translate(451.0 7)"><path class="bm" d="M0 -3V-8"></path><circle class="by" r="3.2"></circle></g><g transform="translate(587.1 7)"><path class="bm" d="M0 -3V-8"></path><circle class="by" r="3.2"></circle></g><g transform="translate(768.6 7)"><path class="bm" d="M0 -3V-8"></path><circle class="by" r="3.2"></circle></g><g transform="translate(904.7 7)"><path class="bm" d="M0 -3V-8"></path><circle class="by" r="3.2"></circle></g><g transform="translate(1063.6 7)"><path class="bm" d="M0 -3V-8"></path><circle class="by" r="3.2"></circle></g><g transform="translate(167.4124 9) scale(0.149)"><path class="s-sail" d="M2 -131 L2 -43.5 L-44 -41.5 C-37 -73 -20 -108 2 -131 Z"></path><path class="s-jib" d="M8 -119 L56 -23 C40 -22 22 -25 9 -31 C13 -60 12 -92 8 -119 Z"></path><rect class="s-hull" x="3.5" y="-137" width="2.6" height="127"></rect><path class="s-boom" d="M4.5 -43.2 L-45.5 -41.1"></path><path class="s-sail" d="M6.1 -137 L6.1 -146 Q13 -147 21 -142.5 Q13 -141 6.1 -139 Z"></path><path class="s-hull" d="M-20 -12 L-17 -25 Q-16.5 -27 -14 -27 L15 -27 Q18.5 -27 20 -24.5 L26 -12 Z"></path><path class="s-hull" d="M-52 -17 C-30 -11 20 -11 58 -23 C52 -8 34 8 6 10 C-20 12 -42 8 -49 -4 Z"></path><path class="s-win" d="M-8 -18.1 A2.5 2.5 0 0 1 -8 -23.1 L11 -23.1 A2.5 2.5 0 0 1 11 -18.1 Z"></path></g></svg><span class="chip k lb" style="left:167.4px">Parcours</span><span class="cu" style="left:174.4px;top:4px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg></span></div></header><section class="wrap sec"><h2 class="ch" style="font-size:40px;margin:4px 0 8px">Toutes les étapes</h2><p class="lead">Chaque escale a laissé quelque chose dans la cale.</p><div class="grid3"><article class="card st"><div class="top mono"><span class="n">1</span><span>job étudiant</span><a class="more" href="#" style="margin-left:auto;font-family:ui-sans-serif,system-ui,sans-serif">En savoir plus</a></div><div class="bd"><h3>Emploi étudiant en restauration rapide</h3><p class="mono mu">Jules &amp; John</p><p class="mono mu" style="margin-bottom:8px">09/2020 – 05/2022</p><p>Premier emploi, tenu en parallèle des études : en activité sans interruption depuis 2020.</p></div></article><article class="card st"><div class="top mono"><span class="n">2</span><span>formation</span><a class="more" href="#" style="margin-left:auto;font-family:ui-sans-serif,system-ui,sans-serif">En savoir plus</a></div><div class="bd"><h3>Baccalauréat, spécialité informatique</h3><p class="mono mu">Lycée La Colinière</p><p class="mono mu" style="margin-bottom:8px">2021</p><p>Obtenu en 2021, avec la spécialité informatique.</p></div></article><article class="card st"><div class="top mono"><span class="n">3</span><span>formation</span><a class="more" href="#" style="margin-left:auto;font-family:ui-sans-serif,system-ui,sans-serif">En savoir plus</a></div><div class="bd"><h3>DUT Informatique</h3><p class="mono mu">IUT de Nantes</p><p class="mono mu" style="margin-bottom:8px">09/2021 – 06/2023</p><p>Deux ans à l’IUT de Nantes, en double cursus avec le cycle d’ingénieur de Polytech Nantes.</p></div></article></div></section><section class="sec" style="background:var(--tint);padding-bottom:28px;margin-top:32px"><div class="wrap"><h2 class="ch" style="font-size:40px;margin:4px 0 8px">Ce que j’ai mené à bon port… ou pas</h2><p class="lead" style="margin-bottom:0">Chaque projet est une traversée : un cap, un équipage et, parfois, du gros temps.</p></div></section><div class="wrap" style="padding-block:24px 28px"><p class="nt"><b>maquette</b><span>Le voilier rangé sous l’en-tête devient l’ascenseur de la page (Spec 25). On le tire vers la droite pour descendre, vers la gauche pour remonter ; un clic sur la ligne amène la page à cet endroit. Il continue d’avancer tout seul quand on fait défiler la page à la molette, au clavier ou au doigt. Au repos, rien ne change par rapport à la V1. Au survol, une bouée marque le début de chaque section et une étiquette nomme celle où se trouve le voilier. Ici la barre de défilement du navigateur reste à droite : tu as choisi de la garder (21/12). La planche « Avec ou sans la barre du navigateur » garde la comparaison.</span></p></div><div class="nsb" aria-hidden="true"><i style="top:9%;height:11%"></i></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

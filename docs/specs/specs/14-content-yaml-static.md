@@ -23,9 +23,9 @@ No backend. All portfolio content is data files read at build time, and **unfini
 - The guard runs locally (Husky pre-push, Spec 18) and in CI.
 
 ## Acceptance criteria
-- `nuxt generate` (or current static build) produces a fully static output.
+- Every public page is prerendered at build (decision 32: hybrid rendering, `routeRules`); the build output is a Nitro server that serves those files (Spec 15).
 - Changing a YAML field updates the UI after rebuild without component edits.
-- No runtime API for content.
+- No runtime API for public content. The private area (Spec 21) may read the same YAML on the server.
 - A production build with one remaining `[TO PROVIDE]` in a required field fails and names it; the same build with optional fields empty succeeds and hides them.
 
 ## Dependencies

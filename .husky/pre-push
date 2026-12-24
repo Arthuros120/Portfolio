@@ -1,0 +1,3 @@
+# Turborepo skips the checks whose files did not change since they last passed (turbo.jsonc); test:e2e builds the site first.
+export E2E_FIXTURES=true TURBO_TELEMETRY_DISABLED=1
+pnpm turbo run test typecheck test:e2e

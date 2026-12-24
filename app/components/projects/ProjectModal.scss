@@ -1,0 +1,212 @@
+@use "~/assets/scss/mixins" as *;
+
+// Mockup v9 `.pj-db`: the text beside the bento from 48rem, the summary larger, the description's headings and lists
+// in the site's voice.
+.project-details {
+  display: grid;
+  gap: 1.5rem;
+
+  @media (min-width: 48rem) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+  }
+}
+
+.project-details__lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.8125rem;
+}
+
+.project-details__summary {
+  margin: 0;
+  color: var(--ui-text-highlighted);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.project-details__description {
+  :deep(h2),
+  :deep(h3),
+  :deep(h4) {
+    margin: 1.4rem 0 0;
+    color: var(--ui-text-highlighted);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  :deep(p) {
+    margin: 0.7rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  :deep(ul),
+  :deep(ol) {
+    margin: 0.6rem 0 0;
+    padding: 0 0 0 1.15rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  :deep(ul) {
+    list-style: disc;
+  }
+
+  :deep(ol) {
+    list-style: decimal;
+  }
+
+  :deep(li) {
+    margin: 0.25rem 0;
+    padding-left: 0.15rem;
+  }
+
+  :deep(li::marker) {
+    color: var(--ui-primary);
+  }
+
+  :deep(strong) {
+    color: var(--ui-text-highlighted);
+  }
+
+  :deep(a) {
+    color: var(--ui-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+}
+
+.project-details__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    @include tag;
+  }
+}
+
+.project-details__step {
+  margin: 1rem 0 0;
+
+  a {
+    color: var(--ui-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+}
+
+.project-details__bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 4.25rem;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 48rem) {
+    grid-auto-rows: 5.25rem;
+  }
+}
+
+.project-details__tile {
+  min-width: 0;
+  grid-column: span 2;
+
+  &--large {
+    grid-column: span 4;
+    grid-row: span 2;
+
+    .project-details__bento--single & {
+      grid-row: span 3;
+    }
+  }
+
+  &--tall {
+    grid-row: span 2;
+  }
+}
+
+.project-details__open {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.5rem;
+  background: var(--site-tint);
+  cursor: zoom-in;
+  transition: border-color 0.2s ease;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--ui-primary);
+    outline: none;
+
+    img {
+      transform: scale(1.05);
+    }
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--ui-primary);
+  }
+}
+
+.project-details__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: -1.625rem;
+  border-radius: 50%;
+  background: var(--site-accent);
+  color: var(--ui-color-neutral-900);
+  font-size: 1.6rem;
+}
+
+.project-details__waiting {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.5rem;
+
+  :deep(.project-art) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.project-details__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin: 0.75rem 0 0;
+  color: var(--ui-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}

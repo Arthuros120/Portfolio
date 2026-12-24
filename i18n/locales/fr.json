@@ -1,0 +1,351 @@
+{
+  "hero": {
+    "roleIn": "{role} à {city}",
+    "projects": "Voir les projets",
+    "contact": "Me contacter",
+    "cv": "Télécharger le CV",
+    "sail": "Naviguer"
+  },
+  "theme": {
+    "title": "Thème",
+    "label": "Thème : {mode}",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "nav": {
+    "label": "Sections",
+    "path": "Parcours",
+    "projects": "Projets",
+    "skills": "Compétences",
+    "more": "Plus",
+    "moreLabel": "Autres sections",
+    "about": "À propos",
+    "recommendations": "Recommandations",
+    "posts": "Publications",
+    "contact": "Contact",
+    "menu": "Menu",
+    "openMenu": "Ouvrir le menu",
+    "language": "Langue"
+  },
+  "header": {
+    "skip": "Aller au contenu",
+    "home": "Arthur Hamelin, retour à la scène",
+    "cv": "CV",
+    "contactMe": "Me contacter"
+  },
+  "lang": {
+    "to": {
+      "fr": "FR, passer en français",
+      "en": "EN, switch to English"
+    }
+  },
+  "footer": {
+    "social": "Réseaux",
+    "newTab": "nouvel onglet",
+    "legal": "Mentions légales",
+    "legalPath": "/mentions-legales",
+    "source": "Code source",
+    "sourceHint": "sur GitHub, nouvel onglet",
+    "backToScene": "Retour à la scène",
+    "copyright": "© {year} Arthur Hamelin. Site statique, un seul cookie : votre langue."
+  },
+  "modal": {
+    "close": "Fermer la fiche"
+  },
+  "a11y": {
+    "title": "Accessibilité",
+    "close": "Fermer les réglages d’accessibilité",
+    "dys": "Police adaptée à la dyslexie",
+    "size": "Taille du texte",
+    "sizes": [
+      "Taille normale",
+      "Grande taille",
+      "Très grande taille"
+    ],
+    "sizeNotes": [
+      "100 %",
+      "112,5 %",
+      "125 %"
+    ],
+    "hc": "Contraste renforcé",
+    "rm": "Animations réduites",
+    "rmSystem": "Demandées par votre navigateur",
+    "rmNote": "La scène reste fixe",
+    "reset": "Réinitialiser les réglages"
+  },
+  "cookie": {
+    "title": "Un seul cookie à bord",
+    "text": "Il retient votre langue, rien d’autre : ni pistage, ni publicité.",
+    "ok": "Compris",
+    "more": "En savoir plus sur ce cookie"
+  },
+  "scene": {
+    "today": "aujourd’hui",
+    "previous": "Étape précédente",
+    "next": "Étape suivante",
+    "atPort": "Port de départ",
+    "atCall": "Escale à venir",
+    "atStep": "Étape {index} sur {total} : {title}",
+    "map": "Mini-carte du parcours",
+    "beside": "en parallèle de l’étape affichée",
+    "start": "Départ",
+    "call": "Escale",
+    "rank": "étape {index} sur {total}",
+    "moreAbout": " sur « {title} »",
+    "voices": ", {n} recommandation | , {n} recommandations"
+  },
+  "kind": {
+    "education": "formation",
+    "student-job": "job étudiant",
+    "internship": "stage",
+    "job": "emploi",
+    "business": "entreprise"
+  },
+  "legend": {
+    "duration": "durée d’une étape",
+    "parallel": "en parallèle"
+  },
+  "steps": {
+    "title": "Toutes les étapes",
+    "lead": "Du fast-food à la gestion de projet, toutes mes escales.",
+    "more": "En savoir plus",
+    "parallel": "En parallèle : {list}",
+    "keywords": "Mots clés",
+    "keywordList": "Mots clés : {list}",
+    "callKind": "Prochaine escale",
+    "callTitle": "Et si je faisais escale chez vous ?",
+    "callLine": "Pour un poste ou une mission de chef de projet IT.",
+    "sector": "Secteur : {sector}"
+  },
+  "projectGrid": {
+    "title": "Ce que j’ai mené à bon port… ou pas",
+    "lead": "Certains naviguent encore, d’autres sont restés à quai.",
+    "open": "Ouvrir le projet",
+    "restricted": "public restreint",
+    "video": "Vidéo",
+    "stack": "Technologies",
+    "more": "Voir tous les projets ({count})"
+  },
+  "projectModal": {
+    "step": "Voir l’étape « {name} » dans le parcours",
+    "media": "Images et vidéo du projet",
+    "openImage": "Agrandir l’image : {alt}",
+    "openVideo": "Lire la vidéo : {alt}",
+    "restrictedNote": "Projet interne à l’entreprise : aucune capture d’écran, uniquement des illustrations."
+  },
+  "lightbox": {
+    "label": "Visionneuse",
+    "close": "Fermer la visionneuse",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "count": "{index} sur {total}",
+    "captions": "Sous-titres"
+  },
+  "skillSection": {
+    "title": "Mes outils de bord",
+    "lead": "La caisse à outils que j’embarque à chaque traversée.",
+    "learning": "en cours",
+    "since": "Depuis {date}",
+    "duration": "Durée",
+    "projects": "Projets",
+    "groups": {
+      "languages": "Langages",
+      "frameworks": "Frameworks",
+      "data": "Données",
+      "devops": "DevOps et outils",
+      "quality": "Qualité et sécurité",
+      "project-management": "Gestion de projet",
+      "ai": "IA",
+      "architecture": "Architecture et méthodes"
+    }
+  },
+  "recs": {
+    "title": "recommandation | recommandations",
+    "quote": "« {quote} »",
+    "letterOnly": "Lettre de recommandation",
+    "readLetter": "Lire la lettre (PDF)",
+    "readLetterIn": "Lire la lettre (PDF, en {language})",
+    "onRequest": "Lettre sur demande",
+    "profile": "Profil de {name}",
+    "inviteQuote": "J’ai deux mots à vous dire. Cliquez !",
+    "inviteLetter": "J’ai une lettre pour vous. Cliquez !",
+    "speaker": "Recommandation de {name}",
+    "close": "Fermer la recommandation",
+    "count": "{n} recommandation | {n} recommandations"
+  },
+  "about": {
+    "title": "En dehors du code et de la gestion de projet",
+    "interests": "Centres d’intérêt",
+    "photos": "Photos d’Arthur",
+    "carousel": "carrousel",
+    "photo": "Photo",
+    "count": "{current} / {total}",
+    "previous": "Photo précédente",
+    "next": "Photo suivante",
+    "photoToProvide": "Photo {number} à venir",
+    "seeStep": "Voir cette étape dans le parcours",
+    "instagram": "Instagram : {handle}"
+  },
+  "recsSection": {
+    "title": "Paroles d’équipage",
+    "lead": "Je laisse la barre à celles et ceux qui ont navigué avec moi.",
+    "step": "Voir l’étape « {name} »"
+  },
+  "availability": {
+    "from": "Disponible à partir du {date}, {kinds}",
+    "now": "Disponible dès maintenant, {kinds}",
+    "interim": "en intérim",
+    "freelance": "en freelance",
+    "cdd": "en CDD",
+    "cdi": "en CDI"
+  },
+  "posts": {
+    "title": "Carnet de bord",
+    "lead": "Ce que je note en cours de route, à lire sur LinkedIn.",
+    "pinnedHeading": "Épinglés",
+    "recentHeading": "Derniers posts",
+    "pinned": "Épinglé",
+    "read": "Lire sur LinkedIn",
+    "readHint": "lire sur LinkedIn, nouvel onglet"
+  },
+  "contact": {
+    "title": "Prochaine escale : chez vous ?",
+    "mission": "En mission jusqu’au {date}.",
+    "countdown": "Disponible dans {n} jour. | Disponible dans {n} jours.",
+    "now": "Disponible dès maintenant.",
+    "kinds": "Types de contrat",
+    "kind": {
+      "interim": "Intérim",
+      "freelance": "Freelance",
+      "cdd": "CDD",
+      "cdi": "CDI"
+    },
+    "writeTo": "Écrivez-moi",
+    "write": "Écrire un e-mail",
+    "copy": "Copier l’adresse",
+    "copied": "Adresse copiée",
+    "draft": "Votre messagerie s’ouvre sur ce brouillon",
+    "to": "À",
+    "subject": "Objet"
+  },
+  "cv": {
+    "label": "Télécharger le CV ({details})",
+    "pdfIn": "PDF en {language}",
+    "language": {
+      "fr": "français",
+      "en": "anglais"
+    },
+    "updated": "Mis à jour le {date}"
+  },
+  "legal": {
+    "title": "Mentions légales",
+    "lead": "Les papiers du bord : qui publie ce site, qui l’héberge, et ce qu’il fait de vos données.",
+    "updated": "Dernière mise à jour : {date}",
+    "facts": {
+      "cookie": "Un seul cookie",
+      "cookieText": "Il retient votre langue. Le reste ne quitte pas votre appareil.",
+      "form": "Aucun formulaire",
+      "formText": "« Écrire un e-mail » ouvre votre propre messagerie.",
+      "tracking": "Aucun pistage",
+      "trackingText": "La fréquentation est comptée sans cookie ni donnée personnelle."
+    },
+    "toc": "Sur cette page",
+    "publisher": {
+      "title": "Éditeur du site",
+      "name": "Nom",
+      "individual": "{name}, entrepreneur individuel (EI)",
+      "status": "Statut",
+      "siret": "SIRET",
+      "address": "Adresse",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "director": "Publication",
+      "directorText": "{name}, directeur de la publication"
+    },
+    "host": {
+      "title": "Hébergeur",
+      "company": "Société",
+      "address": "Adresse",
+      "phone": "Téléphone",
+      "noPhone": "Aucun numéro de téléphone connu"
+    },
+    "rights": {
+      "title": "Propriété intellectuelle",
+      "code": "Le code du site",
+      "codeTag": "Licence MIT",
+      "codeText": "Il est public : vous pouvez le lire et le réutiliser, en gardant la mention de la licence.",
+      "works": "Les textes, les photos et les illustrations",
+      "worksTag": "Tous droits réservés",
+      "worksText": "Ils restent la propriété d’Arthur Hamelin et ne peuvent pas être repris sans son accord.",
+      "logos": "Les logos",
+      "logosText": "Ceux des technologies et des employeurs appartiennent à leurs propriétaires."
+    },
+    "privacy": {
+      "title": "Données personnelles et cookies",
+      "intro": "Ce site dépose un seul cookie, pour retenir votre langue, et ne contient aucun formulaire. « Écrire un e-mail » ouvre votre propre messagerie : rien n’est envoyé depuis le site.",
+      "delete": "Pour le supprimer, passez par les réglages de votre navigateur : le site reprendra la langue de votre navigateur à la visite suivante.",
+      "device": "Ce qui reste sur votre appareil",
+      "deviceTheme": "le thème",
+      "deviceA11y": "les réglages d’accessibilité",
+      "deviceNotice": "l’avis sur le cookie, une fois fermé",
+      "deviceNote": "Ces réglages ne quittent pas votre appareil : ce ne sont pas des cookies.",
+      "counted": "Ce que le site compte",
+      "countedViews": "les pages vues",
+      "countedCv": "le téléchargement du CV",
+      "countedMail": "le clic sur « Écrire un e-mail »",
+      "countedProject": "l’ouverture d’un projet",
+      "countedSocial": "le clic vers un réseau",
+      "countedNote": "Avec Umami, sans cookie ni donnée personnelle.",
+      "blocked": "Le site fonctionne de la même façon si cette mesure est bloquée, et il respecte le réglage « Ne pas me pister » de votre navigateur."
+    },
+    "cookie": {
+      "name": "Nom",
+      "role": "Rôle",
+      "roleText": "Retenir la langue du site, français ou anglais.",
+      "lifetime": "Durée",
+      "lifetimeText": "Un an.",
+      "consent": "Consentement",
+      "consentText": "Non demandé : la CNIL en dispense les cookies qui retiennent un choix d’interface, comme la langue.",
+      "recipient": "Destinataire",
+      "recipientText": "Ce site seulement, aucun tiers."
+    },
+    "recommendations": {
+      "title": "Recommandations",
+      "text": "Les noms, rôles, citations et lettres des personnes qui me recommandent sont publiés avec leur accord écrit, sous la forme qu’elles ont choisie. Chacune peut retirer cet accord à tout moment : sa recommandation et sa lettre quittent alors le site sous 30 jours au plus."
+    },
+    "question": {
+      "title": "Une question ?",
+      "text": "Sur vos données, sur une recommandation ou sur ce site : écrivez à {email}.",
+      "write": "Écrire un e-mail",
+      "home": "Retour à l’accueil"
+    }
+  },
+  "error": {
+    "code": "Erreur {code}",
+    "home": "Retour à l’accueil",
+    "404": {
+      "title": "Cap perdu",
+      "text": "Cette page n’est sur aucune carte : son adresse a changé, ou elle n’a jamais existé."
+    },
+    "500": {
+      "title": "Avarie à bord",
+      "text": "Le site a rencontré une erreur de son côté. Rechargez la page ; si l’erreur revient, écrivez-moi à {email}.",
+      "action": "Recharger la page"
+    },
+    "403": {
+      "title": "Eaux réservées",
+      "text": "Cette page n’est pas ouverte au public."
+    },
+    "503": {
+      "title": "En cale sèche",
+      "text": "Le site est en maintenance, en principe pour quelques minutes. Réessayez un peu plus tard.",
+      "action": "Réessayer"
+    }
+  },
+  "seo": {
+    "title": "{name} — {role} à {location}",
+    "description": "{name}, {role} à {location}, formé à Polytech Nantes (data et IA) : mon parcours, mes projets et mes outils, du besoin à la mise en production.",
+    "imageAlt": "Arthur Hamelin, son bateau et la traversée de son parcours"
+  }
+}

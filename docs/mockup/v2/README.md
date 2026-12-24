@@ -1,0 +1,83 @@
+# Site mockup V2 (2026-12-21; cover letters, applications and link previews added on 2026-12-22; finishing touches of 2026-12-24)
+
+Visual reference of the V2 (Lot 2): loading skeletons, outreach e-mails, the private area, the generated CVs, the cover letters,
+the boat scrollbar and the link previews. Live canvas: <https://claude.ai/artifact/H7hirMR3wGDJZhcPorkUjW> (private to Arthur). The behaviour is in
+Specs 21 to 26, 28 and 29. The brand kit (Spec 27) has no board on this canvas yet.
+
+Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 66, 69 to 74, 78 to 80, 82 and 90 to 92, and open topics). Nothing of the V2 is to be
+coded before he validates it, the skeletons of Spec 24 excepted. Choices marked **Recommendation (V2)** in the specs are
+the specs' own and wait for his confirmation.
+
+## What the canvas holds
+
+The V2 canvas is a **new file**: the mockup of the site (version 11) copied board for board, plus seven pages.
+
+| Page of the canvas | Boards | Spec |
+|---|---|---|
+| V2 : chargement | `Chargement`, `ChargementSombre`, `ChargementMobile` | 24 |
+| V2 : e-mails | `MailPremierContact`, `MailRelance`, `MailMerci`, `MailTexte`, `MailSombre`, `MailAnglais`, `MailMobile`, `Opposition`, `OppositionFaite` | 22 |
+| V2 : espace privé | `Connexion`, `ConnexionMobile`, `AdminTableau`, `AdminSombre`, `AdminCandidatures`, `AdminCandidature`, `AdminContacts`, `AdminChargement`, `AdminContact`, `AdminMail`, `AdminEnvoi`, `AdminMobile`, `AdminCV`, `AdminSecurite` | 21, 22, 23, 28 |
+| V2 : CV | `CvSite`, `CvSiteComplet1`, `CvSiteComplet2`, `CvAts`, `CvAtsComplet1`, `CvAtsComplet2`, `CvAtsComplet3`, `EtatCV` | 16, 23 |
+| V2 : lettres | `AdminLettres`, `AdminLettre`, `AdminLettreIA`, `LettreSite`, `LettreSobre`, `LettreAnglais` | 21, 26 |
+| V2 : ascenseur | `Ascenseur`, `AscenseurMobile`, `AscenseurEtats`, `AscenseurChoix` | 12, 25 |
+| V2 : partage | `PartageImages`, `PartageApercus`, `PartageProjet`, `PartageGoogle`, `PartagePrive` | 15, 27, 29 |
+| Système de design (existing page, one board added) | `Couleurs` | 12 |
+
+- `boards/`: the 50 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
+  whole V2 canvas (84 boards, 11 pages, the notes). Open a board in a browser to look at it.
+- The 34 boards of the site are not duplicated here: `../boards/` holds them as of version 10. On the canvas they are
+  those of version 11, unchanged but for four texts of the legal page, brought in line with decisions taken since (the
+  language cookie is named `lang` and lasts one year; the host is Scaleway SAS, with no known phone number). The scene
+  and its physics are untouched, the character at a buoy excepted (finishing touches of 2026-12-24, below).
+
+## Finishing touches of 2026-12-24
+
+Arthur’s asks of that day (README decisions 90 to 92), applied to the canvas by text replacement:
+
+- **Character at a buoy.** On the 31 boards that run the scene, the person who recommends him sits against the buoy’s
+  mast, knees up and legs around it, and waves when the boat arrives (against the tower of a buoy with a light; drawn
+  standing, then astride with a long arm, redrawn after each of his messages); the small bubble follows in the swell, leaves the pole visible and
+  wraps instead of being cut on a phone. Specs 04 and 20. `../boards/` and `../scene-source/` carry the same change.
+- **Colours.** New board `Couleurs` on the page “Système de design”: every value of the interface, of the blue scale and of
+  the scene, by day and by night, read from the tokens the staging site served that day, and a swatch that shows on a
+  wide-gamut screen why the site looks more vivid than the mockup. Spec 12, “Colour reference”.
+- **Degree.** No board gives the engineering degree as obtained any more (CVs, letters, e-mails, link previews, the
+  Polytech step); the studies stay. Spec 23.
+
+## Reading the boards
+
+- People, companies and addresses in the private area and in the e-mails are **made up** (`Entreprise A`,
+  `camille.martin@entreprise-a.example`). The sender `bonjour@arthurhamelin.fr` is the address Arthur chose on 2026-12-21: a
+  separate OVHcloud mailbox with an address at the root of the domain (decisions 71 and 73); the
+  answers go to his public contact address (Spec 22, decision 66).
+- The CV boards are A4 pages (794 × 1123 px). They show the public contact e-mail only: no phone number, no postal
+  address, no birth date (Spec 23). The headline and the spoken languages are placeholders, to be provided in `cv.yaml`.
+- The mail footer shows `[statut]` and `[SIRET]`: both come from `legal.yaml` at send time. The mail boards were drawn on
+  2026-12-21 and still show that first footer on every e-mail; since Spec 28 the footer follows the kind of the
+  application (Spec 22, “Law”), and the template `application` (answer to an offer, CV attached) is not drawn yet.
+- **The private area as a tool to apply (Spec 28, added on 2026-12-22 at Arthur's request, decision 79).** The menu gains
+  “Candidatures” on every board of the area. `AdminCandidatures` is the list (filters by status, quick add in one line),
+  `AdminCandidature` the sheet of one application: the offer, how it left and the documents, the trail of its steps. The
+  dashboard (`AdminTableau`, `AdminSombre`, `AdminMobile`) lists the applications to follow up, the answers and the
+  interviews, and counts the applications by status. The contacts table shows the status of each person's latest
+  application; the composer is reached from an application and offers a fourth template. The applications are made up.
+- **Skills note on the CVs (decision 80):** `CvSite`, `CvSiteComplet1`, `CvAts` and `CvAtsComplet2` print the sentence on
+  paradigms under “Compétences”. Its wording is a proposal. The one-page site style still fits one page: its side column
+  is set tighter, the type staying at 10 pt.
+- The letter boards (Spec 26, added on 2026-12-22 at Arthur's request) are A4 pages too, in the two styles of the CVs
+  (`LettreSite`, `LettreSobre`) and in English (`LettreAnglais`). Their facts are those of the content files; the
+  motivation paragraph is left as a bracketed placeholder, which blocks the export until Arthur writes it. The company
+  and the recipient are made up. `AdminLettres` is the list with the base paragraphs, `AdminLettre` the editor with the
+  real page beside the form, `AdminLettreIA` the same editor with the dialog of the first draft by a language model:
+  Arthur chose that draft on 2026-12-22 (“Premier jet par IA, relu par toi”, decision 78). The private area's menu gains “Lettres”
+  on every board, and the contact sheet a “Lettre” action.
+- The “ascenseur” boards show the docked boat of Spec 12 used as a scrollbar (Spec 25). At rest it is the line of the
+  version 11; the buoys and the label appear on hover, while dragging and under a finger. The board `AscenseurChoix`
+  compares the boat on top of the browser's scrollbar with the boat in its place: Arthur chose the first (decision 70).
+- **Link previews (Spec 29, added on 2026-12-22 at Arthur's request, decision 82).** `PartageImages` shows the two
+  sharing images of the brand kit (#139) and the proposal of one image per project, drawn with the kit's own code;
+  `PartageApercus` a link to the home page in five applications; `PartageProjet` a link to a project today and in V2;
+  `PartageGoogle` the Google result and the title and description of every public view; `PartagePrive` what shows
+  nothing. The frames of the applications are simplified drawings, without logos: the real rendering is checked with
+  the live link. No text was written for these boards: the home title and description are those of V1
+  (issue #189, README decision 77, wording his to confirm), the others come from the content files.

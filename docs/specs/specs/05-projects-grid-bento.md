@@ -6,9 +6,9 @@ Projects appear as a responsive card grid. A card opens a **detail modal** with 
 ## Visual result
 - **Section title (Arthur, 2026-12-17):** it must say that not everything reached port. Mockup v4: “Ce que j’ai mené à bon port… ou pas” (he asked for “ou non” or something like it; exact wording his). The sentence under it presents the theme and does not explain the cards (Spec 12).
 - Cards: thumbnail, title, short description, optional stack badges, affordance to open. **Recommendation (mockups v3 to v10):** above the title, the kind of project (“Application web interne”, “Site web”) and a short chip for its frame (“public restreint”, “code public”, “stage à Miami”); a “Vidéo” mark in the accent colour on a project that has one; the stack as small tags; an “Ouvrir le projet” pill.
-- The grid wraps on several rows. Arthur asked to see five projects in it (2026-12-16). **Recommendation (mockup v3):** up to three columns on wide screens, one featured project on a wider card.
+- The grid wraps on several rows. Arthur asked to see five projects in it (2026-12-16). **Recommendation (mockup v3):** up to three columns on wide screens, one featured project on a wider card. **Built (#32):** the first project of `projects.yaml` is that wide card (two columns from 40rem, drawing beside the text from 64rem); the card shows its project's first visual (an image, or a video's poster), loaded lazily; the `cover` drawing, painted with the theme tokens, stays for the restricted project (no internal screenshot) and for a project without media (issue 173, decision 65).
 - Detail modal: long description + bento of mixed-size media.
-- **Rich description (Must, Arthur 2026-12-16):** the long description takes **headings and styled text** (paragraphs, lists, emphasis, links), not one flat paragraph. **Recommendation:** Markdown in the content, turned into static HTML at build, no Markdown parser shipped to the browser (Specs 14, 18).
+- **Rich description (Must, Arthur 2026-12-16):** the long description takes **headings and styled text** (paragraphs, lists, emphasis, links), not one flat paragraph. **Recommendation:** Markdown in the content, turned into static HTML at build, no Markdown parser shipped to the browser (Specs 14, 18). **Built (#33):** a Nuxt Content hook turns the Markdown into HTML with micromark at build; raw HTML in the YAML is escaped.
 - **Video (Must, Arthur 2026-12-16):** a project can embed a video showing the app or the project (his words: probably generated with Remotion). It is one item of the bento, marked as a video on its tile and on the card of a project that has one.
 - **Link to the path:** a project tied to a step names it: “Voir l’étape « Enedis » dans le parcours” / “See the “Enedis” step in the path” (wording reviewed on 2026-12-16 after Arthur’s comment).
 - Hover/focus on bento images enlarges subtly; activating opens a fullscreen lightbox (also modal-layered).
@@ -35,7 +35,9 @@ Projects appear as a responsive card grid. A card opens a **detail modal** with 
 ## Interactions & states
 - Card activate → project modal, URL becomes `?project=<id>` (Spec 02).
 - Image activate → lightbox above, URL becomes `?project=<id>&image=<n>` (1-based position in the bento); Esc/Back closes top layer first.
-- Empty media: graceful neutral tiles, not broken images.
+- Empty media: graceful neutral tiles, not broken images. **Built (#33):** a project without media shows its card drawing in place of the bento.
+- **Thumbnails (Arthur, 2026-12-23, issue 193, decision 83):** every project image and video poster is WebP and has a `<name>.thumb.webp` copy beside it, 640 px wide at most, written by `scripts/media-thumbs.sh` (ffmpeg). The modal's tiles show the copy; a card shows it on a 1x screen and the full file on a 2x screen (`srcset`); the lightbox always shows the full file. A unit test fails when a file of `projects.yaml` has no copy.
+- **Built (#33):** the lightbox is a dialog nested in the project's, on the dark theme; its arrows (buttons and ←/→) change `image` without adding history entries, so Back closes the lightbox, then the project.
 - Images are optimised at build (modern formats, explicit dimensions, lazy-loaded below the fold; Spec 18).
 
 ## Mobile / touch / keyboard
@@ -53,6 +55,9 @@ projects:
     restricted: true
     title: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
     summary: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }
+    kind: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }    # optional: what it is, above the title
+    frame: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }   # optional chip; a restricted project shows its lock instead
+    cover: waiting   # card drawing until real visuals: directory, sailboat, booking or waiting
     description: { fr: "[PLACEHOLDER]", en: "[PLACEHOLDER]" }   # rich text (Markdown)
     stack: []
     step: null   # optional: id of the path step it belongs to (Spec 06)
@@ -60,6 +65,8 @@ projects:
                  # a video: { video: /projects/…, poster: /projects/…, captions: … }
 ```
 Do **not** ship fake “example apps” presented as Arthur’s real work. If temporary layout fixtures are needed during development, mark them `[PLACEHOLDER — layout fixture]`; the production placeholder guard (Spec 14) blocks them from shipping.
+
+- **Show all (Arthur, 2026-12-21, decision 63):** the grid shows its first row (the wide card and the project beside it; the card offered three, two keep the row whole on wide screens); a “Voir tous les projets (n)” button shows the others and moves the focus to the first of them. A link to a hidden project's details shows them all. Without JavaScript the hidden projects are listed (title and summary) in a `noscript` element, one element only when scripts run. Every project stays in the structured data (Spec 06). Reason: fewer elements on the first page, EcoIndex B (Spec 18).
 
 ## Acceptance criteria
 - Grid + modal + bento/lightbox behaviours work end-to-end.

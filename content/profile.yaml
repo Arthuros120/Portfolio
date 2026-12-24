@@ -1,0 +1,11 @@
+name: Arthur Hamelin
+role:
+  fr: Chef de projet IT
+  en: IT project manager
+location:
+  fr: Nantes
+  en: Nantes
+# The hero's short sentence (Spec 03), reworded on 2026-12-24 (decision 84).
+summary:
+  fr: "Mon parcours se visite en bateau, une escale par étape."
+  en: "Tour my career by boat, one port of call per step."

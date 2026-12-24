@@ -1,0 +1,389 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/* Full header from 75rem, a breakpoint that follows the panel's text size (Spec 13: larger text
+   reflows like browser zoom; media queries ignore a root font size set by the page). */
+@custom-variant nav-full {
+  @media (min-width: 75rem) {
+    html:not(.fs1, .fs2) & {
+      @slot;
+    }
+  }
+  @media (min-width: 84.375rem) {
+    html.fs1 & {
+      @slot;
+    }
+  }
+  @media (min-width: 93.75rem) {
+    html.fs2 & {
+      @slot;
+    }
+  }
+}
+
+/*
+ * Design tokens (Spec 12), taken from the mockup v10. Change a value here and the whole site follows.
+ * Nuxt UI's own tokens (--ui-*) already give the mockup's slate text, borders and grounds; only the
+ * differences and the site's own tokens are set here. Light values on :root, dark values on .dark.
+ * No noise or grain anywhere: texture comes from drawn marks only.
+ */
+@theme static {
+  /* The blue scale pinned to the mockup's sRGB hex (Spec 12, "Colour reference"; Arthur, 2026-12-24: "Spécifie bien les
+   * couleurs car mon développement réel ne rend pas pareil"). Tailwind writes sky in oklch(), six steps of it outside
+   * sRGB: a wide-gamut screen (Mac, iPhone) showed buttons and links brighter than the sail, painted in hex. `static`: Tailwind
+   * drops unused theme variables, and Nuxt UI only reads these through var(). */
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #dff2fe;
+  --color-sky-200: #b8e6fe;
+  --color-sky-300: #74d4ff;
+  --color-sky-400: #00bcff;
+  --color-sky-500: #00a6f4;
+  --color-sky-600: #0084d1;
+  --color-sky-700: #0069a8;
+  --color-sky-800: #00598a;
+  --color-sky-900: #024a70;
+  --color-sky-950: #052f4a;
+}
+
+@theme {
+  /* Site colours, usable as Tailwind utilities: bg-wash, text-accent, bg-deep… */
+  --color-wash: var(--site-wash);
+  --color-tint: var(--site-tint);
+  --color-stage: var(--site-stage);
+  --color-stage-border: var(--site-stage-border);
+  --color-chip: var(--site-chip);
+  --color-deep: var(--site-deep);
+  --color-sail: var(--site-sail);
+  --color-accent: var(--site-accent);
+  --color-on-deep: var(--site-on-deep);
+  --color-on-deep-muted: var(--site-on-deep-muted);
+  --color-on-deep-strong: var(--site-on-deep-strong);
+  --color-on-deep-line: var(--site-on-deep-line);
+
+  /* Typefaces: titles in Chewy (Arthur, 2026-12-17), text in the system stack (mockup v3). The
+     accessibility panel swaps them through --site-font-* (Spec 13). */
+  --font-title: var(--site-font-title);
+  --font-sans: var(--site-font-text);
+
+  /* Motion: short, calm, CSS only (Spec 12). */
+  --ease-sea: cubic-bezier(0.3, 0.6, 0.2, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: var(--ease-sea);
+}
+
+:root {
+  --site-font-title: "Chewy", ui-rounded, system-ui, sans-serif;
+  --site-font-text: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* Primary text and buttons in sky-700 (AA on every light ground); sky-500 stays for drawings (--site-sail). */
+  --ui-primary: var(--ui-color-primary-700);
+  /* Muted text one step darker than Nuxt UI's default, so it stays AA on the washed sections. */
+  --ui-text-muted: var(--ui-color-neutral-600);
+
+  --site-wash: #e6f4ff; /* light band between sections: the palest sea of the scene */
+  --site-tint: #f3faff;
+  --site-stage: #f0f8ff;
+  --site-stage-border: #a3d0f3;
+  --site-chip: #e4f3ff;
+  --site-cloud: var(--scene-day-cloud); /* the clouds of the project drawings, like the scene's */
+  --site-crew-1: var(--scene-day-crew-1); /* the crew holding the recommendations, like the scene's */
+  --site-crew-2: var(--scene-day-crew-2);
+  --site-crew-3: var(--scene-day-crew-3);
+  --site-crew-4: var(--scene-day-crew-4);
+  --site-deep: #0069a8; /* the deep sea, at the footer */
+  /* Texts and lines on the deep sea, the same in both themes (mockup `.ft`). */
+  --site-on-deep: #e8f4ff;
+  --site-on-deep-muted: #d8ecfb;
+  --site-on-deep-strong: #fff;
+  --site-on-deep-line: rgb(255 255 255 / 28%);
+  --site-sail: var(--ui-color-primary-500);
+  /* Accent = the colour of light (scene lamps, availability dot…). Never a text colour on light grounds. */
+  --site-accent: #ffc233;
+  --site-on-accent: #0f172b; /* text on the accent, in both themes (mockup `--acTx`) */
+  --site-shadow: rgb(0 89 138 / 28%); /* only under what floats: modals, hovered card */
+  --site-header: rgb(255 255 255 / 78%); /* liquid glass, header only */
+  --site-sea: #d8eefe; /* the scene's nearest sea, under modal titles */
+  /* The bands of the step cards (mockup v9): a step to come, a passed step, the boat's stop, a hovered card. */
+  --site-band-1: #d8eefe;
+  --site-band-2: #b3defd;
+  --site-band-3: #88cbfb;
+  --site-band-hover: #5fbbf8;
+  /* Scene colours (mockup board Main), shared by the scene and the boats drawn around the site. */
+  --scene-sea1: #d8eefe;
+  --scene-sea2: #b3defd;
+  --scene-sea3: #88cbfb;
+  --scene-hull: #0f172b;
+  --scene-sail: #00a6f4;
+  --scene-jib: #9dd4fc;
+  --scene-win: #b1ddfd;
+  /* The contact port (mockup `.port`, Spec 09): the same sea as the scene, its own sky and shore. */
+  --port-sky: #f6fbff;
+  --port-sky-low: #dcf0ff;
+  --port-foam: #fff;
+  --port-pile: #62748e;
+  --port-lighthouse: #506177;
+  --port-lighthouse-band: #fff;
+  --port-lighthouse-cap: #0f172b;
+  --port-isle: #97b0c9;
+  --port-coast: #bdd1e3;
+  --port-cloud: #e3f1fd;
+  --port-sun: var(--site-accent);
+  --port-gull: #62748e;
+  --port-ghost: #0084d1;
+  --port-hatch: rgb(15 23 43 / 13%);
+  --port-haze: #fff;
+  --port-haze-opacity: 0.7;
+  --port-foam-opacity: 0.5;
+  --port-beam-opacity: 0; /* as in the scene, the lighthouse beam shows at night only */
+  --port-text: #1b2a44;
+  /* The boat scene's day and night palettes (mockup scene-source, Spec 04), both defined in every theme:
+     the canvas reads them once and mixes them while the theme changes (app/scene/engine/palette.ts). */
+  --scene-day-sky-1: #f9fcff;
+  --scene-day-sky-2: #f0f8ff;
+  --scene-day-sky-3: #dcf0ff;
+  --scene-day-sea-1: #d8eefe;
+  --scene-day-sea-2: #c7e6fe;
+  --scene-day-sea-3: #b3defd;
+  --scene-day-sea-4: #9fd5fc;
+  --scene-day-sea-5: #88cbfb;
+  --scene-day-sea-low-1: #e6f4ff;
+  --scene-day-sea-low-2: #d8eefe;
+  --scene-day-sea-low-3: #c9e7fe;
+  --scene-day-sea-low-4: #b7dffd;
+  --scene-day-sea-low-5: #5fbbf8;
+  --scene-day-white-cap: #ffffff;
+  /* What gives light takes the accent colour (Spec 04, mockup v5); the moon stays pale. */
+  --scene-day-star: #ffffff;
+  --scene-day-sun: var(--site-accent);
+  --scene-day-sun-ring: var(--site-accent);
+  --scene-day-coast: #bdd1e3;
+  --scene-day-isle: #97b0c9;
+  --scene-day-isle-shade: #667c94;
+  --scene-day-mill: #97aac0;
+  --scene-day-lighthouse: #506177;
+  --scene-day-lighthouse-band: #ffffff;
+  --scene-day-lighthouse-cap: #0f172b;
+  --scene-day-lighthouse-lamp: var(--site-accent);
+  --scene-day-lighthouse-off: #90a1b9;
+  --scene-day-beam: var(--site-accent);
+  --scene-day-cloud: #e3f1fd;
+  --scene-day-gull: #62748e;
+  --scene-day-far-sail: #ffffff;
+  --scene-day-far-jib: #e6eff8;
+  --scene-day-far-hull: #7b90a9;
+  --scene-day-marker-on: #00a6f4;
+  --scene-day-hatch: #0f172b;
+  --scene-day-haze: #ffffff;
+  --scene-day-sail: #00a6f4;
+  --scene-day-jib: #9dd4fc;
+  --scene-day-hull: #0f172b;
+  --scene-day-window: #b1ddfd;
+  --scene-day-flag: #00a6f4;
+  --scene-day-coat: #00a6f4;
+  --scene-day-head: #0f172b;
+  --scene-day-hat: #00a6f4;
+  --scene-day-hat-band: #0069a8;
+  --scene-day-mac: #0f172b;
+  --scene-day-mac-base: #90a1b9;
+  --scene-day-mac-screen: #ffffff;
+  --scene-day-mac-text: #0084d1;
+  --scene-day-mac-dot: #90a1b9;
+  --scene-day-shade: #0f172b;
+  --scene-day-foam: #ffffff;
+  --scene-day-wind: #3072a3;
+  --scene-day-pointer: #ffffff;
+  --scene-day-glow: var(--site-accent);
+  --scene-day-buoy: #ffffff;
+  --scene-day-buoy-text: #0f172b;
+  --scene-day-buoy-on-text: #0f172b;
+  --scene-day-band: #cad5e2;
+  --scene-day-lamp: #90a1b9;
+  --scene-day-pier: #ffffff;
+  --scene-day-pier-top: #cad5e2;
+  --scene-day-pile: #62748e;
+  --scene-day-ghost: #0084d1;
+  --scene-day-rope: #51647e;
+  --scene-day-crew-1: #45556c;
+  --scene-day-crew-2: #90a1b9;
+  --scene-day-crew-3: #62748e;
+  --scene-day-crew-4: #314158;
+  --scene-day-city-1: #cbdaea;
+  --scene-day-city-2: #aabdd2;
+  --scene-day-palm: #7f95ae;
+  --scene-day-sign: #ffffff;
+  --scene-day-whale: #4d6583;
+  --scene-day-fish: #3d9be2;
+  --scene-day-fish-jump: #506177;
+  /* The storm of the 500 page (mockup board Erreur): its clouds and the bolt's core. */
+  --scene-day-storm-1: #a9bdd2;
+  --scene-day-storm-2: #7f95ae;
+  --scene-day-bolt-core: #fff1bf;
+  --scene-night-sky-1: #101b30;
+  --scene-night-sky-2: #122138;
+  --scene-night-sky-3: #152b45;
+  --scene-night-sea-1: #162e48;
+  --scene-night-sea-2: #183a58;
+  --scene-night-sea-3: #1b486a;
+  --scene-night-sea-4: #1c567c;
+  --scene-night-sea-5: #1d6590;
+  --scene-night-sea-low-1: #14263f;
+  --scene-night-sea-low-2: #162f4a;
+  --scene-night-sea-low-3: #183a58;
+  --scene-night-sea-low-4: #1a4466;
+  --scene-night-sea-low-5: #1a4364;
+  --scene-night-white-cap: #e2e8f0;
+  --scene-night-star: #ffffff;
+  --scene-night-sun: #e2e8f0;
+  --scene-night-sun-ring: #275d81;
+  --scene-night-coast: #253a54;
+  --scene-night-isle: #375370;
+  --scene-night-isle-shade: #5c758d;
+  --scene-night-mill: #3c516b;
+  --scene-night-lighthouse: #cad5e2;
+  --scene-night-lighthouse-band: #45556c;
+  --scene-night-lighthouse-cap: #ffffff;
+  --scene-night-lighthouse-lamp: var(--site-accent);
+  --scene-night-lighthouse-off: #62748e;
+  --scene-night-beam: var(--site-accent);
+  --scene-night-cloud: #182d48;
+  --scene-night-gull: #90a1b9;
+  --scene-night-far-sail: #4d6a88;
+  --scene-night-far-jib: #35506e;
+  --scene-night-far-hull: #9fb1c6;
+  --scene-night-marker-on: #00bcff;
+  --scene-night-hatch: #e2ecf7;
+  --scene-night-haze: #8fb8d8;
+  --scene-night-sail: #00bcff;
+  --scene-night-jib: #1d638d;
+  --scene-night-hull: #ffffff;
+  --scene-night-window: #00bcff;
+  --scene-night-flag: #00bcff;
+  --scene-night-coat: #00bcff;
+  --scene-night-head: #ffffff;
+  --scene-night-hat: #00bcff;
+  --scene-night-hat-band: #0084d1;
+  --scene-night-mac: #0f172b;
+  --scene-night-mac-base: #90a1b9;
+  --scene-night-mac-screen: #dff2fe;
+  --scene-night-mac-text: #0069a8;
+  --scene-night-mac-dot: #62748e;
+  --scene-night-shade: #020618;
+  --scene-night-foam: #e2e8f0;
+  --scene-night-wind: #94d3f9;
+  --scene-night-pointer: #0f172b;
+  --scene-night-glow: var(--site-accent);
+  --scene-night-buoy: #0f172b;
+  --scene-night-buoy-text: #ffffff;
+  --scene-night-buoy-on-text: #0f172b;
+  --scene-night-band: #45556c;
+  --scene-night-lamp: #62748e;
+  --scene-night-pier: #62748e;
+  --scene-night-pier-top: #90a1b9;
+  --scene-night-pile: #3b4d66;
+  --scene-night-ghost: #00bcff;
+  --scene-night-rope: #a9b8cc;
+  --scene-night-crew-1: #90a1b9;
+  --scene-night-crew-2: #cad5e2;
+  --scene-night-crew-3: #62748e;
+  --scene-night-crew-4: #a9b8cc;
+  --scene-night-city-1: #1e324c;
+  --scene-night-city-2: #2a425f;
+  --scene-night-palm: #476180;
+  --scene-night-sign: #74d4ff;
+  --scene-night-whale: #4a6482;
+  --scene-night-fish: #2f7fb0;
+  --scene-night-fish-jump: #cad5e2;
+  --scene-night-storm-1: #2c4460;
+  --scene-night-storm-2: #3b5674;
+  --scene-night-bolt-core: #ffffff;
+  /* One wave, repeated along a line (mockup v9). */
+  --site-wave-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='12'%3E%3Cpath d='M0 7q12.5-6 25 0t25 0V0H0z'/%3E%3C/svg%3E");
+}
+
+.dark {
+  --ui-primary: var(--ui-color-primary-400);
+  --ui-text-muted: var(--ui-color-neutral-400);
+
+  --site-wash: #14263f;
+  --site-tint: #121f36;
+  --site-stage: #122138;
+  --site-stage-border: #275d81;
+  --site-chip: #152b45;
+  --site-cloud: var(--scene-night-cloud);
+  --site-crew-1: var(--scene-night-crew-1);
+  --site-crew-2: var(--scene-night-crew-2);
+  --site-crew-3: var(--scene-night-crew-3);
+  --site-crew-4: var(--scene-night-crew-4);
+  --site-deep: #0a1222;
+  --site-sail: var(--ui-color-primary-400);
+  --site-shadow: rgb(0 0 0 / 60%);
+  --site-header: rgb(15 23 43 / 78%);
+  --site-sea: #162e48;
+  --site-band-1: #162e48;
+  --site-band-2: #1b486a;
+  --site-band-3: #1d6590;
+  --site-band-hover: #1f77a8;
+  --scene-sea1: #162e48;
+  --scene-sea2: #1b486a;
+  --scene-sea3: #1d6590;
+  --scene-hull: #fff;
+  --scene-sail: #00bcff;
+  --scene-jib: #1d638d;
+  --scene-win: #00bcff;
+  --port-sky: #101b30;
+  --port-sky-low: #152b45;
+  --port-foam: #e2e8f0;
+  --port-pile: #3b4d66;
+  --port-lighthouse: #cad5e2;
+  --port-lighthouse-band: #45556c;
+  --port-lighthouse-cap: #fff;
+  --port-isle: #375370;
+  --port-coast: #253a54;
+  --port-cloud: #182d48;
+  --port-sun: #e2e8f0;
+  --port-gull: #90a1b9;
+  --port-ghost: #00bcff;
+  --port-hatch: rgb(226 236 247 / 10%);
+  --port-haze: #8fb8d8;
+  --port-haze-opacity: 0.14;
+  --port-foam-opacity: 0.22;
+  --port-beam-opacity: 0.22;
+  --port-text: #fff;
+}
+
+@layer base {
+  /* Anchors land under the sticky header (Spec 02). */
+  html {
+    scroll-padding-top: 2.5rem; /* phones: the header scrolls away, the docked wave line stays */
+  }
+  @media (min-width: 40rem) {
+    html {
+      scroll-padding-top: 4.5rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-title);
+    font-weight: 400;
+  }
+}
+
+/* Openings of the mockup (board Main `.ovl`, `.dlg`, `.sk-tip`): the backdrop fades in, a dialog rises a little,
+   a skill's tip slides up. Stopped under reduced motion, by the system or by the accessibility panel (Spec 13). */
+@keyframes site-overlay-in {
+  from { opacity: 0; }
+}
+@keyframes site-dialog-in {
+  from { opacity: 0; transform: translateY(0.4rem) scale(0.985); }
+}
+@keyframes site-tip-in {
+  from { opacity: 0; transform: translateY(0.25rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-motion,
+  .to-scene { animation: none !important; }
+}
+html.reduce-motion .site-motion,
+html.reduce-motion .to-scene { animation: none !important; }

@@ -1,0 +1,25 @@
+publisher:
+  name: Arthur Hamelin
+  status:
+    fr: Micro-entrepreneur
+    en: Micro-entrepreneur
+  siret: "93492816900010"
+  email: arthur.hamelin12@icloud.com
+  phone: "06 81 52 14 72"
+  address:
+    street: 190 boulevard Jules Verne
+    postcode: "44300"
+    city: Nantes
+    country: { fr: France, en: France }
+director: Arthur Hamelin
+# Scaleway's own legal notice (scaleway.com/fr/mentions-legales, read 2026-12-19) gives its registered office but no
+# phone number: the host has no `phone`, and the page says that none is known (Arthur, 2026-12-21).
+host:
+  name: Scaleway SAS
+  address:
+    street: 8 rue de la Ville l'Evêque
+    postcode: "75008"
+    city: Paris
+    country: { fr: France, en: France }
+# The date of the last change to the legal notice's text, shown at its top.
+updated: "2026-12-19"

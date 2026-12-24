@@ -1,0 +1,12 @@
+import { z } from 'zod'
+
+import { MARKERS } from './markers'
+
+export { MARKERS }
+
+export const marker = z.enum(MARKERS)
+export const text = z.string().trim().min(1)
+/** A text shown in both locales: a missing locale fails the build. */
+export const localized = z.strictObject({ fr: text, en: text })
+export const httpsUrl = z.url({ protocol: /^https$/ })
+export const isoDate = z.iso.date()
