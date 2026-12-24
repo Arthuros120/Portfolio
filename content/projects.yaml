@@ -381,7 +381,7 @@ projects:
     description:
       fr: |
         ### Simulateur TOEIC
-        Application Nuxt 4 : import de questions en CSV, passage de l’épreuve, correction et rapport généré avec ChatGPT. Déployée avec Docker.
+        Lexis, une application Nuxt 4 avec une API AdonisJS 7 : import de tests en CSV, séries de questions, correction importée et débrief à copier dans un assistant IA. Un module de vocabulaire fait réviser par thèmes, en mode jeu, avec un suivi des mots. Le design system reprend un carnet : papier crème et surligneur safran. Les captures montrent un compte et des questions de démonstration.
 
         ### ark
         Boîte à outils zsh pour macOS (v0.3.0), organisée en modules, avec un diagnostic (`ark doctor`) et un module `awake`.
@@ -390,24 +390,33 @@ projects:
         Client et serveur TCP en Go qui allument un PC à distance via les GPIO d’un Raspberry Pi (2022).
       en: |
         ### TOEIC simulator
-        A Nuxt 4 app: import questions from CSV, take the test, get the correction and a report generated with ChatGPT. Deployed with Docker.
+        Lexis, a Nuxt 4 app with an AdonisJS 7 API: import tests from CSV, take series of questions, import the correction and copy a debrief into an AI assistant. A vocabulary module drills words by theme, in game mode, and tracks them. The design system borrows from a notebook: cream paper and a saffron highlighter. The screenshots show a demo account and demo questions.
 
         ### ark
         A zsh toolbox for macOS (v0.3.0), organised in modules, with a diagnostic (`ark doctor`) and an `awake` module.
 
         ### wolRasp
         A Go TCP client and server that power on a PC remotely through a Raspberry Pi's GPIO (2022).
-    stack: [nuxt, vue, typescript, docker]
+    stack: [nuxt, vue, typescript, adonisjs, postgresql, redis, docker]
     media:
       - video: /projects/personal/toeic-tour.mp4
         poster: /projects/personal/toeic-tour-poster.webp
-        alt: { fr: "Courte vidéo sans son du simulateur TOEIC : import d’un fichier puis réponse aux questions.", en: "Short silent video of the TOEIC simulator: importing a file, then answering questions." }
-      - image: /projects/personal/toeic-home.webp
-        alt: { fr: "Simulateur TOEIC : accueil et import du fichier de questions.", en: "TOEIC simulator: home and question file import." }
+        captions: { fr: /projects/personal/toeic-tour.fr.vtt, en: /projects/personal/toeic-tour.en.vtt }
+        alt: { fr: "Courte vidéo sans son de Lexis, le simulateur TOEIC : une série de questions, la correction, puis le vocabulaire en mode jeu.", en: "Short silent video of Lexis, the TOEIC simulator: a series of questions, the correction, then vocabulary in game mode." }
+      - image: /projects/personal/toeic-sign-in.webp
+        alt: { fr: "Lexis : la page de connexion, papier crème et bouton safran.", en: "Lexis: the sign-in page, cream paper and a saffron button." }
       - image: /projects/personal/toeic-question.webp
-        alt: { fr: "Simulateur TOEIC : une question avec ses choix.", en: "TOEIC simulator: a question and its choices." }
+        alt: { fr: "Lexis : une question de grammaire et ses quatre choix.", en: "Lexis: a grammar question and its four choices." }
       - image: /projects/personal/toeic-reading.webp
-        alt: { fr: "Simulateur TOEIC : partie compréhension écrite.", en: "TOEIC simulator: reading section." }
+        alt: { fr: "Lexis : une question de compréhension écrite avec son texte.", en: "Lexis: a reading question with its text." }
+      - image: /projects/personal/toeic-results.webp
+        alt: { fr: "Lexis : le résultat d’une série corrigée et le débrief à copier.", en: "Lexis: the result of a corrected series and the debrief to copy." }
+      - image: /projects/personal/toeic-vocabulary.webp
+        alt: { fr: "Lexis : les thèmes de vocabulaire et la série en cours.", en: "Lexis: the vocabulary themes and the series in progress." }
+      - image: /projects/personal/toeic-word-card.webp
+        alt: { fr: "Lexis : la fiche d’un mot avant la question, en mode jeu.", en: "Lexis: a word card shown before the question, in game mode." }
+      - image: /projects/personal/toeic-vocabulary-dashboard.webp
+        alt: { fr: "Lexis : le tableau de bord du vocabulaire, avec les mots en cours d’acquisition.", en: "Lexis: the vocabulary dashboard, with the words being learnt." }
       - image: /projects/personal/ark-help.webp
         alt: { fr: "ark : l’aide de la commande dans le terminal.", en: "ark: the command's help in the terminal." }
       - image: /projects/personal/ark-doctor.webp
