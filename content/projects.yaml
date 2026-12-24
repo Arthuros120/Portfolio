@@ -161,6 +161,50 @@ projects:
         alt: { fr: "Accueil sur mobile.", en: "Home on mobile." }
       - image: /projects/cashba/mobile-add.webp
         alt: { fr: "Ajout d’une dépense sur mobile.", en: "Adding an expense on mobile." }
+  - id: lexis
+    title: { fr: "Lexis", en: "Lexis" }
+    kind: { fr: "Application web", en: "Web application" }
+    frame: { fr: "projet personnel", en: "personal project" }
+    summary:
+      fr: "Mon simulateur de TOEIC : des tests blancs importés, corrigés et débriefés, et un entraînement au vocabulaire par thèmes, dans un design façon carnet."
+      en: "My TOEIC simulator: imported practice tests with correction and debrief, and vocabulary training by theme, in a notebook-style design."
+    description:
+      fr: |
+        Lexis est mon simulateur de TOEIC : une application Nuxt 4 avec une API AdonisJS 7.
+
+        - Tests blancs : import en CSV, séries de questions de grammaire et de compréhension écrite, correction importée et débrief à copier dans un assistant IA.
+        - Vocabulaire : révision par thèmes en mode jeu, fiche du mot puis questions, et suivi des mots en cours d’acquisition.
+        - Design system façon carnet : papier crème, encre nuit et surligneur safran.
+
+        Les captures montrent un compte et des questions de démonstration.
+      en: |
+        Lexis is my TOEIC simulator: a Nuxt 4 app with an AdonisJS 7 API.
+
+        - Practice tests: CSV import, series of grammar and reading questions, imported correction and a debrief to copy into an AI assistant.
+        - Vocabulary: drills by theme in game mode, a word card then questions, and tracking of the words being learnt.
+        - A notebook-style design system: cream paper, night ink and a saffron highlighter.
+
+        The screenshots show a demo account and demo questions.
+    stack: [nuxt, vue, typescript, adonisjs, postgresql, redis, docker]
+    media:
+      - video: /projects/lexis/tour.mp4
+        poster: /projects/lexis/tour-poster.webp
+        captions: { fr: /projects/lexis/tour.fr.vtt, en: /projects/lexis/tour.en.vtt }
+        alt: { fr: "Courte vidéo sans son de Lexis, le simulateur TOEIC : une série de questions, la correction, puis le vocabulaire en mode jeu.", en: "Short silent video of Lexis, the TOEIC simulator: a series of questions, the correction, then vocabulary in game mode." }
+      - image: /projects/lexis/sign-in.webp
+        alt: { fr: "Lexis : la page de connexion, papier crème et bouton safran.", en: "Lexis: the sign-in page, cream paper and a saffron button." }
+      - image: /projects/lexis/question.webp
+        alt: { fr: "Lexis : une question de grammaire et ses quatre choix.", en: "Lexis: a grammar question and its four choices." }
+      - image: /projects/lexis/reading.webp
+        alt: { fr: "Lexis : une question de compréhension écrite avec son texte.", en: "Lexis: a reading question with its text." }
+      - image: /projects/lexis/results.webp
+        alt: { fr: "Lexis : le résultat d’une série corrigée et le débrief à copier.", en: "Lexis: the result of a corrected series and the debrief to copy." }
+      - image: /projects/lexis/vocabulary.webp
+        alt: { fr: "Lexis : les thèmes de vocabulaire et la série en cours.", en: "Lexis: the vocabulary themes and the series in progress." }
+      - image: /projects/lexis/word-card.webp
+        alt: { fr: "Lexis : la fiche d’un mot avant la question, en mode jeu.", en: "Lexis: a word card shown before the question, in game mode." }
+      - image: /projects/lexis/vocabulary-dashboard.webp
+        alt: { fr: "Lexis : le tableau de bord du vocabulaire, avec les mots en cours d’acquisition.", en: "Lexis: the vocabulary dashboard, with the words being learnt." }
   - id: runningmap
     title: { fr: "RunningMap", en: "RunningMap" }
     kind: { fr: "Application mobile GPS", en: "GPS mobile app" }
@@ -350,6 +394,8 @@ projects:
         A networked chess game in Kotlin, designed with UML (2022).
     stack: [php, terraform, gitlab-ci]
     media:
+      - image: /projects/studies/cover.webp
+        alt: { fr: "Montage de trois projets d’école : Casporama, Cerise et Basilic et ExiledArkanoid.", en: "Montage of three school projects: Casporama, Cerise et Basilic and ExiledArkanoid." }
       - image: /projects/studies/casporama-football.webp
         alt: { fr: "Casporama : catalogue d’articles de football.", en: "Casporama: football product catalogue." }
       - image: /projects/studies/casporama-login.webp
@@ -376,47 +422,25 @@ projects:
     title: { fr: "Personnel", en: "Personal" }
     kind: { fr: "Projets personnels", en: "Personal projects" }
     summary:
-      fr: "Mes outils du quotidien : un simulateur de TOEIC, une boîte à outils zsh pour macOS et un réveil à distance de PC par Raspberry Pi."
-      en: "My everyday tools: a TOEIC simulator, a zsh toolbox for macOS and remote PC wake-up through a Raspberry Pi."
+      fr: "Mes outils du quotidien : une boîte à outils zsh pour macOS et un réveil à distance de PC par Raspberry Pi."
+      en: "My everyday tools: a zsh toolbox for macOS and remote PC wake-up through a Raspberry Pi."
     description:
       fr: |
-        ### Simulateur TOEIC
-        Lexis, une application Nuxt 4 avec une API AdonisJS 7 : import de tests en CSV, séries de questions, correction importée et débrief à copier dans un assistant IA. Un module de vocabulaire fait réviser par thèmes, en mode jeu, avec un suivi des mots. Le design system reprend un carnet : papier crème et surligneur safran. Les captures montrent un compte et des questions de démonstration.
-
         ### ark
         Boîte à outils zsh pour macOS (v0.3.0), organisée en modules, avec un diagnostic (`ark doctor`) et un module `awake`.
 
         ### wolRasp
         Client et serveur TCP en Go qui allument un PC à distance via les GPIO d’un Raspberry Pi (2022).
       en: |
-        ### TOEIC simulator
-        Lexis, a Nuxt 4 app with an AdonisJS 7 API: import tests from CSV, take series of questions, import the correction and copy a debrief into an AI assistant. A vocabulary module drills words by theme, in game mode, and tracks them. The design system borrows from a notebook: cream paper and a saffron highlighter. The screenshots show a demo account and demo questions.
-
         ### ark
         A zsh toolbox for macOS (v0.3.0), organised in modules, with a diagnostic (`ark doctor`) and an `awake` module.
 
         ### wolRasp
         A Go TCP client and server that power on a PC remotely through a Raspberry Pi's GPIO (2022).
-    stack: [nuxt, vue, typescript, adonisjs, postgresql, redis, docker]
+    stack: [zsh, go]
     media:
-      - video: /projects/personal/toeic-tour.mp4
-        poster: /projects/personal/toeic-tour-poster.webp
-        captions: { fr: /projects/personal/toeic-tour.fr.vtt, en: /projects/personal/toeic-tour.en.vtt }
-        alt: { fr: "Courte vidéo sans son de Lexis, le simulateur TOEIC : une série de questions, la correction, puis le vocabulaire en mode jeu.", en: "Short silent video of Lexis, the TOEIC simulator: a series of questions, the correction, then vocabulary in game mode." }
-      - image: /projects/personal/toeic-sign-in.webp
-        alt: { fr: "Lexis : la page de connexion, papier crème et bouton safran.", en: "Lexis: the sign-in page, cream paper and a saffron button." }
-      - image: /projects/personal/toeic-question.webp
-        alt: { fr: "Lexis : une question de grammaire et ses quatre choix.", en: "Lexis: a grammar question and its four choices." }
-      - image: /projects/personal/toeic-reading.webp
-        alt: { fr: "Lexis : une question de compréhension écrite avec son texte.", en: "Lexis: a reading question with its text." }
-      - image: /projects/personal/toeic-results.webp
-        alt: { fr: "Lexis : le résultat d’une série corrigée et le débrief à copier.", en: "Lexis: the result of a corrected series and the debrief to copy." }
-      - image: /projects/personal/toeic-vocabulary.webp
-        alt: { fr: "Lexis : les thèmes de vocabulaire et la série en cours.", en: "Lexis: the vocabulary themes and the series in progress." }
-      - image: /projects/personal/toeic-word-card.webp
-        alt: { fr: "Lexis : la fiche d’un mot avant la question, en mode jeu.", en: "Lexis: a word card shown before the question, in game mode." }
-      - image: /projects/personal/toeic-vocabulary-dashboard.webp
-        alt: { fr: "Lexis : le tableau de bord du vocabulaire, avec les mots en cours d’acquisition.", en: "Lexis: the vocabulary dashboard, with the words being learnt." }
+      - image: /projects/personal/cover.webp
+        alt: { fr: "Montage : l’aide de la commande ark dans un terminal et le code Go de wolRasp.", en: "Montage: the ark command's help in a terminal and wolRasp's Go code." }
       - image: /projects/personal/ark-help.webp
         alt: { fr: "ark : l’aide de la commande dans le terminal.", en: "ark: the command's help in the terminal." }
       - image: /projects/personal/ark-doctor.webp

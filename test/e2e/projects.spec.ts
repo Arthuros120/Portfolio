@@ -15,7 +15,7 @@ test.describe('without JavaScript', () => {
     await expect(cards.locator('h3')).toHaveText(['MonOrga', 'Ce portfolio'])
     // The others are listed by the noscript element, readable without JavaScript.
     await expect(page.locator('.project-grid__others h3')).toHaveText([
-      'Lifespanning', 'CashBah', 'RunningMap', 'SetAi', 'Kiosque visio', 'Études', 'Personnel',
+      'Lifespanning', 'CashBah', 'Lexis', 'RunningMap', 'SetAi', 'Kiosque visio', 'Études', 'Personnel',
     ])
     await expect(cards.first()).toContainText('public restreint')
     await expect(cards.first()).toContainText('40\u202F000 collaborateurs')
@@ -26,8 +26,8 @@ test('"Voir tous les projets" shows the others and moves the focus to the first 
   await gotoHydrated(page, '/')
   const cards = page.locator('ul[aria-labelledby="projects-title"] > li')
   await expect(cards).toHaveCount(2)
-  await page.getByRole('button', { name: 'Voir tous les projets (9)' }).click()
-  await expect(cards).toHaveCount(9)
+  await page.getByRole('button', { name: 'Voir tous les projets (10)' }).click()
+  await expect(cards).toHaveCount(10)
   await expect(page.getByRole('link', { name: 'Lifespanning' })).toBeFocused()
   await expect(page.getByRole('button', { name: /Voir tous les projets/ })).toHaveCount(0)
 })
@@ -50,7 +50,7 @@ test('a card shows its project\'s capture, MonOrga and a project without media k
 test('a deep link to a hidden project shows them all', async ({ page }) => {
   await gotoHydrated(page, '/?project=runningmap')
   await expect(page.getByRole('dialog')).toBeVisible()
-  await expect(page.locator('ul[aria-labelledby="projects-title"] > li')).toHaveCount(9)
+  await expect(page.locator('ul[aria-labelledby="projects-title"] > li')).toHaveCount(10)
 })
 
 test('a click anywhere on a card asks for its project', async ({ page }) => {
