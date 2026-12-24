@@ -2,7 +2,7 @@
 
 45 issues in nine phases, for Specs 21 to 29. **One issue = one branch = one pull request to `dev`**, merged in the order of the dependencies, as for the V1 (`PLAN.md`). Specs: `docs/specs/`. Mockup: `docs/mockup/v2/`.
 
-Status: **validated by Arthur on 2026-12-24, Specs 21 to 29 with it** (README decision 94), and published the same day: issues #219 to #263, milestone “Lot 2”. `V2-01` to `V2-45` are the numbers of this plan; the tables give those of GitHub. The points he still has to decide are in “Decisions expected from Arthur”.
+Status: **validated by Arthur on 2026-12-24, Specs 21 to 29 with it** (README decision 95), and published the same day: issues #219 to #263, milestone “Lot 2”. `V2-01` to `V2-45` are the numbers of this plan; the tables give those of GitHub. The points he still has to decide are in “Decisions expected from Arthur”.
 
 ## What Arthur asked for (2026-12-24)
 - “Rajoute une grosse partie d'optimisation […] le site rame trop, c'est pas normal”: phase 1, with Safari on his Mac as the device of reference (his answer the same day).

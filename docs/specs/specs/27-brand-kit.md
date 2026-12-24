@@ -1,6 +1,6 @@
 # Spec 27 — Brand kit
 
-> Status: **V2 (Lot 2), validated by Arthur on 2026-12-24 with the V2 plan (decision 94; written on 2026-12-22).** Written from his message of 2026-12-22: “créer aussi un kit de marque avec bannière et tout pour LinkedIn par exemple”. Items marked **Recommendation (V2)** are this spec’s own choices. No mockup board yet: the visuals are drawn and validated in the mockup first.
+> Status: **V2 (Lot 2), validated by Arthur on 2026-12-24 with the V2 plan (decision 95; written on 2026-12-22).** Written from his message of 2026-12-22: “créer aussi un kit de marque avec bannière et tout pour LinkedIn par exemple”. Items marked **Recommendation (V2)** are this spec’s own choices. No mockup board yet: the visuals are drawn and validated in the mockup first.
 
 ## Final need
 Wherever Arthur appears (LinkedIn, GitHub, an e-mail, a document), people recognise the site: same boat, same sea, same colours, same title typeface. The kit gives ready-to-upload files and the short rules to use them.
