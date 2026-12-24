@@ -34,9 +34,9 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
 
 Arthur’s asks of that day (README decisions 90 to 92), applied to the canvas by text replacement:
 
-- **Character at a buoy.** On the 31 boards that run the scene, the person who recommends him sits astride the buoy, a hand on
-  its flag pole, and waves when the boat arrives (astride the gunwale of the skiff at a business step; first drawn
-  standing, redrawn after his second message); the small bubble follows in the swell, leaves the pole visible and
+- **Character at a buoy.** On the 31 boards that run the scene, the person who recommends him sits against the buoy’s
+  mast, knees up and legs around it, and waves when the boat arrives (against the tower of a buoy with a light; drawn
+  standing, then astride with a long arm, redrawn after each of his messages); the small bubble follows in the swell, leaves the pole visible and
   wraps instead of being cut on a phone. Specs 04 and 20. `../boards/` and `../scene-source/` carry the same change.
 - **Colours.** New board `Couleurs` on the page “Système de design”: every value of the interface, of the blue scale and of
   the scene, by day and by night, read from the tokens the staging site served that day, and a swatch that shows on a
