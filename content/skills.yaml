@@ -18,7 +18,8 @@ skills:
   - id: php
     category: languages
     label: "PHP"
-    blurb: { fr: "De Casporama, au DUT, à CashBah, en passant par Miami.", en: "From Casporama, during my DUT, to CashBah, by way of Miami." }
+    # Arthur, 2026-12-24: "j'en ai fait beaucoup à Enedis également".
+    blurb: { fr: "De Casporama, au DUT, à CashBah, en passant par Miami, et beaucoup chez Enedis.", en: "From Casporama, during my DUT, to CashBah, by way of Miami, and a lot at Enedis." }
     icon: php
     since: "2022"
     projects: [studies, lifespanning, cashba]
@@ -36,13 +37,32 @@ skills:
     icon: sql
     since: "2021-09"
     projects: [studies, monorga]
-  - id: html-css
+  # Arthur, 2026-12-24: HTML, CSS, SCSS and Less "chacun individuellement". SCSS and Less: what the tool is, his use
+  # is his to give.
+  - id: html
     category: languages
-    label: "HTML / CSS"
-    blurb: { fr: "Partout, avec Sass ou Less selon le projet, et l’œil sur les standards du W3C.", en: "Everywhere, with Sass or Less depending on the project, and an eye on W3C standards." }
-    icon: html-css
+    label: "HTML"
+    blurb: { fr: "Partout, avec l’œil sur les standards du W3C.", en: "Everywhere, with an eye on W3C standards." }
+    icon: html
     since: "2021-09"
     projects: [portfolio]
+  - id: css
+    category: languages
+    label: "CSS"
+    blurb: { fr: "Partout, pour la mise en page de chaque interface.", en: "Everywhere, for the layout of every interface." }
+    icon: css
+    since: "2021-09"
+    projects: [portfolio]
+  - id: scss
+    category: languages
+    label: "SCSS"
+    blurb: { fr: "Le CSS avec variables, imbrication et mixins.", en: "CSS with variables, nesting and mixins." }
+    icon: scss
+  - id: less
+    category: languages
+    label: "Less"
+    blurb: { fr: "Le préprocesseur CSS aux variables et aux mixins.", en: "The CSS preprocessor with variables and mixins." }
+    icon: less
   - id: go
     category: languages
     label: "Go"
@@ -119,7 +139,7 @@ skills:
   - id: nodejs
     category: frameworks
     label: "Node.js"
-    blurb: { fr: "D’abord avec Express sur des projets personnels, puis au cœur de mes API.", en: "First with Express on personal projects, then at the heart of my APIs." }
+    blurb: { fr: "D’abord avec Express sur des projets personnels, puis pour mes API.", en: "First with Express on personal projects, then for my APIs." }
     icon: nodejs
     projects: [meet-kiosk]
   - id: react
@@ -142,6 +162,22 @@ skills:
     icon: tauri
     since: "2025-12"
     projects: [setai]
+  # Arthur, 2026-12-24: ".net, asp à Isilog", then "Rajoute next" (what the tool is: his use is his to give).
+  - id: dotnet
+    category: frameworks
+    label: ".NET"
+    blurb: { fr: "Mon stage chez Isilog, avec C#.", en: "My internship at Isilog, with C#." }
+    icon: dotnet
+  - id: aspnet
+    category: frameworks
+    label: "ASP.NET"
+    blurb: { fr: "Le framework web de .NET, pendant mon stage chez Isilog.", en: "The web framework of .NET, during my internship at Isilog." }
+    icon: dotnet
+  - id: nextjs
+    category: frameworks
+    label: "Next.js"
+    blurb: { fr: "Le framework React du rendu côté serveur.", en: "The React framework for server-side rendering." }
+    icon: nextjs
   - id: postgresql
     category: data
     label: "PostgreSQL"
@@ -196,6 +232,17 @@ skills:
     label: "Neo4j"
     blurb: { fr: "Les bases de données en graphe, vues à Polytech.", en: "Graph databases, studied at Polytech." }
     icon: neo4j
+  # Arthur, 2026-12-24: "MangoDB, S3". What the tool is: his use is his to give.
+  - id: mongodb
+    category: data
+    label: "MongoDB"
+    blurb: { fr: "La base de données orientée documents.", en: "The document database." }
+    icon: mongodb
+  - id: s3
+    category: data
+    label: "S3"
+    blurb: { fr: "Le stockage objet, compatible chez la plupart des hébergeurs.", en: "Object storage, compatible across most hosts." }
+    icon: s3
   - id: docker
     category: devops
     label: "Docker"
@@ -257,13 +304,19 @@ skills:
   - id: linux
     category: devops
     label: "Linux"
-    blurb: { fr: "Le quotidien de mes serveurs et de mes conteneurs, réseau compris.", en: "Everyday life on my servers and containers, networking included." }
+    blurb: { fr: "Sur mes serveurs et dans mes conteneurs, réseau compris.", en: "On my servers and in my containers, networking included." }
     icon: linux
-  - id: caddy-nginx
+  # Arthur, 2026-12-24: Caddy and Nginx, Prometheus and Grafana, each on its own tile.
+  - id: caddy
     category: devops
-    label: "Caddy / Nginx"
+    label: "Caddy"
     blurb: { fr: "Servir mes applications, avec FrankenPHP pour Symfony.", en: "Serving my applications, with FrankenPHP for Symfony." }
-    icon: caddy-nginx
+    icon: caddy
+  - id: nginx
+    category: devops
+    label: "Nginx"
+    blurb: { fr: "Le serveur web et reverse proxy devant mes applications.", en: "The web server and reverse proxy in front of my applications." }
+    icon: nginx
   - id: traefik
     category: devops
     label: "Traefik"
@@ -283,34 +336,41 @@ skills:
     # Arthur, 2026-12-22. The sentence says what the tool is, not what he did with it (no source yet); dates are his to give.
     blurb: { fr: "La plateforme pour déployer des applications et leurs bases.", en: "The platform for deploying apps and their databases." }
     icon: railway
-  - id: prometheus-grafana
+  - id: prometheus
     category: devops
-    label: "Prometheus / Grafana"
-    blurb: { fr: "La supervision de la marketplace, à Miami.", en: "Monitoring the marketplace, in Miami." }
-    icon: prometheus-grafana
+    label: "Prometheus"
+    blurb: { fr: "Les métriques de la marketplace, à Miami.", en: "The marketplace’s metrics, in Miami." }
+    icon: prometheus
+    since: "2025-09"
+    projects: [lifespanning]
+  - id: grafana
+    category: devops
+    label: "Grafana"
+    blurb: { fr: "Les tableaux de bord de supervision de la marketplace, à Miami.", en: "The marketplace’s monitoring dashboards, in Miami." }
+    icon: grafana
     since: "2025-09"
     projects: [lifespanning]
   - id: sonarqube
     category: quality
     label: "SonarQube"
-    blurb: { fr: "La qualité du code de mes projets, suivie à chaque version.", en: "The code quality of my projects, tracked at every version." }
+    blurb: { fr: "Pour suivre la qualité du code de mes projets, à chaque version.", en: "For tracking the code quality of my projects, at every version." }
     icon: sonarqube
   - id: checkmarx
     category: quality
     label: "Checkmarx"
-    blurb: { fr: "La recherche de failles dans le code avant la mise en production.", en: "Looking for security flaws in the code before it goes to production." }
+    blurb: { fr: "Pour chercher les failles dans le code avant la mise en production.", en: "For finding security flaws in the code before it goes to production." }
     icon: checkmarx
   - id: playwright
     category: quality
     label: "Playwright"
-    blurb: { fr: "Les parcours utilisateur testés dans un vrai navigateur.", en: "User journeys tested in a real browser." }
+    blurb: { fr: "Pour tester les parcours utilisateur dans un vrai navigateur.", en: "For testing user journeys in a real browser." }
     icon: playwright
     since: "2025-09"
     projects: [lifespanning, portfolio]
   - id: bruno
     category: quality
     label: "Bruno"
-    blurb: { fr: "Les routes de mes API, documentées et testées.", en: "The routes of my APIs, documented and tested." }
+    blurb: { fr: "Pour documenter et tester les routes de mes API.", en: "For documenting and testing the routes of my APIs." }
     icon: bruno
     projects: [setai, lifespanning]
   - id: oidc
@@ -321,7 +381,7 @@ skills:
   - id: jira
     category: project-management
     label: "Jira"
-    blurb: { fr: "Du ticket à la mise en production : le suivi de mes projets.", en: "From ticket to production: how I track my projects." }
+    blurb: { fr: "Pour suivre mes projets, du ticket à la mise en production.", en: "For tracking my projects, from ticket to production." }
     icon: jira
   - id: confluence
     category: project-management
@@ -370,5 +430,97 @@ skills:
   - id: ub-mode
     category: ai
     label: "ub-mode"
-    blurb: { fr: "Une compétence d’agent qui impose une discipline d’ingénierie logicielle à l’IA quand elle écrit ou modifie du code.", en: "An agent skill that makes AI follow software engineering discipline when it writes or changes code." }
+    blurb: { fr: "Une compétence d’agent qui oblige l’IA à travailler avec la rigueur d’un développeur quand elle écrit ou modifie du code.", en: "An agent skill that makes AI work with a developer’s rigour when it writes or changes code." }
     icon: ub-mode
+  # Arthur, 2026-12-24 (issue 201): "En IA tu peut rajouter MCP, BMAD Mehtod". Neutral sentences until he says where he used them.
+  - id: mcp
+    category: ai
+    label: "MCP"
+    blurb: { fr: "Le protocole qui relie un modèle d’IA à des outils et à des données.", en: "The protocol that connects an AI model to tools and data." }
+    icon: mcp
+  - id: bmad
+    category: ai
+    label: "BMAD Method"
+    blurb: { fr: "Une méthode agile où des agents d’IA tiennent les rôles de l’équipe.", en: "An agile method where AI agents play the team's roles." }
+    icon: bmad
+  # Arthur, 2026-12-24 (issue 201): "Rajoute peut être une rubrique pour mettre MCV, CleanArchitecture, MicroService, 3Tier APP,
+  # Rest, GraphQL, 3NFBC, DDD, Event drivent developpment, Design Pattern, TDD, Deploymen as not event". Neutral sentences
+  # He then said where (same day, his answers): Clean Architecture at Isilog, DDD and event-driven at Enedis, TDD at Isilog,
+# Miami and Enedis, GraphQL in a personal project; "3NFBC" = 3NF and BCNF; deployment as a non-event = "travailler de façon
+# à ce que le déploiement ne soit plus stressant"; SOLID and hexagonal added. The others keep a sentence on what they are.
+  - id: mvc
+    category: architecture
+    label: "MVC"
+    blurb: { fr: "Séparer le modèle, la vue et le contrôleur.", en: "Keeping model, view and controller apart." }
+    icon: mvc
+  - id: clean-architecture
+    category: architecture
+    label: "Clean Architecture"
+    blurb: { fr: "Pendant mon stage chez Isilog : le métier au centre, les frameworks en périphérie.", en: "During my internship at Isilog: business rules at the centre, frameworks at the edge." }
+    icon: clean-architecture
+  - id: microservices
+    category: architecture
+    label: "Microservices"
+    blurb: { fr: "Découper une application en services déployés séparément.", en: "Splitting an application into services deployed on their own." }
+    icon: microservices
+  - id: three-tier
+    category: architecture
+    label: "3-tier"
+    blurb: { fr: "Présentation, logique métier et données sur trois couches distinctes.", en: "Presentation, business logic and data on three separate layers." }
+    icon: three-tier
+  - id: rest
+    category: architecture
+    label: "REST"
+    blurb: { fr: "Des API construites sur les ressources et les verbes HTTP.", en: "APIs built on resources and HTTP verbs." }
+    icon: rest
+  - id: graphql
+    category: architecture
+    label: "GraphQL"
+    blurb: { fr: "Dans un projet personnel, une API où le client demande exactement ce dont il a besoin.", en: "In a personal project, an API where the client asks for exactly what it needs." }
+    icon: graphql
+  - id: normal-forms
+    category: architecture
+    label: "3NF / BCNF"
+    blurb: { fr: "Les formes normales qui évitent la redondance dans une base relationnelle.", en: "The normal forms that keep redundancy out of a relational database." }
+    icon: normal-forms
+  - id: ddd
+    category: architecture
+    label: "DDD"
+    blurb: { fr: "Chez Enedis, modéliser le logiciel au plus près du métier et de son vocabulaire.", en: "At Enedis, modelling the software on the business and its vocabulary." }
+    icon: ddd
+  - id: event-driven
+    category: architecture
+    label: "Event-driven"
+    blurb: { fr: "Chez Enedis, des composants qui communiquent par événements plutôt que par appels directs.", en: "At Enedis, components that talk through events rather than direct calls." }
+    icon: event-driven
+  - id: design-patterns
+    category: architecture
+    label: "Design patterns"
+    blurb: { fr: "Singleton, Factory, Builder, Adapter, Decorator, Strategy, Observer, Command, State, Repository et l’injection de dépendances.", en: "Singleton, Factory, Builder, Adapter, Decorator, Strategy, Observer, Command, State, Repository and dependency injection." }
+    icon: design-patterns
+  - id: tdd
+    category: architecture
+    label: "TDD"
+    blurb: { fr: "Écrire le test avant le code, chez Isilog, à Miami et chez Enedis.", en: "Writing the test before the code, at Isilog, at Miami and at Enedis." }
+    icon: tdd
+  - id: solid
+    category: architecture
+    label: "SOLID"
+    blurb: { fr: "Les cinq principes de la conception orientée objet.", en: "The five principles of object-oriented design." }
+    icon: solid
+  - id: hexagonal
+    category: architecture
+    label: "Hexagonal architecture"
+    blurb: { fr: "Le métier isolé derrière des ports et des adaptateurs.", en: "Business logic kept behind ports and adapters." }
+    icon: hexagonal
+  # Arthur, 2026-12-24, after the meaning was explained to him: "Met le". He did not say where: neutral sentence.
+  - id: cqrs
+    category: architecture
+    label: "CQRS"
+    blurb: { fr: "Séparer le code qui modifie les données de celui qui les lit.", en: "Keeping the code that changes data apart from the code that reads it." }
+    icon: cqrs
+  - id: deployment-non-event
+    category: architecture
+    label: "Deployment as a non-event"
+    blurb: { fr: "Travailler de façon à ce qu’un déploiement ne soit plus stressant.", en: "Working so that a deployment is no longer stressful." }
+    icon: deployment-non-event

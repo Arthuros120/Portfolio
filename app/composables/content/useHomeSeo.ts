@@ -19,7 +19,7 @@ export function useHomeSeo(profile: Ref<Content['profile'] | null | undefined>, 
     role: profile.value.role[lang.value],
     location: profile.value.location[lang.value],
   }))
-  // About 150 characters of facts from the content (role, city, degree) rather than the summary, which only invites to
+  // About 150 characters of facts from the content (role, city, studies) rather than the summary, which only invites to
   // sail and says nothing to a search engine (decision 77).
   const description = computed(() => profile.value && t('seo.description', {
     name: profile.value.name,

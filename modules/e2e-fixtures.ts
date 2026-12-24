@@ -1,6 +1,7 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { defineNuxtModule } from '@nuxt/kit'
+import { parse } from 'yaml'
 
 /** The fixture pages, `test/fixtures/<Name>Fixture.vue` served at `/e2e/<name>`. */
 const FIXTURES = ['modal', 'anchors', 'bubbles', 'projects', 'recommendations', 'posts']
@@ -27,6 +28,7 @@ export default defineNuxtModule({
     // Stand-in CVs where `cv.yaml` points, so the smoke test can follow the link (Spec 16). In production the content
     // guard requires Arthur's real files.
     nuxt.hook('nitro:build:public-assets', (nitro) => {
+      if (!cvOffered(nuxt.options.rootDir)) return
       for (const locale of ['fr', 'en']) {
         const file = join(nitro.options.output.publicDir, 'cv', `arthur-hamelin-cv-${locale}.pdf`)
         mkdirSync(dirname(file), { recursive: true })
@@ -35,3 +37,13 @@ export default defineNuxtModule({
     })
   },
 })
+
+/**
+ * Whether `content/cv.yaml` offers a CV: while it does not, the e2e build gets no stand-in either, so the tests see
+ * the site as production serves it (Spec 16).
+ * @param root The repository's root.
+ * @returns False when the YAML says `offered: false`.
+ */
+function cvOffered(root: string): boolean {
+  return parse(readFileSync(join(root, 'content/cv.yaml'), 'utf8')).offered !== false
+}

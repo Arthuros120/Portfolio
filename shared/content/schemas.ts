@@ -62,7 +62,12 @@ const cvFile = z.strictObject({
   language: z.enum(['fr', 'en']).optional(),
 })
 
-export const cvSchema = z.strictObject({ fr: cvFile, en: cvFile })
+export const cvSchema = z.strictObject({
+  /** False while no CV is offered: the site shows no download and the build needs no PDF (Spec 16). */
+  offered: z.boolean().default(true),
+  fr: cvFile,
+  en: cvFile,
+})
 
 /** One entry per file of `content/`, named after the file. */
 export const contentSchemas = {
