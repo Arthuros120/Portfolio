@@ -9,8 +9,8 @@ const sets = {
   'simple-icons': require('@iconify-json/simple-icons/icons.json'),
   'lucide': require('@iconify-json/lucide/icons.json'),
 }
-// The `icon` keys of content/skills.yaml. AWS, Codex and Evidence have no free mark, SQL and RAG
-// are not brands: neutral pictograms (mockup v8). A tile for two tools shows the first one's mark. ub-mode has none: its initials are shown.
+// The `icon` keys of content/skills.yaml. AWS, Codex and Evidence have no free mark, SQL, RAG, BMAD
+// and the architecture methods are not brands: neutral pictograms (mockup v8). A tile for two tools shows the first one's mark. ub-mode has none: its initials are shown.
 const marks = {
   'typescript': 'simple-icons:typescript',
   'javascript': 'simple-icons:javascript',
@@ -80,6 +80,23 @@ const marks = {
   'cursor': 'simple-icons:cursor',
   'pytorch': 'simple-icons:pytorch',
   'rag': 'lucide:search',
+  'mcp': 'simple-icons:modelcontextprotocol',
+  'bmad': 'lucide:workflow',
+  'mvc': 'lucide:layout-grid',
+  'clean-architecture': 'lucide:layers',
+  'microservices': 'lucide:boxes',
+  'three-tier': 'lucide:server',
+  'rest': 'lucide:arrow-left-right',
+  'graphql': 'simple-icons:graphql',
+  'normal-forms': 'lucide:table',
+  'ddd': 'lucide:shapes',
+  'event-driven': 'lucide:zap',
+  'design-patterns': 'lucide:puzzle',
+  'tdd': 'lucide:flask-conical',
+  'solid': 'lucide:square-stack',
+  'hexagonal': 'lucide:hexagon',
+  'cqrs': 'lucide:split',
+  'deployment-non-event': 'lucide:rocket',
 }
 const lines = Object.entries(marks).map(([key, name]) => {
   const [set, icon] = name.split(':')

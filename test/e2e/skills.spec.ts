@@ -11,10 +11,10 @@ test.describe('without JavaScript', () => {
   test('every group and tool is readable in the static HTML', async ({ page }) => {
     await page.goto('/')
     const section = page.locator('#skills')
-    await expect(section.locator('h3')).toHaveText(['Langages', 'Frameworks', 'Données', 'DevOps et outils', 'Qualité et sécurité', 'Gestion de projet', 'IA'])
+    await expect(section.locator('h3')).toHaveText(['Langages', 'Frameworks', 'Données', 'DevOps et outils', 'Qualité et sécurité', 'Gestion de projet', 'IA', 'Architecture et méthodes'])
     // Every tool is in the HTML for search engines (decision 76), its sentence too.
-    await expect(section.locator('.skill__tile')).toHaveCount(70)
-    await expect(section.locator('.skill__blurb')).toHaveCount(70)
+    await expect(section.locator('.skill__tile')).toHaveCount(87)
+    await expect(section.locator('.skill__blurb')).toHaveCount(87)
     await expect(section.getByRole('button', { name: 'Odoo' })).toHaveCount(1)
   })
 })
@@ -46,12 +46,12 @@ test('every tool shows at once, the marks not sent with the page load behind a s
     await held
     await route.continue()
   })
-  await expect(section.locator('.skill__tile')).toHaveCount(70)
+  await expect(section.locator('.skill__tile')).toHaveCount(87)
   await expect(section.getByRole('button', { name: /Voir tous les outils/ })).toHaveCount(0)
   await section.scrollIntoViewIfNeeded()
-  await expect(section.locator('.skill__mark--waiting')).toHaveCount(49)
+  await expect(section.locator('.skill__mark--waiting')).toHaveCount(63)
   release(undefined)
   await expect(section.locator('.skill__mark--waiting')).toHaveCount(0)
   // ub-mode has no free mark: its initials.
-  await expect(section.locator('svg.skill__mark')).toHaveCount(69)
+  await expect(section.locator('svg.skill__mark')).toHaveCount(86)
 })
