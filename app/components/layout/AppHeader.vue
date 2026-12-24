@@ -8,7 +8,7 @@ const anchor = useHomeAnchor()
 
 const direct = ['path', 'projects', 'skills'] as const
 const more = useShownSections(['about', 'recommendations', 'posts'] as const)
-useHeaderDock(useTemplateRef<HTMLElement>('header'))
+useHeaderDock(useTemplateRef<HTMLElement>('header'), useTemplateRef<HTMLElement>('dock'))
 const moreOpen = ref(false)
 // The section being read: its link is marked, and "Plus" when it holds it (mockup board Main, issue 180).
 const current = useCurrentSection()
@@ -107,6 +107,7 @@ const moreCurrent = computed(() => more.value.some(id => id === current.value))
       </div>
     </div>
     <div
+      ref="dock"
       class="hp"
       aria-hidden="true"
     >
@@ -120,9 +121,9 @@ const moreCurrent = computed(() => more.value.some(id => id === current.value))
 </template>
 
 <style lang="scss" scoped>
-// The docked wave line (mockup v7 `.hp`), driven by useHeaderDock.
+// The docked wave line (mockup v7 `.hp`), driven by useHeaderDock. The boat moves with `transform` and the line
+// behind it with `clip-path`: a change of `left` or `width` would lay the header out at each scroll frame (Spec 18).
 $wave: 12px;
-$along: calc(4% + var(--hp-p, 0) * 92%);
 
 .hp {
   display: none;
@@ -170,24 +171,23 @@ $along: calc(4% + var(--hp-p, 0) * 92%);
   position: absolute;
   bottom: 0;
   left: 0;
-  width: $along;
+  width: 100%;
   height: $wave;
-  overflow: hidden;
+  clip-path: inset(0 calc(100% - var(--hp-s, 0px)) 0 0);
 
   :deep(svg) {
     display: block;
-    width: 100vw;
+    width: 100%;
   }
 }
 
 .hp-b {
   position: absolute;
   bottom: 1px;
-  left: $along;
+  left: 0;
   width: 2.1rem;
-  margin-left: -1.05rem;
   transform-origin: 50% 100%;
-  transform: scale(var(--hp-k, 0.55));
+  transform: translateX(var(--hp-b, 0px)) scale(var(--hp-k, 0.55));
 }
 
 .nav-link {
