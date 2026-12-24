@@ -26,4 +26,9 @@ describe('findMissingFiles', () => {
       'public/og/og-en.png (sharing image, 1200×630) does not exist',
     ])
   })
+
+  it('needs no CV while none is offered', () => {
+    const content = { cv: { offered: false, fr: { file: '/cv/fr.pdf' }, en: { file: '/cv/en.pdf' } } } as unknown as Content
+    expect(findMissingFiles(content, '/nowhere').filter(message => message.includes('cv.yaml'))).toEqual([])
+  })
 })

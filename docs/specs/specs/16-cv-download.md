@@ -15,6 +15,7 @@ Recruiters can download Arthur’s CV in one click, in the visitor’s language.
 - **Optional:** Umami event on download (Spec 17).
 
 - **As built (#39, decision 46):** size read from `public/` at build and shown as “PDF, N ko”; a locale without its own file uses the other one and the label says “PDF en anglais” / “PDF in French”; the contact card shows “Mis à jour le {date}” once `updated` is a date. The e2e build writes a stand-in PDF for the link test; production keeps requiring the real files.
+- **Withdrawn for now (Arthur, 2026-12-24, decision 88):** "Retire le téléchargement en attendant": both CVs say he holds the engineering degree, which waits for his TOEIC. `cv.yaml` says `offered: false`: no CV link anywhere (hero, header, phone menu, contact card), the PDFs are out of `public/` so their address answers 404, and neither the strict guard nor the e2e build needs them. They stay in the public repo's git history (not rewritten). To bring the download back: corrected PDFs in `public/cv/`, `offered: true`, `updated` set to their date.
 
 ## V2: the files are generated (Spec 23)
 - **Arthur, 2026-12-21:** the CV is built from the content files at each build, in a site style and an ATS style, each in one page and in a full version (Spec 23). The download above keeps its place and its file names (the one-page site style); “Autres formats” beside it lists the three other files (**Recommendation (V2)**, mockup V2, board “Télécharger le CV”). Until Spec 23 ships, the rules below stand.

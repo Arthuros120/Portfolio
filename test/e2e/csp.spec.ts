@@ -53,8 +53,12 @@ test('the 404 and the CV link break no rule of the CSP', async ({ page }) => {
   await page.goto('/404.html')
   await expect(page.getByRole('heading', { level: 1, name: 'Cap perdu' })).toBeVisible()
   await gotoHydrated(page, '/')
-  const download = page.waitForEvent('download')
-  await page.locator('a[download][href^="/cv/"]').first().click()
-  await download
+  // No link while cv.yaml offers no CV (Spec 16): cv.spec checks that case.
+  const cv = page.locator('a[download][href^="/cv/"]')
+  if (await cv.count()) {
+    const download = page.waitForEvent('download')
+    await cv.first().click()
+    await download
+  }
   expect(violations).toEqual([])
 })

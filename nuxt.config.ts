@@ -106,7 +106,7 @@ export default defineNuxtConfig({
      */
     'nitro:build:public-assets'(nitro) {
       writeErrorPages(nitro.options.output.publicDir)
-      if (process.env.E2E_FIXTURES !== 'true') return
+      if (process.env.E2E_FIXTURES !== 'true' || !cvOffered()) return
       for (const locale of ['fr', 'en']) {
         const file = join(nitro.options.output.publicDir, 'cv', `arthur-hamelin-cv-${locale}.pdf`)
         mkdirSync(dirname(file), { recursive: true })
@@ -318,4 +318,13 @@ function contentLastChange() {
   catch {
     return new Date().toISOString().slice(0, 10)
   }
+}
+
+/**
+ * Whether `content/cv.yaml` offers a CV: while it does not, the e2e build gets no stand-in either, so the tests see
+ * the site as production serves it (Spec 16).
+ * @returns False when the YAML says `offered: false`.
+ */
+function cvOffered() {
+  return parse(readFileSync(new URL('./content/cv.yaml', import.meta.url), 'utf8')).offered !== false
 }
