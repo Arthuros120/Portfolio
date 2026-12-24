@@ -15,7 +15,7 @@ Production-ready static output, solid SEO, friendly errors, and CI that builds, 
 - Open Graph + Twitter card tags per locale; OG image 1200×630 per locale (`[TO PROVIDE]`, static file, blocked in production by Spec 14 if missing).
 - Structured data (**Must**, semantic web): JSON-LD `WebSite` + `ProfilePage` + `Person`, with Arthur’s education, jobs, own business, skills and projects, **generated at build from the content files** as defined in **Spec 06** (Semantic web). No invented data, no hand-written JSON-LD.
 - The site’s public base URL is one configuration value: **`https://arthurhamelin.fr`** (chosen by Arthur, 2026-12-14; the `www` form redirects to it); canonical, `hreflang`, Open Graph URLs, sitemap and JSON-LD identifiers all derive from it. One URL form only (trailing slash policy fixed once, the other form redirects).
-- Meta description per locale from the profile content (120 to 160 characters: role, city, degree), title pattern `Arthur Hamelin — <role> à <city>` (decision 77); `<link rel="me">` for each social profile.
+- Meta description per locale from the profile content (120 to 160 characters: role, city, studies; no degree stated as obtained until Arthur confirms it, decision 85), title pattern `Arthur Hamelin — <role> à <city>` (decision 77); `<link rel="me">` for each social profile.
 - `sitemap.xml` carries `lastmod` from the content’s last change; `robots.txt` points to it and allows everything except error and preview pages.
 - `sitemap.xml` (both locales, with alternates) and `robots.txt` generated at build. Prefer the official Nuxt SEO modules over custom code.
 - Semantic headings (one `h1`), descriptive link texts, `alt` on images.
