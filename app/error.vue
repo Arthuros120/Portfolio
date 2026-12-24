@@ -67,6 +67,8 @@ const uiLocale = computed(() => (locale.value === 'en' ? en : fr))
 </template>
 
 <style lang="scss" scoped>
+@use "~/assets/scss/mixins" as *;
+
 // Mockup `.er-*`: the words under the band, centred.
 .error-page__body {
   width: min(100%, 40rem);
@@ -87,10 +89,7 @@ const uiLocale = computed(() => (locale.value === 'en' ? en : fr))
 }
 
 .error-page__title {
-  margin: 0 0 0.75rem;
-  color: var(--ui-text-highlighted);
-  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
-  line-height: 1.04;
+  @include section-title;
 }
 
 .error-page__text {

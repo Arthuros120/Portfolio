@@ -1,6 +1,9 @@
 // @ts-check
 import withNuxt from './.nuxt/eslint.config.mjs'
 
+/** The boat scene's layers (app/scene/), each allowed to import only the ones before it. */
+const sceneLayers = ['core', 'model', 'simulation', 'draw', 'engine']
+
 export default withNuxt(
   {
     ignores: ['docs/**', 'assets/**'],
@@ -30,4 +33,13 @@ export default withNuxt(
       'jsdoc/require-returns': 'error',
     },
   },
+  ...sceneLayers.slice(0, -1).map((layer, index) => ({
+    files: [`app/scene/${layer}/**/*.ts`],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [{
+        group: sceneLayers.slice(index + 1).map(later => `**/${later}/**`),
+        message: `app/scene/${layer}/ must not depend on a later layer (${sceneLayers.join(', ')}).`,
+      }] }],
+    },
+  })),
 )

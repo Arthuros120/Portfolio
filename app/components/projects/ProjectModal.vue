@@ -1,29 +1,17 @@
 <script setup lang="ts">
-import type { Collections } from '@nuxt/content'
+import type { Project } from '~/types/content'
 import type { Step } from '#shared/content/path'
-
-type Project = Collections['projects']['projects'][number]
 
 // The details of one project (Spec 05, mockup v9 board EtatProjet): its rich description beside a bento of its
 // media, opened by `?project=<id>`. A tile opens the lightbox, `&image=<n>` counted from 1. An unknown project opens
 // nothing.
 const props = defineProps<{ projects: Project[], path: Step[] }>()
 
-const { locale, t } = useI18n()
+const { t } = useI18n()
 const route = useRoute()
-const { id, close } = useDetailModal('project')
-const lang = computed(() => locale.value as 'fr' | 'en')
-const { data: skills } = useContentData('skills')
-const labels = computed(() => new Map((skills.value?.skills ?? []).map(skill => [skill.id, skill.label])))
-// The last project shown stays while the modal closes, so its content does not vanish during the closing animation.
-const shown = shallowRef<Project | null>(null)
-watchEffect(() => {
-  if (!id.value) return
-  const project = props.projects.find(candidate => candidate.id === id.value)
-  // A stale link drops its query rather than open an empty window.
-  if (project) shown.value = project
-  else close()
-})
+const lang = useLang()
+const labels = useSkillLabels()
+const shown = useShownDetail('project', id => props.projects.find(project => project.id === id))
 
 /** The step the project belongs to, by its short name (“Enedis”). */
 const step = computed(() => {
@@ -76,7 +64,7 @@ function lightboxOf(index: number) {
         <p class="project-details__summary">
           {{ shown.summary[lang] }}
         </p>
-        <!-- HTML made at build from the content's Markdown, with raw HTML escaped (nuxt.config.ts). -->
+        <!-- HTML made at build from the content's Markdown, with raw HTML escaped (modules/content-transform.ts). -->
         <!-- eslint-disable vue/no-v-html -->
         <div
           class="project-details__description"

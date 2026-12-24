@@ -7,9 +7,9 @@ import harbourOffice from '~/assets/svg/bands/harbour-office.svg'
 // `annex`: the header and footer link back to the home page's sections (useHomeAnchor).
 definePageMeta({ annex: true, i18n: { paths: { fr: '/mentions-legales', en: '/legal-notice' } } })
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
 const localePath = useLocalePath()
-const lang = computed(() => locale.value as 'fr' | 'en')
+const lang = useLang()
 const { data: legal } = await useContentData('legal')
 const { data: profile } = await useContentData('profile')
 
@@ -22,7 +22,7 @@ useSeoMeta({
 const updated = computed(() => {
   const date = legal.value?.updated
   if (!date || date.startsWith('[')) return date
-  return new Intl.DateTimeFormat(locale.value, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date))
+  return longDate(date, lang.value)
 })
 const mailto = computed(() => `mailto:${legal.value?.publisher.email}`)
 

@@ -9,10 +9,14 @@ Install [mise](https://mise.jdx.dev), run `mise install` (Node and pnpm versions
 | Path | Content |
 |---|---|
 | `app/` | Nuxt application (pages, components, styles, app config) |
-| `app/components/` | Components by domain: `layout/` (header, footer, menus), `scene/` (boat scene and waves), `steps/`, `projects/`, `sections/` (other home sections), `legal/`, `errors/`, `shared/`; Nuxt names them by file name alone |
-| `app/scene/` | Boat scene on a canvas: `engine/` (host, worker, simulation, layout, types, maths), `draw/` (each part of the picture), `model/` (content turned into stops, timeline and mini-map) |
+| `app/components/` | Components by domain: `layout/` (header, footer, menus), `scene/` (boat scene), `waves/` (section waves, sea crossing), `steps/`, `projects/`, `skills/`, `about/`, `recommendations/`, `posts/`, `contact/`, `legal/`, `errors/`, `shared/`; Nuxt names them by file name alone |
+| `app/composables/` | Composables by role: `content/` (what pages read from `content/`), `navigation/` (anchors, modals, links), `layout/` (header dock, accessibility settings), `scene/`; auto-imported from every folder, like `app/utils/` |
+| `app/scene/` | Boat scene on a canvas, in layers that only import the ones before them (ESLint checks it): `core/` (constants, maths, palette, layout, types), `model/` (content turned into stops, timeline and mini-map), `simulation/` (what moves), `draw/` (each part of the picture), `engine/` (host, worker, frame loop) |
+| `app/assets/scss/` | Global SCSS and `_mixins.scss`, the patterns that several components share |
 | `app/assets/svg/` | Static drawings as SVG files (boat, page bands, contact port, icons), inlined by `nuxt-svgo` and optimised at build; `scripts/page-bands.mjs` writes `bands/` from the mockup |
 | `content/` | Site content in YAML, read with Nuxt Content (`content.config.ts`) and validated at build time (`shared/content/schemas.ts`, `modules/content-guard/`) |
+| `modules/` | Local Nuxt modules, added by Nuxt itself: content validation and placeholder guard, content transforms, static error pages, chunk hints, e2e fixtures |
+| `config/` | The long settings of `nuxt.config.ts`: security headers, inline scripts, sitemap date |
 | `docs/specs/` | Specification pack (French notice `README.md`, `GLOBAL.md`, `AGENTS.md`, `specs/01` to `specs/20`) |
 | `docs/plan/` | Development plan (`PLAN.md`) and one file per issue (`issues/`) |
 | `docs/mockup/` | Site mockup v10: board files, canvas layout and the boat scene source |

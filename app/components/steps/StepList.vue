@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Step } from '#shared/content/path'
-import { orderedSteps, parallelSteps } from '#shared/content/steps'
+import { orderedSteps, parallelTitles } from '#shared/content/steps'
 
 // The step list under the scene (Spec 04, Step list; Spec 06, Semantic HTML): every visible step as a card, the
 // indexable source of the path, readable without JavaScript. A card opens its step's details (`?step=<id>`) and
@@ -11,11 +11,10 @@ const props = defineProps<{
   position: number
 }>()
 
-const { locale, t } = useI18n()
-const route = useRoute()
-const linkHash = useLinkHash()
-const lang = computed(() => locale.value as 'fr' | 'en')
-const steps = computed(() => orderedSteps(props.path).filter(step => !step.hidden))
+const { t } = useI18n()
+const detailsOf = useDetailLink('step')
+const lang = useLang()
+const steps = computed(() => orderedSteps(props.path))
 const callNumber = computed(() => steps.value.length + 1)
 
 /**
@@ -29,24 +28,6 @@ function stateOf(number: number): string {
 }
 
 /**
- * The URL of a step's details: this page with `?step=<id>`, as useDetailModal reads it.
- * @param id The step.
- * @returns The route.
- */
-function detailsOf(id: string) {
-  return { query: { ...route.query, step: id }, hash: linkHash.value }
-}
-
-/**
- * The visible steps that ran alongside one step, for the line read by screen readers.
- * @param step The step.
- * @returns Their titles, or nothing.
- */
-function alongside(step: Step): string {
-  return parallelSteps(props.path, step).filter(other => !other.hidden).map(other => other.title[lang.value]).join(', ')
-}
-
-/**
  * What the card leaves to the details, as one line for screen readers and search engines: the place, the steps
  * alongside and the keywords. One paragraph rather than an element each and a list item per keyword: the cards were a
  * quarter of the page's first HTML (issue 146).
@@ -54,7 +35,7 @@ function alongside(step: Step): string {
  * @returns The line, or an empty string.
  */
 function hiddenFacts(step: Step): string {
-  const parallel = alongside(step)
+  const parallel = parallelTitles(props.path, step, lang.value)
   return [
     step.place?.city,
     parallel && t('steps.parallel', { list: parallel }),

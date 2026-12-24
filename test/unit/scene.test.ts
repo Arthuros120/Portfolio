@@ -1,12 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { layersOf } from '../../app/scene/draw/islands'
-import { computeGeometry } from '../../app/scene/engine/layout'
-import { isBuoy } from '../../app/scene/draw/markers'
+import { layersOf } from '../../app/scene/draw/islands/islands'
+import { computeGeometry } from '../../app/scene/core/layout'
 import { mapLanes, sideStops } from '../../app/scene/model/minimap'
 import { toMapEntries, toSceneStops } from '../../app/scene/model/stops'
 import { computeTimeline } from '../../app/scene/model/timeline'
-import type { SceneView } from '../../app/scene/engine/types'
+import type { SceneView } from '../../app/scene/core/types/view'
 import type { Step } from '../../shared/content/path'
 
 // The boat scene's engine (#80): its layout, its stops and its palette tokens (Spec 04).
@@ -57,7 +56,7 @@ describe('scene timeline', () => {
     step('internship', '2023-04', { end: '2023-06', kind: 'internship' }),
     step('job', '2023-09', { end: 'present' }),
   ], words)
-  const timeline = computeTimeline(stops, isBuoy)
+  const timeline = computeTimeline(stops)
 
   it('ends each period where the voyage stands at its end date', () => {
     // The school ends in June 2023, between the internship (April) and the job (September).
@@ -97,7 +96,7 @@ describe('scene islands', () => {
     step('grid', '2023-09', { end: 'present', scene: 'grid' }),
     step('club', '2025-01', { end: 'present', scene: 'club', kind: 'business' }),
   ], words)
-  const timeline = computeTimeline(stops, isBuoy)
+  const timeline = computeTimeline(stops)
   const geometry = computeGeometry({ width: 1280, height: 735, pixelRatio: 1, textZone: 0, minimapBottom: 0 }, stops.length)
   /**
    * The islands the view shows with the boat at a stop.
@@ -128,7 +127,7 @@ describe('scene mini-map', () => {
     step('club', '2025-01', { end: 'present', scene: 'club', kind: 'business' }),
   ]
   const stops = toSceneStops(path, words)
-  const timeline = computeTimeline(stops, isBuoy)
+  const timeline = computeTimeline(stops)
 
   it('put overlapping periods on separate lanes, and keep running ones open', () => {
     const lanes = mapLanes(stops, timeline)

@@ -1,24 +1,15 @@
 <script setup lang="ts">
 import type { Step } from '#shared/content/path'
-import { orderedSteps, parallelSteps } from '#shared/content/steps'
+import { orderedSteps, parallelTitles } from '#shared/content/steps'
 
 // The details of one step (Spec 04, "Learn more"; mockup v9 `.dlg`): everything path.yaml says about it, opened by
 // `?step=<id>` from a card, a deep link or the scene. An unknown or hidden step opens nothing.
 const props = defineProps<{ path: Step[] }>()
 
-const { locale, t } = useI18n()
-const { id, close } = useDetailModal('step')
-const lang = computed(() => locale.value as 'fr' | 'en')
-const visible = computed(() => orderedSteps(props.path).filter(step => !step.hidden))
-// The last step shown stays while the modal closes, so its content does not vanish during the closing animation.
-const shown = shallowRef<Step | null>(null)
-watchEffect(() => {
-  if (!id.value) return
-  const step = visible.value.find(candidate => candidate.id === id.value)
-  // A stale or hidden link drops its query rather than open an empty window.
-  if (step) shown.value = step
-  else close()
-})
+const { t } = useI18n()
+const lang = useLang()
+// A hidden step is not among the ordered ones: its link opens nothing.
+const shown = useShownDetail('step', id => orderedSteps(props.path).find(step => step.id === id))
 
 // Opened from the scene's recommendation link (Spec 20, no room for bubbles): the window shows them first. The
 // section exists once the window has drawn its content, a frame or two after opening.
@@ -42,10 +33,7 @@ const place = computed(() => {
 })
 
 /** The visible steps that ran alongside this one. */
-const alongside = computed(() => {
-  if (!shown.value) return ''
-  return parallelSteps(props.path, shown.value).filter(other => !other.hidden).map(other => other.title[lang.value]).join(', ')
-})
+const alongside = computed(() => shown.value ? parallelTitles(props.path, shown.value, lang.value) : '')
 </script>
 
 <template>
@@ -152,6 +140,8 @@ const alongside = computed(() => {
 </template>
 
 <style lang="scss" scoped>
+@use "~/assets/scss/mixins" as *;
+
 // Mockup v9 `.dbody`: dates and place as chips, the summary larger, details as a list, the recommendations on a
 // tinted foot.
 .step-details__organization {
@@ -239,14 +229,7 @@ const alongside = computed(() => {
   list-style: none;
 
   li {
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.375rem;
-    background: var(--ui-bg-elevated);
-    box-shadow: inset 0 0 0 1px var(--ui-border-accented);
-    color: var(--ui-text-highlighted);
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1rem;
+    @include tag;
   }
 }
 

@@ -1,3 +1,5 @@
+@use "~/assets/scss/mixins" as *;
+
 // Mockup v9 `.steps`, `.step`: each card is a port of call, opened by a band of sea whose bottom edge is the site's
 // wave. The band is pale for a step to come, denser once passed, full at the boat's stop.
 $radius: 0.85rem;
@@ -9,18 +11,11 @@ $radius: 0.85rem;
 }
 
 .step-list__title {
-  margin: 0 0 0.75rem;
-  color: var(--ui-text-highlighted);
-  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
-  line-height: 1.04;
+  @include section-title;
 }
 
 .step-list__lead {
-  max-width: 38rem;
-  margin: -0.35rem 0 1.5rem;
-  font-size: 1.125rem;
-  line-height: 1.5;
-  text-wrap: pretty;
+  @include section-lead;
 }
 
 .step-list__cards {
@@ -31,13 +26,7 @@ $radius: 0.85rem;
   padding: 0;
   list-style: none;
 
-  @media (min-width: 40rem) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @media (min-width: 64rem) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  @include three-columns;
 }
 
 .step-card {

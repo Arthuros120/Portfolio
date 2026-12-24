@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Step } from '#shared/content/path'
-import { parallelSteps } from '#shared/content/steps'
+import { parallelTitles } from '#shared/content/steps'
 
 // The current step written beside the boat (Spec 04, Banner format; mockup `.now`): real HTML over the picture, the
 // same facts as its card in the step list. In the sky from 75rem, under the mini-map below that.
@@ -16,10 +16,9 @@ const props = defineProps<{
   voices?: number
 }>()
 
-const { locale, t } = useI18n()
-const route = useRoute()
-const linkHash = useLinkHash()
-const lang = computed(() => locale.value as 'fr' | 'en')
+const { t } = useI18n()
+const detailsOf = useDetailLink('step')
+const lang = useLang()
 // The details open scrolled to the recommendations when the link below asks for them.
 const detailsAt = useState<string>('step-details-at', () => '')
 
@@ -27,10 +26,7 @@ const detailsAt = useState<string>('step-details-at', () => '')
 const dates = computed(() => props.step ? stepDates(props.step, { locale: lang.value, today: t('scene.today') }) : [])
 
 /** The visible steps that ran alongside this one. */
-const alongside = computed(() => {
-  if (!props.step) return ''
-  return parallelSteps(props.path, props.step).map(other => other.title[lang.value]).join(', ')
-})
+const alongside = computed(() => props.step ? parallelTitles(props.path, props.step, lang.value) : '')
 </script>
 
 <template>
@@ -97,7 +93,7 @@ const alongside = computed(() => {
       </ul>
       <p class="step-text__actions">
         <NuxtLink
-          :to="{ query: { ...route.query, step: step.id }, hash: linkHash }"
+          :to="detailsOf(step.id)"
           :prefetch="false"
           aria-haspopup="dialog"
           class="step-text__more"
@@ -106,7 +102,7 @@ const alongside = computed(() => {
         </NuxtLink>
         <NuxtLink
           v-if="voices"
-          :to="{ query: { ...route.query, step: step.id }, hash: linkHash }"
+          :to="detailsOf(step.id)"
           :prefetch="false"
           aria-haspopup="dialog"
           class="step-text__more"

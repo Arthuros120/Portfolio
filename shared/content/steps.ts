@@ -67,6 +67,17 @@ export function parallelSteps(path: Step[], step: Step): Step[] {
 }
 
 /**
+ * The titles of the steps that ran alongside one, for the line that names them.
+ * @param path Every step of `path.yaml`.
+ * @param step The step.
+ * @param lang The visitor's language.
+ * @returns The titles separated by commas, or an empty string.
+ */
+export function parallelTitles(path: Step[], step: Step, lang: 'fr' | 'en'): string {
+  return parallelSteps(path, step).map(other => other.title[lang]).join(', ')
+}
+
+/**
  * Whether a step is still running.
  * @param step A step.
  * @returns True when it ends at `present`.
