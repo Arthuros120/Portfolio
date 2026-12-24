@@ -31,13 +31,13 @@ projects:
     step: enedis-apprentice
     media:
       - image: /projects/monorga/annuaire.svg
-        alt: { fr: "Illustration d’un annuaire : une recherche, une liste de fiches et des filtres.", en: "Illustration of a directory: a search, a list of profile cards and filters." }
+        alt: { fr: "Un annuaire dessiné : la recherche, les fiches et les filtres.", en: "A drawn directory: the search, the profile cards and the filters." }
       - image: /projects/monorga/organigramme.svg
-        alt: { fr: "Illustration d’un organigramme en arbre.", en: "Illustration of a tree-shaped organisation chart." }
+        alt: { fr: "Un organigramme dessiné en arbre.", en: "An organisation chart drawn as a tree." }
       - image: /projects/monorga/pilotage.svg
-        alt: { fr: "Illustration du pilotage : un tableau de suivi des priorités.", en: "Illustration of steering: a board tracking priorities." }
+        alt: { fr: "Le tableau qui suit les priorités, en illustration.", en: "The board that tracks priorities, as an illustration." }
       - image: /projects/monorga/livraison.svg
-        alt: { fr: "Illustration de la livraison : une chaîne d’intégration jusqu’à la mise en production.", en: "Illustration of delivery: a pipeline up to production." }
+        alt: { fr: "Le chemin du code jusqu’à la production, en illustration.", en: "The path of the code to production, as an illustration." }
   - id: portfolio
     title: { fr: "Ce portfolio", en: "This portfolio" }
     kind: { fr: "Site web", en: "Website" }
@@ -94,25 +94,25 @@ projects:
       - video: /projects/lifespanning/tour.mp4
         poster: /projects/lifespanning/tour-poster.webp
         captions: { fr: /projects/lifespanning/tour.fr.vtt, en: /projects/lifespanning/tour.en.vtt }
-        alt: { fr: "Vidéo de présentation sans son, sous-titrée : la carte des lieux de soins, une fiche, les filtres, la connexion à deux facteurs, l’administration et l’espace gérant.", en: "Silent presentation video with captions: the treatment location map, a location card, the filters, two-factor sign-in, the administration and the manager area." }
+        alt: { fr: "On cherche un lieu de soins sur la carte, on ouvre sa fiche et on filtre. Puis on se connecte avec un code pour voir l’administration et l’espace gérant.", en: "Finding a treatment location on the map, opening its card and filtering. Then signing in with a code to see the administration and the manager area." }
       - image: /projects/lifespanning/treatment-map.webp
-        alt: { fr: "Carte des lieux de soins : regroupements, épingles et remises. Lieux fictifs, fond de carte OpenStreetMap à la place de Google Maps.", en: "Treatment location map: clusters, pins and discounts. Fictional locations, OpenStreetMap basemap in place of Google Maps." }
+        alt: { fr: "La carte des lieux de soins et leurs remises. Les lieux sont fictifs, sur un fond OpenStreetMap.", en: "The map of treatment locations and their discounts. The locations are fictional, on an OpenStreetMap basemap." }
       - image: /projects/lifespanning/location-card.webp
-        alt: { fr: "Fiche d’un lieu ouverte depuis son épingle, avec le lien vers ses soins.", en: "A location card opened from its pin, with the link to its treatments." }
+        alt: { fr: "Un clic sur une épingle ouvre la fiche du lieu et mène à ses soins.", en: "A click on a pin opens the location’s card and leads to its treatments." }
       - image: /projects/lifespanning/treatment-filters.webp
-        alt: { fr: "Filtres par type de soin, à côté de la carte.", en: "Filters by treatment type, next to the map." }
+        alt: { fr: "On filtre la carte par type de soin.", en: "Filtering the map by type of treatment." }
       - image: /projects/lifespanning/sign-in.webp
-        alt: { fr: "Page de connexion de l’application.", en: "The application's sign-in page." }
+        alt: { fr: "La page de connexion.", en: "The sign-in page." }
       - image: /projects/lifespanning/two-factor.webp
-        alt: { fr: "Vérification en deux étapes, par un code à six chiffres.", en: "Two-step verification with a six-digit code." }
+        alt: { fr: "Un code à six chiffres confirme la connexion.", en: "A six-digit code confirms the sign-in." }
       - image: /projects/lifespanning/admin-dashboard.webp
-        alt: { fr: "Tableau de bord d’administration : nombre de lieux, de soins et remise moyenne, sur des données fictives.", en: "Administration dashboard: number of locations and treatments and the average discount, on fictional data." }
+        alt: { fr: "Le tableau de bord d’administration : lieux, soins et remise moyenne, avec des données fictives.", en: "The administration dashboard: locations, treatments and average discount, with fictional data." }
       - image: /projects/lifespanning/admin-locations.webp
-        alt: { fr: "Administration : la liste des lieux.", en: "Administration: the list of locations." }
+        alt: { fr: "La liste des lieux, côté administration.", en: "The list of locations, on the administration side." }
       - image: /projects/lifespanning/admin-listing.webp
-        alt: { fr: "Administration : recherche de lieux par type et par rayon, avec l’aperçu de la zone sur la carte.", en: "Administration: searching locations by type and radius, with a preview of the area on the map." }
+        alt: { fr: "On cherche des lieux par type et par rayon, et la carte montre la zone.", en: "Searching for locations by type and radius, with the area shown on the map." }
       - image: /projects/lifespanning/manager-dashboard.webp
-        alt: { fr: "Espace gérant : tableau de bord et lieux gérés.", en: "Manager area: dashboard and managed locations." }
+        alt: { fr: "Ce que voit un gérant : son tableau de bord et ses lieux.", en: "What a manager sees: their dashboard and their locations." }
   - id: cashba
     title: { fr: "CashBah", en: "CashBah" }
     kind: { fr: "Application web (PWA)", en: "Web application (PWA)" }
@@ -146,21 +146,21 @@ projects:
       - video: /projects/cashba/tour.mp4
         poster: /projects/cashba/tour-poster.webp
         captions: { fr: /projects/cashba/tour.fr.vtt, en: /projects/cashba/tour.en.vtt }
-        alt: { fr: "Vidéo de présentation sans son, sous-titrée : accueil, activité, échéances, statistiques, ajout d’une dépense, puis l’application sur mobile.", en: "Silent presentation video with captions: home, activity, due dates, statistics, adding an expense, then the app on mobile." }
+        alt: { fr: "Un tour de CashBah : le solde, l’activité, les échéances et les statistiques, puis une dépense qu’on ajoute, et la version mobile.", en: "A tour of CashBah: the balance, the activity, the due dates and the statistics, then adding an expense, and the mobile version." }
       - image: /projects/cashba/desktop-home.webp
-        alt: { fr: "Accueil : le solde du foyer et les dernières dépenses.", en: "Home: the household balance and the latest expenses." }
+        alt: { fr: "L’accueil, avec le solde du foyer et les dernières dépenses.", en: "The home page, with the household balance and the latest expenses." }
       - image: /projects/cashba/desktop-activity.webp
-        alt: { fr: "Liste de l’activité du foyer.", en: "The household's activity list." }
+        alt: { fr: "Tout ce qui s’est passé dans le foyer.", en: "Everything that happened in the household." }
       - image: /projects/cashba/desktop-add.webp
-        alt: { fr: "Formulaire d’ajout d’une dépense.", en: "Form to add an expense." }
+        alt: { fr: "On ajoute une dépense.", en: "Adding an expense." }
       - image: /projects/cashba/desktop-schedule.webp
-        alt: { fr: "Échéances récurrentes.", en: "Recurring due dates." }
+        alt: { fr: "Les échéances qui reviennent.", en: "The recurring due dates." }
       - image: /projects/cashba/desktop-stats.webp
-        alt: { fr: "Statistiques et prévisions.", en: "Statistics and forecasts." }
+        alt: { fr: "Les statistiques et les prévisions.", en: "The statistics and the forecasts." }
       - image: /projects/cashba/mobile-home.webp
-        alt: { fr: "Accueil sur mobile.", en: "Home on mobile." }
+        alt: { fr: "L’accueil sur un téléphone.", en: "The home page on a phone." }
       - image: /projects/cashba/mobile-add.webp
-        alt: { fr: "Ajout d’une dépense sur mobile.", en: "Adding an expense on mobile." }
+        alt: { fr: "On ajoute une dépense depuis un téléphone.", en: "Adding an expense from a phone." }
   - id: lexis
     title: { fr: "Lexis", en: "Lexis" }
     kind: { fr: "Application web", en: "Web application" }
@@ -190,21 +190,21 @@ projects:
       - video: /projects/lexis/tour.mp4
         poster: /projects/lexis/tour-poster.webp
         captions: { fr: /projects/lexis/tour.fr.vtt, en: /projects/lexis/tour.en.vtt }
-        alt: { fr: "Courte vidéo sans son de Lexis, le simulateur TOEIC : une série de questions, la correction, puis le vocabulaire en mode jeu.", en: "Short silent video of Lexis, the TOEIC simulator: a series of questions, the correction, then vocabulary in game mode." }
+        alt: { fr: "Une série de questions TOEIC, sa correction, puis le vocabulaire en mode jeu.", en: "A series of TOEIC questions, its correction, then vocabulary in game mode." }
       - image: /projects/lexis/sign-in.webp
-        alt: { fr: "Lexis : la page de connexion, papier crème et bouton safran.", en: "Lexis: the sign-in page, cream paper and a saffron button." }
+        alt: { fr: "La page de connexion, en papier crème, avec son bouton safran.", en: "The sign-in page, in cream paper, with its saffron button." }
       - image: /projects/lexis/question.webp
-        alt: { fr: "Lexis : une question de grammaire et ses quatre choix.", en: "Lexis: a grammar question and its four choices." }
+        alt: { fr: "Une question de grammaire et ses quatre choix.", en: "A grammar question and its four choices." }
       - image: /projects/lexis/reading.webp
-        alt: { fr: "Lexis : une question de compréhension écrite avec son texte.", en: "Lexis: a reading question with its text." }
+        alt: { fr: "Une question de compréhension écrite, avec son texte.", en: "A reading question, with its text." }
       - image: /projects/lexis/results.webp
-        alt: { fr: "Lexis : le résultat d’une série corrigée et le débrief à copier.", en: "Lexis: the result of a corrected series and the debrief to copy." }
+        alt: { fr: "Le résultat d’une série corrigée, avec le débrief à copier.", en: "The result of a corrected series, with the debrief to copy." }
       - image: /projects/lexis/vocabulary.webp
-        alt: { fr: "Lexis : les thèmes de vocabulaire et la série en cours.", en: "Lexis: the vocabulary themes and the series in progress." }
+        alt: { fr: "Les thèmes de vocabulaire et la série en cours.", en: "The vocabulary themes and the series in progress." }
       - image: /projects/lexis/word-card.webp
-        alt: { fr: "Lexis : la fiche d’un mot avant la question, en mode jeu.", en: "Lexis: a word card shown before the question, in game mode." }
+        alt: { fr: "En mode jeu, on voit la fiche du mot avant la question.", en: "In game mode, the word’s card comes before the question." }
       - image: /projects/lexis/vocabulary-dashboard.webp
-        alt: { fr: "Lexis : le tableau de bord du vocabulaire, avec les mots en cours d’acquisition.", en: "Lexis: the vocabulary dashboard, with the words being learnt." }
+        alt: { fr: "Le tableau de bord du vocabulaire et les mots en cours d’acquisition.", en: "The vocabulary dashboard and the words being learnt." }
   - id: runningmap
     title: { fr: "RunningMap", en: "RunningMap" }
     kind: { fr: "Application mobile GPS", en: "GPS mobile app" }
@@ -236,25 +236,25 @@ projects:
       - video: /projects/runningmap/tour.mp4
         poster: /projects/runningmap/tour-poster.webp
         captions: { fr: /projects/runningmap/tour.fr.vtt, en: /projects/runningmap/tour.en.vtt }
-        alt: { fr: "Vidéo de présentation sans son, sous-titrée : accueil, choix de la distance, boucle proposée, course simulée, guidage et résumé de la sortie.", en: "Silent presentation video with captions: home, choosing the distance, the proposed loop, a simulated run, guidance and the run summary." }
+        alt: { fr: "On choisit une distance, l’application propose une boucle et guide la course jusqu’au résumé. La course est simulée.", en: "Pick a distance, and the app suggests a loop and guides the run through to its summary. The run is simulated." }
       - image: /projects/runningmap/app-home.webp
-        alt: { fr: "Écran d’accueil : état de la localisation et bouton pour configurer la sortie.", en: "Home screen: location status and the button to set up the run." }
+        alt: { fr: "L’accueil, avec l’état de la localisation et le bouton pour régler la sortie.", en: "The home screen, with the location status and the button to set up the run." }
       - image: /projects/runningmap/app-configure.webp
-        alt: { fr: "Réglage de la sortie : distance cible et type de parcours.", en: "Run setup: target distance and route type." }
+        alt: { fr: "On choisit la distance et le type de parcours.", en: "Choosing the distance and the type of route." }
       - image: /projects/runningmap/app-validate.webp
-        alt: { fr: "Boucle proposée sur la carte, avec la distance réelle, l’écart et la durée estimée.", en: "The proposed loop on the map, with the actual distance, the difference and the estimated time." }
+        alt: { fr: "La boucle proposée, avec sa distance réelle, l’écart et la durée estimée.", en: "The suggested loop, with its actual distance, the difference and the estimated time." }
       - image: /projects/runningmap/app-run-exploration.webp
-        alt: { fr: "Course en cours : carte, distance, durée, allure et marge d’exploration.", en: "Run in progress: map, distance, time, pace and exploration margin." }
+        alt: { fr: "Pendant la course : la carte, la distance, la durée, l’allure et la marge d’exploration.", en: "During the run: the map, the distance, the time, the pace and the exploration margin." }
       - image: /projects/runningmap/app-run-return.webp
-        alt: { fr: "Course en cours : une instruction de guidage et sa distance.", en: "Run in progress: a guidance instruction and its distance." }
+        alt: { fr: "La prochaine indication, et à quelle distance elle se trouve.", en: "The next direction, and how far away it is." }
       - image: /projects/runningmap/app-summary.webp
-        alt: { fr: "Résumé de la sortie : tracé, distance, durée et allure moyenne.", en: "Run summary: route, distance, time and average pace." }
+        alt: { fr: "Le résumé de la sortie : le tracé, la distance, la durée et l’allure moyenne.", en: "The run’s summary: the route, the distance, the time and the average pace." }
       - image: /projects/runningmap/design-overview.webp
-        alt: { fr: "Maquette du design system : couleurs, typographie et aperçu des écrans.", en: "Design system mockup: colours, typography and a preview of the screens." }
+        alt: { fr: "La maquette du design system : les couleurs, la typographie et un aperçu des écrans.", en: "The design system mockup: the colours, the typography and a preview of the screens." }
       - image: /projects/runningmap/design-screens.webp
-        alt: { fr: "Maquettes des écrans de l’application.", en: "Mockups of the app's screens." }
+        alt: { fr: "Les écrans de l’application, en maquette.", en: "The app’s screens, as mockups." }
       - image: /projects/runningmap/design-components.webp
-        alt: { fr: "Maquettes des composants de l’interface.", en: "Mockups of the interface components." }
+        alt: { fr: "Les composants de l’interface, en maquette.", en: "The interface components, as mockups." }
   - id: setai
     title: { fr: "SetAi", en: "SetAi" }
     kind: { fr: "Plateforme web et application de bureau", en: "Web platform and desktop app" }
@@ -286,22 +286,22 @@ projects:
       - video: /projects/setai/tour.mp4
         poster: /projects/setai/tour-poster.webp
         captions: { fr: /projects/setai/tour.fr.vtt, en: /projects/setai/tour.en.vtt }
-        alt: { fr: "Vidéo de présentation sans son, sous-titrée : connexion animée, choix des playlists à analyser, files d’analyse, suivi des files de traitement et profil DJ.", en: "Silent presentation video with captions: animated sign-in, picking the playlists to analyse, analysis queues, processing queue monitoring and the DJ profile." }
+        alt: { fr: "On se connecte, on choisit les playlists à analyser et on suit les files de traitement. À la fin, le profil DJ.", en: "Signing in, choosing the playlists to analyse and following the processing queues. The DJ profile comes last." }
       - video: /projects/setai/sign-in-animation.mp4
         poster: /projects/setai/sign-in-animation-poster.webp
-        alt: { fr: "Courte vidéo sans son : l’animation de particules de la page de connexion, puis la connexion avec le compte de démonstration.", en: "Short silent video: the particle animation of the sign-in page, then signing in with the demo account." }
+        alt: { fr: "Les particules de la page de connexion s’animent, puis on entre avec le compte de démonstration.", en: "The particles of the sign-in page move, then the demo account signs in." }
       - image: /projects/setai/sign-in.webp
-        alt: { fr: "Page de connexion et son fond de particules animé.", en: "Sign-in page and its animated particle background." }
+        alt: { fr: "La page de connexion et ses particules.", en: "The sign-in page and its particles." }
       - image: /projects/setai/music-analysis.webp
-        alt: { fr: "Analyse musicale : choix des playlists d’une bibliothèque Rekordbox de démonstration.", en: "Music analysis: picking playlists from a demo Rekordbox library." }
+        alt: { fr: "On choisit les playlists à analyser dans une bibliothèque Rekordbox de démonstration.", en: "Choosing the playlists to analyse in a demo Rekordbox library." }
       - image: /projects/setai/analysis-queue.webp
-        alt: { fr: "Lancement de l’analyse : files d’analyse et agents de bureau.", en: "Starting the analysis: analysis queues and desktop agents." }
+        alt: { fr: "On lance l’analyse : les files d’attente et les agents de bureau.", en: "Starting the analysis: the queues and the desktop agents." }
       - image: /projects/setai/dj-profile.webp
-        alt: { fr: "Édition du profil DJ.", en: "Editing the DJ profile." }
+        alt: { fr: "On modifie le profil DJ.", en: "Editing the DJ profile." }
       - image: /projects/setai/admin.webp
-        alt: { fr: "Tableau de bord d’administration.", en: "Administration dashboard." }
+        alt: { fr: "Le tableau de bord d’administration.", en: "The administration dashboard." }
       - image: /projects/setai/queues.webp
-        alt: { fr: "Suivi des files de traitement.", en: "Processing queue monitoring." }
+        alt: { fr: "Où en sont les files de traitement.", en: "Where the processing queues stand." }
   - id: meet-kiosk
     title: { fr: "Kiosque visio", en: "Video kiosk" }
     kind: { fr: "Borne de visioconférence", en: "Video-conferencing kiosk" }
@@ -334,15 +334,15 @@ projects:
       - video: /projects/meet-kiosk/tour.mp4
         poster: /projects/meet-kiosk/tour-poster.webp
         captions: { fr: /projects/meet-kiosk/tour.fr.vtt, en: /projects/meet-kiosk/tour.en.vtt }
-        alt: { fr: "Vidéo de présentation sans son, sous-titrée : la borne rejoint une réunion, affiche un intervenant, active son micro puis montre un partage d’écran, à chaque fois sur commande.", en: "Silent presentation video with captions: the kiosk joins a meeting, shows a speaker, switches its microphone on, then shows a screen share, each time on command." }
+        alt: { fr: "La borne obéit aux commandes : elle rejoint une réunion, affiche un intervenant, ouvre son micro, puis montre un partage d’écran.", en: "The kiosk follows commands: it joins a meeting, shows a speaker, opens its microphone, then shows a screen share." }
       - image: /projects/meet-kiosk/participant.webp
-        alt: { fr: "La borne en réunion : un intervenant en plein écran, micro de la salle activé. Participant dessiné, appel local.", en: "The kiosk in a meeting: one speaker full screen, the room's microphone on. Drawn participant, local call." }
+        alt: { fr: "Un intervenant en plein écran, le micro de la salle ouvert. Le participant est un dessin, l’appel est local.", en: "A speaker full screen, with the room’s microphone on. The participant is a drawing, the call is local." }
       - image: /projects/meet-kiosk/screen-share.webp
-        alt: { fr: "La borne affiche un partage d’écran, ici une diapositive de démonstration.", en: "The kiosk showing a screen share, here a demo slide." }
+        alt: { fr: "La borne affiche un partage d’écran, ici une diapositive de démonstration.", en: "The kiosk shows a screen share, here a demo slide." }
       - image: /projects/meet-kiosk/architecture.webp
-        alt: { fr: "Schéma d’architecture : la borne, le serveur de contrôle et la visioconférence.", en: "Architecture diagram: the kiosk, the control server and the video conference." }
+        alt: { fr: "Comment la borne, le serveur de contrôle et la visioconférence se parlent.", en: "How the kiosk, the control server and the video conference talk to each other." }
       - image: /projects/meet-kiosk/state-machine.webp
-        alt: { fr: "Machine à états de la borne.", en: "The kiosk's state machine." }
+        alt: { fr: "Les états de la borne et les passages de l’un à l’autre.", en: "The kiosk’s states and how it moves between them." }
   - id: studies
     title: { fr: "Études", en: "Studies" }
     kind: { fr: "Projets d’école", en: "School projects" }
@@ -395,29 +395,29 @@ projects:
     stack: [php, terraform, gitlab-ci]
     media:
       - image: /projects/studies/cover.webp
-        alt: { fr: "Montage de trois projets d’école : Casporama, Cerise et Basilic et ExiledArkanoid.", en: "Montage of three school projects: Casporama, Cerise et Basilic and ExiledArkanoid." }
+        alt: { fr: "Trois projets d’école : Casporama, Cerise et Basilic et ExiledArkanoid.", en: "Three school projects: Casporama, Cerise et Basilic and ExiledArkanoid." }
       - image: /projects/studies/casporama-football.webp
-        alt: { fr: "Casporama : catalogue d’articles de football.", en: "Casporama: football product catalogue." }
+        alt: { fr: "Le rayon football de Casporama.", en: "The football section of Casporama." }
       - image: /projects/studies/casporama-login.webp
-        alt: { fr: "Casporama : page de connexion.", en: "Casporama: sign-in page." }
+        alt: { fr: "La page de connexion de Casporama.", en: "The Casporama sign-in page." }
       - image: /projects/studies/cerise-basilic-home.webp
-        alt: { fr: "Cerise-Basilic : page d’accueil.", en: "Cerise-Basilic: home page." }
+        alt: { fr: "L’accueil de Cerise-Basilic.", en: "The Cerise-Basilic home page." }
       - image: /projects/studies/cerise-basilic-products.webp
-        alt: { fr: "Cerise-Basilic : page des produits.", en: "Cerise-Basilic: products page." }
+        alt: { fr: "Les produits de Cerise-Basilic.", en: "The Cerise-Basilic products." }
       - image: /projects/studies/dataops-evidence.webp
-        alt: { fr: "DataOps : rapport Evidence construit sur la couche gold.", en: "DataOps: Evidence report built on the gold layer." }
+        alt: { fr: "Le rapport Evidence du projet DataOps, construit sur la couche gold.", en: "The DataOps project’s Evidence report, built on the gold layer." }
       - image: /projects/studies/decision-topsis.webp
-        alt: { fr: "Aide à la décision : comparaison TOPSIS selon trois distances.", en: "Decision support: TOPSIS comparison across three distances." }
+        alt: { fr: "Aide à la décision : la méthode TOPSIS comparée avec trois distances.", en: "Decision support: the TOPSIS method compared with three distances." }
       - image: /projects/studies/decision-electre.webp
-        alt: { fr: "Aide à la décision : graphe et noyau ELECTRE I.", en: "Decision support: ELECTRE I graph and kernel." }
+        alt: { fr: "Aide à la décision : le graphe ELECTRE I et son noyau.", en: "Decision support: the ELECTRE I graph and its kernel." }
       - image: /projects/studies/predictive-amounts.webp
-        alt: { fr: "Analyse prédictive : distribution d’une variable du jeu de données.", en: "Predictive analytics: distribution of a dataset variable." }
+        alt: { fr: "Analyse prédictive : comment se répartit une variable du jeu de données.", en: "Predictive analytics: how one variable of the dataset is distributed." }
       - image: /projects/studies/predictive-roc.webp
-        alt: { fr: "Analyse prédictive : courbe ROC du modèle.", en: "Predictive analytics: the model's ROC curve." }
+        alt: { fr: "Analyse prédictive : la courbe ROC du modèle.", en: "Predictive analytics: the model’s ROC curve." }
       - image: /projects/studies/arkanoid.webp
-        alt: { fr: "ExiledArkanoid : une partie en cours.", en: "ExiledArkanoid: a game in progress." }
+        alt: { fr: "Une partie d’ExiledArkanoid.", en: "A game of ExiledArkanoid." }
       - image: /projects/studies/chess-uml.webp
-        alt: { fr: "Échecs en réseau : diagramme de classes UML.", en: "Networked chess: UML class diagram." }
+        alt: { fr: "Le diagramme de classes UML du jeu d’échecs en réseau.", en: "The UML class diagram of the networked chess game." }
   - id: personal
     title: { fr: "Personnel", en: "Personal" }
     kind: { fr: "Projets personnels", en: "Personal projects" }
@@ -440,10 +440,10 @@ projects:
     stack: [zsh, go]
     media:
       - image: /projects/personal/cover.webp
-        alt: { fr: "Montage : l’aide de la commande ark dans un terminal et le code Go de wolRasp.", en: "Montage: the ark command's help in a terminal and wolRasp's Go code." }
+        alt: { fr: "L’aide d’ark dans un terminal, et le code Go de wolRasp.", en: "ark’s help in a terminal, and wolRasp’s Go code." }
       - image: /projects/personal/ark-help.webp
-        alt: { fr: "ark : l’aide de la commande dans le terminal.", en: "ark: the command's help in the terminal." }
+        alt: { fr: "L’aide d’ark dans le terminal.", en: "ark’s help in the terminal." }
       - image: /projects/personal/ark-doctor.webp
-        alt: { fr: "ark : le diagnostic ark doctor.", en: "ark: the ark doctor diagnostic." }
+        alt: { fr: "Le diagnostic lancé par ark doctor.", en: "The diagnostic run by ark doctor." }
       - image: /projects/personal/wolrasp-server.webp
-        alt: { fr: "wolRasp : code Go du serveur qui gère une connexion.", en: "wolRasp: the Go server code handling a connection." }
+        alt: { fr: "Le code Go de wolRasp qui gère une connexion, côté serveur.", en: "wolRasp’s Go code handling a connection, on the server." }
