@@ -1,5 +1,6 @@
 import { toScreen } from '../core/sea'
 import type { SceneView } from '../core/types/view'
+import { isResting } from './rest'
 
 /**
  * Now and then, while the boat rests, a fish leaps away from its hull.
@@ -20,7 +21,7 @@ export function updateLeap(view: SceneView, seconds: number, reduced: boolean): 
     }
     return
   }
-  const idle = !simulation.move && !simulation.queue.length
+  const idle = isResting(simulation)
   if (!idle || seconds <= 0 || simulation.time <= simulation.fishNext) return
   const side = Math.random() < 0.5 ? -1 : 1
   const reach = geometry.boatLength * 0.8 + Math.random() * Math.max(20, geometry.width * 0.5 - geometry.boatLength * 0.8 - 70)

@@ -9,31 +9,10 @@ import type { SceneStop } from '../core/types/stops'
 import type { Timeline } from '../core/types/timeline'
 import type { SceneStatus, SceneView } from '../core/types/view'
 import type { Voyage } from '../core/types/voyage'
-import { drawBoat } from '../draw/boat/boat'
-import { drawFoam, drawShade, drawSpray } from '../draw/boat/foam'
-import { drawBuoyRings, drawBuoys } from '../draw/buoys/buoys'
-import { drawCoastHills } from '../draw/coast/hills'
-import { drawIslets } from '../draw/coast/islets'
-import { drawLighthouseHead } from '../draw/coast/lighthouse'
-import { drawBottle } from '../draw/fauna/bottle'
-import { drawDolphins, drawLeap } from '../draw/fauna/jumps'
-import { drawShoals, drawTurtle } from '../draw/fauna/underwater'
-import { drawWhale } from '../draw/fauna/whale'
-import { drawIslands } from '../draw/islands/islands'
-import { drawPeriods } from '../draw/periods/periods'
-import { drawMooring } from '../draw/ports/mooring'
-import { drawPiers } from '../draw/ports/piers'
-import { drawBigWave } from '../draw/sea/big-wave'
-import { drawFarBoats } from '../draw/sea/far-boats'
-import { drawSplashes } from '../draw/sea/splashes'
-import { drawWaveRow } from '../draw/sea/waves'
-import { drawGulls } from '../draw/sky/gulls'
-import { drawHaze, drawSky } from '../draw/sky/sky'
-import { drawDemo } from '../draw/wind/demo'
-import { drawGusts } from '../draw/wind/gusts'
-import { isBuoy } from '../model/kinds'
+import { drawScene } from '../draw/scene'
 import { computeTimeline } from '../model/timeline'
 import { raiseGust } from '../simulation/gusts'
+import { isResting } from '../simulation/rest'
 import { createSimulation, isCalm, updateSimulation } from '../simulation/simulation'
 import { throwPebble } from '../simulation/splashes'
 import { pickStop } from './pick'
@@ -98,7 +77,7 @@ export class SceneEngine {
     this.options = options
     this.palette = new PaletteMixer(options.tokens)
     this.coarse = options.coarse
-    this.timeline = computeTimeline(options.stops, isBuoy)
+    this.timeline = computeTimeline(options.stops)
     this.abroadStops = options.stops.flatMap((stop, index) => (stop.abroad ? [index] : []))
     this.goal = options.position
     this.reduced = options.reduced
@@ -114,7 +93,7 @@ export class SceneEngine {
   wind(direction: number, at?: [number, number]): void {
     const simulation = this.simulation
     const view = this.view()
-    if (!simulation || !view || simulation.move || simulation.queue.length) return
+    if (!simulation || !view || !isResting(simulation)) return
     simulation.used = true
     const target = clamp(this.goal + direction, 0, this.options.stops.length - 1)
     if (!this.animated()) {
@@ -148,7 +127,7 @@ export class SceneEngine {
     const picked = pickStop(view, x, y)
     if (picked < 0 && this.animated() && throwPebble(view, x, y)) this.kick()
     // Let a boat under way arrive; a marker clicked takes the boat there.
-    if (view.simulation.move || view.simulation.queue.length) return
+    if (!isResting(view.simulation)) return
     if (picked >= 0 && picked !== this.goal) {
       this.goTo(picked)
       return
@@ -193,7 +172,7 @@ export class SceneEngine {
    */
   setReduced(reduced: boolean): void {
     this.reduced = reduced
-    if (reduced && this.simulation && (this.simulation.move || this.simulation.queue.length)) this.jump(this.goal)
+    if (reduced && this.simulation && !isResting(this.simulation)) this.jump(this.goal)
     this.kick()
   }
 
@@ -304,7 +283,7 @@ export class SceneEngine {
     this.frame = 0
     const simulation = this.simulation!
     simulation.night = simulation.nightTarget
-    if (!simulation.move && !simulation.queue.length) this.place(this.goal)
+    if (isResting(simulation)) this.place(this.goal)
     this.update(0)
     this.paint()
   }
@@ -343,7 +322,7 @@ export class SceneEngine {
       onReach: index => this.report({ position: index }),
     }
     updateSimulation(view, seconds, voyage)
-    if (this.status.busy && !view.simulation.move && !view.simulation.queue.length) this.report({ busy: false })
+    if (this.status.busy && isResting(view.simulation)) this.report({ busy: false })
     this.reportPort(view)
   }
 
@@ -357,7 +336,7 @@ export class SceneEngine {
     this.report({
       portShift: this.reduced ? 0 : Math.round(-left * geometry.spacing * 10) / 10,
       portPresence: Math.round(simulation.portPresence * 1000) / 1000,
-      // The hull reaches 12 units under the waterline (shapes.ts).
+      // The hull reaches 12 units under the waterline (draw/shared/shapes.ts).
       boatBottom: Math.round(geometry.rowBase[ROWS.boat]! + 12 * geometry.scale),
       used: simulation.used,
       progress: Math.round(simulation.progress * 10000) / 10000,
@@ -372,46 +351,7 @@ export class SceneEngine {
     const context = this.context
     context.setTransform(view.geometry.pixelRatio, 0, 0, view.geometry.pixelRatio, 0, 0)
     context.globalAlpha = 1
-    drawSky(context, view)
-    drawIslands(context, view, true)
-    drawCoastHills(context, view)
-    drawIslands(context, view, false)
-    drawLighthouseHead(context, view)
-    drawHaze(context, view)
-    drawGulls(context, view)
-    drawFarBoats(context, view, 0)
-    drawWaveRow(context, view, 0)
-    drawSplashes(context, view, 0)
-    drawFarBoats(context, view, 1)
-    drawWhale(context, view, false)
-    drawWaveRow(context, view, 1)
-    drawWhale(context, view, true)
-    drawSplashes(context, view, 1)
-    drawIslets(context, view)
-    drawBigWave(context, view)
-    drawPiers(context, view)
-    drawGusts(context, view)
-    drawBoat(context, view)
-    drawMooring(context, view)
-    drawWaveRow(context, view, 2)
-    drawShade(context, view)
-    drawFoam(context, view)
-    drawPeriods(context, view, false)
-    drawSplashes(context, view, 2)
-    drawLeap(context, view)
-    drawDolphins(context, view)
-    drawWaveRow(context, view, 3)
-    drawBottle(context, view)
-    drawSplashes(context, view, 3)
-    drawBuoys(context, view)
-    drawWaveRow(context, view, 4)
-    drawBuoyRings(context, view)
-    drawShoals(context, view)
-    drawTurtle(context, view)
-    drawPeriods(context, view, true)
-    drawSplashes(context, view, 4)
-    drawSpray(context, view)
-    drawDemo(context, view)
+    drawScene(context, view)
   }
 
   /**

@@ -102,7 +102,7 @@ export interface QueuedMove {
   chained: boolean
 }
 
-/** Everything that moves, updated every frame by simulation.ts. */
+/** Everything that moves, updated every frame by simulation/simulation.ts. */
 export interface Simulation {
   /** Seconds since the scene started. */
   time: number

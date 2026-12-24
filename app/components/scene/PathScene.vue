@@ -1,7 +1,6 @@
 <script setup lang="ts">
 // The host is small and joins the page's chunk: one request less (Spec 18); the engine itself loads in the worker.
 import { SceneHost } from '~/scene/engine/host'
-import { isBuoy } from '~/scene/model/kinds'
 import type { MapEntry } from '~/scene/model/stops'
 import { computeTimeline } from '~/scene/model/timeline'
 import type { SceneStatus } from '~/scene/core/types/view'
@@ -29,7 +28,7 @@ const nextArrow = useTemplateRef<{ $el: HTMLElement }>('nextArrow')
 const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
 const textZone = useTemplateRef<HTMLElement>('textZone')
 const minimap = useTemplateRef<{ $el: HTMLElement }>('minimap')
-const timeline = computed(() => computeTimeline(props.stops, isBuoy))
+const timeline = computed(() => computeTimeline(props.stops))
 const colorMode = useColorMode()
 const { reduced } = useA11y()
 const modalOpen = useAnyModalOpen()

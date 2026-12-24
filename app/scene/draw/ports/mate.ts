@@ -53,42 +53,41 @@ function traceBody(context: Context, breath: number): void {
 }
 
 /**
- * A person on the pier: legs, jacket and head, an arm raised to wave. The reader, at the port to come, is the same
- * figure in a dashed line, like the port that awaits them.
- * @param context The canvas.
+ * The reader, at the port to come: a figure in a dashed line.
+ * @param context The canvas, in the person's frame.
  * @param view The scene.
  * @param mate The person.
+ * @param breath The breathing offset.
  */
-export function drawMate(context: Context, view: SceneView, mate: Mate): void {
+function drawReader(context: Context, view: SceneView, mate: Mate, breath: number): void {
+  context.strokeStyle = view.palette.ghost
+  context.lineWidth = 1.5
+  context.beginPath()
+  context.moveTo(-1.9, 0)
+  context.lineTo(-1.9, -6.4)
+  context.moveTo(1.9, 0)
+  context.lineTo(1.9, -6.4)
+  context.stroke()
+  context.setLineDash([3, 2.3])
+  traceBody(context, breath)
+  context.stroke()
+  context.setLineDash([])
+  context.beginPath()
+  context.arc(0, -26 - breath, 4.2, 0, TAU)
+  context.stroke()
+  if (traceArm(context, view, mate, breath)) context.stroke()
+}
+
+/**
+ * A colleague: legs, jacket and head, and the hand of the raised arm.
+ * @param context The canvas, in the person's frame.
+ * @param view The scene.
+ * @param mate The person.
+ * @param coat The colour of the jacket.
+ * @param breath The breathing offset.
+ */
+function drawColleague(context: Context, view: SceneView, mate: Mate, coat: string, breath: number): void {
   const palette = view.palette
-  const time = view.simulation.time
-  const breath = view.reduced ? 0 : Math.sin(time * 1.6 + mate.phase) * 0.25
-  context.save()
-  context.translate(mate.x, mate.y)
-  context.scale(mate.size, mate.size)
-  if (!view.reduced) context.rotate(Math.sin(time * 0.9 + mate.phase) * 0.018)
-  context.lineCap = 'round'
-  context.lineJoin = 'round'
-  if (!mate.coat) {
-    context.strokeStyle = palette.ghost
-    context.lineWidth = 1.5
-    context.beginPath()
-    context.moveTo(-1.9, 0)
-    context.lineTo(-1.9, -6.4)
-    context.moveTo(1.9, 0)
-    context.lineTo(1.9, -6.4)
-    context.stroke()
-    context.setLineDash([3, 2.3])
-    traceBody(context, breath)
-    context.stroke()
-    context.setLineDash([])
-    context.beginPath()
-    context.arc(0, -26 - breath, 4.2, 0, TAU)
-    context.stroke()
-    if (traceArm(context, view, mate, breath)) context.stroke()
-    context.restore()
-    return
-  }
   context.strokeStyle = palette.hull
   context.lineWidth = 2.7
   context.beginPath()
@@ -97,7 +96,7 @@ export function drawMate(context: Context, view: SceneView, mate: Mate): void {
   context.moveTo(1.9, -0.9)
   context.lineTo(1.9, -7)
   context.stroke()
-  context.fillStyle = mate.coat
+  context.fillStyle = coat
   traceBody(context, breath)
   context.fill()
   context.fillStyle = palette.head
@@ -106,7 +105,7 @@ export function drawMate(context: Context, view: SceneView, mate: Mate): void {
   context.fill()
   const hand = traceArm(context, view, mate, breath)
   if (hand) {
-    context.strokeStyle = mate.coat
+    context.strokeStyle = coat
     context.lineWidth = 2.9
     context.stroke()
     context.fillStyle = palette.head
@@ -114,5 +113,25 @@ export function drawMate(context: Context, view: SceneView, mate: Mate): void {
     context.arc(...hand, 1.35, 0, TAU)
     context.fill()
   }
+}
+
+/**
+ * A person on the pier: legs, jacket and head, an arm raised to wave. The reader, at the port to come, is the same
+ * figure in a dashed line, like the port that awaits them.
+ * @param context The canvas.
+ * @param view The scene.
+ * @param mate The person.
+ */
+export function drawMate(context: Context, view: SceneView, mate: Mate): void {
+  const time = view.simulation.time
+  const breath = view.reduced ? 0 : Math.sin(time * 1.6 + mate.phase) * 0.25
+  context.save()
+  context.translate(mate.x, mate.y)
+  context.scale(mate.size, mate.size)
+  if (!view.reduced) context.rotate(Math.sin(time * 0.9 + mate.phase) * 0.018)
+  context.lineCap = 'round'
+  context.lineJoin = 'round'
+  if (mate.coat) drawColleague(context, view, mate, mate.coat, breath)
+  else drawReader(context, view, mate, breath)
   context.restore()
 }

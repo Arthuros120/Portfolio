@@ -26,6 +26,9 @@ export const ROWS = {
   parallax: [0.3, 0.55, 1, 1.08, 1.16],
 } as const
 
+/** The row where fish and dolphins leap and the bottle floats, in front of the boat. */
+export const LEAP_ROW = 3
+
 /** Seconds of one gust: the boat crosses one step. */
 export const CROSSING_SECONDS = 1.7
 
@@ -38,5 +41,5 @@ export const NIGHT_FALL_SECONDS = 1.6
 /** Share of the camera's scroll the islets follow: faster than the coast, slower than the buoys. */
 export const ISLETS_PARALLAX = 0.8
 
-/** The islets stand half a step after these stops (islets.ts); the whale keeps clear of them. */
+/** The islets stand half a step after these stops (draw/coast/islets.ts); the whale keeps clear of them. */
 export const ISLET_STOPS = [1, 2, 3, 5, 6] as const

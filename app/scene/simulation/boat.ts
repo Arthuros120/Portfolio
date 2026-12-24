@@ -9,6 +9,7 @@ import { updateDemo } from './demo'
 import { updateParticles } from './particles'
 import { updateSailor } from './sailor'
 import { clearSplashes } from './splashes'
+import { isResting } from './rest'
 
 /**
  * The boat at rest, facing forward, its helmsman sized for the stop.
@@ -88,7 +89,7 @@ function updateHull(view: SceneView, seconds: number): void {
 function updateGear(view: SceneView, seconds: number, crossing: Crossing): void {
   const { geometry, simulation } = view
   const boat = simulation.boat
-  const idle = !simulation.move && !simulation.queue.length
+  const idle = isResting(simulation)
   const stop = crossing.stops[crossing.goal]
   if (idle || Math.abs(simulation.boatX - geometry.stopX[crossing.goal]!) < geometry.spacing * 0.45) {
     boat.macTarget = stop?.it ? 1 : 0
@@ -108,7 +109,7 @@ function updateGear(view: SceneView, seconds: number, crossing: Crossing): void 
  */
 function updateMooring(view: SceneView, seconds: number, crossing: Crossing): void {
   const { geometry, simulation } = view
-  const idle = !simulation.move && !simulation.queue.length
+  const idle = isResting(simulation)
   const home = geometry.stopX[crossing.goal]!
   const tied = idle && isQuay(crossing.stops[crossing.goal]) && Math.abs(simulation.boatX - home) < 1 && simulation.boat.face > 0.9
   if (crossing.reduced) simulation.moor = tied ? 1 : 0

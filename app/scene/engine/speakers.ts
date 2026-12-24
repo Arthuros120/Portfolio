@@ -16,7 +16,7 @@ export function speakersOf(view: SceneView, busy: boolean): string {
   const { simulation } = view
   const stop = view.stops[view.position]
   if (busy || !stop?.voices || view.goal !== view.position || Math.abs(simulation.boatX - simulation.camera) > 2) return ''
-  // The current buoy is drawn 8 % larger (markers.ts).
+  // The current buoy is drawn 8 % larger (draw/buoys/buoys.ts).
   const heads = stop.kind === 'job' ? crewHeads(view, view.position) : [swimmerHead(view, view.position, buoyScale(view) * 1.08)]
   const boatX = toScreen(view, simulation.boatX)
   return heads

@@ -1,4 +1,4 @@
-import { ROWS } from '../../core/constants'
+import { LEAP_ROW, ROWS } from '../../core/constants'
 import { smooth, TAU } from '../../core/math'
 import { surface, toScreen } from '../../core/sea'
 import type { Context } from '../../core/types/canvas'
@@ -7,13 +7,10 @@ import { shape } from '../shared/shapes'
 
 /**
  * The fauna, kept quiet (Spec 04): it never competes with the boat. A fish leaps now and then, two shoals drift under
- * the foreground, two dolphins jump ahead of the bow on long moves, a whale blows far out (whale.ts). A seal and a
+ * the foreground, two dolphins jump ahead of the bow on long moves, a whale blows far out. A seal and a
  * cormorant hold their rocks, a turtle swims off the first stop abroad, a bottle waits at the last port. With reduced
  * motion there is no leap, no dolphin and no whale, and the others stand still.
  */
-
-/** The fish leap in the fourth row, in front of the boat. */
-export const LEAP_ROW = 3
 
 /** How a pair of splashes looks, in units of the soft scale. */
 interface SplashStyle {

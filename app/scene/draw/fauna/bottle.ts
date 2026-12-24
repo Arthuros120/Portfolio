@@ -1,11 +1,10 @@
-import { ROWS } from '../../core/constants'
+import { LEAP_ROW, ROWS } from '../../core/constants'
 import { TAU } from '../../core/math'
 import { pierGeometry } from '../../core/pier'
 import { surface, toScreen } from '../../core/sea'
 import type { Context } from '../../core/types/canvas'
 import type { SceneView } from '../../core/types/view'
 import { fillRoundRect, shape } from '../shared/shapes'
-import { LEAP_ROW } from './jumps'
 
 /**
  * The message in a bottle: before the port still to be built, a message waits to be read. It floats at the end of

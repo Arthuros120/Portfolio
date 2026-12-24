@@ -4,6 +4,7 @@ import type { SceneView } from '../core/types/view'
 import type { Crossing } from '../core/types/voyage'
 import { isQuay } from '../model/kinds'
 import { raiseGust } from './gusts'
+import { isResting } from './rest'
 
 /** Seconds before the first demonstration, then between two of them. */
 const DEMO_FIRST = 3.4
@@ -16,7 +17,7 @@ const DEMO_AGAIN = 3.2
  */
 export function updateDemo(view: SceneView, crossing: Crossing): void {
   const { geometry, simulation } = view
-  const idle = !simulation.move && !simulation.queue.length
+  const idle = isResting(simulation)
   const allowed = !simulation.used && !crossing.reduced && idle && crossing.goal === 0
   if (!allowed) {
     simulation.demo = null

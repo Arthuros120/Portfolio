@@ -3,6 +3,7 @@ import { pierGeometry } from '../core/pier'
 import { toScreen } from '../core/sea'
 import type { SceneView } from '../core/types/view'
 import { isBuoy } from '../model/kinds'
+import { isResting } from './rest'
 
 /** Seconds from her first breath to the last ring of her dive. */
 const WHALE_SECONDS = 8
@@ -27,7 +28,7 @@ function whalePlace(view: SceneView): number | null {
     const pierX = toScreen(view, geometry.stopX[index]!)
     busy.push([pierX - pierLength - 8, pierX + pierLength + 8])
   })
-  // The islets are drawn only when they fit (islets.ts): then they take their room too.
+  // The islets are drawn only when they fit (draw/coast/islets.ts): then they take their room too.
   if ((0.5 * ISLETS_PARALLAX * geometry.spacing - geometry.boatLength * 0.5 - 14 * scale) / 66 >= 0.45) {
     for (const stop of ISLET_STOPS) {
       const isletX = geometry.focusX + ((stop + 0.5) * geometry.spacing - simulation.camera) * ISLETS_PARALLAX
@@ -54,7 +55,7 @@ function whalePlace(view: SceneView): number | null {
  */
 function whaleMayCome(view: SceneView, goal: number): boolean {
   const simulation = view.simulation
-  const idle = !simulation.move && !simulation.queue.length
+  const idle = isResting(simulation)
   const shown = simulation.used || simulation.demoShown || goal !== 0
   return idle && simulation.idle > 1.2 && simulation.time > simulation.whaleNext && !simulation.demo && shown
 }

@@ -2,6 +2,7 @@ import { clamp } from '../core/math'
 import type { Simulation } from '../core/types/simulation'
 import type { SceneView } from '../core/types/view'
 import type { Crossing } from '../core/types/voyage'
+import { isResting } from './rest'
 
 /**
  * The helmsman's size at a stop: the child of the departure grows into the adult of the last step.
@@ -49,7 +50,7 @@ export function updateSailor(view: SceneView, seconds: number, crossing: Crossin
  */
 function updateGestures(simulation: Simulation, seconds: number, crossing: Crossing): void {
   const { boat, time } = simulation
-  const idle = !simulation.move && !simulation.queue.length
+  const idle = isResting(simulation)
   if (idle && crossing.stops[crossing.goal]?.kind === 'call' && time - boat.hail > 5) boat.hail = time
   const sinceHail = time - boat.hail
   const hailing = idle && sinceHail >= 0 && sinceHail < 1.15

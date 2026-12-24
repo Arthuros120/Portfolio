@@ -10,9 +10,6 @@ import { buoyScale, buoyX } from './place'
 import { type BuoyColours, drawBuoyShape } from './silhouettes'
 import { drawSwimmer } from './swimmer'
 
-// The page needs it without the drawings (the mini-map's timeline): it lives in kinds.ts.
-export { isBuoy }
-
 /**
  * The colours of a buoy for its state, and the brightness of its lamp.
  * @param view The scene.

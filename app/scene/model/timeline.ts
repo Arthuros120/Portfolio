@@ -1,5 +1,6 @@
 import type { SceneStop } from '../core/types/stops'
 import type { Timeline } from '../core/types/timeline'
+import { isBuoy } from './kinds'
 
 /** A running period stretches a little past the last step, towards the port to come. */
 const OPEN_REACH = 0.62
@@ -45,10 +46,9 @@ function reachOf(stops: SceneStop[], starts: (number | null)[]): number[] {
  * The lines of the buoys' periods take the first free line from the top, as on the mini-map.
  * @param stops The stops.
  * @param reach Where each period ends.
- * @param isBuoy Whether a stop is marked by a buoy.
  * @returns The line of each stop's period, 0 for none.
  */
-function lanesOf(stops: SceneStop[], reach: number[], isBuoy: (stop: SceneStop) => boolean): number[] {
+function lanesOf(stops: SceneStop[], reach: number[]): number[] {
   const busyUntil: number[] = []
   return stops.map((stop, index) => {
     if (!isBuoy(stop) || reach[index]! <= index + 0.02) return 0
@@ -88,16 +88,15 @@ function parallelsOf(stops: SceneStop[]): Set<number>[] {
 /**
  * The timeline of the voyage: where each period ends, its line, and what ran alongside each step (Spec 04).
  * @param stops The stops, departure and port to come included.
- * @param isBuoy Whether a stop is marked by a buoy: their lines share the four lines under the front row.
  * @returns The timeline.
  */
-export function computeTimeline(stops: SceneStop[], isBuoy: (stop: SceneStop) => boolean): Timeline {
+export function computeTimeline(stops: SceneStop[]): Timeline {
   const starts = stops.map(stop => stop.months?.[0] ?? null)
   const reach = reachOf(stops, starts)
   return {
     reach,
     open: stops.map(stop => !stop.point && stop.months?.[1] === Number.POSITIVE_INFINITY),
-    lanes: lanesOf(stops, reach, isBuoy),
+    lanes: lanesOf(stops, reach),
     parallels: parallelsOf(stops),
   }
 }

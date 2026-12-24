@@ -9,6 +9,7 @@ import { updateMove } from './crossing'
 import { updateFauna } from './fauna'
 import { updateCamera, updateLandscape, updateNight, updateWind } from './landscape'
 import { growthAt } from './sailor'
+import { isResting } from './rest'
 
 /**
  * The state of a new scene, the boat resting at a stop.
@@ -90,8 +91,7 @@ export function updateSimulation(view: SceneView, seconds: number, voyage: Voyag
  * @returns True when the scene is calm.
  */
 export function isCalm(simulation: Simulation): boolean {
-  return !simulation.move
-    && !simulation.queue.length
+  return isResting(simulation)
     && simulation.gale < 0.05
     && simulation.night === simulation.nightTarget
     && Math.abs(simulation.boatX - simulation.camera) < 0.6
