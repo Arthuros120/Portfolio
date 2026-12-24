@@ -50,7 +50,8 @@ test('the sail control leaves the departure port, and the port layer goes with i
   await gotoHydrated(page, '/')
   const scene = page.locator('.path-scene')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  await expect(page.locator('.hero-actions a')).toHaveCount(3)
+  // Projects and contact; the CV link joins them only while cv.yaml offers one (Spec 16, cv.spec).
+  await expect(page.locator('.hero-actions a:not([href^="/cv/"])')).toHaveCount(2)
   await expect.poll(() => scene.locator('canvas').evaluate((element: HTMLCanvasElement) => element.width)).toBeGreaterThan(300)
   const sail = page.getByRole('button', { name: /^(Naviguer|Sail)$/ })
   await sail.focus()
