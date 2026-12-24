@@ -11,7 +11,7 @@ Arthur, and nobody else, signs in to a private area of the site. It is first his
 
 ## Scope
 - **One account, Arthur’s.** No sign-up, no invitation, no roles, no password-reset flow. A second person would be a new spec.
-- Screens (French only, **Recommendation (V2)**: he is the only reader, so no translation to maintain): sign-in, dashboard (“Tableau de bord”), applications (“Candidatures”) and the application sheet (Spec 28, added on 2026-12-22), contacts (“Carnet de contacts”), contact sheet, e-mail composer, cover letters (“Lettres”) and their editor (Spec 26, added on 2026-12-22), CVs, brand kit (“Kit de marque”, Spec 27, added on 2026-12-22, not drawn yet), security (“Sécurité”).
+- Screens (French only, **Recommendation (V2)**: he is the only reader, so no translation to maintain): sign-in, dashboard (“Tableau de bord”), applications (“Candidatures”) and the application sheet (Spec 28, added on 2026-12-22), contacts (“Carnet de contacts”), contact sheet, e-mail composer, cover letters (“Lettres”) and their editor (Spec 26, added on 2026-12-22), CVs, resources (“Ressources”, Spec 30, asked on 2026-12-24: every file to download, the brand kit of Spec 27 included; it replaces the brand kit screen announced on 2026-12-22), security (“Sécurité”).
 - Path prefix `/admin` for pages and `/api/admin` for data. **Recommendation (V2):** no link to it from any public page, and it is **not listed in `robots.txt`** (a public file that would only advertise the address); `X-Robots-Tag: noindex, nofollow, noarchive` on every answer of the area does the job, and the area is out of the sitemap. This replaces the “disallowed in `robots.txt`” line of the first draft of this spec.
 
 ## Authentication system, end to end (Must)
@@ -202,7 +202,7 @@ Left to check when implementing, because paper cannot settle it:
 - Database kept asleep when idle (free, a few seconds on the first screen after a pause) or one vCPU awake (no wait, billed).
 - Path `/admin`, French-only screens, session lengths (12 h, 2 h idle): confirm.
 - Cover letters: asked on 2026-12-22, now Spec 26. He chose the first draft by a language model, re-read by him (card of 2026-12-22). Open there: the provider and the budget of that draft, how the PDF is made, a postal address or phone number typed into a letter.
-- Brand kit: asked on 2026-12-22, Spec 27; its screen in this area is not drawn yet.
+- Brand kit: asked on 2026-12-22, Spec 27. Its screen is the screen “Ressources” (Spec 30, asked on 2026-12-24, board `AdminRessources`). Open there: what “toutes les ressources” covers.
 - Applications: asked on 2026-12-22, Spec 28. Open there: the reading of “la partie deux”, the six statuses, the lighter footer of an answer to an offer. Decided the same day: an application sent by e-mail carries the text of its letter, the CV attached.
 - AI-written drafts of the e-mails themselves: not specified.
 
@@ -218,4 +218,4 @@ Left to check when implementing, because paper cannot settle it:
 - The big security review has run on the release candidate, no critical or high finding is open, and its report is in `docs/security/`.
 
 ## Dependencies
-Specs 13, 15, 17, 18, 19, 22, 23, 26, 27, 28, 29.
+Specs 13, 15, 17, 18, 19, 22, 23, 26, 27, 28, 29, 30.

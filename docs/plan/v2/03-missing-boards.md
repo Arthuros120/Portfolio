@@ -12,17 +12,17 @@ branch: docs/221-missing-boards
 
 **Goal.** No screen is invented while coding. The specs describe states that no board shows, and those are the ones that would drift.
 
-**Specs:** 21, 22, 27, 28. **Depends on:** nothing.
+**Specs:** 21, 22, 28. **Depends on:** nothing.
 
 ## Scope
-- New boards on the V2 canvas, copied and adapted from the existing ones: `Installation` (setup screen), `AdminKit` (brand kit), `MailCandidature` (template `application`, with the footer of each kind of application), `AdminVide` (empty lists, first day), `AdminErreur` (failed request, session ended, send refused), and the phone versions `AdminCandidaturesMobile`, `AdminCandidatureMobile`, `AdminMailMobile`, `AdminLettreMobile`, `AdminContactMobile`.
+- New boards on the V2 canvas, copied and adapted from the existing ones: `Installation` (setup screen), `MailCandidature` (template `application`, with the footer of each kind of application), `AdminVide` (empty lists, first day), `AdminErreur` (failed request, session ended, send refused), and the phone versions `AdminCandidaturesMobile`, `AdminCandidatureMobile`, `AdminMailMobile`, `AdminLettreMobile`, `AdminContactMobile`.
 - The night theme is drawn for the dashboard only: the other screens take the same tokens, checked by the colour measures of V2-02. No extra night board.
 - Copied to `docs/mockup/v2/boards/`, `canvas.json` and the README of the mockup updated.
 
 **Files:** `docs/mockup/v2/`
 
 ## Acceptance criteria
-- [ ] Arthur has validated the ten boards; each has its row in the coverage table of `PLAN-V2.md`.
+- [ ] Arthur has validated the nine boards; each has its row in the coverage table of `PLAN-V2.md`.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
 
 ## Pull request

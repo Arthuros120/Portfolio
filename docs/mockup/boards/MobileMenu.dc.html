@@ -1430,6 +1430,36 @@ body{margin:0;background:#ffffff}
 .fo-b .fo-gt{font-family:var(--ft),ui-sans-serif,sans-serif;font-weight:var(--ftw);font-size:1.25rem}
 .fo-wait .fo-b{display:flex;align-items:center;justify-content:center;margin:1rem;border:1.5px dashed var(--bd);border-radius:.6rem}
 .fo-b .fo-ph{margin:0;color:var(--mu);font-size:.9375rem}
+/* retouches du 24/12 (soir) : langue, taille du texte, « Voir tous les projets » */
+/* langue : les deux codes côte à côte, la langue affichée marquée, l'autre à un clic ; plus de code seul qui laisse deviner */
+.lgs{display:inline-flex;align-items:center;gap:.125rem;box-sizing:border-box;min-height:2.75rem;padding:.1875rem;border:1px solid var(--bda);border-radius:9999px;background:var(--bg)}
+.lgs-o{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:2.5rem;height:2.25rem;padding:0 .625rem;border:0;border-radius:9999px;background:none;font:inherit;font-size:.8125rem;line-height:1;font-weight:600;letter-spacing:.03em;color:var(--tx);cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.lgs-o.on{background:var(--chip);color:var(--ptx);cursor:default}
+.hc .lgs-o.on{background:var(--inv);color:var(--invTx)}
+button.lgs-o::before{content:"";position:absolute;inset:-.25rem -.125rem}
+button.lgs-o:hover{background:var(--el);color:var(--hi)}
+/* taille du texte : trois choix nommés, la lettre à l'échelle de ce qu'elle donne, le pourcentage dessous */
+.ax-row.ax-fs{flex-direction:column;align-items:stretch;gap:.5rem;padding:.8rem 0 .9rem}
+.ax-szs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.375rem}
+.ax-so{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.15rem;box-sizing:border-box;min-height:4.75rem;padding:.4rem .2rem .5rem;border:1px solid var(--bda);border-radius:.5rem;background:var(--bg);font:inherit;color:var(--tx);cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.ax-so:hover{background:var(--el)}
+.ax-so .az{display:flex;align-items:flex-end;height:1.9rem;font-weight:700;color:var(--hi)}
+.ax-so .a0{font-size:.875rem}.ax-so .a1{font-size:1.3125rem}.ax-so .a2{font-size:1.875rem}
+.ax-sn{font-size:.8125rem;line-height:1.2;font-weight:600}
+.ax-sp{font-size:.6875rem;line-height:1.2;color:var(--mu)}
+.ax-so.solid{border-color:var(--pbg);background:var(--pbg);color:var(--pon)}
+.ax-so.solid .az,.ax-so.solid .ax-sp{color:inherit}
+/* « Voir tous les projets » : les cartes cachées ne sont pas dans la page ; au clic la zone s'ouvre et elles montent l'une après l'autre */
+.pj-off{display:none}
+.pj-in{animation:pj-rise .5s cubic-bezier(.2,.8,.2,1) both}
+.pj-x1.pj-in{animation-delay:.07s}.pj-x2.pj-in{animation-delay:.14s}
+@keyframes pj-rise{0%{opacity:0;transform:translateY(1.5rem)}65%{opacity:1;transform:translateY(-.1875rem)}100%{opacity:1;transform:none}}
+.pj-more{display:flex;justify-content:center;margin:.25rem 0 1rem}
+.pj-mb .ic{width:1rem;height:1rem}
+.ub.out.is-h{background:var(--el);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 35%,transparent)}
+.rm .lgs-o,.rm .ax-so{transition:none}
+.rm .pj-in{animation:none}
+@media (prefers-reduced-motion:reduce){.pj-in{animation:none}}
 </style>
 </helmet>
 <div data-root class="root {{themeClass}} {{rmClass}} {{siteCls}}" style="{{siteStyle}}">
@@ -1462,7 +1492,7 @@ body{margin:0;background:#ffffff}
 <span>CV</span><span class="sr">, télécharger le PDF</span>
 </a>
 </div>
-<button type="button" class="ub ghost icb lang hd" lang="en" aria-label="Switch to English" title="English">EN</button>
+<div class="lang hd lgs" role="group" aria-label="Langue"><span class="lgs-o on" aria-current="true" title="Français, la langue affichée"><span aria-hidden="true">FR</span><span class="sr">Français, langue affichée</span></span><button type="button" class="lgs-o" lang="en" aria-label="English, switch to English" title="English">EN</button></div>
 <span class="pop">
 <button type="button" class="ub ghost icb {{thm.btn}}" onClick="{{thm.toggle}}" aria-expanded="{{thm.exp}}" aria-label="{{thm.label}}" title="Thème">
 <span class="{{thm.icon}}" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="g-sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></g><g class="g-moon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></g><g class="g-sys"><rect width="20" height="14" x="2" y="3" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></g></svg></span>
@@ -1498,12 +1528,12 @@ body{margin:0;background:#ffffff}
 <span id="ax-dys" class="ax-l">Police adaptée à la dyslexie<small>Atkinson Hyperlegible</small></span>
 <button type="button" role="switch" class="ax-sw" aria-checked="{{ax.dys}}" aria-labelledby="ax-dys" onClick="{{ax.tDys}}"><span></span></button>
 </div>
-<div class="ax-row">
-<span id="ax-fs" class="ax-l">Taille du texte<small>{{ax.fsNote}}</small></span>
-<div role="group" aria-labelledby="ax-fs" class="tg ax-sz">
-<button type="button" class="ub {{ax.s0.cls}}" aria-pressed="{{ax.s0.on}}" onClick="{{ax.s0.pick}}" aria-label="Taille normale"><span class="az a0">A</span></button>
-<button type="button" class="ub {{ax.s1.cls}}" aria-pressed="{{ax.s1.on}}" onClick="{{ax.s1.pick}}" aria-label="Grande taille"><span class="az a1">A</span></button>
-<button type="button" class="ub {{ax.s2.cls}}" aria-pressed="{{ax.s2.on}}" onClick="{{ax.s2.pick}}" aria-label="Très grande taille"><span class="az a2">A</span></button>
+<div class="ax-row ax-fs">
+<span id="ax-fs" class="ax-l">Taille du texte</span>
+<div role="group" aria-labelledby="ax-fs" class="ax-szs">
+<button type="button" class="ax-so {{ax.s0.cls}}" aria-pressed="{{ax.s0.on}}" onClick="{{ax.s0.pick}}"><span class="az a0" aria-hidden="true">A</span><span class="ax-sn">Normale</span><span class="ax-sp">100&nbsp;%</span></button>
+<button type="button" class="ax-so {{ax.s1.cls}}" aria-pressed="{{ax.s1.on}}" onClick="{{ax.s1.pick}}"><span class="az a1" aria-hidden="true">A</span><span class="ax-sn">Grande</span><span class="ax-sp">112,5&nbsp;%</span></button>
+<button type="button" class="ax-so {{ax.s2.cls}}" aria-pressed="{{ax.s2.on}}" onClick="{{ax.s2.pick}}"><span class="az a2" aria-hidden="true">A</span><span class="ax-sn">Très grande</span><span class="ax-sp">125&nbsp;%</span></button>
 </div>
 </div>
 <div class="ax-row">
@@ -1582,7 +1612,7 @@ body{margin:0;background:#ffffff}
 <span>CV</span><span class="sr">, télécharger le PDF</span>
 </a>
 </div>
-<button type="button" class="ub ghost icb lang hd" lang="en" aria-label="Switch to English" title="English">EN</button>
+<div class="lang hd lgs" role="group" aria-label="Langue"><span class="lgs-o on" aria-current="true" title="Français, la langue affichée"><span aria-hidden="true">FR</span><span class="sr">Français, langue affichée</span></span><button type="button" class="lgs-o" lang="en" aria-label="English, switch to English" title="English">EN</button></div>
 <span class="pop">
 <button type="button" class="ub ghost icb {{thm.btn}}" onClick="{{thm.toggle}}" aria-expanded="{{thm.exp}}" aria-label="{{thm.label}}" title="Thème">
 <span class="{{thm.icon}}" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="g-sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></g><g class="g-moon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></g><g class="g-sys"><rect width="20" height="14" x="2" y="3" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></g></svg></span>
@@ -1618,12 +1648,12 @@ body{margin:0;background:#ffffff}
 <span id="ax-dys" class="ax-l">Police adaptée à la dyslexie<small>Atkinson Hyperlegible</small></span>
 <button type="button" role="switch" class="ax-sw" aria-checked="{{ax.dys}}" aria-labelledby="ax-dys" onClick="{{ax.tDys}}"><span></span></button>
 </div>
-<div class="ax-row">
-<span id="ax-fs" class="ax-l">Taille du texte<small>{{ax.fsNote}}</small></span>
-<div role="group" aria-labelledby="ax-fs" class="tg ax-sz">
-<button type="button" class="ub {{ax.s0.cls}}" aria-pressed="{{ax.s0.on}}" onClick="{{ax.s0.pick}}" aria-label="Taille normale"><span class="az a0">A</span></button>
-<button type="button" class="ub {{ax.s1.cls}}" aria-pressed="{{ax.s1.on}}" onClick="{{ax.s1.pick}}" aria-label="Grande taille"><span class="az a1">A</span></button>
-<button type="button" class="ub {{ax.s2.cls}}" aria-pressed="{{ax.s2.on}}" onClick="{{ax.s2.pick}}" aria-label="Très grande taille"><span class="az a2">A</span></button>
+<div class="ax-row ax-fs">
+<span id="ax-fs" class="ax-l">Taille du texte</span>
+<div role="group" aria-labelledby="ax-fs" class="ax-szs">
+<button type="button" class="ax-so {{ax.s0.cls}}" aria-pressed="{{ax.s0.on}}" onClick="{{ax.s0.pick}}"><span class="az a0" aria-hidden="true">A</span><span class="ax-sn">Normale</span><span class="ax-sp">100&nbsp;%</span></button>
+<button type="button" class="ax-so {{ax.s1.cls}}" aria-pressed="{{ax.s1.on}}" onClick="{{ax.s1.pick}}"><span class="az a1" aria-hidden="true">A</span><span class="ax-sn">Grande</span><span class="ax-sp">112,5&nbsp;%</span></button>
+<button type="button" class="ax-so {{ax.s2.cls}}" aria-pressed="{{ax.s2.on}}" onClick="{{ax.s2.pick}}"><span class="az a2" aria-hidden="true">A</span><span class="ax-sn">Très grande</span><span class="ax-sp">125&nbsp;%</span></button>
 </div>
 </div>
 <div class="ax-row">
@@ -1837,6 +1867,7 @@ body{margin:0;background:#ffffff}
 <div class="sh sh-20" aria-hidden="true"><svg class="sh-l" width="100%" height="12"><rect width="100%" height="12" fill="url(#wv)"></rect></svg><span class="sh-d"><svg height="12"><rect width="100%" height="12" fill="url(#wv2)"></rect></svg></span><span class="sh-b"><svg viewBox="0 0 124 164"><use href="#s-boat"></use></svg></span></div>
 <h2 id="t-projets" class="title" tabindex="-1">Ce que j’ai mené à bon port… ou pas</h2>
 <p class="lead">Chaque projet est une traversée&nbsp;: un cap, un équipage et, parfois, du gros temps.</p>
+<div class="pj-zone">
 <ul class="pj-g">
 <li class="pj-c pj-w">
 <div class="pj-th" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#a-org"></use></svg><span class="pj-vb"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"></path></svg>Vidéo</span></div>
@@ -1858,7 +1889,7 @@ body{margin:0;background:#ffffff}
 <p class="cgo" aria-hidden="true">Ouvrir le projet</p>
 </div>
 </li>
-<li class="pj-c">
+<li class="pj-c pj-x0 {{pjx.c}}">
 <div class="pj-th" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#a-book"></use></svg></div>
 <div class="pj-b">
 <p class="pj-k"><span>Marketplace de réservation</span><span>stage à Miami</span></p>
@@ -1868,7 +1899,7 @@ body{margin:0;background:#ffffff}
 <p class="cgo" aria-hidden="true">Ouvrir le projet</p>
 </div>
 </li>
-<li class="pj-c">
+<li class="pj-c pj-x1 {{pjx.c}}">
 <div class="pj-th" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#a-wait"></use></svg></div>
 <div class="pj-b">
 <p class="pj-k"><span>[type de projet]</span></p>
@@ -1878,7 +1909,7 @@ body{margin:0;background:#ffffff}
 <p class="cgo" aria-hidden="true">Ouvrir le projet</p>
 </div>
 </li>
-<li class="pj-c">
+<li class="pj-c pj-x2 {{pjx.c}}">
 <div class="pj-th" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#a-wait"></use></svg></div>
 <div class="pj-b">
 <p class="pj-k"><span>[type de projet]</span></p>
@@ -1889,7 +1920,11 @@ body{margin:0;background:#ffffff}
 </div>
 </li>
 </ul>
-<p class="mk">Cinq projets, sur deux lignes à partir de 1024&nbsp;px. MonOrga et Lifespanning reprennent ton CV&nbsp;; CashBa et RunningMap attendent leur texte et leurs visuels, et l’application de visio avec borne s’ajoutera de la même façon. Pour MonOrga&nbsp;: ni capture ni logo, uniquement des illustrations. Une carte ouvre une fenêtre, /?project=monorga&nbsp;; une image ou la vidéo ouvre la visionneuse, /?project=monorga&amp;image=2.</p>
+<sc-if value="{{pjx.folded}}" hint-placeholder-val="{{ true }}">
+<p class="pj-more"><button type="button" class="ub out pj-mb {{pjx.tap}}" onClick="{{pjx.show}}" aria-expanded="false">Voir tous les projets (5)<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></p>
+</sc-if>
+</div>
+<p class="mk">Cinq projets&nbsp;: la première ligne s’affiche, «&nbsp;Voir tous les projets (5)&nbsp;» déplie les trois autres. La zone s’ouvre en 0,45&nbsp;s, les cartes montent l’une après l’autre et la suite de la page descend sans saut&nbsp;; avec les animations réduites, tout est en place d’un coup. MonOrga et Lifespanning reprennent ton CV&nbsp;; CashBa et RunningMap attendent leur texte et leurs visuels, et l’application de visio avec borne s’ajoutera de la même façon. Pour MonOrga&nbsp;: ni capture ni logo, uniquement des illustrations. Une carte ouvre une fenêtre, /?project=monorga&nbsp;; une image ou la vidéo ouvre la visionneuse, /?project=monorga&amp;image=2.</p>
 </div>
 </section>
 
@@ -2429,7 +2464,7 @@ class Component extends DCLogic {
        pj : le projet dont la fenêtre est ouverte. im : l'image affichée en grand. ax, thm, menu : le panneau d'accessibilité, le choix du thème, le menu.
        dys, fs, hc : police adaptée, taille du texte (0 à 2), contraste renforcé. sect : la section affichée. tip : l'infobulle épinglée */
     const P = /*PRESET*/{"still":1,"state":{"theme":"light","skyNight":false,"menu":true,"reduced":true}}/*END*/; this.P = P;
-    Object.assign(this.state, { pj: null, im: null, ax: false, thm: false, menu: false, more: false, dys: false, fs: 0, hc: false, sect: P.page ? '' : 'parcours', tip: null, trip: null, port: 'on', mail: false, copied: false, play: false }, P.state || {});
+    Object.assign(this.state, { pjAll: false, pjNew: false, pjTap: false, pj: null, im: null, ax: false, thm: false, menu: false, more: false, dys: false, fs: 0, hc: false, sect: P.page ? '' : 'parcours', tip: null, trip: null, port: 'on', mail: false, copied: false, play: false }, P.state || {});
     if (this.state.pos) { this.state.to = this.state.pos; this.state.hint = false; this.hinted = true; }
     this.goal = this.state.pos;
     /* cinq rangées de vagues, du fond vers l'avant. RB : rangée du voilier et des ports, RM : rangée des bouées, au premier plan.
@@ -2453,7 +2488,7 @@ class Component extends DCLogic {
     if (this.mqR && this.mqR.addEventListener) this.mqR.addEventListener('change', this.onMotion);
     this.boot(); this.siteMount();
   }
-  componentDidUpdate() { this.boot(); this.sync(); this.follow(); this.focusDlg(); this.focusPort(); this.fitBub(); this.focusLayers(); this.applyA11y(); }
+  componentDidUpdate() { this.pjGrow(); this.boot(); this.sync(); this.follow(); this.focusDlg(); this.focusPort(); this.fitBub(); this.focusLayers(); this.applyA11y(); }
   /* le clavier ne perd pas sa place quand le port s'efface ou revient : du bouton du départ, le focus passe à la flèche suivante,
      et des flèches ou de la carte, il revient au bouton du départ. On attend que la page l'affiche : avant, la cible est encore cachée */
   focusPort() {
@@ -4331,12 +4366,15 @@ class Component extends DCLogic {
     return [
       { name: 'Langages', items: [T('typescript', 'TS', 'TypeScript', 'Le langage de MonOrga, du navigateur au serveur.', M, MO), T('javascript', 'JS', 'JavaScript'), T('php', 'PHP', 'PHP')] },
       { name: 'Frameworks', items: [T('nuxt', 'Nu', 'Nuxt', 'L’interface de MonOrga.', M, MO), T('vue', 'Vu', 'Vue.js', 'Les composants de l’interface de MonOrga.', M, MO), T('adonis', 'Ad', 'AdonisJS', 'L’API de MonOrga.', M, MO), T('node', 'No', 'Node.js'), T('symfony', 'Sf', 'Symfony')] },
-      { name: 'Données', items: [T('postgres', 'Pg', 'PostgreSQL', 'La base de données de MonOrga.', M, MO)] },
-      { name: 'DevOps et outils', items: [T('docker', 'Do', 'Docker', 'Les images qui partent en production.', M, MO), T('git', 'Git', 'Git'), T('gitlab', 'GL', 'GitLab CI/CD', 'Tests et déploiements automatisés à chaque livraison.', M, MO), T('g-cloud', 'AWS', 'AWS', 'L’hébergement de MonOrga : ECS, ECR, RDS.', M, MO), T('githubactions', 'GA', 'GitHub Actions'), T('terraform', 'Tf', 'Terraform'), T('azure', 'Az', 'Azure'), T('azuredevops', 'AD', 'Azure DevOps')] },
+      { name: 'Données', items: [T('postgres', 'Pg', 'PostgreSQL', 'La base de données de MonOrga.', M, MO), T('', '3NF', '3NF / BCNF')] },
+      { name: 'DevOps et outils', items: [T('docker', 'Do', 'Docker', 'Les images qui partent en production.', M, MO), T('git', 'Git', 'Git'), T('gitlab', 'GL', 'GitLab CI/CD', 'Tests et déploiements automatisés à chaque livraison.', M, MO), T('githubactions', 'GA', 'GitHub Actions'), T('terraform', 'Tf', 'Terraform'), T('azuredevops', 'AD', 'Azure DevOps')] },
+      /* groupes validés par Arthur le 24/12 : l'hébergement sort de DevOps, 3NF / BCNF va aux données, Figma à la gestion de projet */
+      { name: 'Cloud et hébergement', items: [T('g-cloud', 'AWS', 'AWS', 'L’hébergement de MonOrga : ECS, ECR, RDS.', M, MO), T('azure', 'Az', 'Azure'), T('', 'Sc', 'Scaleway'), T('', 'Rw', 'Railway')] },
       /* v8, pour essayer la mise en colonnes : huit outils ajoutés à sa demande, phrases et durées à écrire */
       { name: 'Qualité et sécurité', items: [T('sonarqube', 'SQ', 'SonarQube'), T('checkmarx', 'Cx', 'Checkmarx')] },
-      { name: 'Gestion de projet', items: [T('jira', 'Ji', 'Jira'), T('confluence', 'Co', 'Confluence')] },
-      { name: 'IA', items: [T('claude', 'Cl', 'Claude'), T('g-term', 'Cx', 'Codex'), T('cursor', 'GB', 'Grok Build', 'Remplace Cursor : c’est le nouveau Cursor.'), T('n8n', 'n8', 'n8n'), T('crewai', 'Cr', 'CrewAI'), T('pytorch', 'Py', 'PyTorch', '', '', '', { wip: true }), T('g-search', 'RAG', 'RAG'), T('', 'ub', 'ub-mode', 'Une compétence d’agent qui impose une discipline d’ingénierie logicielle à l’IA quand elle écrit ou modifie du code.')] }
+      { name: 'Gestion de projet et conception', items: [T('jira', 'Ji', 'Jira'), T('confluence', 'Co', 'Confluence'), T('', 'Fg', 'Figma')] },
+      { name: 'IA', items: [T('claude', 'Cl', 'Claude'), T('g-term', 'Cx', 'Codex'), T('cursor', 'GB', 'Grok Build', 'Remplace Cursor : c’est le nouveau Cursor.'), T('n8n', 'n8', 'n8n'), T('crewai', 'Cr', 'CrewAI'), T('pytorch', 'Py', 'PyTorch', '', '', '', { wip: true }), T('g-search', 'RAG', 'RAG'), T('', 'ub', 'ub-mode', 'Une compétence d’agent qui impose une discipline d’ingénierie logicielle à l’IA quand elle écrit ou modifie du code.')] },
+      { name: 'Architecture et méthodes', items: [T('', 'MVC', 'MVC'), T('', 'CA', 'Clean Architecture'), T('', 'DDD', 'DDD'), T('', 'TDD', 'TDD'), T('', 'RE', 'REST')] }
     ];
   }
   /* la tabulation ne sort pas d'une fenêtre ouverte */
@@ -4393,6 +4431,28 @@ class Component extends DCLogic {
     st.setProperty('--hp-p', Math.max(0, Math.min(1, done / Math.max(1, done + left))).toFixed(4));
     de.classList.add('hp-on');
   }
+  /* « Voir tous les projets » : la zone part de sa hauteur repliée et s'ouvre en 0,45 s pendant que les cartes montent ; le focus va à la première
+     carte arrivée. Animations réduites : tout est en place d'un coup. auto : la démonstration d'une planche, qui ne prend pas le focus */
+  unfold(auto) {
+    const z = document.querySelector('.pj-zone'); this.pjFrom = z && !this.state.reduced ? z.offsetHeight : 0; this.pjFocus = !auto;
+    this.setState({ pjAll: true, pjNew: true, pjTap: false });
+  }
+  pjGrow() {
+    const z = document.querySelector('.pj-zone'); if (!z || !this.state.pjAll) return;
+    if (this.pjFocus) { this.pjFocus = false; const b = z.querySelector('.pj-x0 .cardbtn'); if (b) b.focus({ preventScroll: true }); }
+    const h0 = this.pjFrom; if (!h0) return; this.pjFrom = 0;
+    const h1 = z.offsetHeight; if (h1 <= h0) return;
+    z.style.height = h0 + 'px'; z.style.overflow = 'hidden'; void z.offsetHeight;
+    z.style.transition = 'height .45s cubic-bezier(.2,.8,.2,1)'; z.style.height = h1 + 'px';
+    clearTimeout(this.pjT); this.pjT = setTimeout(() => { z.style.height = z.style.overflow = z.style.transition = ''; }, 520);
+  }
+  /* planche de démonstration (réglage demo: "projets") : le bouton s'allume, la liste se déplie, puis se replie, en boucle */
+  pjDemo(k) {
+    if (this.dead) return; const n = k || 0;
+    if (n === 0) { this.setState({ pjAll: false, pjNew: false, pjTap: false }); this.pjD = setTimeout(() => this.pjDemo(1), 1700); }
+    else if (n === 1) { this.setState({ pjTap: true }); this.pjD = setTimeout(() => this.pjDemo(2), 450); }
+    else { this.unfold(true); this.pjD = setTimeout(() => this.pjDemo(0), 3800); }
+  }
   /* planche d'état : la page se déroule jusqu'à l'endroit montré, et y revient tant que la mise en page bouge encore */
   presetGo(n) {
     const P = this.P || {}, k = n || 0; if (!P.scroll || this.dead) return;
@@ -4445,6 +4505,7 @@ class Component extends DCLogic {
     return d > 1 ? 'Disponible dans ' + d + ' jours.' : d === 1 ? 'Disponible demain.' : 'Disponible dès maintenant.';
   }
   siteMount() {
+    if ((this.P || {}).demo === 'projets') this.pjD = setTimeout(() => this.pjDemo(1), 2600);
     this.onScroll = () => { if (this.spyT) return; this.spyT = requestAnimationFrame(() => { this.spyT = 0; this.spy(); }); };
     window.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
     window.addEventListener('resize', this.onScroll);
@@ -4469,6 +4530,7 @@ class Component extends DCLogic {
     this.place(null); this.applyA11y(); this.presetGo(0);
   }
   siteUnmount() {
+    clearTimeout(this.pjD); clearTimeout(this.pjT);
     window.removeEventListener('scroll', this.onScroll, { capture: true }); window.removeEventListener('resize', this.onScroll);
     document.removeEventListener('pointerdown', this.onDown); document.removeEventListener('click', this.onNav);
     window.removeEventListener('wheel', this.onWheel); window.removeEventListener('touchstart', this.onWheel);
@@ -4495,6 +4557,7 @@ class Component extends DCLogic {
     const openP = (i) => (e) => { this.op('pd', e); this.place(e); this.setState({ pj: i, im: null, play: false, thm: false, ax: false, menu: false, more: false }); };
     const openI = (k) => (e) => { this.op('lb', e); this.setState({ im: k, play: false }); };
     const pj = { o0: openP(0), o1: openP(1), o2: openP(2), o3: openP(3), o4: openP(4) };
+    const pjx = { folded: !s.pjAll, c: s.pjAll ? (s.pjNew ? 'pj-in' : '') : 'pj-off', tap: s.pjTap ? 'is-h' : '', show: () => this.unfold() };
     const pm = { open: !!p, kind: p ? p.kind : '', locked: !!(p && p.locked), title: p ? p.title : '', org: p ? p.org : '', sum: p ? p.sum : '', note: p ? p.note : '',
       blocks: p ? p.blocks.map((b) => ({ isH: !!b.h, isP: !!b.p, isL: !!b.l, isF: !!b.fig, t: b.h || b.p || b.fig || '', cap: b.cap || '', items: (b.l || []).map((t) => ({ t })) })) : [],
       bento: 'pj-bn n' + (p ? p.imgs.length : 0), tiles: p ? p.imgs.map((g, k) => ({ cls: p.imgs.length === 1 ? 'b1' : ['b1', 'b2', 'b3', 'b3'][k] || 'b3', art: 'a-' + g.art, isVid: !!g.video,
@@ -4538,7 +4601,7 @@ class Component extends DCLogic {
     const pr = this.props || {}, tf = TF[pr.policeDesTitres] ? pr.policeDesTitres : 'Chewy', bf = ['Figtree', 'DM Sans', 'Nunito', 'Rubik', 'Lexend', 'Atkinson Hyperlegible', 'Plus Jakarta Sans', 'Literata', 'Quicksand'].indexOf(pr.policeDuTexte) >= 0 ? pr.policeDuTexte : '';
     const ac = this.accentHex();
     const siteStyle = '--ft:"' + tf + '";--ftw:' + TF[tf][0] + ';--fts:' + TF[tf][1] + ';--ftl:' + TF[tf][2] + ';--fti:' + (TF[tf][3] || 'normal') + ';--fb:' + (bf ? '"' + bf + '"' : 'ui-sans-serif') + ';--ac:' + ac;
-    return { nav, mo, thm, ax, mn, pj, pm, lb, sk, ct, port, trip, er, ph, siteStyle,
+    return { nav, mo, thm, ax, mn, pj, pjx, pm, lb, sk, ct, port, trip, er, ph, siteStyle,
       tt: { show: page === 'home' && s.sect !== 'parcours' && !this.tall() },
       pg: { home: page === 'home', other: page !== 'home', legal: page === 'legal', err: page === 'err' },
       cd: { text: this.countdown() },

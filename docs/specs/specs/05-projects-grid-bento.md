@@ -46,6 +46,7 @@ Projects appear as a responsive card grid. A card opens a **detail modal** with 
 
 ## Reduced motion
 - Disable enlarge animations; lightbox can appear without motion.
+- “Voir tous les projets”: every card is in place at once, the area does not animate; the focus still moves to the first new card.
 
 ## Data expected
 ```yaml
@@ -67,6 +68,13 @@ projects:
 Do **not** ship fake “example apps” presented as Arthur’s real work. If temporary layout fixtures are needed during development, mark them `[PLACEHOLDER — layout fixture]`; the production placeholder guard (Spec 14) blocks them from shipping.
 
 - **Show all (Arthur, 2026-12-21, decision 63):** the grid shows its first row (the wide card and the project beside it; the card offered three, two keep the row whole on wide screens); a “Voir tous les projets (n)” button shows the others and moves the focus to the first of them. A link to a hidden project's details shows them all. Without JavaScript the hidden projects are listed (title and summary) in a `noscript` element, one element only when scripts run. Every project stays in the structured data (Spec 06). Reason: fewer elements on the first page, EcoIndex B (Spec 18).
+- **Unfolding (Arthur, 2026-12-24: “retravaille l'anim quand on déplie les projets”; decision 99).** As built, the hidden cards appeared at once and the rest of the page jumped down by the height of a row. Now:
+  - the button is centred under the first row, with a chevron pointing down; on activation it goes away;
+  - the grid’s area **opens over 0.45 s**, so the sections below slide down instead of jumping, while the new cards **rise one after the other**: 0.5 s each, 70 ms apart, 24 px of travel with a slight overshoot, opacity from 0 to 1, easing `cubic-bezier(.2, .8, .2, 1)`;
+  - the focus goes to the first new card at once, without scrolling the page;
+  - the cards animate `transform` and `opacity` only. The height of the area is the one layout animation: it plays once, on a user action, and stays under 0.5 s, the window in which a shift that follows an input does not count in CLS (Spec 18). If it costs frames on a real device (quality gate of the V2 plan), the fallback is the rise of the cards alone;
+  - a link to a hidden project’s details shows them all without the movement.
+  Boards `EtatProjets` and `MobileProjets` replay the movement in a loop; the button also works on the home boards. **Validated by Arthur as drawn on the mockup (2026-12-24, decision 100):** the movement, its durations and the chevron.
 
 ## Acceptance criteria
 - Grid + modal + bento/lightbox behaviours work end-to-end.

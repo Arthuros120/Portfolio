@@ -73,7 +73,7 @@ One sentence right under the heading “Compétences” / “Skills”, before t
 - The contact card shows the date of the build as “Mis à jour le …”, read from the build rather than typed.
 
 ## In the private area
-- Screen “CV”: the four variants side by side for a language, their page count and weight, the content checks (placeholders left, overflow), and the download links. It shows the files of the running release; it does not edit them.
+- Screen “CV”: the four variants side by side for a language, their page count and weight, the content checks (placeholders left, overflow), and the download links. It shows the files of the running release; it does not edit them. The same files are listed, without the checks, on the screen “Ressources” (Spec 30).
 - The cover letters (Spec 26) are drawn with the components and the two styles of the CVs, so a CV and its letter read as a pair.
 - An application records which of the eight files he sent and the date of its build (Spec 28); the composer of the e-mails attaches one of them (Spec 22).
 - **Could, later:** a CV tailored to one job offer (steps and keywords chosen for it) from the sheet of an application. Not in this round: it needs generation on request (Spec 26, “From the letter to the PDF”, compares the ways to do it).
