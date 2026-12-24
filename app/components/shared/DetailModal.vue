@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Detail modal (Spec 02, mockup v9 board EtatProjet): solid paper, a band of sea under the title,
 // Esc, backdrop click and the close button close it, focus returns to the opener (Nuxt UI / Reka dialog).
-import type { ModalKey } from '~/composables/useDetailModal'
+import type { ModalKey } from '~/composables/navigation/useDetailModal'
 
 const props = defineProps<{ name: ModalKey, title: string, kicker?: string, wide?: boolean }>()
 const { t } = useI18n()

@@ -14,68 +14,15 @@ export default defineNuxtPlugin(() => {
   let finish: (() => void) | null = null
 
   /**
-   * Whether motion is reduced, by the system or by the accessibility panel (Spec 13).
-   * @returns True when travels must jump.
-   */
-  const reduced = () =>
-    matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion')
-  /**
-   * The height kept free under the sticky header, read from the CSS (Spec 02).
-   * @returns The scroll padding in pixels.
-   */
-  const offset = () => Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
-
-  /**
-   * Where the page must scroll to reach an anchor.
-   * @param id The anchor's id, or `top`.
-   * @returns The scroll position in pixels, or null when the anchor is not on the page.
-   */
-  function targetOf(id: string) {
-    if (id === 'top') return 0
-    const target = document.getElementById(id)
-    if (!target) return null
-    const max = document.documentElement.scrollHeight - innerHeight
-    return Math.min(max, Math.max(0, target.getBoundingClientRect().top + scrollY - offset()))
-  }
-
-  /**
    * Ends a travel: focus goes to the section's title, then the hash is written.
    * @param id The anchor's id, or `top`.
    */
   function land(id: string) {
-    const landing = id === 'top' ? document.getElementById('content') : document.querySelector<HTMLElement>(`#${CSS.escape(id)} :is(h2, h1)`) ?? document.getElementById(id)
-    if (landing) {
-      if (!landing.matches('a, button, input, select, textarea, [tabindex]')) landing.setAttribute('tabindex', '-1')
-      landing.focus({ preventScroll: true })
-    }
-    if (id === 'contact') moor()
+    focusLanding(id)
+    if (id === 'contact') moorBoat()
     const route = router.currentRoute.value
     const hash = id === 'top' ? '' : `#${id}`
     if (route.hash !== hash) router.push({ query: route.query, hash })
-  }
-
-  /**
-   * Moves the contact port's boat (Spec 09). On the page, not through Vue: the contact section hydrates only when it is
-   * used (Spec 18 TBT budget), and the travel must move its boat before that.
-   * @param state Gone while the travel runs, sailing in when it lands, or back at its pontoon.
-   */
-  function dock(state: 'away' | 'arriving' | 'moored') {
-    const port = document.querySelector('#contact .port')
-    port?.classList.toggle('port--away', state === 'away')
-    port?.classList.toggle('port--arriving', state === 'arriving')
-  }
-
-  /**
-   * At the contact, the boat sails into the port and moors; with reduced motion it is already there.
-   */
-  function moor() {
-    if (reduced()) {
-      dock('moored')
-      return
-    }
-    dock('away')
-    // Two frames: the port must paint the boat gone before the arrival starts, or the animation does not restart.
-    requestAnimationFrame(() => requestAnimationFrame(() => dock('arriving')))
   }
 
   /**
@@ -93,7 +40,7 @@ export default defineNuxtPlugin(() => {
     }
     if (trip.value) trip.value = null
     // A travel to the contact handed back halfway: the boat waits at its pontoon.
-    if (document.querySelector('#contact .port--away')) dock('moored')
+    if (document.querySelector('#contact .port--away')) dockBoat('moored')
   }
 
   /**
@@ -101,7 +48,7 @@ export default defineNuxtPlugin(() => {
    * @param id The anchor's id, or `top`.
    */
   function travel(id: string) {
-    const to = targetOf(id)
+    const to = anchorTop(id)
     if (to == null) return
     stop(false)
     clearTimeout(timer)
@@ -109,23 +56,17 @@ export default defineNuxtPlugin(() => {
     const distance = to - from
     // The mockup's big travels: to the contact, and back up to the scene (the logo, Parcours, the floating return).
     const big = id === 'contact' || id === 'top' || id === 'path'
-    if (reduced() || Math.abs(distance) < 12) {
+    if (motionReduced() || Math.abs(distance) < 12) {
       scrollTo({ top: to, behavior: 'instant' })
       land(id)
       return
     }
-    const duration = Math.round(big ? Math.min(2400, 1100 + Math.abs(distance) * 0.3) : Math.min(900, 380 + Math.abs(distance) * 0.18))
+    const duration = travelDuration(distance, big)
     const direction = distance > 0 ? 1 : -1
-    /**
-     * Cubic ease in and out.
-     * @param progress Time elapsed, from 0 to 1.
-     * @returns Distance covered, from 0 to 1.
-     */
-    const ease = (progress: number) => (progress < 0.5 ? 4 * progress ** 3 : 1 - Math.pow(-2 * progress + 2, 3) / 2)
     const start = performance.now()
     if (big) trip.value = { direction, duration }
     // The boat leaves the port while the page sails to it, and comes in when the travel lands.
-    if (id === 'contact') dock('away')
+    if (id === 'contact') dockBoat('away')
     /** Jumps to the end, lands, and lowers the sea of a big travel. */
     finish = () => {
       scrollTo({ top: to, behavior: 'instant' })
@@ -141,7 +82,7 @@ export default defineNuxtPlugin(() => {
      */
     const step = (now: number) => {
       const progress = Math.min(1, (now - start) / duration)
-      scrollTo({ top: from + distance * ease(progress), behavior: 'instant' })
+      scrollTo({ top: from + distance * easeInOut(progress), behavior: 'instant' })
       if (progress < 1) frame = requestAnimationFrame(step)
       else stop(true)
     }

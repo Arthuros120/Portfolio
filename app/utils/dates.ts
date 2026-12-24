@@ -43,3 +43,31 @@ export function stepDates(step: Pick<Step, 'start' | 'end'>, words: DateWords): 
   const start = dateEdge(step.start, words)
   return step.end === undefined ? [start] : [start, dateEdge(step.end, words)]
 }
+
+/**
+ * Writes a full date as the visitor reads it: “24 décembre 2026”.
+ * @param date An ISO date.
+ * @param locale The visitor's language.
+ * @returns The date, its month by its name.
+ */
+export function longDate(date: string, locale: 'fr' | 'en'): string {
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(date))
+}
+
+/**
+ * Today's date in Paris, where the contact's countdown is counted (Spec 09).
+ * @returns The date as `YYYY-MM-DD`.
+ */
+export function todayInParis(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+}
+
+/**
+ * Whole days from one date to another.
+ * @param from The first date, `YYYY-MM-DD`.
+ * @param to The second date, `YYYY-MM-DD`.
+ * @returns The number of days, negative when `to` has passed.
+ */
+export function daysBetween(from: string, to: string): number {
+  return Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000)
+}

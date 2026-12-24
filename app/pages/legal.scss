@@ -1,3 +1,5 @@
+@use "~/assets/scss/mixins" as *;
+
 // Mockup board Legal (v11), `.ml-*` and `.lg-*` rules, on the site's tokens.
 .legal__wrap {
   width: min(100%, 80rem);
@@ -15,10 +17,7 @@
 }
 
 .legal__title {
-  margin: 0 0 0.75rem;
-  color: var(--ui-text-highlighted);
-  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
-  line-height: 1.04;
+  @include section-title;
 }
 
 .legal__lead {

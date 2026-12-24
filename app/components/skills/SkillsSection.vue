@@ -1,24 +1,17 @@
 <script setup lang="ts">
-import type { Collections } from '@nuxt/content'
-
-type Skill = Collections['skills']['skills'][number]
+import type { Project, Skill } from '~/types/content'
 
 // The tools section (Spec 07, mockup v8): one compartment per group, in columns, each tool a tile with its mark in
 // the site's colour. Every tool is in the page's HTML, for search engines (Arthur, 2026-12-22, decision 76): the marks
 // of the first tools of each group come with the page, the others wait behind a skeleton and appear group by group
 // once the section nears the screen. Hover or focus shows its sentence; a click pins a panel that adds since when and
 // the projects that use it. On a phone the sentence stays under the name.
-const props = defineProps<{ skills: Skill[], projects: Collections['projects']['projects'] }>()
+const props = defineProps<{ skills: Skill[], projects: Project[] }>()
 
-const { locale, t } = useI18n()
-const route = useRoute()
-const linkHash = useLinkHash()
-const lang = computed(() => locale.value as 'fr' | 'en')
+const { t } = useI18n()
+const projectOf = useDetailLink('project')
+const lang = useLang()
 
-/** How many marks of each group come with the page; the others load with their chunk (Spec 18 budget). */
-const FIRST = 3
-/** The pause between two groups' marks as they appear. */
-const GROUP_PAUSE = 90
 /** The tip's and the panel's opening, as the mockup's `.sk-tip` slides up (issue 180); the closing stays Nuxt UI's. */
 const TIP_IN = 'site-motion data-[state=delayed-open]:animate-[site-tip-in_150ms_ease] data-[state=instant-open]:animate-[site-tip-in_150ms_ease] data-[state=open]:animate-[site-tip-in_150ms_ease]'
 // Groups in the order of their first tool in skills.yaml.
@@ -27,49 +20,9 @@ const groups = computed(() => {
   for (const skill of props.skills) byCategory.set(skill.category, [...(byCategory.get(skill.category) ?? []), skill])
   return [...byCategory].map(([category, skills]) => ({ category, skills }))
 })
-const first = computed(() => groups.value.flatMap(group => group.skills.slice(0, FIRST)))
-/** True once the marks stop loading (all there, or the load failed): a tile still without one shows its initials. */
-const settled = ref(false)
-
-// The marks travel in the page's payload, not in its JavaScript: the client build drops this import (Spec 18 budget).
-// Only the marks of the first tools travel; the others come with their chunk.
-const marks = useState<Record<string, string>>('skill-marks', () => (import.meta.server
-  ? Object.fromEntries(first.value.flatMap(skill => SKILL_MARKS[skill.icon] ? [[skill.icon, SKILL_MARKS[skill.icon]!]] : []))
-  : {}))
+// The section hydrates when it nears the screen (index.vue): that is when the marks left are wanted.
+const { marks, settled } = useSkillMarks(groups)
 const titles = computed(() => new Map(props.projects.map(project => [project.id, project.title[lang.value]])))
-
-/**
- * Whether motion is reduced, by the system or by the accessibility panel (Spec 13).
- * @returns True when the marks appear all at once.
- */
-function stillMotion() {
-  return matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion')
-}
-
-/**
- * Loads the marks still missing and shows them group by group, in place of their skeletons. Without them (network
- * failure) the tiles fall back to their initials.
- */
-async function loadMarks() {
-  let all: Record<string, string>
-  try {
-    all = (await import('~/utils/skillMarks')).SKILL_MARKS
-  }
-  catch {
-    settled.value = true
-    return
-  }
-  const still = stillMotion()
-  for (const group of groups.value) {
-    marks.value = { ...marks.value, ...Object.fromEntries(group.skills.flatMap(skill => all[skill.icon] ? [[skill.icon, all[skill.icon]!]] : [])) }
-    if (!still) await new Promise(resolve => setTimeout(resolve, GROUP_PAUSE))
-  }
-  // A tool without a free mark shows its initials once every group is there.
-  settled.value = true
-}
-
-// The section hydrates when it nears the screen (index.vue): that is when its marks are wanted.
-onMounted(loadMarks)
 
 /**
  * Since when Arthur uses a tool, the month by its name; a marker still to fill is shown as it is.
@@ -78,11 +31,8 @@ onMounted(loadMarks)
  */
 function sinceOf(since: string | undefined): string {
   if (!since) return ''
-  const match = /^(\d{4})(?:-(\d{2}))?$/.exec(since)
-  if (!match) return since
-  const date = new Date(Date.UTC(Number(match[1]), Number(match[2] ?? 1) - 1))
-  const options: Intl.DateTimeFormatOptions = match[2] ? { month: 'long', year: 'numeric', timeZone: 'UTC' } : { year: 'numeric', timeZone: 'UTC' }
-  return t('skillSection.since', { date: new Intl.DateTimeFormat(lang.value, options).format(date) })
+  const { text, datetime } = dateEdge(since, { locale: lang.value, today: '', long: true })
+  return datetime ? t('skillSection.since', { date: text }) : since
 }
 
 /** A tile and its tool. */
@@ -121,15 +71,6 @@ function unpin() {
   if (pinned.value) closed = { skill: pinned.value.skill, at: performance.now() }
   pinned.value = null
   element?.focus({ preventScroll: true })
-}
-
-/**
- * The URL of a project's details, above this page (Spec 02).
- * @param id The project.
- * @returns The route.
- */
-function projectOf(id: string) {
-  return { query: { ...route.query, project: id }, hash: linkHash.value }
 }
 </script>
 
@@ -179,7 +120,7 @@ function projectOf(id: string) {
               @focusout="hinted = null"
               @click="(event: MouseEvent) => pin(skill, event)"
             >
-              <!-- Build-time SVG from the bundled icon sets (app/utils/skillMarks.ts), never user content. The mark and
+              <!-- Build-time SVG from the bundled icon sets (app/utils/drawings/skillMarks.ts), never user content. The mark and
                    the name sit straight in the button, without wrappers: each element counts in the EcoIndex (issue 146). -->
               <!-- eslint-disable vue/no-v-html -->
               <svg

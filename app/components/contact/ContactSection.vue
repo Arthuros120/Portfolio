@@ -1,25 +1,19 @@
 <script setup lang="ts">
 // The contact port (Spec 09, mockup v8 to v10): the last section, where the boat arrives. The port runs from one edge
 // of the screen to the other, the text follows it closely. A mailto link with its draft, no form and no mail API.
-const { locale, t } = useI18n()
-const lang = computed(() => locale.value as 'fr' | 'en')
+const { t } = useI18n()
+const lang = useLang()
 const { data: contact } = useContentData('contact')
 const { data: availability } = useContentData('availability')
-const { data: social } = useContentData('social')
 const cvLink = useCv()
 
-const networks = [
-  { key: 'linkedin', label: 'LinkedIn', icon: 'i-lucide-linkedin' },
-  { key: 'github', label: 'GitHub', icon: 'i-lucide-github' },
-  { key: 'instagram', label: 'Instagram', icon: 'i-lucide-instagram' },
-] as const
-const links = computed(() => networks.filter(network => social.value?.[network.key]).map(network => ({ ...network, href: social.value![network.key]! })))
+const links = useSocialLinks()
 
 const until = computed(() => {
   const date = availability.value?.until
   return date && /^\d/.test(date) ? date : null
 })
-const untilText = computed(() => until.value && new Intl.DateTimeFormat(lang.value, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(until.value)))
+const untilText = computed(() => until.value && longDate(until.value, lang.value))
 // Days left, counted after hydration only: the static page shows the date, never a day count baked at build.
 const daysLeft = ref<number | null>(null)
 onMounted(() => {
@@ -30,24 +24,6 @@ const mailto = computed(() => contact.value && `mailto:${contact.value.email}?su
 const drafting = ref(false)
 const copied = ref(false)
 let copiedTimer: ReturnType<typeof setTimeout> | undefined
-
-/**
- * Today's date in Paris, where the countdown is counted (Spec 09).
- * @returns The date as `YYYY-MM-DD`.
- */
-function todayInParis(): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
-}
-
-/**
- * Whole days from one date to another.
- * @param from The first date, `YYYY-MM-DD`.
- * @param to The second date, `YYYY-MM-DD`.
- * @returns The number of days, negative when `to` has passed.
- */
-function daysBetween(from: string, to: string): number {
-  return Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000)
-}
 
 /** The mail app opens on the draft; the page shows that draft too, and a bottle leaves the port. */
 function write() {

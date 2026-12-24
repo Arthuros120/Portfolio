@@ -9,8 +9,8 @@ type Recommendation = z.infer<typeof recommendationSchema>
 const props = defineProps<{ recommendation: Recommendation, crew?: 1 | 2 | 3 | 4 }>()
 const slots = useSlots()
 
-const { locale, t } = useI18n()
-const lang = computed(() => locale.value as 'fr' | 'en')
+const { t } = useI18n()
+const lang = useLang()
 
 /** The quote in the page's language, else in the one its author wrote: an author's words are never translated. */
 const quote = computed(() => {
@@ -107,6 +107,8 @@ const letterText = computed(() => {
 </template>
 
 <style lang="scss" scoped>
+@use "~/assets/scss/mixins" as *;
+
 // Mockup v9 `.drecs .rq`: the words in a bubble with a sharp corner towards who says them, no shadow (Spec 20).
 .recommendation {
   margin: 0;
@@ -219,18 +221,7 @@ const letterText = computed(() => {
   // The slot's links come from the parent, so they need :slotted to get the same look.
   a,
   :slotted(a) {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: var(--ui-primary);
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-underline-offset: 0.18em;
-
-    &:hover,
-    &:focus-visible {
-      text-decoration: underline;
-    }
+    @include action-link;
   }
 }
 </style>

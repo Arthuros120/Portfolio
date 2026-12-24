@@ -1,6 +1,4 @@
 <script setup lang="ts">
-// The host is small and joins the page's chunk: one request less (Spec 18); the engine itself loads in the worker.
-import { SceneHost } from '~/scene/engine/host'
 import type { MapEntry } from '~/scene/model/stops'
 import { computeTimeline } from '~/scene/model/timeline'
 import type { SceneStatus } from '~/scene/core/types/view'
@@ -29,15 +27,14 @@ const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
 const textZone = useTemplateRef<HTMLElement>('textZone')
 const minimap = useTemplateRef<{ $el: HTMLElement }>('minimap')
 const timeline = computed(() => computeTimeline(props.stops))
-const colorMode = useColorMode()
 const { reduced } = useA11y()
-const modalOpen = useAnyModalOpen()
-let engine: SceneHost | undefined
-// Where the boat is, for the page and its tests; the HTML layers of #25 to #27 read it too.
-const status = ref<SceneStatus>({ position: 0, target: 0, busy: false, portShift: 0, portPresence: 1, boatBottom: 0, used: false, progress: 0, speakers: '' })
+const { status, drawn, sailTo, wind, windAt } = useSceneEngine(canvas, {
+  stops: () => props.stops,
+  reduced,
+  measure: () => ({ textZone: textZone.value?.offsetHeight ?? 0, minimapBottom: mapBottom() }),
+  onStatus: next => emit('status', next),
+})
 // The departure port's layer slides with the pier and is gone by mid-crossing (Spec 03): gone, it leaves the tab order.
-/** Whether the engine has drawn its first frame: until then the frame shows a skeleton of the sea (Spec 04). */
-const drawn = ref(false)
 const portGone = computed(() => status.value.portPresence <= 0.01)
 const portStyle = computed(() => ({
   '--port-shift': `${status.value.portShift}px`,
@@ -46,36 +43,6 @@ const portStyle = computed(() => ({
   ...(status.value.boatBottom ? { '--boat-bottom': `${status.value.boatBottom}px` } : {}),
 }))
 
-/** Starts the engine in a worker, or on the page where the browser has no OffscreenCanvas. */
-function startEngine() {
-  if (!canvas.value) return
-  engine = new SceneHost(canvas.value, {
-    stops: props.stops,
-    position: 0,
-    night: colorMode.value === 'dark',
-    reduced: reduced.value,
-    measure: () => ({ textZone: textZone.value?.offsetHeight ?? 0, minimapBottom: mapBottom() }),
-    onStatus: (next) => {
-      drawn.value = true
-      status.value = next
-      emit('status', next)
-    },
-  })
-  engine.setPaused(modalOpen.value)
-}
-
-onMounted(() => {
-  // The scene waits for an idle moment after the first paint: it must not delay what the first screen shows
-  // (Spec 04, the identity text stays the LCP).
-  if ('requestIdleCallback' in window) requestIdleCallback(() => startEngine(), { timeout: 2000 })
-  else setTimeout(startEngine, 200)
-})
-onBeforeUnmount(() => engine?.destroy())
-
-watch(() => colorMode.value, mode => engine?.setNight(mode === 'dark'))
-watch(reduced, value => engine?.setReduced(value))
-// The scene pauses behind a modal (Spec 04).
-watch(modalOpen, open => engine?.setPaused(open))
 // Moored at the departure port, the arrows are hidden; they fade in as the port's layer leaves (Spec 04).
 const moored = computed(() => status.value.portPresence >= 0.99)
 // Arrows, mini-map, bubbles and legend are created when the boat starts to leave, still faded by `moored`: hidden at
@@ -125,27 +92,11 @@ function mapBottom(): number {
 }
 
 /**
- * A stop of the mini-map: the boat sails there, passing every stop on the way.
- * @param index The stop.
- */
-function sailTo(index: number) {
-  engine?.goTo(index)
-}
-
-/**
- * A gust from behind or a headwind: one step forward or back. The engine ignores it while the boat is under way.
- * @param direction 1 forward, -1 back.
- */
-function wind(direction: number) {
-  engine?.wind(direction)
-}
-
-/**
  * A click in the scene raises the wind where it landed.
  * @param event The click.
  */
 function raiseWind(event: MouseEvent) {
-  engine?.windAt(event.offsetX, event.offsetY)
+  windAt(event.offsetX, event.offsetY)
 }
 </script>
 

@@ -1,22 +1,16 @@
+@use "~/assets/scss/mixins" as *;
+
 .posts {
-  width: min(100%, 80rem);
-  margin-inline: auto;
-  padding: 1.75rem 1rem 3rem;
+  @include section-frame;
 }
 
 .posts__title {
-  margin: 0 0 0.75rem;
-  color: var(--ui-text-highlighted);
-  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
-  line-height: 1.04;
+  @include section-title;
   text-wrap: balance;
 }
 
 .posts__lead {
-  max-width: 44rem;
-  margin: 0 0 1.75rem;
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  @include section-text(1.75rem);
 }
 
 .posts__heading {
@@ -40,13 +34,7 @@
   padding: 0;
   list-style: none;
 
-  @media (min-width: 40rem) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @media (min-width: 64rem) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  @include three-columns;
 }
 
 .post-card {

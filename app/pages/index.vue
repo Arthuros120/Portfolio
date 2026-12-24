@@ -4,9 +4,9 @@ import { homeGraph } from '#shared/content/jsonLd'
 import { toMapEntries, toSceneStops } from '~/scene/model/stops'
 import StepList from '~/components/steps/StepList.vue'
 import ProjectGrid from '~/components/projects/ProjectGrid.vue'
-import RecommendationsSection from '~/components/sections/RecommendationsSection.vue'
-import PostsSection from '~/components/sections/PostsSection.vue'
-import ContactSection from '~/components/sections/ContactSection.vue'
+import RecommendationsSection from '~/components/recommendations/RecommendationsSection.vue'
+import PostsSection from '~/components/posts/PostsSection.vue'
+import ContactSection from '~/components/contact/ContactSection.vue'
 
 // Below the scene: hydrated after the scene, in a task of its own (issue 102).
 const IdleStepList = hydrateWhenIdle(StepList)
@@ -20,8 +20,8 @@ const IdlePostsSection = hydrateWhenUsed(PostsSection)
 // The travel to the contact moves its boat on the page itself, so the section waits for its first use too.
 const IdleContactSection = hydrateWhenUsed(ContactSection)
 
-const { locale, t } = useI18n()
-const lang = computed(() => locale.value as 'fr' | 'en')
+const { t } = useI18n()
+const lang = useLang()
 const { data: profile } = await useContentData('profile')
 const { data: path } = await useContentData('path')
 await useContentData('cv')
@@ -32,15 +32,7 @@ const { data: interests } = await useContentData('interests')
 const { data: social } = await useContentData('social')
 const { data: posts } = await useContentData('posts')
 const { data: availability } = await useContentData('availability')
-// The hero's availability line (Spec 03, same data as the contact, Spec 09): from its date, or now once it has passed.
-const availabilityLine = computed(() => {
-  const until = availability.value?.until
-  if (!availability.value || !until || until.startsWith('[')) return null
-  const kinds = new Intl.ListFormat(lang.value, { type: 'disjunction' }).format(availability.value.openTo.map(kind => t(`availability.${kind}`)))
-  if (new Date(until) <= new Date()) return t('availability.now', { kinds })
-  const date = new Intl.DateTimeFormat(lang.value, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(until))
-  return t('availability.from', { date, kinds })
-})
+const availabilityLine = useAvailabilityLine(availability)
 const stops = computed(() => toSceneStops(path.value?.path ?? [], { locale: lang.value, today: t('scene.today') }))
 // The scene's stop, so the step list shows where the boat is (Spec 04: boat, mini-map and list stay in sync).
 const position = ref(0)
@@ -56,23 +48,7 @@ watchEffect(() => {
   if (openStep.value) detailsWanted.value = true
   if (openProject.value) projectWanted.value = true
 })
-// The floating "Retour à la scène" (mockup board Main `.totop`): offered once the path section is above the screen,
-// and set aside over the footer, which has its own link and would sit under it.
-const pathAbove = ref(false)
-const footerShown = ref(false)
-const awayFromScene = computed(() => pathAbove.value && !footerShown.value)
-let pageWatch: IntersectionObserver | undefined
-onMounted(() => {
-  const section = document.getElementById('path')
-  const footer = document.querySelector('footer')
-  pageWatch = new IntersectionObserver(entries => entries.forEach((entry) => {
-    if (entry.target === section) pathAbove.value = !entry.isIntersecting && entry.boundingClientRect.top < 0
-    else footerShown.value = entry.isIntersecting
-  }))
-  if (section) pageWatch.observe(section)
-  if (footer) pageWatch.observe(footer)
-})
-onBeforeUnmount(() => pageWatch?.disconnect())
+const awayFromScene = useAwayFromScene()
 const entries = computed(() => toMapEntries(path.value?.path ?? [], { locale: lang.value, start: t('scene.start'), call: t('scene.call') }))
 useHomeSeo(profile, social)
 const { data: contact } = await useContentData('contact')

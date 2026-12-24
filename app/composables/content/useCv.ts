@@ -4,17 +4,18 @@
  * @returns The CV as a computed, or null before the content is there.
  */
 export function useCv() {
-  const { locale, t } = useI18n()
+  const { t } = useI18n()
+  const language = useLang()
   const { data: cv } = useContentData('cv')
   return computed(() => {
-    const lang = locale.value as 'fr' | 'en'
+    const lang = language.value
     const entry = cv.value?.[lang]
     if (!entry) return null
     const parts = [entry.language && entry.language !== lang ? t('cv.pdfIn', { language: t(`cv.language.${entry.language}`) }) : 'PDF']
     if (entry.size) parts.push(new Intl.NumberFormat(lang, { style: 'unit', unit: 'kilobyte', maximumFractionDigits: 0 }).format(Math.max(1, Math.round(entry.size / 1000))))
     const details = parts.join(', ')
     const updated = /^\d/.test(entry.updated)
-      ? new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(entry.updated))
+      ? longDate(entry.updated, lang)
       : null
     return {
       file: entry.file,

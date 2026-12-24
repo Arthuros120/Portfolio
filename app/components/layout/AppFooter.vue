@@ -1,17 +1,11 @@
 <script setup lang="ts">
 // Site footer (Spec 01, mockup board Main): the deep sea. Links come from social.yaml;
 // an empty optional link is hidden.
-const { t, locale } = useI18n()
-const lang = computed(() => locale.value as 'fr' | 'en')
+const { t } = useI18n()
+const lang = useLang()
 const { data: profile } = useContentData('profile')
-const { data: social } = useContentData('social')
 
-const networks = [
-  { key: 'linkedin', label: 'LinkedIn', icon: 'i-lucide-linkedin' },
-  { key: 'github', label: 'GitHub', icon: 'i-lucide-github' },
-  { key: 'instagram', label: 'Instagram', icon: 'i-lucide-instagram' },
-] as const
-const links = computed(() => networks.filter(network => social.value?.[network.key]).map(network => ({ ...network, href: social.value![network.key]! })))
+const links = useSocialLinks()
 const repository = 'https://github.com/Arthuros120/Portfolio'
 const year = new Date().getFullYear()
 // "Back to the scene" only where the scene is: the annex pages have their own way home (Spec 17).

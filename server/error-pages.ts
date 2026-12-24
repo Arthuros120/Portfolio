@@ -4,7 +4,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 
 // Server errors and refusals answer with the static pages written at build (Spec 15, decision 48): they need no
 // rendering, so they still work when the app's own rendering is what failed. A 404 is left to Nuxt, whose error page
-// keeps the header and footer. Runs before Nuxt's own handler (nuxt.config.ts, hook nitro:config).
+// keeps the header and footer. Runs before Nuxt's own handler (modules/error-pages.ts).
 
 /** The codes that have a static page of their own. */
 const STATIC_CODES = [403, 500, 503]

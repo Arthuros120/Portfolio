@@ -6,8 +6,8 @@ type Interests = Content['interests']
 // “En dehors du code et de la gestion de projet” (Spec 08, mockup v10): photos, a few lines, and one card per
 // interest with its drawn object. The DJ card spans the grid and links to its step and to the Instagram account.
 const props = defineProps<{ interests: Interests | null | undefined, instagram?: string }>()
-const { locale, t } = useI18n()
-const lang = computed(() => locale.value as 'fr' | 'en')
+const { t } = useI18n()
+const lang = useLang()
 const cards = computed(() => props.interests?.interests ?? [])
 // The account's name, as the link shows it (“@la_couleuvre_night”).
 const handle = computed(() => `@${props.instagram?.replace(/\/+$/, '').split('/').pop()}`)
@@ -81,19 +81,16 @@ const handle = computed(() => `@${props.instagram?.replace(/\/+$/, '').split('/'
 </template>
 
 <style lang="scss" scoped>
+@use "~/assets/scss/mixins" as *;
+
 $radius: 0.5rem;
 
 .about {
-  width: min(100%, 80rem);
-  margin-inline: auto;
-  padding: 1.75rem 1rem 3rem;
+  @include section-frame;
 }
 
 .about__title {
-  margin: 0 0 1.5rem;
-  color: var(--ui-text-highlighted);
-  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
-  line-height: 1.04;
+  @include section-title(1.5rem);
   text-wrap: balance;
 }
 
@@ -113,10 +110,7 @@ $radius: 0.5rem;
 }
 
 .about__text {
-  max-width: 44rem;
-  margin: 0 0 1.25rem;
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  @include section-text(1.25rem);
 }
 
 // Mockup `.ab-g`: two columns, four from 40rem; the DJ card takes the whole row.
@@ -220,17 +214,6 @@ $radius: 0.5rem;
 }
 
 .interest-card__link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: var(--ui-primary);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-underline-offset: 0.18em;
-
-  &:hover,
-  &:focus-visible {
-    text-decoration: underline;
-  }
+  @include action-link;
 }
 </style>

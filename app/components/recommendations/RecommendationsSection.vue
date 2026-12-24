@@ -5,8 +5,8 @@ import { recommendationsOf } from '#shared/content/steps'
 // “Paroles d’équipage” (Spec 20, mockup v3): every recommendation of the path, one card each, said by a crew member
 // of the scene, with the link back to its step. The page leaves the section out when there is none.
 const props = defineProps<{ path: Step[] }>()
-const { locale, t } = useI18n()
-const lang = computed(() => locale.value as 'fr' | 'en')
+const { t } = useI18n()
+const lang = useLang()
 const cards = computed(() => recommendationsOf(props.path))
 
 /**
@@ -54,25 +54,19 @@ function crewOf(index: number): 1 | 2 | 3 | 4 {
 </template>
 
 <style lang="scss" scoped>
+@use "~/assets/scss/mixins" as *;
+
 .recommendations {
-  width: min(100%, 80rem);
-  margin-inline: auto;
-  padding: 1.75rem 1rem 3rem;
+  @include section-frame;
 }
 
 .recommendations__title {
-  margin: 0 0 0.75rem;
-  color: var(--ui-text-highlighted);
-  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
-  line-height: 1.04;
+  @include section-title;
   text-wrap: balance;
 }
 
 .recommendations__lead {
-  max-width: 44rem;
-  margin: 0 0 1.75rem;
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  @include section-text(1.75rem);
 }
 
 // Mockup `.recs`: one, two then three columns; the bubbles carry no card and no shadow (Spec 20).
@@ -83,13 +77,7 @@ function crewOf(index: number): 1 | 2 | 3 | 4 {
   padding: 0;
   list-style: none;
 
-  @media (min-width: 40rem) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @media (min-width: 64rem) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  @include three-columns;
 }
 
 .recommendations__card {

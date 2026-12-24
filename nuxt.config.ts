@@ -10,6 +10,8 @@ export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org', 'nuxt-umami', 'nuxt-security', 'nuxt-svgo'],
   // Components are sorted in folders by domain (layout, scene, sections…); their names stay the file names.
   components: [{ path: '~/components', pathPrefix: false }],
+  // Composables and utilities are sorted in folders too, and auto-imported from all of them.
+  imports: { dirs: ['~/composables/**', '~/utils/**'] },
   app: {
     head: {
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
@@ -103,7 +105,9 @@ export default defineNuxtConfig({
     // Icons are bundled at build, never fetched from the Iconify API (no CDN, Specs 07, 19).
     provider: 'none',
     fallbackToApi: false,
-    clientBundle: { scan: true },
+    // The scan reads the components by default; some composables name icons too (useSocialLinks), and an icon it misses
+    // is not drawn.
+    clientBundle: { scan: { globInclude: ['**/*.{vue,jsx,tsx,md,mdc,mdx,yml,yaml}', 'app/composables/**/*.ts'] } },
     serverBundle: 'local',
     // Drawings of the mockup that Lucide lacks (the accessibility button).
     customCollections: [{ prefix: 'site', dir: './app/assets/icons' }],

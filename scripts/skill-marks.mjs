@@ -1,4 +1,4 @@
-// Writes app/utils/skillMarks.ts: the SVG bodies of the tools section's marks, taken from the bundled Iconify sets
+// Writes app/utils/drawings/skillMarks.ts: the SVG bodies of the tools section's marks, taken from the bundled Iconify sets
 // (Simple Icons, CC0; Lucide, ISC). Inline SVG paints cheaply; Nuxt Icon's CSS masks cost the first load about 120 ms
 // of blocking time (issue 34). Run `node scripts/skill-marks.mjs` after changing the list below.
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -79,7 +79,7 @@ const lines = Object.entries(marks).map(([key, name]) => {
   return `  '${key}': '${body}',`
 })
 const header = readFileSync(new URL(import.meta.url)).toString().split('\n').slice(0, 3).join('\n')
-writeFileSync(new URL('../app/utils/skillMarks.ts', import.meta.url), `${header.replaceAll('Writes app/utils/skillMarks.ts', 'Written by scripts/skill-marks.mjs, do not edit').replaceAll('the list below', 'its list')}
+writeFileSync(new URL('../app/utils/drawings/skillMarks.ts', import.meta.url), `${header.replaceAll('Writes app/utils/drawings/skillMarks.ts', 'Written by scripts/skill-marks.mjs, do not edit').replaceAll('the list below', 'its list')}
 /** SVG bodies on a 24 × 24 view box, by the \`icon\` key of skills.yaml. */
 export const SKILL_MARKS: Record<string, string> = {
 ${lines.join('\n')}

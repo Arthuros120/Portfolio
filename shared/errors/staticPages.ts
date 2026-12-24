@@ -1,6 +1,6 @@
 // The error pages the server sends by itself (Spec 15): 500, 403 and 503, plus a 404 for addresses the server knows
 // nothing about. Each is one self-contained HTML file per language, with its styles and drawing inline and no script:
-// it must show even when the site's own files cannot be served. The build writes them (nuxt.config.ts) from the same
+// it must show even when the site's own files cannot be served. The build writes them (modules/error-pages.ts) from the same
 // drawings, tokens and words as the in-app error page.
 
 /** The words of one error page in one language, from the `error` keys of i18n/locales. */

@@ -1,37 +1,24 @@
+@use "~/assets/scss/mixins" as *;
+
 // Mockup v8 `.sk-gs`, `.sk-g`, `.sk`: compartments in one, two then three columns; a last group alone on its row
 // takes the full width. On a phone the tiles become rows with their sentence below.
 .skills {
-  width: min(100%, 80rem);
-  margin-inline: auto;
-  padding: 1.75rem 1rem 3rem;
+  @include section-frame;
 }
 
 .skills__title {
-  margin: 0 0 0.75rem;
-  color: var(--ui-text-highlighted);
-  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
-  line-height: 1.04;
+  @include section-title;
 }
 
 .skills__lead {
-  max-width: 38rem;
-  margin: -0.35rem 0 1.5rem;
-  font-size: 1.125rem;
-  line-height: 1.5;
-  text-wrap: pretty;
+  @include section-lead;
 }
 
 .skills__groups {
   display: grid;
   gap: 0.75rem;
 
-  @media (min-width: 40rem) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @media (min-width: 64rem) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  @include three-columns;
 }
 
 .skills__group {

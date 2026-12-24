@@ -2,7 +2,7 @@
 
 /**
  * Accessibility panel settings before first paint (Spec 13), like the theme. Same logic as
- * app/composables/useA11y.ts.
+ * app/composables/layout/useA11y.ts.
  */
 const A11Y_BEFORE_PAINT = `try{var settings=JSON.parse(localStorage.getItem('a11y')||'{}'),classes=document.documentElement.classList;settings.dys&&classes.add('dys');settings.size===1&&classes.add('fs1');settings.size===2&&classes.add('fs2');settings.hc&&classes.add('hc');settings.rm===true&&classes.add('reduce-motion')}catch{}`
 

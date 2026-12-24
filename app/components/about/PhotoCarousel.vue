@@ -6,8 +6,8 @@ type Photos = Content['interests']['photos']
 // The photos of Arthur in the about section (Spec 08, mockup v4): a scroll-snapped strip that the fingers swipe,
 // two buttons for the keyboard and a counter read as text. Nothing moves by itself.
 const props = defineProps<{ photos: Photos }>()
-const { locale, t } = useI18n()
-const lang = computed(() => locale.value as 'fr' | 'en')
+const { t } = useI18n()
+const lang = useLang()
 // While the photos are missing, three dashed frames stand in for them, as in the mockup; the guard of Spec 14 keeps
 // the marker out of production.
 const slides = computed(() => Array.isArray(props.photos)
@@ -42,7 +42,7 @@ function move(delta: number) {
   const target = current.value + delta
   if (!strip || target < 0 || target >= slides.value.length) return
   current.value = target
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion')
+  const still = motionReduced()
   strip.scrollTo({ left: target * stride(strip), behavior: still ? 'instant' : 'smooth' })
 }
 </script>

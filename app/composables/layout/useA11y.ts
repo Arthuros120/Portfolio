@@ -1,6 +1,6 @@
 /**
  * Accessibility panel settings (Spec 13), kept in localStorage like the theme (Spec 17: no cookie)
- * and applied as classes on <html>. The head script in nuxt.config.ts applies them before first
+ * and applied as classes on <html>. The head script in config/inlineScripts.ts applies them before first
  * paint; this composable keeps them in step afterwards.
  */
 export interface A11ySettings {

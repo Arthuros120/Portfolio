@@ -1,17 +1,15 @@
 <script setup lang="ts">
-import type { Collections } from '@nuxt/content'
-
-type Media = Collections['projects']['projects'][number]['media']
+import type { Project } from '~/types/content'
 
 // The lightbox above a project (Spec 05, mockup board EtatVisionneuse): one image or video at full size, driven by
 // `&image=<n>` (Spec 02), on the dark theme whatever the site's. Esc or Back closes it before the project; the arrows
 // go through the media without adding history entries. Leaving unmounts the video, which stops it.
-const props = defineProps<{ media: Media, title: string }>()
+const props = defineProps<{ media: Project['media'], title: string }>()
 
-const { locale, t } = useI18n()
+const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
-const lang = computed(() => locale.value as 'fr' | 'en')
+const lang = useLang()
 const index = computed(() => {
   const number = Number(route.query.image)
   return Number.isInteger(number) && number >= 1 && number <= props.media.length ? number - 1 : null

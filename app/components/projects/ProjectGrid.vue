@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import type { Collections } from '@nuxt/content'
-
-type Project = Collections['projects']['projects'][number]
+import type { Project } from '~/types/content'
 
 // The projects grid (Spec 05): the first projects as cards, the first one wider; "Voir tous les projets" shows the
 // others (Arthur, 2026-12-21: fewer elements in the first page, EcoIndex B, decision 63). A card opens its project's
@@ -9,12 +7,11 @@ type Project = Collections['projects']['projects'][number]
 // are listed in a noscript element, which costs the page one element when scripts run.
 const props = defineProps<{ projects: Project[] }>()
 
-const { locale, t } = useI18n()
+const { t } = useI18n()
 const route = useRoute()
-const linkHash = useLinkHash()
-const lang = computed(() => locale.value as 'fr' | 'en')
-const { data: skills } = useContentData('skills')
-const labels = computed(() => new Map((skills.value?.skills ?? []).map(skill => [skill.id, skill.label])))
+const detailsOf = useDetailLink('project')
+const lang = useLang()
+const labels = useSkillLabels()
 
 /** How many projects show before "Voir tous les projets": the grid's first row, the wide card and the one beside it. */
 const FIRST = 2
@@ -43,15 +40,6 @@ async function showAll() {
  */
 function othersMarkup(): string {
   return `<ul class="project-grid__others">${others.value.map(project => `<li><h3>${escapeHtml(project.title[lang.value])}</h3><p>${escapeHtml(project.summary[lang.value])}</p></li>`).join('')}</ul>`
-}
-
-/**
- * The URL of a project's details: this page with `?project=<id>`, as useDetailModal reads it (Spec 02).
- * @param id The project.
- * @returns The route.
- */
-function detailsOf(id: string) {
-  return { query: { ...route.query, project: id }, hash: linkHash.value }
 }
 
 /**

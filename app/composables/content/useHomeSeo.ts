@@ -11,8 +11,8 @@ import { OG_IMAGE, SITE_URL } from '#shared/seo'
  * @param social The social profile links.
  */
 export function useHomeSeo(profile: Ref<Content['profile'] | null | undefined>, social: Ref<Content['social'] | null | undefined>) {
-  const { locale, t } = useI18n()
-  const lang = computed(() => locale.value as 'fr' | 'en')
+  const { t } = useI18n()
+  const lang = useLang()
   // Name, role and city in the title, about 45 characters: what a search for him or for the job types (decision 77).
   const title = computed(() => profile.value && t('seo.title', {
     name: profile.value.name,

@@ -16,7 +16,8 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ room: [room: boolean] }>()
 
-const { locale, t } = useI18n()
+const { t } = useI18n()
+const lang = useLang()
 const { reduced } = useA11y()
 const { open: openDetails } = useDetailModal('step')
 // Once the visitor has opened one, the small bubbles stop wiggling for the rest of the visit (Spec 20).
@@ -50,7 +51,7 @@ watch(room, value => emit('room', value), { immediate: true })
  */
 function nameOf(index: number): string {
   const recommendation = heads.value[index]!.recommendation
-  return recommendation.author ?? recommendation.role[locale.value as 'fr' | 'en']
+  return recommendation.author ?? recommendation.role[lang.value]
 }
 
 /**

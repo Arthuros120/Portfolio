@@ -4,8 +4,8 @@ import { selectPosts, type Post } from '#shared/content/posts'
 // “Carnet de bord” (Spec 10, mockup `.po-*`): the pinned posts as cards, then the three latest others as rows. Static
 // links to LinkedIn, nothing loaded from it. The page leaves the section out when there is no post.
 const props = defineProps<{ posts: Post[] }>()
-const { locale, t } = useI18n()
-const lang = computed(() => locale.value as 'fr' | 'en')
+const { t } = useI18n()
+const lang = useLang()
 const lists = computed(() => selectPosts(props.posts))
 
 /**
@@ -15,7 +15,7 @@ const lists = computed(() => selectPosts(props.posts))
  */
 function dateOf(post: Post): string | null {
   if (!/^\d/.test(post.date)) return null
-  return new Intl.DateTimeFormat(lang.value, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(post.date))
+  return longDate(post.date, lang.value)
 }
 </script>
 
