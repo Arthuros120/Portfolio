@@ -273,8 +273,8 @@
     "rights": {
       "title": "Intellectual property",
       "code": "The site's code",
-      "codeTag": "MIT licence",
-      "codeText": "It is public: you may read and reuse it, keeping the licence notice.",
+      "codeTag": "All rights reserved",
+      "codeText": "It is public: you may read it, but not reuse it without Arthur Hamelin's written permission.",
       "works": "Texts, photos and illustrations",
       "worksTag": "All rights reserved",
       "worksText": "They remain Arthur Hamelin's property and may not be reused without his consent.",

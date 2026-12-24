@@ -22,4 +22,4 @@ host:
     city: Paris
     country: { fr: France, en: France }
 # The date of the last change to the legal notice's text, shown at its top.
-updated: "2026-12-19"
+updated: "2026-12-24"

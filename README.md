@@ -75,3 +75,7 @@ on; without it the site ships without them. Pull requests and branch pushes buil
 - Never commit a secret; the site needs none (no `.env`).
 - Dependabot (`.github/dependabot.yml`) opens weekly pull requests to `dev` for npm packages (minor and patch grouped) and GitHub Actions.
 - **Repository settings (owner):** in Settings → Code security, keep *Secret scanning* and *Push protection* enabled, and turn on *Dependabot alerts*. In Settings → Branches, require the `checks` status check on `dev` and `main`.
+
+## Licence
+
+All rights reserved: the repository is public to be read, not reused. No part of it, code included, may be copied, modified, published or deployed without Arthur Hamelin's written permission. See [`LICENSE`](LICENSE).
