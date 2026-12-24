@@ -55,7 +55,7 @@ function drawBuoy(context: Context, view: SceneView, index: number): void {
   context.fillStyle = palette.hull
   if (kind !== 'business') context.fill(shape('float'))
   const { textY, lamp, rayRadius } = drawBuoyShape(context, view, index, colours)
-  drawSwimmer(context, view, index, size)
+  drawSwimmer(context, view, index, size, state === 2)
   if (state === 2 && lamp && colours.lit > 0.02) {
     context.strokeStyle = palette.glow
     context.lineWidth = 1.8
