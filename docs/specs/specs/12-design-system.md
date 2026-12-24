@@ -45,6 +45,8 @@ Arthur’s words: keep the maritime art direction, less of an “AI”, very gen
 - Colours (including the accent, the band wash and the deep footer blue of the mockup v5), radii, spacing, font families (titles and text), and font scale are **CSS variables / Nuxt UI theme tokens**, so that theme modes and the accessibility panel (Spec 13: dyslexia font, text size, contrast) work by switching tokens, not by per-component overrides.
 - Sizes in `rem` so text scaling works everywhere.
 
+- **Blue scale in sRGB hex (2026-12-24, issue 205, decision 89):** after Arthur's "Spécifie bien les couleurs car mon développement réel ne rend pas pareil", the `sky` scale is pinned in `main.css` (`@theme static`) to the mockup's hex (50 `#f0f9ff` to 950 `#052f4a`; 700 `#0069a8` for links and the primary button). Tailwind wrote it in `oklch()`, six steps outside sRGB, so wide-gamut screens (Mac, iPhone) showed them brighter than the sail. A unit test holds the values. The full colour reference lives in the V2 spec work (PR 163).
+
 ## Styles and icons (Must, Arthur 2026-12-18: “ressembler à la maquette dans les icônes mais aussi les couleurs ; CSS personnalisé en SCSS, propre”)
 - Colours: the tokens of `app/assets/css/main.css` are the mockup’s (`t-light`, `t-dark`, high contrast); one deliberate gap: muted text is slate-600 on light grounds (mockup slate-500) to stay AA on the washed sections.
 - Icons: the mockup’s, i.e. Lucide (stroke 2) everywhere, social links included (`lucide:linkedin`, `github`, `instagram`, not the filled brand logos); a drawing Lucide lacks lives in `app/assets/icons/` as the local `site` collection (the accessibility button: a person in a circle). Brand logos (`simple-icons`) only where the mockup shows logos (tools, Spec 07).

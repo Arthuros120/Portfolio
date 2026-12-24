@@ -31,6 +31,8 @@ People Arthur worked with recommend him, and the visitor meets these recommendat
 - **Reduced motion:** no hop, no wiggle, no scale: the small bubble is still, the full bubble appears and disappears without animation.
 - Style: the tokens of the scene's step text (day/night), 1px border, card radius, no shadow (Spec 12). **Must (Arthur, 2026-12-17 21:10): no shadow under the recommendations** (“remove the ugly shadow underneath” in “Paroles d’équipage”, added by the mockup v8).
 
+- **Character at a buoy, as built (Arthur, 2026-12-24: "retravaille le bonhomme pour faire en sorte qu'il soit accroché au mât de la bouée"; issue 205, decision 89):** the pier sailor without a cap, at 0.6 of the boat, in `crew-1`, standing on the float (aboard the skiff, legs hidden by the gunwale, at a business step), leaning against the buoy, the hand closed on the pole, on the side away from the pennant, drawn after the buoy. Grips per buoy from the mockup of 2026-12-24 (`grip` and `cling`). Not done yet: the small bubble following the swell, stopping short of the pole and wrapping on a phone.
+
 ## In the site (Recommendation)
 - **Step details** (modal of Spec 02): a “recommandations” block after the keywords, listing every recommendation of the step.
 - **Step list:** a discreet count on the card of each step that has some.

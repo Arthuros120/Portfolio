@@ -247,7 +247,7 @@ function drawPier(context: Context, view: SceneView, index: number): void {
 }
 
 /** One person standing on a pier. */
-interface Mate {
+export interface Mate {
   x: number
   y: number
   size: number
@@ -259,6 +259,8 @@ interface Mate {
   wave: number
   /** The person's own rhythm. */
   phase: number
+  /** A hand closed on a pole, in the person's units, and the body's lean: the character at a buoy (Spec 20). */
+  hold?: [number, number, number]
 }
 
 /**
@@ -267,13 +269,20 @@ interface Mate {
  * @param view The scene.
  * @param mate The person.
  * @param breath The breathing offset.
- * @returns The hand, or null when the arm is down.
+ * @returns The hand, or null when the arm is down and holds nothing.
  */
 function traceArm(context: Context, view: SceneView, mate: Mate, breath: number): [number, number] | null {
+  const shoulder: [number, number] = [mate.look * 3.3, -18.6 - breath]
+  // A hand that holds goes straight from the shoulder to the grip, without waving.
+  if (mate.hold) {
+    context.beginPath()
+    context.moveTo(...shoulder)
+    context.lineTo(mate.hold[0], mate.hold[1])
+    return [mate.hold[0], mate.hold[1]]
+  }
   if (mate.wave < 0.02) return null
   const swing = view.reduced ? 0 : 0.36 * Math.sin(view.simulation.time * 11 + mate.phase)
   const angle = Math.PI / 2 - mate.look * smooth(mate.wave) * (2.55 + swing)
-  const shoulder: [number, number] = [mate.look * 3.3, -18.6 - breath]
   const hand: [number, number] = [shoulder[0] + Math.cos(angle) * 8.6, shoulder[1] + Math.sin(angle) * 8.6]
   context.beginPath()
   context.moveTo(...shoulder)
@@ -310,7 +319,8 @@ export function drawMate(context: Context, view: SceneView, mate: Mate): void {
   context.save()
   context.translate(mate.x, mate.y)
   context.scale(mate.size, mate.size)
-  if (!view.reduced) context.rotate(Math.sin(time * 0.9 + mate.phase) * 0.018)
+  if (mate.hold) context.rotate(mate.hold[2])
+  else if (!view.reduced) context.rotate(Math.sin(time * 0.9 + mate.phase) * 0.018)
   context.lineCap = 'round'
   context.lineJoin = 'round'
   if (!mate.coat) {
