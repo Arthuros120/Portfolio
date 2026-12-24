@@ -1,6 +1,6 @@
 # Spec 27 — Brand kit
 
-> Status: **V2 (Lot 2), awaiting Arthur’s review (2026-12-22).** Written from his message of 2026-12-22: “créer aussi un kit de marque avec bannière et tout pour LinkedIn par exemple”. Items marked **Recommendation (V2)** are this spec’s own choices. No mockup board yet: the visuals are drawn and validated in the mockup first.
+> Status: **V2 (Lot 2), validated by Arthur on 2026-12-24 with the V2 plan (decision 94; written on 2026-12-22).** Written from his message of 2026-12-22: “créer aussi un kit de marque avec bannière et tout pour LinkedIn par exemple”. Items marked **Recommendation (V2)** are this spec’s own choices. No mockup board yet: the visuals are drawn and validated in the mockup first.
 
 ## Final need
 Wherever Arthur appears (LinkedIn, GitHub, an e-mail, a document), people recognise the site: same boat, same sea, same colours, same title typeface. The kit gives ready-to-upload files and the short rules to use them.
@@ -20,7 +20,7 @@ Wherever Arthur appears (LinkedIn, GitHub, an e-mail, a document), people recogn
 
 Sizes are to be checked against each platform’s own help pages when implementing: they change.
 
-**V2 (Spec 29, awaiting Arthur’s review, 2026-12-22):** the sharing images gain one image per project and per locale, drawn with the same shapes. Their rules (size, weight, text, no screenshot, alternative text) and the tags that point to them are in Spec 29.
+**V2 (Spec 29, validated on 2026-12-24):** the sharing images gain one image per project and per locale, drawn with the same shapes. Their rules (size, weight, text, no screenshot, alternative text) and the tags that point to them are in Spec 29.
 
 ## Visual rules (Must)
 - Everything comes from the scene and the tokens (Specs 04, 12): sky and slate, the accent for light only, Chewy for the name. No new colour, shape or typeface; no grain, no neon, no stock picture.

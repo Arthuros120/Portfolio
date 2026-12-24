@@ -1,10 +1,11 @@
 ---
 title: "Finish the brand kit and its screen"
 id: V2-41
+issue: 259
 labels: [phase-7, feature]
 milestone: "Lot 2"
 depends_on: [V2-03, V2-19]
-branch: feat/v2-41-brand-kit
+branch: feat/259-brand-kit
 ---
 
 # Finish the brand kit and its screen
@@ -24,3 +25,6 @@ branch: feat/v2-41-brand-kit
 ## Acceptance criteria
 - [ ] Every row of the table of Spec 27 has its file, 1 MB at most; the file asked for is looked up in a fixed list.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/259-brand-kit` to `dev`, titled in Conventional Commits and ending with `(#259)`.

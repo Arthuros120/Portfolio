@@ -1,10 +1,11 @@
 ---
 title: "Open and close windows at once"
 id: V2-11
+issue: 229
 labels: [phase-1, feature]
 milestone: "Lot 2"
 depends_on: [V2-06]
-branch: perf/v2-11-windows-speed
+branch: perf/229-windows-speed
 ---
 
 # Open and close windows at once
@@ -27,3 +28,6 @@ branch: perf/v2-11-windows-speed
 - [ ] `steps.spec.ts` passes on WebKit in CI with the default 5 s, ten runs in a row.
 - [ ] The cause is written in the pull request.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `perf/229-windows-speed` to `dev`, titled in Conventional Commits and ending with `(#229)`.

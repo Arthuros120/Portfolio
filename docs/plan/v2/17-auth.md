@@ -1,10 +1,11 @@
 ---
 title: "Sign-in by passkey and sessions"
 id: V2-17
+issue: 235
 labels: [phase-2, feature]
 milestone: "Lot 2"
 depends_on: [V2-15]
-branch: feat/v2-17-auth
+branch: feat/235-auth
 ---
 
 # Sign-in by passkey and sessions
@@ -26,3 +27,6 @@ branch: feat/v2-17-auth
 - [ ] Refused, one test each: answer sent twice, challenge older than 5 minutes, other origin, token already used, last passkey removed, counter going backwards, session of 12 h 01, session idle for 2 h 01, revoked session.
 - [ ] Without the setup token, `/admin/setup` answers 404.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/235-auth` to `dev`, titled in Conventional Commits and ending with `(#235)`.

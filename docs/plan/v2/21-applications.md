@@ -1,10 +1,11 @@
 ---
 title: "Applications: data and list"
 id: V2-21
+issue: 239
 labels: [phase-3, feature]
 milestone: "Lot 2"
 depends_on: [V2-19]
-branch: feat/v2-21-applications
+branch: feat/239-applications
 ---
 
 # Applications: data and list
@@ -28,3 +29,6 @@ branch: feat/v2-21-applications
 - [ ] `javascript:` and `file:` addresses are refused; creating and opening an application sends no outgoing request.
 - [ ] One query for the list (counted in the test).
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/239-applications` to `dev`, titled in Conventional Commits and ending with `(#239)`.

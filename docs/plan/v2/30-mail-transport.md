@@ -1,10 +1,11 @@
 ---
 title: "Test send and mail transport"
 id: V2-30
+issue: 248
 labels: [phase-5, feature]
 milestone: "Lot 2"
 depends_on: [V2-16, V2-17]
-branch: feat/v2-30-mail-transport
+branch: feat/248-mail-transport
 ---
 
 # Test send and mail transport
@@ -26,3 +27,6 @@ branch: feat/v2-30-mail-transport
 - [ ] The message received at Gmail and iCloud shows SPF, DKIM and DMARC as passed, and “Reply” opens the contact address of `contact.yaml`.
 - [ ] A line break in a header, two addresses in one field or an invalid address are refused.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/248-mail-transport` to `dev`, titled in Conventional Commits and ending with `(#248)`.

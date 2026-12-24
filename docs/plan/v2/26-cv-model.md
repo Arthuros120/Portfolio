@@ -1,10 +1,11 @@
 ---
 title: "CV data and selection rules"
 id: V2-26
+issue: 244
 labels: [phase-4, feature]
 milestone: "Lot 2"
 depends_on: []
-branch: feat/v2-26-cv-model
+branch: feat/244-cv-model
 ---
 
 # CV data and selection rules
@@ -25,3 +26,6 @@ branch: feat/v2-26-cv-model
 - [ ] The Polytech course is never called a degree while it has no `awarded: true`, in the eight documents.
 - [ ] Each of the seven rules has its test; a placeholder fails the strict build.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/244-cv-model` to `dev`, titled in Conventional Commits and ending with `(#244)`.

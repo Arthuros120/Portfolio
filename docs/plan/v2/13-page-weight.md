@@ -1,10 +1,11 @@
 ---
 title: "Lighten the page below the first screen"
 id: V2-13
+issue: 231
 labels: [phase-1, feature]
 milestone: "Lot 2"
 depends_on: [V2-07]
-branch: perf/v2-13-page-weight
+branch: perf/231-page-weight
 ---
 
 # Lighten the page below the first screen
@@ -27,3 +28,6 @@ branch: perf/v2-13-page-weight
 - [ ] EcoIndex B on both home pages, same method as decision 57.
 - [ ] Every tool name is in the first HTML; every anchor lands on its title in Chromium and WebKit.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `perf/231-page-weight` to `dev`, titled in Conventional Commits and ending with `(#231)`.

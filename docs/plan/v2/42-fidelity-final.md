@@ -1,10 +1,11 @@
 ---
 title: "Final comparison with the mockup"
 id: V2-42
+issue: 260
 labels: [phase-8, chore]
 milestone: "Lot 2"
 depends_on: [V2-05, V2-20, V2-24, V2-29, V2-33, V2-35, V2-36, V2-37, V2-39, V2-40, V2-41]
-branch: chore/v2-42-fidelity-final
+branch: chore/260-fidelity-final
 ---
 
 # Final comparison with the mockup
@@ -24,3 +25,6 @@ branch: chore/v2-42-fidelity-final
 - [ ] Every row of the coverage table is green, or accepted by Arthur in writing.
 - [ ] Arthur has validated the page.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `chore/260-fidelity-final` to `dev`, titled in Conventional Commits and ending with `(#260)`.

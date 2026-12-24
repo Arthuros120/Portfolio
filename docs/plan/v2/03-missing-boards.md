@@ -1,10 +1,11 @@
 ---
 title: "Draw the screens the mockup does not show yet"
 id: V2-03
+issue: 221
 labels: [phase-0, docs]
 milestone: "Lot 2"
 depends_on: []
-branch: docs/v2-03-missing-boards
+branch: docs/221-missing-boards
 ---
 
 # Draw the screens the mockup does not show yet
@@ -23,3 +24,6 @@ branch: docs/v2-03-missing-boards
 ## Acceptance criteria
 - [ ] Arthur has validated the ten boards; each has its row in the coverage table of `PLAN-V2.md`.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `docs/221-missing-boards` to `dev`, titled in Conventional Commits and ending with `(#221)`.

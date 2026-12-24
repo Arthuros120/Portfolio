@@ -1,10 +1,11 @@
 ---
 title: "The boat as a scrollbar"
 id: V2-37
+issue: 255
 labels: [phase-7, feature]
 milestone: "Lot 2"
 depends_on: [V2-02, V2-07]
-branch: feat/v2-37-boat-scrollbar
+branch: feat/255-boat-scrollbar
 ---
 
 # The boat as a scrollbar
@@ -26,3 +27,6 @@ branch: feat/v2-37-boat-scrollbar
 - [ ] The acceptance criteria of Spec 25, in Chromium and WebKit, with mouse and touch.
 - [ ] The smoothness budgets hold while dragging.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/255-boat-scrollbar` to `dev`, titled in Conventional Commits and ending with `(#255)`.

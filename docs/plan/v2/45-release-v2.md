@@ -1,10 +1,11 @@
 ---
 title: "Release and switch on"
 id: V2-45
+issue: 263
 labels: [phase-8, chore]
 milestone: "Lot 2"
 depends_on: [V2-43, V2-44]
-branch: chore/v2-45-release-v2
+branch: chore/263-release-v2
 ---
 
 # Release and switch on
@@ -24,3 +25,6 @@ branch: chore/v2-45-release-v2
 - [ ] `/admin/setup` answers 404 after the setup; HTTP Observatory is still A+; the public pages weigh the same as before the switch.
 - [ ] The V2 specs lose their “awaiting review” status and the plan is marked as done.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `chore/263-release-v2` to `dev`, titled in Conventional Commits and ending with `(#263)`.

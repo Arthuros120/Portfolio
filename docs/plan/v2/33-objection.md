@@ -1,10 +1,11 @@
 ---
 title: "Objection page and legal notice"
 id: V2-33
+issue: 251
 labels: [phase-5, feature]
 milestone: "Lot 2"
 depends_on: [V2-23, V2-31]
-branch: feat/v2-33-objection
+branch: feat/251-objection
 ---
 
 # Objection page and legal notice
@@ -25,3 +26,6 @@ branch: feat/v2-33-objection
 - [ ] An unknown token and a used one get the same page and the same status.
 - [ ] Opening the link ten times deletes nothing; after the button, a new contact with this address is refused.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/251-objection` to `dev`, titled in Conventional Commits and ending with `(#251)`.

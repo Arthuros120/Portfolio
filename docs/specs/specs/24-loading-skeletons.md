@@ -1,6 +1,6 @@
 # Spec 24 — Loading skeletons
 
-> Status: **awaiting Arthur’s review (2026-12-21).** Written from his message of 2026-12-21: “Pense à faire dans la V1 et à l’inclure dans la V2 un skeleton pendant le chargement de la scène et des éléments afin de gagner du temps de chargement et l’EcoIndex”. The V1 thread implements it; this spec and the mockup V2 (page “Chargement”) give the look and the rules. Items marked **Recommendation (V2)** are this spec’s own choices.
+> Status: **validated by Arthur on 2026-12-24 with the V2 plan (decision 94; written on 2026-12-21).** Written from his message of 2026-12-21: “Pense à faire dans la V1 et à l’inclure dans la V2 un skeleton pendant le chargement de la scène et des éléments afin de gagner du temps de chargement et l’EcoIndex”. The V1 thread implements it; this spec and the mockup V2 (page “Chargement”) give the look and the rules. Items marked **Recommendation (V2)** are this spec’s own choices.
 
 ## Final need
 The page shows its shape at once: while the boat scene and the heavier parts load, a quiet drawing holds their place, so the first screen comes sooner, nothing jumps, and the first HTML is lighter (fewer nodes for the EcoIndex, Spec 18).

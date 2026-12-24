@@ -1,10 +1,11 @@
 ---
 title: "Draw less in each frame of the scene"
 id: V2-09
+issue: 227
 labels: [phase-1, feature]
 milestone: "Lot 2"
 depends_on: [V2-08]
-branch: perf/v2-09-scene-cost
+branch: perf/227-scene-cost
 ---
 
 # Draw less in each frame of the scene
@@ -28,3 +29,6 @@ branch: perf/v2-09-scene-cost
 - [ ] Median drawing time per frame at least halved on his Mac, in Safari, at rest and during a crossing; figures in the pull request.
 - [ ] Same picture: at a fixed simulation time, at most 0.1 % of the pixels differ, at the port and at three steps, day and night, at 390 and 1440 px.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `perf/227-scene-cost` to `dev`, titled in Conventional Commits and ending with `(#227)`.

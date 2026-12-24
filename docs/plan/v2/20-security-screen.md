@@ -1,10 +1,11 @@
 ---
 title: "Security screen"
 id: V2-20
+issue: 238
 labels: [phase-2, feature]
 milestone: "Lot 2"
 depends_on: [V2-19]
-branch: feat/v2-20-security-screen
+branch: feat/238-security-screen
 ---
 
 # Security screen
@@ -22,3 +23,6 @@ branch: feat/v2-20-security-screen
 ## Acceptance criteria
 - [ ] Each change asks for a fresh sign-in and leaves an entry; a session revoked from another browser is refused on its next request.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/238-security-screen` to `dev`, titled in Conventional Commits and ending with `(#238)`.

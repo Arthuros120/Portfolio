@@ -19,7 +19,7 @@ The site is one landing experience. Richer views open as modals. URLs are **repr
 - Locale prefix composes naturally: `/en?project=monorga&image=2`.
 - Unknown or invalid ids: do not open anything, remove the invalid parameter with `replace` (no new history entry), no error, no crash.
 - Canonical URL of the page ignores modal parameters (Spec 15).
-- **V2 (Spec 29, awaiting Arthur’s review, 2026-12-22):** a deep link keeps its address and gains its own preview when it is shared (the title and the summary of the project or of the step, and for a project its own image). Nothing above changes.
+- **V2 (Spec 29, validated on 2026-12-24):** a deep link keeps its address and gains its own preview when it is shared (the title and the summary of the project or of the step, and for a project its own image). Nothing above changes.
 
 ## Interactions & states
 - **Must:** opening a detail view uses a modal, not a separate content page.

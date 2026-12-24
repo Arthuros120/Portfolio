@@ -1,10 +1,11 @@
 ---
 title: "CV on the site and in the area"
 id: V2-29
+issue: 247
 labels: [phase-4, feature]
 milestone: "Lot 2"
 depends_on: [V2-19, V2-28]
-branch: feat/v2-29-cv-screens
+branch: feat/247-cv-screens
 ---
 
 # CV on the site and in the area
@@ -25,3 +26,6 @@ branch: feat/v2-29-cv-screens
 ## Acceptance criteria
 - [ ] With `offered: false`, no public page names a CV file; the area still shows them.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/247-cv-screens` to `dev`, titled in Conventional Commits and ending with `(#247)`.

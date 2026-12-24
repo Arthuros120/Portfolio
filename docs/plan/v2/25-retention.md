@@ -1,10 +1,11 @@
 ---
 title: "Retention of personal data"
 id: V2-25
+issue: 243
 labels: [phase-3, feature]
 milestone: "Lot 2"
 depends_on: [V2-16, V2-23]
-branch: feat/v2-25-retention
+branch: feat/243-retention
 ---
 
 # Retention of personal data
@@ -24,3 +25,6 @@ branch: feat/v2-25-retention
 - [ ] Tested the day before and the day after each limit; a second run the same day deletes nothing.
 - [ ] Without its secret the route answers 404.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/243-retention` to `dev`, titled in Conventional Commits and ending with `(#243)`.

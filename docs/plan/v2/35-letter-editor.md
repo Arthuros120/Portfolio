@@ -1,10 +1,11 @@
 ---
 title: "Letter editor and print view"
 id: V2-35
+issue: 253
 labels: [phase-6, feature]
 milestone: "Lot 2"
 depends_on: [V2-27, V2-32, V2-34]
-branch: feat/v2-35-letter-editor
+branch: feat/253-letter-editor
 ---
 
 # Letter editor and print view
@@ -28,3 +29,6 @@ branch: feat/v2-35-letter-editor
 - [ ] Printed at the upper bounds, the PDF has one page with selectable text. Checked by hand in Safari and Chrome on his Mac: no header added by the browser.
 - [ ] A connection lost while typing loses no text: the screen says that it is not saved and tries again.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/253-letter-editor` to `dev`, titled in Conventional Commits and ending with `(#253)`.

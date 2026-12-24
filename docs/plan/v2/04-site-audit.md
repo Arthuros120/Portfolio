@@ -1,10 +1,11 @@
 ---
 title: "Compare the public site with its 34 boards"
 id: V2-04
+issue: 222
 labels: [phase-0, chore]
 milestone: "Lot 2"
 depends_on: [V2-02]
-branch: chore/v2-04-site-audit
+branch: chore/222-site-audit
 ---
 
 # Compare the public site with its 34 boards
@@ -25,3 +26,6 @@ branch: chore/v2-04-site-audit
 - [ ] Every board of the site has its result; no difference is left without a kind.
 - [ ] No visual change in this pull request.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `chore/222-site-audit` to `dev`, titled in Conventional Commits and ending with `(#222)`.

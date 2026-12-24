@@ -1,10 +1,11 @@
 ---
 title: "First draft by a language model"
 id: V2-36
+issue: 254
 labels: [phase-6, feature]
 milestone: "Lot 2"
 depends_on: [V2-35]
-branch: feat/v2-36-letter-draft
+branch: feat/254-letter-draft
 ---
 
 # First draft by a language model
@@ -28,3 +29,6 @@ branch: feat/v2-36-letter-draft
 - [ ] A refusal, a cut answer and a timeout leave the letter as it was.
 - [ ] An offer that contains instructions gives plain text and nothing else.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/254-letter-draft` to `dev`, titled in Conventional Commits and ending with `(#254)`.

@@ -1,10 +1,11 @@
 ---
 title: "Give the scene a steady pace on every display"
 id: V2-08
+issue: 226
 labels: [phase-1, feature]
 milestone: "Lot 2"
 depends_on: [V2-06]
-branch: perf/v2-08-scene-pace
+branch: perf/226-scene-pace
 ---
 
 # Give the scene a steady pace on every display
@@ -27,3 +28,6 @@ branch: perf/v2-08-scene-pace
 - [ ] Unit tests of `shouldDraw` at 60, 90 and 120 Hz: 30 draws per second at rest, 60 at most under way.
 - [ ] A crossing lasts 1.7 s at 60 and at 120 Hz.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `perf/226-scene-pace` to `dev`, titled in Conventional Commits and ending with `(#226)`.

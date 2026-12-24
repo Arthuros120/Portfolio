@@ -1,10 +1,11 @@
 ---
 title: "Dashboard"
 id: V2-24
+issue: 242
 labels: [phase-3, feature]
 milestone: "Lot 2"
 depends_on: [V2-22, V2-23]
-branch: feat/v2-24-dashboard
+branch: feat/242-dashboard
 ---
 
 # Dashboard
@@ -25,3 +26,6 @@ branch: feat/v2-24-dashboard
 - [ ] One query for the screen, answered in under 200 ms with 500 applications and the database awake.
 - [ ] `followUpState` tested on the 6th, 7th and 8th day, after one and two follow-ups, and across a change of clocks.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/242-dashboard` to `dev`, titled in Conventional Commits and ending with `(#242)`.

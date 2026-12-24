@@ -1,10 +1,11 @@
 ---
 title: "Make the decorative motion cheap"
 id: V2-12
+issue: 230
 labels: [phase-1, feature]
 milestone: "Lot 2"
 depends_on: [V2-06]
-branch: perf/v2-12-decor-cost
+branch: perf/230-decor-cost
 ---
 
 # Make the decorative motion cheap
@@ -25,3 +26,6 @@ branch: perf/v2-12-decor-cost
 - [ ] No endless animation of a property other than `transform`, `translate`, `rotate`, `scale` or `opacity` (test on the built style sheets).
 - [ ] `mockup` job unchanged.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `perf/230-decor-cost` to `dev`, titled in Conventional Commits and ending with `(#230)`.

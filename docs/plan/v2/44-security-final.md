@@ -1,10 +1,11 @@
 ---
 title: "The big security review"
 id: V2-44
+issue: 262
 labels: [phase-8, chore]
 milestone: "Lot 2"
 depends_on: [V2-25, V2-42]
-branch: chore/v2-44-security-final
+branch: chore/262-security-final
 ---
 
 # The big security review
@@ -22,3 +23,6 @@ branch: chore/v2-44-security-final
 ## Acceptance criteria
 - [ ] Report in `docs/security/`; no critical or high finding open; each medium or low one fixed, or accepted in writing by Arthur.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `chore/262-security-final` to `dev`, titled in Conventional Commits and ending with `(#262)`.

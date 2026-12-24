@@ -1,10 +1,11 @@
 ---
 title: "CV pages in the two styles"
 id: V2-27
+issue: 245
 labels: [phase-4, feature]
 milestone: "Lot 2"
 depends_on: [V2-02, V2-26]
-branch: feat/v2-27-cv-pages
+branch: feat/245-cv-pages
 ---
 
 # CV pages in the two styles
@@ -25,3 +26,6 @@ branch: feat/v2-27-cv-pages
 - [ ] The seven boards pass the measures of the gate.
 - [ ] No type under the floors of Spec 23.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/245-cv-pages` to `dev`, titled in Conventional Commits and ending with `(#245)`.

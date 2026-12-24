@@ -1,10 +1,11 @@
 ---
 title: "Stop restyling the whole page at each scroll frame"
 id: V2-07
+issue: 225
 labels: [phase-1, feature]
 milestone: "Lot 2"
 depends_on: []
-branch: perf/v2-07-header-dock
+branch: perf/225-header-dock
 ---
 
 # Stop restyling the whole page at each scroll frame
@@ -27,3 +28,6 @@ branch: perf/v2-07-header-dock
 - [ ] No `getBoundingClientRect` during a scroll on a page whose size does not change.
 - [ ] The docked header is identical, pixel for pixel, at five scroll positions, in both themes, at 390 and 1440 px.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `perf/225-header-dock` to `dev`, titled in Conventional Commits and ending with `(#225)`.

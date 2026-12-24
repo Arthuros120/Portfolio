@@ -1,10 +1,11 @@
 ---
 title: "Measure smoothness on a real Safari and in CI"
 id: V2-06
+issue: 224
 labels: [phase-1, chore]
 milestone: "Lot 2"
 depends_on: []
-branch: perf/v2-06-perf-harness
+branch: perf/224-perf-harness
 ---
 
 # Measure smoothness on a real Safari and in CI
@@ -25,3 +26,6 @@ branch: perf/v2-06-perf-harness
 - [ ] Two runs in a row on his Mac give the same median within 10 %.
 - [ ] The baseline of his Mac is recorded before any other issue of this phase is merged, V2-07 excepted.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `perf/224-perf-harness` to `dev`, titled in Conventional Commits and ending with `(#224)`.

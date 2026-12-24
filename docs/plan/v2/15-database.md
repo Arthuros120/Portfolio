@@ -1,10 +1,11 @@
 ---
 title: "Database, schema and migrations"
 id: V2-15
+issue: 233
 labels: [phase-2, feature]
 milestone: "Lot 2"
 depends_on: []
-branch: feat/v2-15-database
+branch: feat/233-database
 ---
 
 # Database, schema and migrations
@@ -26,3 +27,6 @@ branch: feat/v2-15-database
 - [ ] Deleting a contact deletes its mails and letters and keeps the application; deleting an application deletes its trail, mails and letter.
 - [ ] Migrations apply to an empty database and a second run does nothing.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/233-database` to `dev`, titled in Conventional Commits and ending with `(#233)`.

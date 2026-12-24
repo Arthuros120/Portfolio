@@ -1,10 +1,11 @@
 ---
 title: "Contacts: list, sheet, export, deletion"
 id: V2-23
+issue: 241
 labels: [phase-3, feature]
 milestone: "Lot 2"
 depends_on: [V2-21]
-branch: feat/v2-23-contacts
+branch: feat/241-contacts
 ---
 
 # Contacts: list, sheet, export, deletion
@@ -26,3 +27,6 @@ branch: feat/v2-23-contacts
 - [ ] The export holds everything kept on the person; after the deletion a search in every table finds nothing of them.
 - [ ] Two contacts with the same address in different cases are refused.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/241-contacts` to `dev`, titled in Conventional Commits and ending with `(#241)`.

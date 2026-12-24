@@ -1,10 +1,11 @@
 ---
 title: "Render the mockup boards as reference images"
 id: V2-01
+issue: 219
 labels: [phase-0, chore]
 milestone: "Lot 2"
 depends_on: []
-branch: chore/v2-01-mockup-render
+branch: chore/219-mockup-render
 ---
 
 # Render the mockup boards as reference images
@@ -25,3 +26,6 @@ branch: chore/v2-01-mockup-render
 - [ ] `pnpm mockup:render` writes 50 images at the sizes of `canvas.json`, with no failed request; two runs give identical files.
 - [ ] A board that still shows `{{` or a missing font fails the command and names the board.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `chore/219-mockup-render` to `dev`, titled in Conventional Commits and ending with `(#219)`.

@@ -1,10 +1,11 @@
 ---
 title: "Fix the differences found on the public site"
 id: V2-05
+issue: 223
 labels: [phase-0, feature]
 milestone: "Lot 2"
 depends_on: [V2-04]
-branch: fix/v2-05-site-fixes
+branch: fix/223-site-fixes
 ---
 
 # Fix the differences found on the public site
@@ -22,3 +23,6 @@ branch: fix/v2-05-site-fixes
 ## Acceptance criteria
 - [ ] Every row marked “defect” is closed and the `mockup` job passes on the 34 boards.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `fix/223-site-fixes` to `dev`, titled in Conventional Commits and ending with `(#223)`.

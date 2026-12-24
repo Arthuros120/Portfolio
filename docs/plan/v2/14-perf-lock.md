@@ -1,10 +1,11 @@
 ---
 title: "Lock the smoothness budgets and check with Arthur"
 id: V2-14
+issue: 232
 labels: [phase-1, chore]
 milestone: "Lot 2"
 depends_on: [V2-05, V2-07, V2-08, V2-09, V2-10, V2-11, V2-12, V2-13]
-branch: chore/v2-14-perf-lock
+branch: chore/232-perf-lock
 ---
 
 # Lock the smoothness budgets and check with Arthur
@@ -24,3 +25,6 @@ branch: chore/v2-14-perf-lock
 - [ ] Every budget of the table is met on his Mac.
 - [ ] Arthur has written that the site is smooth. A release of this phase alone (v1.1.0) is then proposed to him.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `chore/232-perf-lock` to `dev`, titled in Conventional Commits and ending with `(#232)`.

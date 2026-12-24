@@ -1,10 +1,11 @@
 ---
 title: "Compare each screen with its board in CI"
 id: V2-02
+issue: 220
 labels: [phase-0, chore]
 milestone: "Lot 2"
 depends_on: [V2-01]
-branch: chore/v2-02-mockup-compare
+branch: chore/220-mockup-compare
 ---
 
 # Compare each screen with its board in CI
@@ -29,3 +30,6 @@ branch: chore/v2-02-mockup-compare
 - [ ] A board listed in the coverage table of `PLAN-V2.md` with no manifest entry is reported until its issue is done, and fails the release (V2-45).
 - [ ] The job takes less than 5 minutes.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `chore/220-mockup-compare` to `dev`, titled in Conventional Commits and ending with `(#220)`.

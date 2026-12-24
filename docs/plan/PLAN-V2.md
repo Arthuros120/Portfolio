@@ -2,7 +2,7 @@
 
 45 issues in nine phases, for Specs 21 to 29. **One issue = one branch = one pull request to `dev`**, merged in the order of the dependencies, as for the V1 (`PLAN.md`). Specs: `docs/specs/`. Mockup: `docs/mockup/v2/`.
 
-Status: **draft of 2026-12-24, waiting for Arthur's review.** Nothing is published on GitHub. The numbers `V2-01` to `V2-45` are those of this plan; GitHub gives its own when the issues are created. No code before Arthur has validated the plan, and Specs 21 to 29 with it.
+Status: **validated by Arthur on 2026-12-24, Specs 21 to 29 with it** (README decision 94), and published the same day: issues #219 to #263, milestone “Lot 2”. `V2-01` to `V2-45` are the numbers of this plan; the tables give those of GitHub. The points he still has to decide are in “Decisions expected from Arthur”.
 
 ## What Arthur asked for (2026-12-24)
 - “Rajoute une grosse partie d'optimisation […] le site rame trop, c'est pas normal”: phase 1, with Safari on his Mac as the device of reference (his answer the same day).
@@ -34,7 +34,7 @@ On the build of `dev` (`777ccd1`), in a cloud container **without a graphics car
 
 The scene at rest at the bottom of the page is not a problem: it stops when it is out of view.
 
-## Smoothness budgets (Recommendation, for Arthur to confirm)
+## Smoothness budgets (Recommendation, Arthur may change them until V2-14)
 Added to the Lighthouse budgets of Spec 18, which do not see scrolling nor sailing.
 
 | Measure | Budget | Where |
@@ -57,8 +57,8 @@ Added to the Lighthouse budgets of Spec 18, which do not see scrolling nor saili
 - Never real data in a test, a fixture or an image: made-up contacts only.
 - Production, release, DNS and any real e-mail: started or approved by Arthur.
 - A change of behaviour updates its spec in the same pull request, with its line in `docs/specs/README.md`.
-- Milestone **Lot 2** (to create); labels `phase-0` to `phase-8` (7 and 8 to create), and `feature`, `chore` or `docs`.
-- Branches: once the issue exists, its GitHub number replaces `v2-NN` in the name of the branch, as `AGENTS.md` asks.
+- Milestone **Lot 2**; labels `phase-0` to `phase-8`, and `feature`, `chore` or `docs`.
+- Branches carry the GitHub number of the issue, as `AGENTS.md` asks.
 
 ## Order
 Phases 0 and 1 come first and can ship alone (v1.1.0). The private area (phases 2 to 6) and the new features of the public site (phase 7) can then go side by side. V2-07 can start at once: it waits for nothing.
@@ -99,116 +99,115 @@ Each point has its test in the issue named.
 
 Built first, so that every V2 screen is compared with its board before its merge, and the public site is brought back to its own boards.
 
-| Id | Issue | Type | Specs | Depends on | Branch |
-|---|---|---|---|---|---|
-| V2-01 | [Render the mockup boards as reference images](v2/01-mockup-render.md) | chore | 12, 18 | nothing | `chore/v2-01-mockup-render` |
-| V2-02 | [Compare each screen with its board in CI](v2/02-mockup-compare.md) | chore | 12, 13, 18 | V2-01 | `chore/v2-02-mockup-compare` |
-| V2-03 | [Draw the screens the mockup does not show yet](v2/03-missing-boards.md) | docs | 21, 22, 27, 28 | nothing | `docs/v2-03-missing-boards` |
-| V2-04 | [Compare the public site with its 34 boards](v2/04-site-audit.md) | chore | 01 to 20 | V2-02 | `chore/v2-04-site-audit` |
-| V2-05 | [Fix the differences found on the public site](v2/05-site-fixes.md) | feature | 12 | V2-04 | `fix/v2-05-site-fixes` |
+| Id | GitHub | Issue | Type | Specs | Depends on | Branch |
+|---|---|---|---|---|---|---|
+| V2-01 | #219 | [Render the mockup boards as reference images](v2/01-mockup-render.md) | chore | 12, 18 | nothing | `chore/219-mockup-render` |
+| V2-02 | #220 | [Compare each screen with its board in CI](v2/02-mockup-compare.md) | chore | 12, 13, 18 | V2-01 | `chore/220-mockup-compare` |
+| V2-03 | #221 | [Draw the screens the mockup does not show yet](v2/03-missing-boards.md) | docs | 21, 22, 27, 28 | nothing | `docs/221-missing-boards` |
+| V2-04 | #222 | [Compare the public site with its 34 boards](v2/04-site-audit.md) | chore | 01 to 20 | V2-02 | `chore/222-site-audit` |
+| V2-05 | #223 | [Fix the differences found on the public site](v2/05-site-fixes.md) | feature | 12 | V2-04 | `fix/223-site-fixes` |
 
 ## Phase 1: Smoothness of the site
 
 Arthur, 2026-12-24: “le site rame trop, c'est pas normal”. Safari on his Mac is the device of reference. It can ship as its own release, before the private area.
 
-| Id | Issue | Type | Specs | Depends on | Branch |
-|---|---|---|---|---|---|
-| V2-06 | [Measure smoothness on a real Safari and in CI](v2/06-perf-harness.md) | chore | 18 | nothing | `perf/v2-06-perf-harness` |
-| V2-07 | [Stop restyling the whole page at each scroll frame](v2/07-header-dock.md) | feature | 12, 18 | nothing | `perf/v2-07-header-dock` |
-| V2-08 | [Give the scene a steady pace on every display](v2/08-scene-pace.md) | feature | 04, 18 | V2-06 | `perf/v2-08-scene-pace` |
-| V2-09 | [Draw less in each frame of the scene](v2/09-scene-cost.md) | feature | 04, 18 | V2-08 | `perf/v2-09-scene-cost` |
-| V2-10 | [Keep the page idle while the boat sails](v2/10-scene-page-work.md) | feature | 04, 18 | V2-06 | `perf/v2-10-scene-page-work` |
-| V2-11 | [Open and close windows at once](v2/11-windows-speed.md) | feature | 02, 18 | V2-06 | `perf/v2-11-windows-speed` |
-| V2-12 | [Make the decorative motion cheap](v2/12-decor-cost.md) | feature | 12, 18 | V2-06 | `perf/v2-12-decor-cost` |
-| V2-13 | [Lighten the page below the first screen](v2/13-page-weight.md) | feature | 18, 24 | V2-07 | `perf/v2-13-page-weight` |
-| V2-14 | [Lock the smoothness budgets and check with Arthur](v2/14-perf-lock.md) | chore | 18 | V2-05, V2-07, V2-08, V2-09, V2-10, V2-11, V2-12, V2-13 | `chore/v2-14-perf-lock` |
+| Id | GitHub | Issue | Type | Specs | Depends on | Branch |
+|---|---|---|---|---|---|---|
+| V2-06 | #224 | [Measure smoothness on a real Safari and in CI](v2/06-perf-harness.md) | chore | 18 | nothing | `perf/224-perf-harness` |
+| V2-07 | #225 | [Stop restyling the whole page at each scroll frame](v2/07-header-dock.md) | feature | 12, 18 | nothing | `perf/225-header-dock` |
+| V2-08 | #226 | [Give the scene a steady pace on every display](v2/08-scene-pace.md) | feature | 04, 18 | V2-06 | `perf/226-scene-pace` |
+| V2-09 | #227 | [Draw less in each frame of the scene](v2/09-scene-cost.md) | feature | 04, 18 | V2-08 | `perf/227-scene-cost` |
+| V2-10 | #228 | [Keep the page idle while the boat sails](v2/10-scene-page-work.md) | feature | 04, 18 | V2-06 | `perf/228-scene-page-work` |
+| V2-11 | #229 | [Open and close windows at once](v2/11-windows-speed.md) | feature | 02, 18 | V2-06 | `perf/229-windows-speed` |
+| V2-12 | #230 | [Make the decorative motion cheap](v2/12-decor-cost.md) | feature | 12, 18 | V2-06 | `perf/230-decor-cost` |
+| V2-13 | #231 | [Lighten the page below the first screen](v2/13-page-weight.md) | feature | 18, 24 | V2-07 | `perf/231-page-weight` |
+| V2-14 | #232 | [Lock the smoothness budgets and check with Arthur](v2/14-perf-lock.md) | chore | 18 | V2-05, V2-07, V2-08, V2-09, V2-10, V2-11, V2-12, V2-13 | `chore/232-perf-lock` |
 
 ## Phase 2: Private area: foundations
 
 Database, sign-in, guard and shell. Nothing is reachable in production before phase 8 (`enable_private_area` stays `false`).
 
-| Id | Issue | Type | Specs | Depends on | Branch |
-|---|---|---|---|---|---|
-| V2-15 | [Database, schema and migrations](v2/15-database.md) | feature | 21, 22, 26, 28 | nothing | `feat/v2-15-database` |
-| V2-16 | [Infrastructure of the private area](v2/16-infra-private.md) | chore | 15, 21, 22 | V2-15 | `chore/v2-16-infra-private` |
-| V2-17 | [Sign-in by passkey and sessions](v2/17-auth.md) | feature | 21 | V2-15 | `feat/v2-17-auth` |
-| V2-18 | [Deny by default, headers and limits](v2/18-guard.md) | feature | 19, 21 | V2-17 | `feat/v2-18-guard` |
-| V2-19 | [Shell of the area and sign-in screens](v2/19-admin-shell.md) | feature | 12, 13, 21, 24 | V2-02, V2-03, V2-18 | `feat/v2-19-admin-shell` |
-| V2-20 | [Security screen](v2/20-security-screen.md) | feature | 21 | V2-19 | `feat/v2-20-security-screen` |
+| Id | GitHub | Issue | Type | Specs | Depends on | Branch |
+|---|---|---|---|---|---|---|
+| V2-15 | #233 | [Database, schema and migrations](v2/15-database.md) | feature | 21, 22, 26, 28 | nothing | `feat/233-database` |
+| V2-16 | #234 | [Infrastructure of the private area](v2/16-infra-private.md) | chore | 15, 21, 22 | V2-15 | `chore/234-infra-private` |
+| V2-17 | #235 | [Sign-in by passkey and sessions](v2/17-auth.md) | feature | 21 | V2-15 | `feat/235-auth` |
+| V2-18 | #236 | [Deny by default, headers and limits](v2/18-guard.md) | feature | 19, 21 | V2-17 | `feat/236-guard` |
+| V2-19 | #237 | [Shell of the area and sign-in screens](v2/19-admin-shell.md) | feature | 12, 13, 21, 24 | V2-02, V2-03, V2-18 | `feat/237-admin-shell` |
+| V2-20 | #238 | [Security screen](v2/20-security-screen.md) | feature | 21 | V2-19 | `feat/238-security-screen` |
 
 ## Phase 3: Applications and contacts
 
 The heart of the V2: Arthur follows his applications.
 
-| Id | Issue | Type | Specs | Depends on | Branch |
-|---|---|---|---|---|---|
-| V2-21 | [Applications: data and list](v2/21-applications.md) | feature | 28 | V2-19 | `feat/v2-21-applications` |
-| V2-22 | [Application sheet](v2/22-application-sheet.md) | feature | 28 | V2-21 | `feat/v2-22-application-sheet` |
-| V2-23 | [Contacts: list, sheet, export, deletion](v2/23-contacts.md) | feature | 21, 22, 28 | V2-21 | `feat/v2-23-contacts` |
-| V2-24 | [Dashboard](v2/24-dashboard.md) | feature | 21, 28 | V2-22, V2-23 | `feat/v2-24-dashboard` |
-| V2-25 | [Retention of personal data](v2/25-retention.md) | feature | 21, 28 | V2-16, V2-23 | `feat/v2-25-retention` |
+| Id | GitHub | Issue | Type | Specs | Depends on | Branch |
+|---|---|---|---|---|---|---|
+| V2-21 | #239 | [Applications: data and list](v2/21-applications.md) | feature | 28 | V2-19 | `feat/239-applications` |
+| V2-22 | #240 | [Application sheet](v2/22-application-sheet.md) | feature | 28 | V2-21 | `feat/240-application-sheet` |
+| V2-23 | #241 | [Contacts: list, sheet, export, deletion](v2/23-contacts.md) | feature | 21, 22, 28 | V2-21 | `feat/241-contacts` |
+| V2-24 | #242 | [Dashboard](v2/24-dashboard.md) | feature | 21, 28 | V2-22, V2-23 | `feat/242-dashboard` |
+| V2-25 | #243 | [Retention of personal data](v2/25-retention.md) | feature | 21, 28 | V2-16, V2-23 | `feat/243-retention` |
 
 ## Phase 4: Generated CVs
 
 Eight files made from the content, never redrawn by hand.
 
-| Id | Issue | Type | Specs | Depends on | Branch |
-|---|---|---|---|---|---|
-| V2-26 | [CV data and selection rules](v2/26-cv-model.md) | feature | 14, 23 | nothing | `feat/v2-26-cv-model` |
-| V2-27 | [CV pages in the two styles](v2/27-cv-pages.md) | feature | 12, 23 | V2-02, V2-26 | `feat/v2-27-cv-pages` |
-| V2-28 | [Print and check the eight files in CI](v2/28-cv-pdf.md) | feature | 15, 23 | V2-27 | `feat/v2-28-cv-pdf` |
-| V2-29 | [CV on the site and in the area](v2/29-cv-screens.md) | feature | 16, 21, 23 | V2-19, V2-28 | `feat/v2-29-cv-screens` |
+| Id | GitHub | Issue | Type | Specs | Depends on | Branch |
+|---|---|---|---|---|---|---|
+| V2-26 | #244 | [CV data and selection rules](v2/26-cv-model.md) | feature | 14, 23 | nothing | `feat/244-cv-model` |
+| V2-27 | #245 | [CV pages in the two styles](v2/27-cv-pages.md) | feature | 12, 23 | V2-02, V2-26 | `feat/245-cv-pages` |
+| V2-28 | #246 | [Print and check the eight files in CI](v2/28-cv-pdf.md) | feature | 15, 23 | V2-27 | `feat/246-cv-pdf` |
+| V2-29 | #247 | [CV on the site and in the area](v2/29-cv-screens.md) | feature | 16, 21, 23 | V2-19, V2-28 | `feat/247-cv-screens` |
 
 ## Phase 5: E-mails
 
 Written from an application, read by Arthur, sent one by one.
 
-| Id | Issue | Type | Specs | Depends on | Branch |
-|---|---|---|---|---|---|
-| V2-30 | [Test send and mail transport](v2/30-mail-transport.md) | feature | 21, 22 | V2-16, V2-17 | `feat/v2-30-mail-transport` |
-| V2-31 | [The four e-mail templates](v2/31-mail-templates.md) | feature | 12, 22 | V2-02, V2-03 | `feat/v2-31-mail-templates` |
-| V2-32 | [Write, check and send an e-mail](v2/32-composer.md) | feature | 22, 28 | V2-22, V2-23, V2-28, V2-30, V2-31 | `feat/v2-32-composer` |
-| V2-33 | [Objection page and legal notice](v2/33-objection.md) | feature | 17, 19, 22 | V2-23, V2-31 | `feat/v2-33-objection` |
+| Id | GitHub | Issue | Type | Specs | Depends on | Branch |
+|---|---|---|---|---|---|---|
+| V2-30 | #248 | [Test send and mail transport](v2/30-mail-transport.md) | feature | 21, 22 | V2-16, V2-17 | `feat/248-mail-transport` |
+| V2-31 | #249 | [The four e-mail templates](v2/31-mail-templates.md) | feature | 12, 22 | V2-02, V2-03 | `feat/249-mail-templates` |
+| V2-32 | #250 | [Write, check and send an e-mail](v2/32-composer.md) | feature | 22, 28 | V2-22, V2-23, V2-28, V2-30, V2-31 | `feat/250-composer` |
+| V2-33 | #251 | [Objection page and legal notice](v2/33-objection.md) | feature | 17, 19, 22 | V2-23, V2-31 | `feat/251-objection` |
 
 ## Phase 6: Cover letters
 
 One page, pre-filled, read by Arthur.
 
-| Id | Issue | Type | Specs | Depends on | Branch |
-|---|---|---|---|---|---|
-| V2-34 | [Letters and base paragraphs](v2/34-letters-list.md) | feature | 26 | V2-21 | `feat/v2-34-letters-list` |
-| V2-35 | [Letter editor and print view](v2/35-letter-editor.md) | feature | 23, 26 | V2-27, V2-32, V2-34 | `feat/v2-35-letter-editor` |
-| V2-36 | [First draft by a language model](v2/36-letter-draft.md) | feature | 21, 26 | V2-35 | `feat/v2-36-letter-draft` |
+| Id | GitHub | Issue | Type | Specs | Depends on | Branch |
+|---|---|---|---|---|---|---|
+| V2-34 | #252 | [Letters and base paragraphs](v2/34-letters-list.md) | feature | 26 | V2-21 | `feat/252-letters-list` |
+| V2-35 | #253 | [Letter editor and print view](v2/35-letter-editor.md) | feature | 23, 26 | V2-27, V2-32, V2-34 | `feat/253-letter-editor` |
+| V2-36 | #254 | [First draft by a language model](v2/36-letter-draft.md) | feature | 21, 26 | V2-35 | `feat/254-letter-draft` |
 
 ## Phase 7: New features of the public site
 
 Can start after phase 1, beside the private area.
 
-| Id | Issue | Type | Specs | Depends on | Branch |
-|---|---|---|---|---|---|
-| V2-37 | [The boat as a scrollbar](v2/37-boat-scrollbar.md) | feature | 12, 25 | V2-02, V2-07 | `feat/v2-37-boat-scrollbar` |
-| V2-38 | [Previews of a link to a project or a step](v2/38-link-previews.md) | feature | 02, 15, 29 | nothing | `feat/v2-38-link-previews` |
-| V2-39 | [A sharing image per project](v2/39-project-images.md) | feature | 27, 29 | V2-38 | `feat/v2-39-project-images` |
-| V2-40 | [Still scene while the page loads](v2/40-scene-skeleton.md) | feature | 04, 24 | V2-02, V2-09 | `feat/v2-40-scene-skeleton` |
-| V2-41 | [Finish the brand kit and its screen](v2/41-brand-kit.md) | feature | 21, 27 | V2-03, V2-19 | `feat/v2-41-brand-kit` |
+| Id | GitHub | Issue | Type | Specs | Depends on | Branch |
+|---|---|---|---|---|---|---|
+| V2-37 | #255 | [The boat as a scrollbar](v2/37-boat-scrollbar.md) | feature | 12, 25 | V2-02, V2-07 | `feat/255-boat-scrollbar` |
+| V2-38 | #256 | [Previews of a link to a project or a step](v2/38-link-previews.md) | feature | 02, 15, 29 | nothing | `feat/256-link-previews` |
+| V2-39 | #257 | [A sharing image per project](v2/39-project-images.md) | feature | 27, 29 | V2-38 | `feat/257-project-images` |
+| V2-40 | #258 | [Still scene while the page loads](v2/40-scene-skeleton.md) | feature | 04, 24 | V2-02, V2-09 | `feat/258-scene-skeleton` |
+| V2-41 | #259 | [Finish the brand kit and its screen](v2/41-brand-kit.md) | feature | 21, 27 | V2-03, V2-19 | `feat/259-brand-kit` |
 
 ## Phase 8: Final checks and release
 
 Nothing goes online before the three checks: fidelity, smoothness, security.
 
-| Id | Issue | Type | Specs | Depends on | Branch |
-|---|---|---|---|---|---|
-| V2-42 | [Final comparison with the mockup](v2/42-fidelity-final.md) | chore | 12, 13, 18 | V2-05, V2-20, V2-24, V2-29, V2-33, V2-35, V2-36, V2-37, V2-39, V2-40, V2-41 | `chore/v2-42-fidelity-final` |
-| V2-43 | [Final smoothness check](v2/43-perf-final.md) | chore | 18, 21 | V2-14, V2-42 | `chore/v2-43-perf-final` |
-| V2-44 | [The big security review](v2/44-security-final.md) | chore | 21 | V2-25, V2-42 | `chore/v2-44-security-final` |
-| V2-45 | [Release and switch on](v2/45-release-v2.md) | chore | 15, 21 | V2-43, V2-44 | `chore/v2-45-release-v2` |
+| Id | GitHub | Issue | Type | Specs | Depends on | Branch |
+|---|---|---|---|---|---|---|
+| V2-42 | #260 | [Final comparison with the mockup](v2/42-fidelity-final.md) | chore | 12, 13, 18 | V2-05, V2-20, V2-24, V2-29, V2-33, V2-35, V2-36, V2-37, V2-39, V2-40, V2-41 | `chore/260-fidelity-final` |
+| V2-43 | #261 | [Final smoothness check](v2/43-perf-final.md) | chore | 18, 21 | V2-14, V2-42 | `chore/261-perf-final` |
+| V2-44 | #262 | [The big security review](v2/44-security-final.md) | chore | 21 | V2-25, V2-42 | `chore/262-security-final` |
+| V2-45 | #263 | [Release and switch on](v2/45-release-v2.md) | chore | 15, 21 | V2-43, V2-44 | `chore/263-release-v2` |
 
 ## Decisions expected from Arthur
 Work goes on with the default; the issue named is the last moment to change it.
 
 | Point | Default | Before |
 |---|---|---|
-| Specs 21 to 29 and this plan | none: his validation starts the work | every issue but V2-07 |
 | Smoothness budgets | the table above | V2-14 |
 | Lower the sharpness of the scene when a machine cannot follow | yes, by steps, for that visit only | V2-08 |
 | Database asleep when idle, or awake all month | asleep (free, a few seconds at the first screen) | V2-16 |

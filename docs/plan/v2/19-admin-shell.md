@@ -1,10 +1,11 @@
 ---
 title: "Shell of the area and sign-in screens"
 id: V2-19
+issue: 237
 labels: [phase-2, feature]
 milestone: "Lot 2"
 depends_on: [V2-02, V2-03, V2-18]
-branch: feat/v2-19-admin-shell
+branch: feat/237-admin-shell
 ---
 
 # Shell of the area and sign-in screens
@@ -28,3 +29,6 @@ branch: feat/v2-19-admin-shell
 - [ ] A session revoked in the middle of a form: after the sign-in, every field still holds what was typed.
 - [ ] While the database wakes up, the skeleton of `AdminChargement` shows and nothing moves when the data comes.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/237-admin-shell` to `dev`, titled in Conventional Commits and ending with `(#237)`.

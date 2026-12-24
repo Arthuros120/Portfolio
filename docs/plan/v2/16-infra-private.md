@@ -1,10 +1,11 @@
 ---
 title: "Infrastructure of the private area"
 id: V2-16
+issue: 234
 labels: [phase-2, chore]
 milestone: "Lot 2"
 depends_on: [V2-15]
-branch: chore/v2-16-infra-private
+branch: chore/234-infra-private
 ---
 
 # Infrastructure of the private area
@@ -27,3 +28,6 @@ branch: chore/v2-16-infra-private
 - [ ] With `enable_private_area = false`, the production plan shows no change.
 - [ ] With `true`, the plan is read by Arthur; nothing is applied by this issue.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `chore/234-infra-private` to `dev`, titled in Conventional Commits and ending with `(#234)`.

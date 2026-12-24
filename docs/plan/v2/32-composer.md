@@ -1,10 +1,11 @@
 ---
 title: "Write, check and send an e-mail"
 id: V2-32
+issue: 250
 labels: [phase-5, feature]
 milestone: "Lot 2"
 depends_on: [V2-22, V2-23, V2-28, V2-30, V2-31]
-branch: feat/v2-32-composer
+branch: feat/250-composer
 ---
 
 # Write, check and send an e-mail
@@ -28,3 +29,6 @@ branch: feat/v2-32-composer
 - [ ] A double click sends one e-mail.
 - [ ] The confirmation shows the recipient in full and both addresses.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/250-composer` to `dev`, titled in Conventional Commits and ending with `(#250)`.

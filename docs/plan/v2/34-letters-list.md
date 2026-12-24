@@ -1,10 +1,11 @@
 ---
 title: "Letters and base paragraphs"
 id: V2-34
+issue: 252
 labels: [phase-6, feature]
 milestone: "Lot 2"
 depends_on: [V2-21]
-branch: feat/v2-34-letters-list
+branch: feat/252-letters-list
 ---
 
 # Letters and base paragraphs
@@ -26,3 +27,6 @@ branch: feat/v2-34-letters-list
 - [ ] A new letter opens with the company, the job, the person, the language and the default paragraphs.
 - [ ] An application cannot have two letters.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `feat/252-letters-list` to `dev`, titled in Conventional Commits and ending with `(#252)`.

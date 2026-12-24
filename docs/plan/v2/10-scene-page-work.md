@@ -1,10 +1,11 @@
 ---
 title: "Keep the page idle while the boat sails"
 id: V2-10
+issue: 228
 labels: [phase-1, feature]
 milestone: "Lot 2"
 depends_on: [V2-06]
-branch: perf/v2-10-scene-page-work
+branch: perf/228-scene-page-work
 ---
 
 # Keep the page idle while the boat sails
@@ -27,3 +28,6 @@ branch: perf/v2-10-scene-page-work
 - [ ] At most 40 elements restyled per frame during a crossing.
 - [ ] Focus, announcements and the name fading at the port behave as before (`scene.spec.ts` unchanged and green).
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
+
+## Pull request
+One pull request from `perf/228-scene-page-work` to `dev`, titled in Conventional Commits and ending with `(#228)`.
