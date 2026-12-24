@@ -1,7 +1,7 @@
-# Five cards of Spec 08 (mockup v10). Texts written from Arthur's answers and validated by him on 2026-12-21.
+# Five cards of Spec 08 (mockup v10). Texts from Arthur's answers of 2026-12-21, reworded on 2026-12-24.
 about:
-  fr: "Je pars toujours du besoin : écouter, comprendre, puis concevoir et construire ce qui simplifie vraiment la vie des gens. Curieux et passionné d’informatique, j’aime les défis, et le travail bien fait jusqu’au bout."
-  en: "I always start from the need: listen, understand, then design and build what truly makes people’s lives easier. Curious and passionate about computing, I love a challenge, and work done well, right to the end."
+  fr: "Je commence toujours par écouter, pour comprendre le besoin. Ensuite je conçois et je construis quelque chose qui simplifie la vie des gens. Je suis curieux, passionné d’informatique, et j’aime les défis autant que le travail bien fait jusqu’au bout."
+  en: "I always start by listening, to understand the need. Then I design and build something that makes people’s lives easier. I am curious, I love computing, and I like a challenge as much as a job done properly to the end."
 # Temporary photos Arthur sent on 2026-12-21, to replace with final ones.
 photos:
   - image: /about/portrait.webp
@@ -16,32 +16,32 @@ interests:
   - id: sailing
     title: { fr: "Voile", en: "Sailing" }
     blurb:
-      fr: "De l’Optimist au catamaran, du Laser au J80, et depuis plus de trois ans à bord de mon propre voilier : la patience, et l’audace."
-      en: "From the Optimist to the catamaran, from the Laser to the J80, and for over three years aboard my own sailing boat: patience, and daring."
+      fr: "Optimist, catamaran, Laser, J80, et mon propre voilier depuis plus de trois ans. Il faut de la patience et de l’audace."
+      en: "Optimist, catamaran, Laser, J80, and my own sailing boat for over three years. It takes patience and some nerve."
     illustration: sailboat
   - id: combat-sports
     title: { fr: "Sports de combat", en: "Combat sports" }
     blurb:
-      fr: "Jiu-jitsu et boxe, pendant trois ans : une leçon d’humilité et de résilience."
-      en: "Jiu-jitsu and boxing, for three years: a lesson in humility and resilience."
+      fr: "Trois ans de jiu-jitsu et de boxe, qui m’ont appris l’humilité et la résilience."
+      en: "Three years of jiu-jitsu and boxing, which taught me humility and resilience."
     illustration: boxing-glove
   - id: climbing
     title: { fr: "Escalade", en: "Climbing" }
     blurb:
-      fr: "En falaise ou sur mur, autour de Nantes : déconnecter, et ne penser qu’à la prochaine prise."
-      en: "On rock or on a wall, around Nantes: switching off, and thinking only of the next hold."
+      fr: "En falaise ou sur mur, autour de Nantes. Je déconnecte et je ne pense plus qu’à la prochaine prise."
+      en: "On rock or on a wall, around Nantes. I switch off and only think about the next hold."
     illustration: carabiner
   - id: entrepreneurship
     title: { fr: "Entrepreneuriat", en: "Entrepreneurship" }
     blurb:
-      fr: "Vendre, négocier, gérer, communiquer : mon activité de DJ m’a appris à me dépasser."
-      en: "Selling, negotiating, managing, communicating: my DJ business taught me to push my limits."
+      fr: "Avec mon activité de DJ, j’ai dû vendre, négocier, gérer et communiquer. Ça m’a appris à me dépasser."
+      en: "With my DJ business I had to sell, negotiate, manage and communicate. It taught me to push my limits."
     illustration: shop
   - id: dj
     title: { fr: "Aux platines", en: "Behind the decks" }
     blurb:
-      fr: "DJ professionnel : j’en ai fait un métier, jusqu’à mixer au Warehouse, à Nantes."
-      en: "Professional DJ: I made it a trade, all the way to playing the Warehouse in Nantes."
+      fr: "DJ professionnel, j’ai mixé jusqu’au Warehouse, à Nantes."
+      en: "I am a professional DJ, and I have played the Warehouse in Nantes."
     illustration: turntable
     step: dj
     club: Warehouse Nantes

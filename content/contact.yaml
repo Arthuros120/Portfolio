@@ -1,8 +1,9 @@
 email: arthur.hamelin12@icloud.com
-# Under the title "Prochaine escale : chez vous ?": what he looks for, what he brings (Spec 09), validated by Arthur on 2026-12-21.
+# Under the title "Prochaine escale : chez vous ?": what he looks for, what he brings (Spec 09), from Arthur's answers of
+# 2026-12-21, reworded on 2026-12-24.
 intro:
-  fr: "Je cherche un poste ou une mission de chef de projet IT. J’ai aussi développé ce que j’ai piloté : je fais le lien entre les métiers et la technique, du recueil du besoin à la mise en production."
-  en: "I am looking for a position or an assignment as an IT project manager. I have also built what I led: I connect business teams and developers, from gathering needs to going live."
+  fr: "Je cherche un poste ou une mission de chef de projet IT. Ce que j’ai piloté, je l’ai aussi développé. Je peux donc parler avec les métiers comme avec les développeurs, et suivre un projet du recueil du besoin à la mise en production."
+  en: "I am looking for a position or an assignment as an IT project manager. I also wrote code on the projects I led, so I can talk with business teams as well as developers, and follow a project from gathering needs to going live."
 # The draft the visitor's mail app opens with (mockup, contact section); brackets are for the visitor to fill.
 subject:
   fr: "Prise de contact depuis votre portfolio"
