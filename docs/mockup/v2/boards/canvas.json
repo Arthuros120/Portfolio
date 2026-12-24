@@ -110,6 +110,15 @@
       "x": 2720,
       "y": 3010
     },
+    "AdminRessources.dc.html": {
+      "expand": "fill",
+      "h": 1928,
+      "page": "prive",
+      "title": "Ressources : tous les fichiers à télécharger",
+      "w": 1280,
+      "x": 2720,
+      "y": 4780
+    },
     "AdminSecurite.dc.html": {
       "expand": "fill",
       "h": 800,
@@ -837,7 +846,7 @@
     "n6": {
       "fill": "blue",
       "page": "prive",
-      "text": "Espace privé (Spec 21). Pour toi seul, en français, sans mot de passe : une clé d’accès (Touch ID, Face ID). Ta demande du 22/12 : c’est d’abord l’outil pour suivre tes candidatures (Spec 28), et le contact, l’e-mail, la lettre et le CV se rangent sous chaque candidature. Six écrans : tableau de bord, candidatures, carnet de contacts, lettres, CV, sécurité. Chaque e-mail est relu, puis confirmé avec la clé d’accès avant de partir ; 20 par jour au plus. À trancher : la base de données en veille (gratuit, quelques secondes d’attente après une pause : planche « la base se réveille ») ou gardée éveillée (payant). Candidatures, contacts et entreprises : tout est inventé.",
+      "text": "Espace privé (Spec 21). Pour toi seul, en français, sans mot de passe : une clé d’accès (Touch ID, Face ID). Ta demande du 22/12 : c’est d’abord l’outil pour suivre tes candidatures (Spec 28), et le contact, l’e-mail, la lettre et le CV se rangent sous chaque candidature. Sept écrans : tableau de bord, candidatures, carnet de contacts, lettres, CV, ressources, sécurité. Ta demande du 24/12 : « Ressources » réunit tous tes fichiers à télécharger (kit de marque, cartes de visite, CV, illustrations du site) : Spec 30, dernière planche. Chaque e-mail est relu, puis confirmé avec la clé d’accès avant de partir ; 20 par jour au plus. À trancher : la base de données en veille (gratuit, quelques secondes d’attente après une pause : planche « la base se réveille ») ou gardée éveillée (payant). Candidatures, contacts et entreprises : tout est inventé.",
       "w": 420,
       "x": 4550,
       "y": 0
@@ -947,6 +956,7 @@
     "AdminMobile.dc.html",
     "AdminCV.dc.html",
     "AdminSecurite.dc.html",
+    "AdminRessources.dc.html",
     "CvSite.dc.html",
     "CvSiteComplet1.dc.html",
     "CvSiteComplet2.dc.html",

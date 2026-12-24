@@ -1,8 +1,8 @@
-# Site mockup V2 (2026-12-21; cover letters, applications and link previews added on 2026-12-22; finishing touches of 2026-12-24)
+# Site mockup V2 (2026-12-21; cover letters, applications and link previews added on 2026-12-22; finishing touches and resources screen of 2026-12-24)
 
 Visual reference of the V2 (Lot 2): loading skeletons, outreach e-mails, the private area, the generated CVs, the cover letters,
 the boat scrollbar and the link previews. Live canvas: <https://claude.ai/artifact/H7hirMR3wGDJZhcPorkUjW> (private to Arthur). The behaviour is in
-Specs 21 to 26, 28 and 29. The brand kit (Spec 27) has no board on this canvas yet.
+Specs 21 to 26 and 28 to 30. The brand kit (Spec 27) has no board of its own on this canvas: its files show on `AdminRessources`.
 
 Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 66, 69 to 74, 78 to 80, 82 and 90 to 92, and open topics). Nothing of the V2 is to be
 coded before he validates it, the skeletons of Spec 24 excepted. Choices marked **Recommendation (V2)** in the specs are
@@ -16,15 +16,15 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
 |---|---|---|
 | V2 : chargement | `Chargement`, `ChargementSombre`, `ChargementMobile` | 24 |
 | V2 : e-mails | `MailPremierContact`, `MailRelance`, `MailMerci`, `MailTexte`, `MailSombre`, `MailAnglais`, `MailMobile`, `Opposition`, `OppositionFaite` | 22 |
-| V2 : espace privé | `Connexion`, `ConnexionMobile`, `AdminTableau`, `AdminSombre`, `AdminCandidatures`, `AdminCandidature`, `AdminContacts`, `AdminChargement`, `AdminContact`, `AdminMail`, `AdminEnvoi`, `AdminMobile`, `AdminCV`, `AdminSecurite` | 21, 22, 23, 28 |
+| V2 : espace privé | `Connexion`, `ConnexionMobile`, `AdminTableau`, `AdminSombre`, `AdminCandidatures`, `AdminCandidature`, `AdminContacts`, `AdminChargement`, `AdminContact`, `AdminMail`, `AdminEnvoi`, `AdminMobile`, `AdminCV`, `AdminSecurite`, `AdminRessources` | 21, 22, 23, 28, 30 |
 | V2 : CV | `CvSite`, `CvSiteComplet1`, `CvSiteComplet2`, `CvAts`, `CvAtsComplet1`, `CvAtsComplet2`, `CvAtsComplet3`, `EtatCV` | 16, 23 |
 | V2 : lettres | `AdminLettres`, `AdminLettre`, `AdminLettreIA`, `LettreSite`, `LettreSobre`, `LettreAnglais` | 21, 26 |
 | V2 : ascenseur | `Ascenseur`, `AscenseurMobile`, `AscenseurEtats`, `AscenseurChoix` | 12, 25 |
 | V2 : partage | `PartageImages`, `PartageApercus`, `PartageProjet`, `PartageGoogle`, `PartagePrive` | 15, 27, 29 |
 | Système de design (existing page, one board added) | `Couleurs` | 12 |
 
-- `boards/`: the 50 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
-  whole V2 canvas (84 boards, 11 pages, the notes). Open a board in a browser to look at it.
+- `boards/`: the 51 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
+  whole V2 canvas (85 boards, 11 pages, the notes). Open a board in a browser to look at it.
 - The 34 boards of the site are not duplicated here: `../boards/` holds them as of version 10. On the canvas they are
   those of version 11, unchanged but for four texts of the legal page, brought in line with decisions taken since (the
   language cookie is named `lang` and lasts one year; the host is Scaleway SAS, with no known phone number). The scene
@@ -43,6 +43,21 @@ Arthur’s asks of that day (README decisions 90 to 92), applied to the canvas b
   wide-gamut screen why the site looks more vivid than the mockup. Spec 12, “Colour reference”.
 - **Degree.** No board gives the engineering degree as obtained any more (CVs, letters, e-mails, link previews, the
   Polytech step); the studies stay. Spec 23.
+
+## Resources screen (2026-12-24)
+
+Arthur’s ask of that day, right after asking for business cards in the brand kit: “et dans la partie admin, rajoute une
+partie ressource avec toutes les ressources” (Spec 30, README decision 97). **Awaiting his review.**
+
+- **`AdminRessources`** (page “V2 : espace privé”): every file to download in one place. Four groups: the brand kit (seven
+  visuals, and the whole kit as one ZIP), the business cards (front and back, print PDF), the CVs of the chosen language,
+  and the illustrations of the site (30 drawings in four sub-groups, the pieces of the scene shown). Two settings at the
+  top choose the language and the theme of the files. A line says why the cover letters are not there.
+- The previews are the real drawings: the brand kit and the business cards as they were on 2026-12-24 (the cards were
+  still being drawn that day and may change), and `assets/illustrations/`.
+- The menu of the 14 other boards of the private area gains the entry “Ressources”, between “CV” and “Sécurité”, by text
+  replacement; nothing else changes on them. `AdminMobile` has no menu list and is untouched.
+- Reading to confirm with him: “toutes les ressources” as these four families, and not the cover letters.
 
 ## Reading the boards
 

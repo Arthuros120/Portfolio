@@ -31,7 +31,7 @@ Sizes are to be checked against each platform’s own help pages when implementi
 
 ## How it is built
 - **Recommendation (V2):** as the CVs (Spec 23): pages of the app reachable only in a build that asks for them, captured by Playwright’s Chromium. One source per drawing, no new dependency, and a change of token or role updates the whole kit.
-- The files are an artefact of the build, not part of the public pages, which gain no weight. The private area (Spec 21) offers them for download, one by one or as a ZIP.
+- The files are an artefact of the build, not part of the public pages, which gain no weight. The private area (Spec 21) offers them for download, one by one or as a ZIP, on its screen “Ressources” (Spec 30, asked by Arthur on 2026-12-24).
 - Uploading them to LinkedIn or GitHub stays a manual step, by Arthur: no connection to these accounts.
 
 ## Open questions (ask Arthur)
@@ -46,4 +46,4 @@ Sizes are to be checked against each platform’s own help pages when implementi
 - No file holds a postal address or a phone number; the public pages keep their weight.
 
 ## Dependencies
-Specs 03, 04, 10, 12, 14, 15, 21, 23, 29.
+Specs 03, 04, 10, 12, 14, 15, 21, 23, 29, 30.
