@@ -432,3 +432,95 @@ skills:
     label: "ub-mode"
     blurb: { fr: "Une compétence d’agent qui impose une discipline d’ingénierie logicielle à l’IA quand elle écrit ou modifie du code.", en: "An agent skill that makes AI follow software engineering discipline when it writes or changes code." }
     icon: ub-mode
+  # Arthur, 2026-12-24 (issue 201): "En IA tu peut rajouter MCP, BMAD Mehtod". Neutral sentences until he says where he used them.
+  - id: mcp
+    category: ai
+    label: "MCP"
+    blurb: { fr: "Le protocole qui relie un modèle d’IA à des outils et à des données.", en: "The protocol that connects an AI model to tools and data." }
+    icon: mcp
+  - id: bmad
+    category: ai
+    label: "BMAD Method"
+    blurb: { fr: "Une méthode agile où des agents d’IA tiennent les rôles de l’équipe.", en: "An agile method where AI agents play the team's roles." }
+    icon: bmad
+  # Arthur, 2026-12-24 (issue 201): "Rajoute peut être une rubrique pour mettre MCV, CleanArchitecture, MicroService, 3Tier APP,
+  # Rest, GraphQL, 3NFBC, DDD, Event drivent developpment, Design Pattern, TDD, Deploymen as not event". Neutral sentences
+  # He then said where (same day, his answers): Clean Architecture at Isilog, DDD and event-driven at Enedis, TDD at Isilog,
+# Miami and Enedis, GraphQL in a personal project; "3NFBC" = 3NF and BCNF; deployment as a non-event = "travailler de façon
+# à ce que le déploiement ne soit plus stressant"; SOLID and hexagonal added. The others keep a sentence on what they are.
+  - id: mvc
+    category: architecture
+    label: "MVC"
+    blurb: { fr: "Séparer le modèle, la vue et le contrôleur.", en: "Keeping model, view and controller apart." }
+    icon: mvc
+  - id: clean-architecture
+    category: architecture
+    label: "Clean Architecture"
+    blurb: { fr: "Pendant mon stage chez Isilog : le métier au centre, les frameworks en périphérie.", en: "During my internship at Isilog: business rules at the centre, frameworks at the edge." }
+    icon: clean-architecture
+  - id: microservices
+    category: architecture
+    label: "Microservices"
+    blurb: { fr: "Découper une application en services déployés séparément.", en: "Splitting an application into services deployed on their own." }
+    icon: microservices
+  - id: three-tier
+    category: architecture
+    label: "3-tier"
+    blurb: { fr: "Présentation, logique métier et données sur trois couches distinctes.", en: "Presentation, business logic and data on three separate layers." }
+    icon: three-tier
+  - id: rest
+    category: architecture
+    label: "REST"
+    blurb: { fr: "Des API construites sur les ressources et les verbes HTTP.", en: "APIs built on resources and HTTP verbs." }
+    icon: rest
+  - id: graphql
+    category: architecture
+    label: "GraphQL"
+    blurb: { fr: "Dans un projet personnel, une API où le client demande exactement ce dont il a besoin.", en: "In a personal project, an API where the client asks for exactly what it needs." }
+    icon: graphql
+  - id: normal-forms
+    category: architecture
+    label: "3NF / BCNF"
+    blurb: { fr: "Les formes normales qui évitent la redondance dans une base relationnelle.", en: "The normal forms that keep redundancy out of a relational database." }
+    icon: normal-forms
+  - id: ddd
+    category: architecture
+    label: "DDD"
+    blurb: { fr: "Chez Enedis, modéliser le logiciel au plus près du métier et de son vocabulaire.", en: "At Enedis, modelling the software on the business and its vocabulary." }
+    icon: ddd
+  - id: event-driven
+    category: architecture
+    label: "Event-driven"
+    blurb: { fr: "Chez Enedis, des composants qui communiquent par événements plutôt que par appels directs.", en: "At Enedis, components that talk through events rather than direct calls." }
+    icon: event-driven
+  - id: design-patterns
+    category: architecture
+    label: "Design patterns"
+    blurb: { fr: "Singleton, Factory, Builder, Adapter, Decorator, Strategy, Observer, Command, State, Repository et l’injection de dépendances.", en: "Singleton, Factory, Builder, Adapter, Decorator, Strategy, Observer, Command, State, Repository and dependency injection." }
+    icon: design-patterns
+  - id: tdd
+    category: architecture
+    label: "TDD"
+    blurb: { fr: "Écrire le test avant le code, chez Isilog, à Miami et chez Enedis.", en: "Writing the test before the code, at Isilog, at Miami and at Enedis." }
+    icon: tdd
+  - id: solid
+    category: architecture
+    label: "SOLID"
+    blurb: { fr: "Les cinq principes de la conception orientée objet.", en: "The five principles of object-oriented design." }
+    icon: solid
+  - id: hexagonal
+    category: architecture
+    label: "Hexagonal architecture"
+    blurb: { fr: "Le métier isolé derrière des ports et des adaptateurs.", en: "Business logic kept behind ports and adapters." }
+    icon: hexagonal
+  # Arthur, 2026-12-24, after the meaning was explained to him: "Met le". He did not say where: neutral sentence.
+  - id: cqrs
+    category: architecture
+    label: "CQRS"
+    blurb: { fr: "Séparer le code qui modifie les données de celui qui les lit.", en: "Keeping the code that changes data apart from the code that reads it." }
+    icon: cqrs
+  - id: deployment-non-event
+    category: architecture
+    label: "Deployment as a non-event"
+    blurb: { fr: "Travailler de façon à ce qu’un déploiement ne soit plus stressant.", en: "Working so that a deployment is no longer stressful." }
+    icon: deployment-non-event
