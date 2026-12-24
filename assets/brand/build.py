@@ -1,13 +1,14 @@
 """Brand kit of the portfolio: composes the visuals from the shapes of the boat scene.
 
 Usage: python3 build.py <chewy.woff2> <output folder>, then node render.cjs <output folder>.
-Needs fonttools and brotli. Titles are written as outlines, so the SVG files need no font installed.
+Needs fonttools, brotli and segno (QR code). Titles are written as outlines, so the SVG files need no font installed.
 The drawings (boat, sailor, lighthouse, buoy) are copied from assets/illustrations.
 """
 import random
 import sys
 from pathlib import Path
 
+import segno
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
@@ -137,6 +138,8 @@ WORDS = {
     'en': dict(line=('From gathering needs', 'to going live'), job='IT project manager', place='IT project manager in Nantes'),
 }
 SITE = 'arthurhamelin.fr'
+EMAIL = 'arthur.hamelin12@icloud.com'
+LINKEDIN = 'linkedin.com/in/arthur-hamelin'
 
 
 def linkedin(theme, lang, site):
@@ -191,6 +194,37 @@ def mark(theme):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-92 -161 190 190">{boat(theme, 0, 0, sailor=False)}</svg>'
 
 
+def qr_code(address, pos_x, pos_y, size):
+    """The QR code of an address, dark on its own white panel so that phones read it on any ground."""
+    modules = [list(line) for line in segno.make(address, error='m', micro=False).matrix]
+    step = size / len(modules)
+    squares = ''.join(f'M{pos_x+column*step:.2f} {pos_y+line*step:.2f}h{step+.02:.2f}v{step+.02:.2f}h-{step+.02:.2f}z'
+                      for line, cells in enumerate(modules) for column, dark in enumerate(cells) if dark)
+    margin = step * 4
+    return (f'<rect x="{pos_x-margin:.2f}" y="{pos_y-margin:.2f}" width="{size+margin*2:.2f}" height="{size+margin*2:.2f}" rx="6" fill="#fff"/>'
+            f'<path d="{squares}" fill="{DAY["ink"]}"/>')
+
+
+# Business card: 85 x 55 mm, plus 3 mm to cut off on each side; 4 scene units per millimetre.
+# Nothing that matters stands less than 5 mm from the cut.
+def card_front(theme, lang):
+    """The front of the card: the name, the job and the boat."""
+    sky = (star(theme, 52, 46, 9) + cloud(theme, 205, 30, .5) + isle(theme, -20, 158, 170, 18, 'i1') + birds(theme, (150, 34), (168, 44))
+           + text('Arthur Hamelin', 32, 98, 34, theme['ink']) + text(WORDS[lang]['job'], 33, 119, 17, theme['soft']))
+    return scene(theme, 1092, 732, 160, 3, sky, {2: boat(theme, 280, 211, 1, tilt=-2)}, quiet=(20, 60, 240, 130))
+
+
+def card_back(theme):
+    """The back of the card: how to reach Arthur, and the site as a QR code."""
+    # Placed by hand: a star on the cut or behind the text would look like a printing flaw.
+    stars = ''.join(f'<circle cx="{pos_x}" cy="{pos_y}" r="{radius}" fill="#cad5e2"/>'
+                    for pos_x, pos_y, radius in ((120, 25, 1.5), (196, 34, .8), (222, 62, 1.5), (226, 118, 1)))
+    sky = (stars + isle(theme, 130, 170, 160, 16, 'i1', True) + lighthouse(theme, 198, 162, .42)
+           + text(SITE, 32, 54, 21, theme['ink']) + text(EMAIL, 32, 84, 13.5, theme['ink']) + text(LINKEDIN, 32, 104, 13.5, theme['ink'])
+           + text('Nantes', 32, 124, 13.5, theme['soft']) + qr_code(f'https://{SITE}', 254, 38, 74))
+    return scene(theme, 1092, 732, 172, 3, sky, {1: boat(theme, 70, 200, .42, tilt=-2)}, quiet=(-1, -1, 365, 173))
+
+
 for name_suffix, colours in (('clair', DAY), ('sombre', NIGHT)):
     for lang in WORDS:
         save(f'linkedin/banniere-{lang}-{name_suffix}', linkedin(colours, lang, False))
@@ -201,3 +235,8 @@ for name_suffix, colours in (('clair', DAY), ('sombre', NIGHT)):
     save(f'visio/fond-visio-{name_suffix}', call(colours))
     save(f'logo/logo-{name_suffix}', logo(colours))
     save(f'logo/voilier-{name_suffix}', mark(colours))
+
+# One card: day on the front, night on the back.
+for lang in WORDS:
+    save(f'carte/carte-{lang}-recto', card_front(DAY, lang))
+save('carte/carte-verso', card_back(NIGHT))

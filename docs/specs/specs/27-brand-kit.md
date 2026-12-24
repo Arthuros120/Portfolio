@@ -15,6 +15,7 @@ Wherever Arthur appears (LinkedIn, GitHub, an e-mail, a document), people recogn
 | Profile picture frame | 800 × 800 px | PNG; the photo is Arthur’s |
 | Mark: the sailing boat | vector | SVG and PNG; light, dark, one colour |
 | Wordmark: name in the title typeface | vector | SVG and PNG; light, dark, one colour |
+| Business card, front and back (added 2026-12-24) | 85 × 55 mm, plus 3 mm of bleed on each side | PDF for the printer (vector, trim box set), PNG and SVG; front in French and English, one back |
 | E-mail signature | 600 px wide at most | HTML and plain text |
 | Usage sheet | A4, one or two pages | PDF |
 
@@ -27,6 +28,7 @@ Sizes are to be checked against each platform’s own help pages when implementi
 - **LinkedIn banner:** the boat at sea, the name’s role line and the site address. The profile photo covers the lower left corner, and phones crop the edges: the text stays in the centre right, and nothing needed sits in those zones.
 - Text on an image is short and meets the AA contrast. Each image comes with its alternative text, in French and in English.
 - **Never invent facts (Must):** the role and the availability come from the content files. **Recommendation (V2):** no date on the banner, so it does not go out of date.
+- **Business card (2026-12-24):** the front holds the name, the role and the boat by day; the back, by night, holds the site address, the public e-mail, the LinkedIn address, the city and a QR code to the site. Text and QR code stay at least 4 mm inside the cut. The QR code is dark on a white panel with its quiet zone, and is read by a decoder before the files are delivered.
 - Nothing suggests an endorsement by Enedis or another company: no third-party logo.
 
 ## How it is built
