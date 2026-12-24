@@ -18,7 +18,8 @@ skills:
   - id: php
     category: languages
     label: "PHP"
-    blurb: { fr: "De Casporama, au DUT, à CashBah, en passant par Miami.", en: "From Casporama, during my DUT, to CashBah, by way of Miami." }
+    # Arthur, 2026-12-24: "j'en ai fait beaucoup à Enedis également".
+    blurb: { fr: "De Casporama, au DUT, à CashBah, en passant par Miami, et beaucoup chez Enedis.", en: "From Casporama, during my DUT, to CashBah, by way of Miami, and a lot at Enedis." }
     icon: php
     since: "2022"
     projects: [studies, lifespanning, cashba]
@@ -36,13 +37,32 @@ skills:
     icon: sql
     since: "2021-09"
     projects: [studies, monorga]
-  - id: html-css
+  # Arthur, 2026-12-24: HTML, CSS, SCSS and Less "chacun individuellement". SCSS and Less: what the tool is, his use
+  # is his to give.
+  - id: html
     category: languages
-    label: "HTML / CSS"
-    blurb: { fr: "Partout, avec Sass ou Less selon le projet, et l’œil sur les standards du W3C.", en: "Everywhere, with Sass or Less depending on the project, and an eye on W3C standards." }
-    icon: html-css
+    label: "HTML"
+    blurb: { fr: "Partout, avec l’œil sur les standards du W3C.", en: "Everywhere, with an eye on W3C standards." }
+    icon: html
     since: "2021-09"
     projects: [portfolio]
+  - id: css
+    category: languages
+    label: "CSS"
+    blurb: { fr: "Partout, pour la mise en page de chaque interface.", en: "Everywhere, for the layout of every interface." }
+    icon: css
+    since: "2021-09"
+    projects: [portfolio]
+  - id: scss
+    category: languages
+    label: "SCSS"
+    blurb: { fr: "Le CSS avec variables, imbrication et mixins.", en: "CSS with variables, nesting and mixins." }
+    icon: scss
+  - id: less
+    category: languages
+    label: "Less"
+    blurb: { fr: "Le préprocesseur CSS aux variables et aux mixins.", en: "The CSS preprocessor with variables and mixins." }
+    icon: less
   - id: go
     category: languages
     label: "Go"
@@ -142,6 +162,22 @@ skills:
     icon: tauri
     since: "2025-12"
     projects: [setai]
+  # Arthur, 2026-12-24: ".net, asp à Isilog", then "Rajoute next" (what the tool is: his use is his to give).
+  - id: dotnet
+    category: frameworks
+    label: ".NET"
+    blurb: { fr: "Mon stage chez Isilog, avec C#.", en: "My internship at Isilog, with C#." }
+    icon: dotnet
+  - id: aspnet
+    category: frameworks
+    label: "ASP.NET"
+    blurb: { fr: "Le framework web de .NET, pendant mon stage chez Isilog.", en: "The web framework of .NET, during my internship at Isilog." }
+    icon: dotnet
+  - id: nextjs
+    category: frameworks
+    label: "Next.js"
+    blurb: { fr: "Le framework React du rendu côté serveur.", en: "The React framework for server-side rendering." }
+    icon: nextjs
   - id: postgresql
     category: data
     label: "PostgreSQL"
@@ -196,6 +232,17 @@ skills:
     label: "Neo4j"
     blurb: { fr: "Les bases de données en graphe, vues à Polytech.", en: "Graph databases, studied at Polytech." }
     icon: neo4j
+  # Arthur, 2026-12-24: "MangoDB, S3". What the tool is: his use is his to give.
+  - id: mongodb
+    category: data
+    label: "MongoDB"
+    blurb: { fr: "La base de données orientée documents.", en: "The document database." }
+    icon: mongodb
+  - id: s3
+    category: data
+    label: "S3"
+    blurb: { fr: "Le stockage objet, compatible chez la plupart des hébergeurs.", en: "Object storage, compatible across most hosts." }
+    icon: s3
   - id: docker
     category: devops
     label: "Docker"
@@ -259,11 +306,17 @@ skills:
     label: "Linux"
     blurb: { fr: "Sur mes serveurs et dans mes conteneurs, réseau compris.", en: "On my servers and in my containers, networking included." }
     icon: linux
-  - id: caddy-nginx
+  # Arthur, 2026-12-24: Caddy and Nginx, Prometheus and Grafana, each on its own tile.
+  - id: caddy
     category: devops
-    label: "Caddy / Nginx"
+    label: "Caddy"
     blurb: { fr: "Servir mes applications, avec FrankenPHP pour Symfony.", en: "Serving my applications, with FrankenPHP for Symfony." }
-    icon: caddy-nginx
+    icon: caddy
+  - id: nginx
+    category: devops
+    label: "Nginx"
+    blurb: { fr: "Le serveur web et reverse proxy devant mes applications.", en: "The web server and reverse proxy in front of my applications." }
+    icon: nginx
   - id: traefik
     category: devops
     label: "Traefik"
@@ -283,11 +336,18 @@ skills:
     # Arthur, 2026-12-22. The sentence says what the tool is, not what he did with it (no source yet); dates are his to give.
     blurb: { fr: "La plateforme pour déployer des applications et leurs bases.", en: "The platform for deploying apps and their databases." }
     icon: railway
-  - id: prometheus-grafana
+  - id: prometheus
     category: devops
-    label: "Prometheus / Grafana"
-    blurb: { fr: "La supervision de la marketplace, à Miami.", en: "Monitoring the marketplace, in Miami." }
-    icon: prometheus-grafana
+    label: "Prometheus"
+    blurb: { fr: "Les métriques de la marketplace, à Miami.", en: "The marketplace’s metrics, in Miami." }
+    icon: prometheus
+    since: "2025-09"
+    projects: [lifespanning]
+  - id: grafana
+    category: devops
+    label: "Grafana"
+    blurb: { fr: "Les tableaux de bord de supervision de la marketplace, à Miami.", en: "The marketplace’s monitoring dashboards, in Miami." }
+    icon: grafana
     since: "2025-09"
     projects: [lifespanning]
   - id: sonarqube
