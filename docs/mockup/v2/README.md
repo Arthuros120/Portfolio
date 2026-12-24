@@ -4,7 +4,7 @@ Visual reference of the V2 (Lot 2): loading skeletons, outreach e-mails, the pri
 the boat scrollbar and the link previews. Live canvas: <https://claude.ai/artifact/H7hirMR3wGDJZhcPorkUjW> (private to Arthur). The behaviour is in
 Specs 21 to 26, 28 and 29. The brand kit (Spec 27) has no board on this canvas yet.
 
-Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 66, 69 to 74, 78 to 80, 82, 87 and 88, and open topics). Nothing of the V2 is to be
+Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 66, 69 to 74, 78 to 80, 82, 90 and 91, and open topics). Nothing of the V2 is to be
 coded before he validates it, the skeletons of Spec 24 excepted. Choices marked **Recommendation (V2)** in the specs are
 the specs' own and wait for his confirmation.
 
@@ -32,7 +32,7 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
 
 ## Finishing touches of 2026-12-24
 
-Three asks of Arthur that day (README decisions 87 and 88), applied to the canvas by text replacement:
+Three asks of Arthur that day (README decisions 90 and 91), applied to the canvas by text replacement:
 
 - **Character at a buoy.** On the 31 boards that run the scene, the person who recommends him stands on the buoy, a hand on
   its flag pole (aboard the skiff at a business step); the small bubble follows in the swell, leaves the pole visible and
