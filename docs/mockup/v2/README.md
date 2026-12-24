@@ -4,9 +4,10 @@ Visual reference of the V2 (Lot 2): loading skeletons, outreach e-mails, the pri
 the boat scrollbar and the link previews. Live canvas: <https://claude.ai/artifact/H7hirMR3wGDJZhcPorkUjW> (private to Arthur). The behaviour is in
 Specs 21 to 26 and 28 to 30. The brand kit (Spec 27) has no board of its own on this canvas: its files show on `AdminRessources`.
 
-Status: **awaiting Arthur's review** (`docs/specs/README.md`, decisions 66, 69 to 74, 78 to 80, 82 and 90 to 92, and open topics). Nothing of the V2 is to be
-coded before he validates it, the skeletons of Spec 24 excepted. Choices marked **Recommendation (V2)** in the specs are
-the specs' own and wait for his confirmation.
+Status: **validated by Arthur on 2026-12-24** (`docs/specs/README.md`: decision 95 for the V2 as planned, decision 100 for
+the resources screen and the review of the controls; the earlier decisions are 66, 69 to 74, 78 to 80, 82 and 90 to 92).
+His open calls are in the open topics of that README. Choices marked **Recommendation (V2)** in the specs are the specs'
+own: follow them unless he says otherwise.
 
 ## What the canvas holds
 
@@ -48,7 +49,7 @@ Arthur’s asks of that day (README decisions 90 to 92), applied to the canvas b
 ## Resources screen (2026-12-24)
 
 Arthur’s ask of that day, right after asking for business cards in the brand kit: “et dans la partie admin, rajoute une
-partie ressource avec toutes les ressources” (Spec 30, README decision 97). **Awaiting his review.**
+partie ressource avec toutes les ressources” (Spec 30, README decision 97). **Validated by him the same evening (decision 100).**
 
 - **`AdminRessources`** (page “V2 : espace privé”): every file to download in one place. Four groups: the brand kit (seven
   visuals, and the whole kit as one ZIP), the business card (front and back, print PDF), the CVs of the chosen language,
@@ -58,14 +59,14 @@ partie ressource avec toutes les ressources” (Spec 30, README decision 97). **
   languages: night front, lighthouse back, without his phone number), and `assets/illustrations/`.
 - The menu of the 14 other boards of the private area gains the entry “Ressources”, between “CV” and “Sécurité”, by text
   replacement; nothing else changes on them. `AdminMobile` has no menu list and is untouched.
-- Reading to confirm with him: “toutes les ressources” as these four families, and not the cover letters.
+- “Toutes les ressources” is these four families, and not the cover letters: validated with the board.
 
 ## Language control, text sizes, projects unfolding (2026-12-24, evening)
 
 Arthur’s review of that day, with two captures of the live site: “revois aussi le bouton pour changer de langue
 apparament c'est pas clair”, “le menu accesibilité est pas claire pour les tailles de police”, “retravaille l'anim quand
 on déplie les projets”, “revois si les outils sont dans les bonne catégories” (README decisions 98 and 99).
-**Awaiting his review.**
+**Validated by him the same evening (decision 100).**
 
 - **Language control** (Specs 01, 11): “FR” and “EN” side by side in the header, the current language filled and not a
   link, the other one the link. The phone keeps the “Langue” row of its menu. Seen on every board with the desktop or

@@ -74,7 +74,7 @@ Do **not** ship fake “example apps” presented as Arthur’s real work. If te
   - the focus goes to the first new card at once, without scrolling the page;
   - the cards animate `transform` and `opacity` only. The height of the area is the one layout animation: it plays once, on a user action, and stays under 0.5 s, the window in which a shift that follows an input does not count in CLS (Spec 18). If it costs frames on a real device (quality gate of the V2 plan), the fallback is the rise of the cards alone;
   - a link to a hidden project’s details shows them all without the movement.
-  Boards `EtatProjets` and `MobileProjets` replay the movement in a loop; the button also works on the home boards. **Recommendation (mockup V2), to be confirmed by Arthur:** the durations and the chevron.
+  Boards `EtatProjets` and `MobileProjets` replay the movement in a loop; the button also works on the home boards. **Validated by Arthur as drawn on the mockup (2026-12-24, decision 100):** the movement, its durations and the chevron.
 
 ## Acceptance criteria
 - Grid + modal + bento/lightbox behaviours work end-to-end.

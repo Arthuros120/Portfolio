@@ -1,12 +1,12 @@
 # Spec 30 — Resources
 
-> Status: **V2 (Lot 2), written on 2026-12-24 from Arthur’s message of that day: “et dans la partie admin, rajoute une partie ressource avec toutes les ressources”. Not validated by him yet: the board `AdminRessources` of the V2 mockup awaits his review.** Items marked **Recommendation (V2)** are this spec’s own choices. This screen replaces the brand kit screen that Specs 21 and 27 announced without drawing it.
+> Status: **V2 (Lot 2), written on 2026-12-24 from Arthur’s message of that day: “et dans la partie admin, rajoute une partie ressource avec toutes les ressources”. Validated by him the same evening, as drawn on the board `AdminRessources` of the V2 mockup (README decision 100).** Items marked **Recommendation (V2)** are this spec’s own choices. This screen replaces the brand kit screen that Specs 21 and 27 announced without drawing it.
 
 ## Final need
 From the private area (Spec 21), Arthur finds every file that carries his image, and downloads the one he needs in two clicks: a banner for LinkedIn, the print file of his business card, a CV, a drawing of the site for a slide. One place, instead of the repository, a ZIP on his Mac and the CV screen.
 
 ## What “all the resources” covers
-**Reading of this spec, to confirm with him.** He wrote “toutes les ressources” right after asking for business cards in the brand kit; the list below is every family of files the project already makes.
+**Reading of this spec, validated by him with the board (2026-12-24).** He wrote “toutes les ressources” right after asking for business cards in the brand kit; the list below is every family of files the project already makes.
 
 | Family | Content | Source |
 |---|---|---|
@@ -49,11 +49,14 @@ Route `/admin/ressources`; entry “Ressources” in the menu of the area, betwe
 - **To know:** `Cache-Control: no-store` applies here as in the whole area, so the previews are fetched again at each visit of the screen. Accepted for one reader, rather than a second cache rule.
 - **Recommendation (V2):** a download is not written to the audit log. These files say nothing about anyone else; the log stays for sign-ins, sends and exports of contacts.
 
-## Open questions (ask Arthur)
-- The reading of “toutes les ressources”: these four families, and not the cover letters.
-- The illustrations of the site among the resources, or the brand kit, the cards and the CVs only.
-- One ZIP for the kit only (this spec), or one for everything.
-- The business card with his phone number on this screen, or only the card without it (this spec).
+## Settled with the board (Arthur, 2026-12-24, decision 100)
+He validated the screen as the board `AdminRessources` draws it, which settles the four questions this spec asked:
+- “Toutes les ressources” is these four families; the cover letters are not there.
+- The illustrations of the site are among the resources.
+- One ZIP, for the brand kit only.
+- The business card of this screen is the one without his phone number.
+
+What the board does not show stays this spec’s own choice (**Recommendation (V2)**): how the files are listed at build and served behind the session.
 
 ## Acceptance criteria
 - Every file of the list downloads from the screen, under the name the card shows, in each language and theme it exists in.
