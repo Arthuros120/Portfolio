@@ -420,6 +420,16 @@
       "x": 0,
       "y": 1940
     },
+    "EtatProjets.dc.html": {
+      "expand": "fill",
+      "h": 1320,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Projets : « Voir tous les projets » se déplie (en boucle)",
+      "w": 1280,
+      "x": 4080,
+      "y": 1020
+    },
     "EtatTheme.dc.html": {
       "expand": "fill",
       "h": 800,
@@ -559,7 +569,7 @@
     },
     "Main.dc.html": {
       "expand": "fill",
-      "h": 7882,
+      "h": 7582,
       "is_interactive": true,
       "page": "accueil",
       "title": "Accueil, ordinateur, thème clair",
@@ -569,7 +579,7 @@
     },
     "MainSombre.dc.html": {
       "expand": "fill",
-      "h": 7882,
+      "h": 7582,
       "is_interactive": true,
       "page": "accueil",
       "title": "Accueil, ordinateur, thème sombre",
@@ -589,7 +599,7 @@
     },
     "Mobile2.dc.html": {
       "expand": "fill",
-      "h": 7456,
+      "h": 7203,
       "is_interactive": true,
       "page": "accueil",
       "title": "Accueil, téléphone, 2 sur 3 : projets, compétences, à propos",
@@ -675,6 +685,16 @@
       "title": "Téléphone : fenêtre d’un projet",
       "w": 390,
       "x": 940,
+      "y": 4620
+    },
+    "MobileProjets.dc.html": {
+      "expand": "fill",
+      "h": 844,
+      "is_interactive": true,
+      "page": "etats",
+      "title": "Téléphone : « Voir tous les projets » se déplie (en boucle)",
+      "w": 390,
+      "x": 3760,
       "y": 4620
     },
     "MobileTrajet.dc.html": {
@@ -811,6 +831,14 @@
       "x": 2720,
       "y": 0
     },
+    "n11": {
+      "fill": "blue",
+      "page": "etats",
+      "text": "Retouches du 24/12 (soir). Langue : les deux codes côte à côte, la langue en cours est marquée, l’autre est le lien (specs 01 et 11) ; au téléphone, la ligne « Langue » du menu ne change pas. Taille du texte : trois choix nommés, la lettre à l’échelle et le pourcentage, le choix en cours en bleu (spec 13). Projets : « Voir tous les projets (5) » ouvre la zone en 0,45 s, les cartes montent l’une après l’autre, la suite de la page descend sans saut et le focus va à la première carte apparue ; avec les animations réduites, tout est en place d’un coup (spec 05). Les deux planches « se déplie (en boucle) » rejouent le mouvement ; le bouton marche aussi sur les planches d’accueil. Outils : neuf groupes, dans l’ordre validé le 24/12 (spec 07).",
+      "w": 420,
+      "x": 4560,
+      "y": 0
+    },
     "n2": {
       "fill": "blue",
       "page": "etats",
@@ -904,6 +932,7 @@
     "EtatTrajet.dc.html",
     "EtatContact.dc.html",
     "EtatPlus.dc.html",
+    "EtatProjets.dc.html",
     "EtatTheme.dc.html",
     "EtatAccessibilite.dc.html",
     "EtatProjet.dc.html",
@@ -916,6 +945,7 @@
     "MobileMenu.dc.html",
     "MobileEtape.dc.html",
     "MobileProjet.dc.html",
+    "MobileProjets.dc.html",
     "MobileVisionneuse.dc.html",
     "MobileAccessibilite.dc.html",
     "MobileTrajet.dc.html",

@@ -1,4 +1,4 @@
-# Site mockup V2 (2026-12-21; cover letters, applications and link previews added on 2026-12-22; finishing touches and resources screen of 2026-12-24)
+# Site mockup V2 (2026-12-21; cover letters, applications and link previews added on 2026-12-22; finishing touches, resources screen and review of the controls of 2026-12-24)
 
 Visual reference of the V2 (Lot 2): loading skeletons, outreach e-mails, the private area, the generated CVs, the cover letters,
 the boat scrollbar and the link previews. Live canvas: <https://claude.ai/artifact/H7hirMR3wGDJZhcPorkUjW> (private to Arthur). The behaviour is in
@@ -22,9 +22,10 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
 | V2 : ascenseur | `Ascenseur`, `AscenseurMobile`, `AscenseurEtats`, `AscenseurChoix` | 12, 25 |
 | V2 : partage | `PartageImages`, `PartageApercus`, `PartageProjet`, `PartageGoogle`, `PartagePrive` | 15, 27, 29 |
 | Système de design (existing page, one board added) | `Couleurs` | 12 |
+| États et fenêtres (existing page, two boards added) | `EtatProjets`, `MobileProjets` | 05 |
 
-- `boards/`: the 51 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
-  whole V2 canvas (85 boards, 11 pages, the notes). Open a board in a browser to look at it.
+- `boards/`: the 53 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
+  whole V2 canvas (87 boards, 11 pages, the notes). Open a board in a browser to look at it.
 - The 34 boards of the site are not duplicated here: `../boards/` holds them as of version 10. On the canvas they are
   those of version 11, unchanged but for four texts of the legal page, brought in line with decisions taken since (the
   language cookie is named `lang` and lasts one year; the host is Scaleway SAS, with no known phone number). The scene
@@ -58,6 +59,26 @@ partie ressource avec toutes les ressources” (Spec 30, README decision 97). **
 - The menu of the 14 other boards of the private area gains the entry “Ressources”, between “CV” and “Sécurité”, by text
   replacement; nothing else changes on them. `AdminMobile` has no menu list and is untouched.
 - Reading to confirm with him: “toutes les ressources” as these four families, and not the cover letters.
+
+## Language control, text sizes, projects unfolding (2026-12-24, evening)
+
+Arthur’s review of that day, with two captures of the live site: “revois aussi le bouton pour changer de langue
+apparament c'est pas clair”, “le menu accesibilité est pas claire pour les tailles de police”, “retravaille l'anim quand
+on déplie les projets”, “revois si les outils sont dans les bonne catégories” (README decisions 98 and 99).
+**Awaiting his review.**
+
+- **Language control** (Specs 01, 11): “FR” and “EN” side by side in the header, the current language filled and not a
+  link, the other one the link. The phone keeps the “Langue” row of its menu. Seen on every board with the desktop or
+  tablet header, for instance `EtatAccessibilite`, `MainSombre`, `Tablette`.
+- **Text size** (Spec 13): three labelled boxes, the letter growing clearly, a name and the percentage, the current one
+  filled. Boards `EtatAccessibilite`, `MobileAccessibilite`.
+- **“Voir tous les projets”** (Spec 05): the grid shows its first row and the button; the area opens over 0.45 s while
+  the cards rise one after the other; reduced motion shows everything at once. Two new boards on the page “États et
+  fenêtres”, **`EtatProjets`** (1280 × 1320) and **`MobileProjets`** (390 × 844), replay the movement in a loop; the
+  button also works on the home boards.
+- **Tool groups** (Spec 07): the nine groups of decision 98, in its order.
+- The boards of the site are one template: the four changes are the same exact text replacements in each of them, on the
+  canvas and in `../boards/` (which holds them, as before; only the two new boards are added here).
 
 ## Reading the boards
 

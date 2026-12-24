@@ -7,7 +7,7 @@ Accessibility is a first-class feature, **designed in from the start** (tokens, 
 - Comfortable reading measure; no horizontal page scroll.
 - Discrete **accessibility control** in the header opening a small panel (**Must**) with:
   - dyslexia-friendly font toggle (**Recommendation:** Atkinson Hyperlegible, lighter than OpenDyslexic)
-  - text size adjust, three steps (100, 112.5 and 125 % in the mockup); the three buttons show an “A” of growing size so that the steps can be told apart (Arthur, 2026-12-16)
+  - text size adjust, three steps (100, 112.5 and 125 %). **Three named choices (Arthur, 2026-12-24: “le menu accesibilité est pas claire pour les tailles de police”; decision 99):** as built, three round buttons held an “A” of 13, 17 and 22 px, which read as the same letter three times. The choices now sit side by side under the title “Taille du texte” / “Text size”, each a labelled box: an “A” that grows clearly from one box to the next (14, 21 and 30 px in the mockup), a name (“Normale”, “Grande”, “Très grande” / “Normal”, “Large”, “Extra large”) and the percentage. The current choice is filled with the primary colour and carries `aria-pressed="true"`; the group takes its name from the title; each box is at least 44 px high. Boards `EtatAccessibilite`, `MobileAccessibilite`. **Recommendation (mockup V2), to be confirmed by Arthur:** the three names. (2026-12-16, Arthur: an “A” of growing size so that the steps can be told apart; the names and the percentage complete it.)
   - stronger contrast mode (**Should**)
   - reduce motion toggle that mirrors `prefers-reduced-motion` (**Recommendation**)
 - Panel closes neatly; choices persist across visits (**Must**) and apply before first paint (no flash), like the theme. Its behaviour is **validated by Arthur (2026-12-16)**; its trigger looks selected while it is open (Spec 01).
@@ -32,6 +32,7 @@ Accessibility is a first-class feature, **designed in from the start** (tokens, 
 - WCAG AA target on primary UI.
 - **Lighthouse Accessibility = 100** and no axe violations on the landing in both locales and themes (Spec 18).
 - Panel usable with keyboard; settings persist.
+- Each text size choice shows its name and its percentage, and the current one is told apart without relying on the size of the letter.
 - Timeline, projects, contact usable without a mouse.
 
 ## Dependencies
