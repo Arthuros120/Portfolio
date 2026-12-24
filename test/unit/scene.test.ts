@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { layersOf } from '../../app/scene/draw/islands'
-import { computeGeometry } from '../../app/scene/engine/layout'
-import { isBuoy } from '../../app/scene/draw/markers'
+import { layersOf } from '../../app/scene/draw/islands/islands'
+import { computeGeometry } from '../../app/scene/core/layout'
+import { isBuoy } from '../../app/scene/model/kinds'
 import { mapLanes, sideStops } from '../../app/scene/model/minimap'
 import { toMapEntries, toSceneStops } from '../../app/scene/model/stops'
 import { computeTimeline } from '../../app/scene/model/timeline'
-import type { SceneView } from '../../app/scene/engine/types'
+import type { SceneView } from '../../app/scene/core/types/view'
 import type { Step } from '../../shared/content/path'
 
 // The boat scene's engine (#80): its layout, its stops and its palette tokens (Spec 04).

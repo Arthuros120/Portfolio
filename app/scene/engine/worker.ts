@@ -1,6 +1,6 @@
+import type { SceneStatus } from '../core/types/view'
 import { SceneEngine } from './engine'
 import { runCall, type WorkerMessage } from './host'
-import type { SceneStatus } from './types'
 
 // The boat scene's worker: it runs the engine on the OffscreenCanvas the page hands over (see SceneHost).
 

@@ -4,7 +4,8 @@ import { SceneHost } from '~/scene/engine/host'
 import { isBuoy } from '~/scene/model/kinds'
 import type { MapEntry } from '~/scene/model/stops'
 import { computeTimeline } from '~/scene/model/timeline'
-import type { SceneStatus, SceneStop } from '~/scene/engine/types'
+import type { SceneStatus } from '~/scene/core/types/view'
+import type { SceneStop } from '~/scene/core/types/stops'
 import type { Step } from '#shared/content/path'
 
 // The boat scene (Spec 04): one canvas that only draws the picture, every fact stays in the HTML. The box is

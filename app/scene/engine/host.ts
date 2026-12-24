@@ -1,6 +1,7 @@
+import { readSceneTokens } from '../core/palette'
+import type { SceneStop } from '../core/types/stops'
+import type { SceneStatus } from '../core/types/view'
 import type { EngineOptions, SceneEngine, SceneSize } from './engine'
-import { readSceneTokens } from './palette'
-import type { SceneStatus, SceneStop } from './types'
 
 /** The engine's methods the page may call, wherever the engine runs. */
 export type EngineMethod = 'wind' | 'windAt' | 'goTo' | 'setPaused' | 'setReduced' | 'setNight' | 'setVisible' | 'resize' | 'destroy'
