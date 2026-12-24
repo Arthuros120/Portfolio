@@ -11,7 +11,7 @@ From the private area (Spec 21), Arthur finds every file that carries his image,
 | Family | Content | Source |
 |---|---|---|
 | Brand kit | LinkedIn banner, sharing image, avatar, logo, boat alone, post ground, video-call ground, each in its languages and themes | Spec 27, `assets/brand/` |
-| Business cards | front in French and in English, common back; print PDF with bleed, PNG, SVG | asked by Arthur on 2026-12-24 for the brand kit (Spec 27) |
+| Business card | one card for both languages, front and back (Spec 27); print PDF with bleed, PNG, SVG | asked by Arthur on 2026-12-24 for the brand kit (Spec 27) |
 | CVs | the eight generated files | Spec 23 |
 | Illustrations of the site | the 30 drawings of `assets/illustrations/`, light and dark, SVG and PNG | export of 2026-12-17 |
 
@@ -24,8 +24,8 @@ Route `/admin/ressources`; entry “Ressources” in the menu of the area, betwe
 
 - **One group per family**, in the order of the table: its title, how many resources it holds, its cards.
 - **Card of a resource:** a preview, its name, the name of the file the buttons give, its size (pixels, or millimetres for print), and one button per format (PNG, SVG, PDF). A button is a plain link with `download`: no menu, no dialog.
-- **Two settings at the top, for the whole screen:** the language of the files (“Français”, “English”) and their theme (“Clair”, “Sombre”). They change which file each button gives and the file name shown. A resource without that variant ignores the setting. **Recommendation (V2):** they are kept for the visit only, with no stored preference. The LinkedIn banner has one more option on its card, “Avec l’adresse du site”.
-- **The whole kit in one ZIP:** “Tout le kit (ZIP)” on the title line of the brand kit; the business cards are in it. **Recommendation (V2):** no ZIP for the other families: the CVs are four clicks away, and nobody needs the 30 drawings at once.
+- **Two settings at the top, for the whole screen:** the language of the files (“Français”, “English”) and their theme (“Clair”, “Sombre”). They change which file each button gives and the file name shown. A resource without that variant ignores the setting: the business card is one card for both languages and has one theme. **Recommendation (V2):** they are kept for the visit only, with no stored preference. The LinkedIn banner has one more option on its card, “Avec l’adresse du site”.
+- **The whole kit in one ZIP:** “Tout le kit (ZIP)” on the title line of the brand kit; the business card is in it. **Recommendation (V2):** no ZIP for the other families: the CVs are four clicks away, and nobody needs the 30 drawings at once.
 - **CVs:** four rows for the chosen language (style, length, file name, pages), one “PDF” button each, and a link to the screen “CV”, which keeps the build checks (Spec 23).
 - **Illustrations:** four sub-groups picked by a row of buttons (“Pièces de la scène” 9, “Centres d’intérêt” 5, “Bandeaux de page” 6, “Projets” 10); one small card per drawing, with SVG and PNG.
 - **The screen changes nothing:** no upload, no rename, no delete. To change a visual, its source changes and a release ships.

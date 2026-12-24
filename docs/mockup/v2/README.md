@@ -50,11 +50,11 @@ Arthur’s ask of that day, right after asking for business cards in the brand k
 partie ressource avec toutes les ressources” (Spec 30, README decision 97). **Awaiting his review.**
 
 - **`AdminRessources`** (page “V2 : espace privé”): every file to download in one place. Four groups: the brand kit (seven
-  visuals, and the whole kit as one ZIP), the business cards (front and back, print PDF), the CVs of the chosen language,
+  visuals, and the whole kit as one ZIP), the business card (front and back, print PDF), the CVs of the chosen language,
   and the illustrations of the site (30 drawings in four sub-groups, the pieces of the scene shown). Two settings at the
   top choose the language and the theme of the files. A line says why the cover letters are not there.
-- The previews are the real drawings: the brand kit and the business cards as they were on 2026-12-24 (the cards were
-  still being drawn that day and may change), and `assets/illustrations/`.
+- The previews are the real drawings: the brand kit, the business card Arthur picked on 2026-12-24 (one card for both
+  languages: night front, lighthouse back, without his phone number), and `assets/illustrations/`.
 - The menu of the 14 other boards of the private area gains the entry “Ressources”, between “CV” and “Sécurité”, by text
   replacement; nothing else changes on them. `AdminMobile` has no menu list and is untouched.
 - Reading to confirm with him: “toutes les ressources” as these four families, and not the cover letters.
