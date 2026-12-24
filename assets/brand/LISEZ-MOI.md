@@ -15,6 +15,6 @@ node render.cjs /tmp/kit
 python3 trim.py /tmp/kit/pdf
 ```
 
-Les cartes de visite sortent dans `pdf/` : recto et verso, 85 × 55 mm une fois coupées, 3 mm de fond perdu, vectoriel, en RVB. Ni téléphone ni adresse postale dessus.
+Les cartes de visite sortent dans `pdf/` : recto et verso, 85 × 55 mm une fois coupées, 3 mm de fond perdu, vectoriel, en RVB. Le numéro de téléphone n'est jamais écrit dans ce dépôt public : pour l'imprimer au verso, lancer `build.py` avec la variable `CARD_PHONE`, et ne pas ajouter au dépôt les fichiers obtenus. Jamais d'adresse postale.
 
 Les images de partage du site, `public/og/og-fr.png` et `og-en.png`, sont `partage-fr-clair.png` et `partage-en-clair.png`.

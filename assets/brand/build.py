@@ -4,6 +4,7 @@ Usage: python3 build.py <chewy.woff2> <output folder>, then node render.cjs <out
 Needs fonttools, brotli and segno (QR code). Titles are written as outlines, so the SVG files need no font installed.
 The drawings (boat, sailor, lighthouse, buoy) are copied from assets/illustrations.
 """
+import os
 import random
 import sys
 from pathlib import Path
@@ -214,14 +215,17 @@ def card_front(theme, lang):
     return scene(theme, 1092, 732, 160, 3, sky, {2: boat(theme, 280, 211, 1, tilt=-2)}, quiet=(20, 60, 240, 130))
 
 
-def card_back(theme):
-    """The back of the card: how to reach Arthur, and the site as a QR code."""
+def card_back(theme, phone=''):
+    """The back of the card: how to reach Arthur, and the site as a QR code. The phone takes a line only when given."""
+    lines = [line for line in (phone, EMAIL, LINKEDIN) if line]
+    first, step = (75, 18) if phone else (84, 20)
+    contacts = ''.join(text(line, 32, first + step * index, 13.5, theme['ink']) for index, line in enumerate(lines))
     # Placed by hand: a star on the cut or behind the text would look like a printing flaw.
     stars = ''.join(f'<circle cx="{pos_x}" cy="{pos_y}" r="{radius}" fill="#cad5e2"/>'
                     for pos_x, pos_y, radius in ((120, 25, 1.5), (196, 34, .8), (222, 62, 1.5), (226, 118, 1)))
     sky = (stars + isle(theme, 130, 170, 160, 16, 'i1', True) + lighthouse(theme, 198, 162, .42)
-           + text(SITE, 32, 54, 21, theme['ink']) + text(EMAIL, 32, 84, 13.5, theme['ink']) + text(LINKEDIN, 32, 104, 13.5, theme['ink'])
-           + text('Nantes', 32, 124, 13.5, theme['soft']) + qr_code(f'https://{SITE}', 254, 38, 74))
+           + text(SITE, 32, 48 if phone else 54, 21, theme['ink']) + contacts
+           + text('Nantes', 32, first + step * len(lines), 13.5, theme['soft']) + qr_code(f'https://{SITE}', 254, 38, 74))
     return scene(theme, 1092, 732, 172, 3, sky, {1: boat(theme, 70, 200, .42, tilt=-2)}, quiet=(-1, -1, 365, 173))
 
 
@@ -236,7 +240,8 @@ for name_suffix, colours in (('clair', DAY), ('sombre', NIGHT)):
     save(f'logo/logo-{name_suffix}', logo(colours))
     save(f'logo/voilier-{name_suffix}', mark(colours))
 
-# One card: day on the front, night on the back.
+# One card: day on the front, night on the back. The repository is public: the phone number is never written here,
+# it comes from the CARD_PHONE variable when the files for the printer are made.
 for lang in WORDS:
     save(f'carte/carte-{lang}-recto', card_front(DAY, lang))
-save('carte/carte-verso', card_back(NIGHT))
+save('carte/carte-verso', card_back(NIGHT, os.environ.get('CARD_PHONE', '')))

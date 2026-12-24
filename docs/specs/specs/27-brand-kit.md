@@ -28,7 +28,7 @@ Sizes are to be checked against each platform’s own help pages when implementi
 - **LinkedIn banner:** the boat at sea, the name’s role line and the site address. The profile photo covers the lower left corner, and phones crop the edges: the text stays in the centre right, and nothing needed sits in those zones.
 - Text on an image is short and meets the AA contrast. Each image comes with its alternative text, in French and in English.
 - **Never invent facts (Must):** the role and the availability come from the content files. **Recommendation (V2):** no date on the banner, so it does not go out of date.
-- **Business card (2026-12-24):** the front holds the name, the role and the boat by day; the back, by night, holds the site address, the public e-mail, the LinkedIn address, the city and a QR code to the site. Text and QR code stay at least 4 mm inside the cut. The QR code is dark on a white panel with its quiet zone, and is read by a decoder before the files are delivered.
+- **Business card (2026-12-24):** the front holds the name, the role and the boat by day; the back, by night, holds the site address, the public e-mail, the LinkedIn address, the city and a QR code to the site. Arthur wants his phone number on the printed card: it is given when the PDF is made (`CARD_PHONE`) and never written in the repository. Text and QR code stay at least 4 mm inside the cut. The QR code is dark on a white panel with its quiet zone, and is read by a decoder before the files are delivered.
 - Nothing suggests an endorsement by Enedis or another company: no third-party logo.
 
 ## How it is built
@@ -45,7 +45,7 @@ Sizes are to be checked against each platform’s own help pages when implementi
 - Each file has the size of the table and is under 1 MB.
 - The LinkedIn banner stays readable on a computer and on a phone, with the profile photo in place (checked by Arthur on his profile).
 - A change of role in the content files changes the images at the next build.
-- No file holds a postal address or a phone number; the public pages keep their weight.
+- No file of the repository holds a postal address or a phone number (only the PDF of the business card handed to Arthur has the number); the public pages keep their weight.
 
 ## Dependencies
 Specs 03, 04, 10, 12, 14, 15, 21, 23, 29.
