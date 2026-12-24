@@ -37,8 +37,8 @@ path:
     it: true
     awarded: true
     summary:
-      fr: "Un bac technologique tourné vers l’ingénierie, obtenu en 2021 avec l’informatique pour spécialité : le point de départ de mon parcours dans le numérique."
-      en: "A technology-track baccalaureate geared towards engineering, obtained in 2021 with computer science as my major: the starting point of my path in tech."
+      fr: "Un bac technologique tourné vers l’ingénierie, obtenu en 2021 avec les spécialités SIN (systèmes d’information et numérique) et ITEC (innovation technologique et éco-conception) : le point de départ de mon parcours dans le numérique."
+      en: "A technology-track baccalaureate geared towards engineering, obtained in 2021 with two specialities, information and digital systems (SIN) and technological innovation and eco-design (ITEC): the starting point of my path in tech."
 
   - id: iut-nantes
     kind: education
