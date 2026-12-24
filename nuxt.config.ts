@@ -28,7 +28,7 @@ export default defineNuxtConfig({
   // the full theme made a 260 KB stylesheet that the first style pass paid for (issue 102).
   ui: { prose: false, experimental: { componentDetection: true } },
   runtimeConfig: {
-    // Whether the sharing images exist (Spec 15): optional until Arthur provides them (decision 54).
+    // Whether the sharing images exist (Spec 15): a preview build may lack them, the production guard requires them.
     public: { ogImages: Object.values(OG_IMAGE).every(image => existsSync(fileURLToPath(new URL(`./public${image}`, import.meta.url)))) },
   },
   // The legal notice is noindex (Spec 15): the robots module tags it and the sitemap leaves it out.
