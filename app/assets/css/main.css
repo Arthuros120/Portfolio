@@ -27,6 +27,24 @@
  * differences and the site's own tokens are set here. Light values on :root, dark values on .dark.
  * No noise or grain anywhere: texture comes from drawn marks only.
  */
+@theme static {
+  /* The blue scale pinned to the mockup's sRGB hex (Spec 12, "Colour reference"; Arthur, 2026-12-24: "Spécifie bien les
+   * couleurs car mon développement réel ne rend pas pareil"). Tailwind writes sky in oklch(), six steps of it outside
+   * sRGB: a wide-gamut screen (Mac, iPhone) showed buttons and links brighter than the sail, painted in hex. `static`: Tailwind
+   * drops unused theme variables, and Nuxt UI only reads these through var(). */
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #dff2fe;
+  --color-sky-200: #b8e6fe;
+  --color-sky-300: #74d4ff;
+  --color-sky-400: #00bcff;
+  --color-sky-500: #00a6f4;
+  --color-sky-600: #0084d1;
+  --color-sky-700: #0069a8;
+  --color-sky-800: #00598a;
+  --color-sky-900: #024a70;
+  --color-sky-950: #052f4a;
+}
+
 @theme {
   /* Site colours, usable as Tailwind utilities: bg-wash, text-accent, bg-deep… */
   --color-wash: var(--site-wash);

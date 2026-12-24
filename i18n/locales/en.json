@@ -108,19 +108,19 @@
   },
   "steps": {
     "title": "All the steps",
-    "lead": "Every port of call left something in the hold.",
+    "lead": "From fast food to project management, every port of call.",
     "more": "Learn more",
     "parallel": "Alongside: {list}",
     "keywords": "Keywords",
     "keywordList": "Keywords: {list}",
     "callKind": "Next port of call",
     "callTitle": "What if my next port of call were yours?",
-    "callLine": "The rest of the voyage is yet to be written.",
+    "callLine": "For a position or an assignment as an IT project manager.",
     "sector": "Sector: {sector}"
   },
   "projectGrid": {
     "title": "What I brought safely to port… or not",
-    "lead": "Every project is a crossing: a heading, a crew and, sometimes, heavy weather.",
+    "lead": "Some are still sailing, others never left the harbour.",
     "open": "Open the project",
     "restricted": "restricted audience",
     "video": "Video",
@@ -189,7 +189,7 @@
   },
   "recsSection": {
     "title": "Words from the crew",
-    "lead": "A sailor is judged at sea: over to the people who sailed with me.",
+    "lead": "I am handing the helm to the people who sailed with me.",
     "step": "See the “{name}” step"
   },
   "availability": {
@@ -345,7 +345,7 @@
   },
   "seo": {
     "title": "{name} — {role} in {location}",
-    "description": "{name}, {role} in {location}, Polytech Nantes engineer (data and AI): my path, my projects and my tools, from the need to going live.",
+    "description": "{name}, {role} in {location}, trained at Polytech Nantes (data and AI): my path, my projects and my tools, from the need to going live.",
     "imageAlt": "Arthur Hamelin, his boat and the voyage of his path"
   }
 }

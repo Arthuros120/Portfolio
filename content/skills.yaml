@@ -139,7 +139,7 @@ skills:
   - id: nodejs
     category: frameworks
     label: "Node.js"
-    blurb: { fr: "D’abord avec Express sur des projets personnels, puis au cœur de mes API.", en: "First with Express on personal projects, then at the heart of my APIs." }
+    blurb: { fr: "D’abord avec Express sur des projets personnels, puis pour mes API.", en: "First with Express on personal projects, then for my APIs." }
     icon: nodejs
     projects: [meet-kiosk]
   - id: react
@@ -304,7 +304,7 @@ skills:
   - id: linux
     category: devops
     label: "Linux"
-    blurb: { fr: "Le quotidien de mes serveurs et de mes conteneurs, réseau compris.", en: "Everyday life on my servers and containers, networking included." }
+    blurb: { fr: "Sur mes serveurs et dans mes conteneurs, réseau compris.", en: "On my servers and in my containers, networking included." }
     icon: linux
   # Arthur, 2026-12-24: Caddy and Nginx, Prometheus and Grafana, each on its own tile.
   - id: caddy
@@ -353,24 +353,24 @@ skills:
   - id: sonarqube
     category: quality
     label: "SonarQube"
-    blurb: { fr: "La qualité du code de mes projets, suivie à chaque version.", en: "The code quality of my projects, tracked at every version." }
+    blurb: { fr: "Pour suivre la qualité du code de mes projets, à chaque version.", en: "For tracking the code quality of my projects, at every version." }
     icon: sonarqube
   - id: checkmarx
     category: quality
     label: "Checkmarx"
-    blurb: { fr: "La recherche de failles dans le code avant la mise en production.", en: "Looking for security flaws in the code before it goes to production." }
+    blurb: { fr: "Pour chercher les failles dans le code avant la mise en production.", en: "For finding security flaws in the code before it goes to production." }
     icon: checkmarx
   - id: playwright
     category: quality
     label: "Playwright"
-    blurb: { fr: "Les parcours utilisateur testés dans un vrai navigateur.", en: "User journeys tested in a real browser." }
+    blurb: { fr: "Pour tester les parcours utilisateur dans un vrai navigateur.", en: "For testing user journeys in a real browser." }
     icon: playwright
     since: "2025-09"
     projects: [lifespanning, portfolio]
   - id: bruno
     category: quality
     label: "Bruno"
-    blurb: { fr: "Les routes de mes API, documentées et testées.", en: "The routes of my APIs, documented and tested." }
+    blurb: { fr: "Pour documenter et tester les routes de mes API.", en: "For documenting and testing the routes of my APIs." }
     icon: bruno
     projects: [setai, lifespanning]
   - id: oidc
@@ -381,7 +381,7 @@ skills:
   - id: jira
     category: project-management
     label: "Jira"
-    blurb: { fr: "Du ticket à la mise en production : le suivi de mes projets.", en: "From ticket to production: how I track my projects." }
+    blurb: { fr: "Pour suivre mes projets, du ticket à la mise en production.", en: "For tracking my projects, from ticket to production." }
     icon: jira
   - id: confluence
     category: project-management
@@ -430,7 +430,7 @@ skills:
   - id: ub-mode
     category: ai
     label: "ub-mode"
-    blurb: { fr: "Une compétence d’agent qui impose une discipline d’ingénierie logicielle à l’IA quand elle écrit ou modifie du code.", en: "An agent skill that makes AI follow software engineering discipline when it writes or changes code." }
+    blurb: { fr: "Une compétence d’agent qui oblige l’IA à travailler avec la rigueur d’un développeur quand elle écrit ou modifie du code.", en: "An agent skill that makes AI work with a developer’s rigour when it writes or changes code." }
     icon: ub-mode
   # Arthur, 2026-12-24 (issue 201): "En IA tu peut rajouter MCP, BMAD Mehtod". Neutral sentences until he says where he used them.
   - id: mcp

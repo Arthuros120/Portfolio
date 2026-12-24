@@ -55,7 +55,7 @@ His words, with a capture of the mockup where the character floated beside buoy 
   - The invitation **wraps onto a second line** when the scene is too narrow; it is never cut by the edge of the screen.
   - The edge of the tail takes the colour of the bubble’s border in every state.
   - The full bubble does not move with the swell: it opens above the character, 12 px higher than at a port.
-- The site’s `app/scene/draw/swimmer.ts` draws the earlier pose (in the water, a straight arm to the pole): it is to be brought in line with this drawing.
+- **As built on the site (issue 205, decision 89):** the pier sailor without a cap, at 0.6 of the boat, in `crew-1`, standing on the float (aboard the skiff, legs hidden by the gunwale, at a business step), leaning against the buoy, the hand closed on the pole, on the side away from the pennant, drawn after the buoy. Grips per buoy from the mockup of 2026-12-24 (`grip` and `cling`). Not done yet: the small bubble following the swell, stopping short of the pole and wrapping on a phone.
 
 ## In the site (Recommendation)
 - **Step details** (modal of Spec 02): a “recommandations” block after the keywords, listing every recommendation of the step.

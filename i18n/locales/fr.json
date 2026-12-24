@@ -108,19 +108,19 @@
   },
   "steps": {
     "title": "Toutes les étapes",
-    "lead": "Chaque escale a laissé quelque chose dans la cale.",
+    "lead": "Du fast-food à la gestion de projet, toutes mes escales.",
     "more": "En savoir plus",
     "parallel": "En parallèle : {list}",
     "keywords": "Mots clés",
     "keywordList": "Mots clés : {list}",
     "callKind": "Prochaine escale",
     "callTitle": "Et si je faisais escale chez vous ?",
-    "callLine": "La suite du voyage reste à écrire.",
+    "callLine": "Pour un poste ou une mission de chef de projet IT.",
     "sector": "Secteur : {sector}"
   },
   "projectGrid": {
     "title": "Ce que j’ai mené à bon port… ou pas",
-    "lead": "Chaque projet est une traversée : un cap, un équipage et, parfois, du gros temps.",
+    "lead": "Certains naviguent encore, d’autres sont restés à quai.",
     "open": "Ouvrir le projet",
     "restricted": "public restreint",
     "video": "Vidéo",
@@ -189,7 +189,7 @@
   },
   "recsSection": {
     "title": "Paroles d’équipage",
-    "lead": "Un marin se juge en mer : la parole est à celles et ceux qui ont navigué avec moi.",
+    "lead": "Je laisse la barre à celles et ceux qui ont navigué avec moi.",
     "step": "Voir l’étape « {name} »"
   },
   "availability": {
@@ -345,7 +345,7 @@
   },
   "seo": {
     "title": "{name} — {role} à {location}",
-    "description": "{name}, {role} à {location}, ingénieur Polytech Nantes (data et IA) : mon parcours, mes projets et mes outils, du besoin à la mise en production.",
+    "description": "{name}, {role} à {location}, formé à Polytech Nantes (data et IA) : mon parcours, mes projets et mes outils, du besoin à la mise en production.",
     "imageAlt": "Arthur Hamelin, son bateau et la traversée de son parcours"
   }
 }
