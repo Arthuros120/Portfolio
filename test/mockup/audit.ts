@@ -28,6 +28,7 @@ export const audit: AuditRow[] = [
       'step rank': ['colour'],
       'stop year': ['colour'],
       'setting note': ['colour'],
+      'text size share': ['colour'],
       'note': ['colour'],
       'format details': ['colour'],
       'project kind': ['colour'],
@@ -50,13 +51,5 @@ export const audit: AuditRow[] = [
   { id: 'W6', kind: 'wanted', covers: { 'sail button': ['y'] } },
   { id: 'C1', kind: 'content', covers: {} },
   { id: 'C2', kind: 'content', covers: {} },
-  {
-    id: 'P2', kind: 'planned', boards: ['EtatAccessibilite', 'MobileAccessibilite'],
-    covers: {
-      'text sizes': ['x', 'y', 'width', 'height'],
-      'reset': ['y'],
-      'panel': ['height'],
-    },
-  },
   { id: 'P3', kind: 'planned', covers: {} },
 ]
