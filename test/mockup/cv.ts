@@ -109,7 +109,8 @@ const formats: Entry = {
   act: page => page.locator('summary').click(),
   pairs: [
     { name: 'button', board: 'button.ub', site: page => page.locator('summary'), ignored: ['x', 'y'] },
-    { name: 'list', within: 'button', board: '.pp', site: page => page.locator('details ul') },
+    // Its height hangs on where the longest line wraps, which the typeface of the machine decides.
+    { name: 'list', within: 'button', board: '.pp', site: page => page.locator('details ul'), ignored: ['height'] },
     { name: 'format', within: 'button', board: '.pp a', site: page => page.locator('details a') },
     { name: 'format name', board: '.pp a span span', site: page => page.locator('details a span span').last(), ignored: ['x', 'y', 'width'] },
     { name: 'format details', within: 'button', board: '.pp small', site: page => page.locator('details small'), ignored: ['width'] },
