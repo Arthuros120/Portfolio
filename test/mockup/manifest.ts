@@ -1,5 +1,6 @@
 import type { Locator, Page } from '@playwright/test'
 import { adminEntries } from './admin'
+import { cvEntries } from './cv'
 import { applicationEntries } from './admin/applications'
 import { mailEntries } from './mails'
 import type { Property } from './measure'
@@ -62,4 +63,4 @@ export interface Entry {
 }
 
 /** Every screen compared with its board. The boards without an entry are reported by `coverage.spec.ts`. */
-export const manifest: Entry[] = [...pages, ...home, ...windows, ...adminEntries, ...applicationEntries, ...mailEntries]
+export const manifest: Entry[] = [...pages, ...home, ...windows, ...adminEntries, ...cvEntries, ...applicationEntries, ...mailEntries]
