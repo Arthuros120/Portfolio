@@ -699,7 +699,6 @@
       },
       "noContact": "Aucun",
       "duplicate": "Dupliquer la lettre pour {company}",
-      "added": "La lettre pour {company} est créée, en brouillon.",
       "shown": "{shown} lettre affichée sur {total} | {shown} lettres affichées sur {total}",
       "next": "Suivantes",
       "empty": {
@@ -764,6 +763,86 @@
         "text": "« {name} » disparaît des paragraphes types. Les lettres déjà écrites gardent leur texte.",
         "action": "Supprimer le paragraphe",
         "failure": "Suppression impossible. Le paragraphe est toujours là : réessaie."
+      },
+      "editor": {
+        "title": "Lettre",
+        "titleFor": "Lettre pour {company}",
+        "what": "la lettre",
+        "company": "Entreprise",
+        "job": "Poste",
+        "recipient": "Destinataire",
+        "recipientHint": "Lu dans la fiche du contact.",
+        "noRecipientHint": "Aucun contact sur la candidature : la lettre s’adresse à l’entreprise.",
+        "site": "Du site",
+        "subject": "Objet",
+        "greeting": "Formule d’appel",
+        "closing": "Formule de politesse",
+        "hint": {
+          "opening": "Texte simple : les sauts de ligne sont gardés, aucune mise en forme.",
+          "motivation": "À écrire pour cette candidature : rien ne la préremplit."
+        },
+        "motivation": "Ta motivation pour ce poste et cette entreprise : le paragraphe à écrire à chaque lettre.",
+        "savedToday": "Enregistrée à {time}",
+        "saved": "Enregistrée le {day}",
+        "unsaved": "Pas enregistrée",
+        "failure": "Pas enregistré. Ton texte est toujours là, et un nouvel essai part tout seul."
+      },
+      "checks": {
+        "title": "Contrôles",
+        "fits": "Tient sur une page : {signs}, il reste environ {lines}.",
+        "signs": "{count} signe | {count} signes",
+        "lines": "{count} ligne | {count} lignes",
+        "tooLong": "Trop longue d’environ {count} ligne. | Trop longue d’environ {count} lignes.",
+        "shorten": "Une lettre tient sur une page : raccourcis un paragraphe.",
+        "empty": {
+          "subject": "L’objet est vide.",
+          "greeting": "La formule d’appel est vide.",
+          "motivation": "La motivation est vide.",
+          "closing": "La formule de politesse est vide."
+        },
+        "bracket": "{field} est encore à remplir.",
+        "unread": "Le premier jet n’est pas relu.",
+        "waits": "L’export attend ce paragraphe.",
+        "waitsField": "L’export attend ce champ.",
+        "waitsReading": "L’export attend ta relecture.",
+        "sender": "Ton nom, ton rôle et tes coordonnées sont lus dans profile.yaml et contact.yaml.",
+        "print": "Imprimer ou enregistrer en PDF",
+        "failure": "La lettre n’a pas pu être ouverte pour l’impression. Réessaie."
+      },
+      "facts": {
+        "title": "Faits de mon parcours",
+        "insert": "Insérer",
+        "insertOne": "Insérer : {fact}",
+        "inserted": "Fait inséré dans la lettre.",
+        "full": "Ce paragraphe est trop long pour ce fait.",
+        "more": "Voir {count} autre fait | Voir {count} autres faits",
+        "fewer": "Voir moins de faits",
+        "note": "Lus dans les fichiers de contenu : « Insérer » copie le fait à l’endroit du curseur."
+      },
+      "preview": {
+        "title": "Aperçu",
+        "note": "La page telle qu’elle s’imprime (A4)"
+      },
+      "printing": {
+        "back": "Retour à la lettre",
+        "print": "Imprimer",
+        "hint": "Dans la fenêtre d’impression, choisis « Enregistrer au format PDF ». Si une date ou une adresse apparaît en haut ou en bas, décoche « En-têtes et pieds de page ».",
+        "blocked": "Cette lettre n’est pas prête à partir : l’éditeur dit ce qui manque."
+      },
+      "sending": {
+        "open": "Marquer envoyée",
+        "title": "Lettre envoyée ?",
+        "text": "Pour une lettre que tu as déposée ou envoyée toi-même. Le site n’envoie rien.",
+        "day": "Envoyée le",
+        "action": "Marquer envoyée",
+        "failure": "La lettre n’a pas été marquée. Réessaie."
+      },
+      "removing": {
+        "open": "Supprimer",
+        "title": "Supprimer cette lettre ?",
+        "text": "La lettre pour {company} disparaît, avec son texte. La candidature reste.",
+        "action": "Supprimer la lettre",
+        "failure": "Suppression impossible. La lettre est toujours là : réessaie."
       }
     }
   }

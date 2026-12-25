@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { lastGestureText, letterFailure } from '../../app/utils/adminLetters'
+import { lastGestureText, letterFailure, savedText } from '../../app/utils/adminLetters'
 import { translate, wordsOn } from './adminWords'
 
 // The sentences of the screen of the letters (Spec 26).
@@ -24,4 +24,10 @@ describe('lastGestureText', () => {
 it('says when an application has a letter already', () => {
   expect(letterFailure({ status: 409 }, translate)).toBe('Cette candidature a déjà une lettre.')
   expect(letterFailure(new Error('network'), translate)).toBe('La lettre n’a pas été créée. Réessaie.')
+})
+
+it('says when a draft was saved, then what became of the letter', () => {
+  expect(savedText(ROW, words)).toBe('Enregistrée à 09:20')
+  expect(savedText({ ...ROW, updatedAt: '2026-12-20T09:20:00' }, words)).toBe('Enregistrée le 20/12')
+  expect(savedText({ ...ROW, state: 'exported', exportedAt: '2026-12-21T10:00:00' }, words)).toBe('Exportée à 10:00')
 })

@@ -38,8 +38,10 @@ test('a letter is created for an application, found, and copied for another', as
   const [free, other] = [boards.boardApplications[1]!, boards.boardApplications[2]!]
   await dialog.getByLabel('Chercher une candidature').fill(free.company)
   await dialog.getByRole('button', { name: `Choisir ${free.jobTitle}, ${free.company}` }).click()
-  await expect(dialog).toHaveCount(0)
-  await expect(page.getByText(`La lettre pour ${free.company} est créée, en brouillon.`)).toBeVisible()
+  // It opens at once, already filled.
+  await expect(page.getByRole('heading', { name: `Lettre pour ${free.company}` })).toBeVisible()
+  await expect(page.getByLabel('Accroche')).toHaveValue(new RegExp(free.company))
+  await page.getByRole('main').getByRole('link', { name: 'Lettres' }).click()
   await expect(page.getByRole('row')).toHaveCount(5)
 
   await page.getByRole('searchbox').fill(free.company)
@@ -47,16 +49,115 @@ test('a letter is created for an application, found, and copied for another', as
   await page.getByRole('button', { name: `Dupliquer la lettre pour ${free.company}` }).click()
   await dialog.getByLabel('Chercher une candidature').fill(other.company)
   await dialog.getByRole('button', { name: `Choisir ${other.jobTitle}, ${other.company}` }).click()
-  await expect(dialog).toHaveCount(0)
-  await expect(page.getByText(`La lettre pour ${other.company} est créée, en brouillon.`)).toBeVisible()
+  await expect(page.getByRole('heading', { name: `Lettre pour ${other.company}` })).toBeVisible()
   expect(await database!.$count(letters)).toBe(5)
 
-  await page.getByRole('searchbox').fill('')
+  await page.getByRole('main').getByRole('link', { name: 'Lettres' }).click()
   await page.getByRole('button', { name: /^Envoyées/ }).click()
   await expect(page).toHaveURL('/admin/lettres?etat=sent')
   await expect(page.getByRole('row')).toHaveCount(2)
   await page.getByRole('link', { name: 'Agence E' }).click()
+  await expect(page).toHaveURL(`/admin/lettres/${boards.boardLetters[2]!.id}`)
+  await page.getByRole('main').getByRole('link', { name: /^Agence E/ }).click()
   await expect(page).toHaveURL(`/admin/candidatures/${boards.applicationId(5)}`)
+})
+
+const LETTER = `/admin/lettres/${boards.boardLetters[0]!.id}`
+const PRINT = 'Imprimer ou enregistrer en PDF'
+
+/** Reads the letter of the tests in the database. */
+const readLetter = async () => (await database!.select().from(letters).where(eq(letters.id, boards.boardLetters[0]!.id!)))[0]!
+
+test('a letter is written, printed on one page and marked as sent', async ({ page }) => {
+  // The dialog of the browser would hold the page: the test only counts how many times it is asked for.
+  await page.addInitScript(() => {
+    window.print = () => document.documentElement.setAttribute('data-printed', String(Number(document.documentElement.dataset.printed ?? 0) + 1))
+  })
+  // Its subject is then the default one, which follows the language.
+  await database!.update(applications).set({ offerReference: null }).where(eq(applications.id, boards.applicationId(1)))
+  await enter(page, LETTER)
+  const print = page.getByRole('button', { name: PRINT })
+  await expect(print).toHaveAttribute('aria-disabled', 'true')
+  await page.getByLabel('Motivation').fill('Les transports publics me servent chaque jour.')
+  await expect(page.locator('.letter')).toContainText('Les transports publics')
+  // A fact goes where the cursor was.
+  await page.getByRole('button', { name: 'Insérer : Disponible à partir du 2 avril 2027' }).click()
+  await expect(page.getByLabel('Motivation')).toHaveValue('Les transports publics me servent chaque jour. Disponible à partir du 2 avril 2027')
+  await page.getByRole('button', { name: 'English' }).click()
+  await expect(page.getByLabel('Objet')).toHaveValue('Application for the position of chef de projet IT')
+  await expect(page.getByLabel('Formule d’appel')).toHaveValue('Dear Hiring Manager,')
+  await page.getByRole('button', { name: 'Français' }).click()
+  await expect(page.getByLabel('Formule d’appel')).toHaveValue('Madame, Monsieur,')
+  await expect(print).toHaveAttribute('aria-disabled', 'false')
+  // At once: what is typed is saved before the page opens.
+  await page.getByLabel('Conclusion').fill('À bientôt.')
+  await print.click()
+  await expect(page).toHaveURL(`${LETTER}/imprimer`)
+  await expect(page.locator('html')).toHaveAttribute('data-printed', '1')
+  await expect(page).toHaveTitle('arthur-hamelin-lettre-entreprise-a-chef-de-projet-it')
+  await expect(page.locator('.letter')).toContainText('À bientôt.')
+  expect(await readLetter()).toMatchObject({ state: 'exported', paragraphs: [expect.anything(), expect.anything(), expect.stringContaining('Disponible à partir'), 'À bientôt.'] })
+
+  await page.getByRole('link', { name: 'Retour à la lettre' }).click()
+  await page.getByRole('button', { name: 'Marquer envoyée' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Marquer envoyée' }).click()
+  await expect(page.getByRole('main').getByText('Envoyée', { exact: true })).toBeVisible()
+  // Changed after it left, it is a draft again.
+  await page.getByLabel('Conclusion').fill('À très bientôt.')
+  await expect(page.getByRole('main').getByText('Brouillon', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Supprimer' }).click()
+  await page.getByRole('button', { name: 'Supprimer la lettre' }).click()
+  await expect(page).toHaveURL('/admin/lettres')
+  await expect(page.getByRole('row')).toHaveCount(3)
+})
+
+for (const style of ['site', 'plain'] as const) {
+  test(`a letter that fills its page prints on one, and a longer one is refused (${style})`, async ({ page }) => {
+    await page.addInitScript(() => (window.print = () => {}))
+    // Every field at its bound but the body, which stops where the page does.
+    const long = { style, greeting: 'Madame la directrice, '.repeat(6).slice(0, 120), subject: 'Candidature au poste de chef de projet '.repeat(4).slice(0, 140), closing: 'Je vous prie d’agréer mes salutations. '.repeat(8).slice(0, 300) }
+    await database!.update(letters).set({ ...long, paragraphs: ['', '', 'Une phrase de motivation. '.repeat(30).slice(0, 750), ''] }).where(eq(letters.id, boards.boardLetters[0]!.id!))
+    await enter(page, LETTER)
+    const print = page.getByRole('button', { name: PRINT })
+    await page.getByLabel('Parcours').fill('Une phrase du parcours. '.repeat(62).slice(0, 1_500))
+    await page.getByLabel('Accroche').fill('Une phrase d’accroche. '.repeat(65).slice(0, 1_500))
+    await expect(page.getByText(/^Trop longue d’environ \d+ lignes/)).toBeVisible()
+    await expect(print).toHaveAttribute('aria-disabled', 'true')
+    // Shortened a line at a time, until it just fits.
+    for (let length = 2_920; length > 0 && await print.getAttribute('aria-disabled') === 'true'; length -= 80) {
+      await page.getByLabel('Parcours').fill('Une phrase du parcours. '.repeat(62).slice(0, Math.max(0, length - 1_500)))
+      await page.getByLabel('Accroche').fill('Une phrase d’accroche. '.repeat(65).slice(0, Math.min(length, 1_500)))
+      await page.evaluate(() => new Promise(requestAnimationFrame))
+    }
+    await expect(page.getByText(/il reste environ [0-3] ligne/)).toBeVisible()
+    await print.click()
+    await expect(page).toHaveURL(`${LETTER}/imprimer`)
+    await expect(page.locator('.letter')).toBeVisible()
+    const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1')
+    expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(1)
+    // Its text can be selected and copied: the typefaces come with their characters.
+    expect(pdf).toContain('/ToUnicode')
+    if (process.env.SHOTS) await page.pdf({ preferCSSPageSize: true, path: `${process.env.SHOTS}/letter-${style}.pdf` })
+  })
+}
+
+test('a lost connection loses no text', async ({ page }) => {
+  await enter(page, LETTER)
+  const saves = '**/api/admin/letters/*'
+  await page.route(saves, route => route.request().method() === 'PUT' ? route.abort() : route.fallback())
+  await page.getByLabel('Motivation').fill('Écrit sans connexion.')
+  await expect(page.getByText('Pas enregistré. Ton texte est toujours là')).toBeVisible()
+  // Another screen would lose it: the letter stays.
+  await page.getByRole('main').getByRole('link', { name: 'Lettres' }).click()
+  await expect(page.getByLabel('Motivation')).toHaveValue('Écrit sans connexion.')
+  await expect(page).toHaveURL(LETTER)
+  await page.unroute(saves)
+  // By itself, without a click.
+  await page.evaluate(() => dispatchEvent(new Event('online')))
+  await expect(page.getByText('Pas enregistré. Ton texte est toujours là')).toHaveCount(0)
+  expect((await readLetter()).paragraphs[2]).toBe('Écrit sans connexion.')
+  await page.reload()
+  await expect(page.getByLabel('Motivation')).toHaveValue('Écrit sans connexion.')
 })
 
 test('the base paragraphs are written, chosen and deleted', async ({ page }) => {
@@ -112,6 +213,12 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.getByRole('button', { name: 'Modifier le paragraphe Disponibilité' }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
     await check('letter-block')
+    await page.goto(LETTER)
+    await expect(page.getByText(/^Tient sur une page/)).toBeVisible()
+    await check('letter-editor')
+    await page.goto(`${LETTER}/imprimer`)
+    await expect(page.getByText('Cette lettre n’est pas prête à partir')).toBeVisible()
+    await check('letter-print')
     await page.goto('/admin/lettres')
     await database!.delete(letters)
     await page.reload()

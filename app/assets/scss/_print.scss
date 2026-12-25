@@ -13,11 +13,18 @@
   --paper-sky: #f6fbff;
   --paper-link: var(--color-sky-700);
   --paper-ink: #000;
+  // A field of a letter still to fill, in the editor only.
+  --paper-field: #7a4b00;
+  --paper-field-ground: #fff4d6;
   --scene-sail: var(--scene-day-sail);
   --scene-jib: var(--scene-day-jib);
   --scene-hull: var(--scene-day-hull);
   --scene-win: var(--scene-day-window);
 
+  // A document for others: the reading settings of the visitor (Spec 13) do not change it, nor how many lines it takes.
+  --site-font-title: "Chewy", ui-rounded, system-ui, sans-serif;
+  letter-spacing: normal;
+  word-spacing: normal;
   position: relative;
   box-sizing: border-box;
   width: 210mm;

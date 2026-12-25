@@ -57,7 +57,6 @@ function showAll() {
 
 const isChoosing = ref(false)
 const source = shallowRef<LetterRow>()
-const added = ref('')
 
 /**
  * Asks for the application of a new letter.
@@ -66,15 +65,6 @@ const added = ref('')
 function choose(letter?: LetterRow) {
   source.value = letter
   isChoosing.value = true
-}
-
-/**
- * Shows the list with its new letter.
- * @param company The company it is for.
- */
-async function showCreated(company: string) {
-  added.value = t('admin.letters.added', { company })
-  await load()
 }
 
 const blockList = useTemplateRef('blockList')
@@ -124,13 +114,6 @@ const columns = computed<AdminColumn[]>(() => [
         :filters="filters"
       />
     </div>
-    <p
-      class="letters__added"
-      :class="{ 'admin-hidden': !added || tab === 'blocks' }"
-      role="status"
-    >
-      {{ added }}
-    </p>
     <template v-if="tab === 'letters'">
       <AdminEmpty
         v-if="isFirstDay"
@@ -157,7 +140,7 @@ const columns = computed<AdminColumn[]>(() => [
           <template #application="{ row }">
             <NuxtLink
               class="letters__application"
-              :to="`/admin/candidatures/${row.applicationId}`"
+              :to="`/admin/lettres/${row.id}`"
             >
               {{ row.company }}
             </NuxtLink><small>{{ row.jobTitle }}</small>
@@ -209,7 +192,6 @@ const columns = computed<AdminColumn[]>(() => [
     <LetterApplication
       v-model:open="isChoosing"
       :source="source"
-      @created="showCreated"
     />
   </AdminPage>
 </template>
@@ -226,13 +208,6 @@ const columns = computed<AdminColumn[]>(() => [
 // The search and the filters stand on the line of the tabs, as on the board.
 .letters__toolbar {
   display: contents;
-}
-
-.admin .letters__added:not(.admin-hidden) {
-  margin-bottom: 0.625rem;
-  color: var(--admin-success);
-  font-size: 0.84375rem;
-  font-weight: 600;
 }
 
 .letters__application {

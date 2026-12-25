@@ -3,6 +3,8 @@
 
 // On :root because the dialogs are drawn at the end of <body>, outside the area's own frame.
 :root {
+  // The sheet of a document, white in both themes.
+  --paper: #fff;
   --admin-warning: #7a4b00;
   --admin-warning-ground: #fff4d6;
   --admin-success: #0a7a4b;
@@ -24,7 +26,8 @@
   font-size: 1rem;
   line-height: 1.5;
 
-  a:not([class]) {
+  // Not in the documents shown on a screen, which are drawn as they print.
+  a:not([class], .paper *) {
     color: var(--ui-primary);
     text-decoration: underline;
   }

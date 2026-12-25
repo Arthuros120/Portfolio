@@ -8,6 +8,9 @@ const files = import.meta.glob<{ default: Component }>('./admin/**/*.vue')
 /** The screens drawn without a session. */
 const BARE = ['/admin/setup', '/admin/connexion']
 
+/** The screens that print, drawn without the menu. */
+const ALONE = /^\/admin\/lettres\/[^/]+\/imprimer$/
+
 const route = useRoute()
 const { session } = useAdminArea()
 const path = computed(() => route.path.replace(/\/$/, ''))
@@ -23,7 +26,10 @@ watch([session, path], () => {
 </script>
 
 <template>
-  <AdminArea :bare="BARE.includes(path)">
+  <AdminArea
+    :bare="BARE.includes(path)"
+    :alone="ALONE.test(path)"
+  >
     <component
       :is="screen.component"
       v-if="screen"

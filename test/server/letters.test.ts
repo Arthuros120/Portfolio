@@ -1,9 +1,9 @@
 import { and, eq } from 'drizzle-orm'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { applicationId, boardLetters, contactId } from '../../server/database/boardData'
-import { applicationContacts, applications, contacts, letterBlocks, letters } from '../../server/database/schema'
+import { applicationContacts, applicationEvents, applications, contacts, letterBlocks, letters } from '../../server/database/schema'
 import { seedDatabase } from '../../server/database/seed'
-import type { LetterBlock, LetterList, LetterSheet } from '../../shared/admin/letterRows'
+import type { LetterBlock, LetterDraft, LetterList, OpenedLetter } from '../../shared/admin/letterRows'
 import type { Browser } from './areaRequests'
 import { area, openBrowser, useAreaDatabase } from './signedIn'
 
@@ -26,6 +26,9 @@ const ROUTES = {
   list: ['GET', () => import('../../server/api/admin/letters/index.get')],
   create: ['POST', () => import('../../server/api/admin/letters/index.post')],
   open: ['GET', () => import('../../server/api/admin/letters/[id].get')],
+  save: ['PUT', () => import('../../server/api/admin/letters/[id].put')],
+  export: ['POST', () => import('../../server/api/admin/letters/[id]/export.post')],
+  markSent: ['POST', () => import('../../server/api/admin/letters/[id]/sent.post')],
   remove: ['DELETE', () => import('../../server/api/admin/letters/[id].delete')],
   duplicate: ['POST', () => import('../../server/api/admin/letters/[id]/duplicate.post')],
   blocks: ['GET', () => import('../../server/api/admin/letter-blocks/index.get')],
@@ -55,7 +58,7 @@ async function call<Body = Record<string, unknown>>(name: keyof typeof ROUTES, r
  * @param id Its id.
  * @returns The letter.
  */
-const open = async (id: string) => (await call<LetterSheet>('open', { params: { id } })).body
+const open = async (id: string) => (await call<OpenedLetter>('open', { params: { id } })).body
 
 describe('the list', () => {
   it('shows the last changed first, with its application and its contact', async () => {
@@ -157,6 +160,71 @@ describe('a letter', () => {
     expect((await call('open', { params: { id: 'x' } })).status).toBe(404)
     expect(await area.test.database.$count(applications, eq(applications.id, applicationId(1)))).toBe(1)
     expect((await call('create', { body: { applicationId: applicationId(1) } })).status).toBe(200)
+  })
+})
+
+describe('the editor', () => {
+  const DRAFT: LetterDraft = { style: 'plain', language: 'fr', subject: 'Candidature', greeting: 'Bonjour,', paragraphs: ['Accroche. ', 'Parcours.\n\nSuite.', 'Motivation.', ''], closing: 'Merci.' }
+  const params = { id: LETTER }
+
+  it('opens with who signs, and facts of both languages with their file', async () => {
+    const { sender, facts, kind, offerReference } = await open(LETTER)
+    expect(sender.fr.role).toBe('Chef de projet IT')
+    expect(sender.en.role).toBe('IT project manager')
+    expect(facts.fr[0]).toEqual({ text: 'Chef de projet chez Enedis, à Nantes, depuis novembre 2026', file: 'path.yaml' })
+    expect(facts.en).toHaveLength(facts.fr.length)
+    expect(kind).toBe('offer')
+    expect(offerReference).toBeTypeOf('string')
+    // Never a phone number nor a postal address: nothing of legal.yaml.
+    expect(JSON.stringify({ sender, facts })).not.toMatch(/siret|phone|\+33/i)
+  })
+
+  it('saves the text as it is typed, for the main contact of now', async () => {
+    await area.test.database.update(contacts).set({ lastName: 'Durand' }).where(eq(contacts.id, contactId(1)))
+    expect((await open(LETTER)).recipient[0]).toBe('Camille Durand')
+    const { status, body } = await call('save', { params, body: DRAFT })
+    expect(status).toBe(200)
+    expect(body).toMatchObject({ state: 'draft', recipient: ['Camille Durand', 'Responsable recrutement', 'Entreprise A', 'Nantes'] })
+    expect(await open(LETTER)).toMatchObject(DRAFT)
+  })
+
+  it('refuses what is over the bounds or unknown', async () => {
+    const [first, ...others] = DRAFT.paragraphs
+    const changes = [
+      { subject: 'x'.repeat(141) }, { greeting: 'x'.repeat(121) }, { closing: 'x'.repeat(301) }, { paragraphs: others }, { paragraphs: [...DRAFT.paragraphs, 'x'] },
+      { paragraphs: ['x'.repeat(1_501), ...others] }, { paragraphs: [`${first}\0`, ...others] }, { style: 'ats' }, { language: 'de' }, { state: 'sent' }, { reviewed: true },
+    ]
+    for (const change of changes) expect((await call('save', { params, body: { ...DRAFT, ...change } })).status).toBe(400)
+    expect((await call('save', { params: { id: NOBODY }, body: DRAFT })).status).toBe(404)
+  })
+
+  it('exports a letter that is ready only, on the day, and tells it in the trail once', async () => {
+    const refused = await call<{ data?: { issues: string[] } }>('export', { params })
+    expect(refused.status).toBe(409)
+    await call('save', { params, body: { ...DRAFT, paragraphs: ['Chez [entreprise].', '', 'Motivation.', ''] } })
+    expect((await call('export', { params })).status).toBe(409)
+    await area.test.database.update(letters).set({ draftedByModel: true }).where(eq(letters.id, LETTER))
+    await call('save', { params, body: DRAFT })
+    expect((await call('export', { params })).status).toBe(409)
+    await area.test.database.update(letters).set({ reviewed: true }).where(eq(letters.id, LETTER))
+    const { status, body } = await call('export', { params })
+    expect(status).toBe(200)
+    expect(body.state).toBe('exported')
+    expect(body.placeAndDate).toMatch(/^Nantes, le \d{1,2}(er)? \S+ \d{4}$/)
+    await call('export', { params })
+    expect(await area.test.database.$count(applicationEvents, and(eq(applicationEvents.letterId, LETTER), eq(applicationEvents.type, 'letter-exported')))).toBe(1)
+    expect((await call('export', { params: { id: NOBODY } })).status).toBe(404)
+  })
+
+  it('makes a letter a draft again when its text changes, whatever became of it', async () => {
+    expect((await call('markSent', { params, body: { sentAt: '2026-12-20T00:00:00.000Z' } })).status).toBe(409)
+    await call('save', { params, body: DRAFT })
+    await call('export', { params })
+    expect((await call('markSent', { params, body: { sentAt: '2126-12-20T00:00:00.000Z' } })).status).toBe(400)
+    expect((await call('markSent', { params, body: { sentAt: '2026-12-20T00:00:00.000Z' } })).body).toMatchObject({ state: 'sent', sentAt: '2026-12-20T00:00:00.000Z' })
+    // Printed again, it stays sent.
+    expect((await call('export', { params })).body.state).toBe('sent')
+    expect((await call('save', { params, body: DRAFT })).body).toMatchObject({ state: 'draft', placeAndDate: '', exportedAt: null, sentAt: null })
   })
 })
 
