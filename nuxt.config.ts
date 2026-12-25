@@ -28,6 +28,8 @@ export default defineNuxtConfig({
   // the full theme made a 260 KB stylesheet that the first style pass paid for (issue 102).
   ui: { prose: false, experimental: { componentDetection: true } },
   runtimeConfig: {
+    // Address of the private area's database (Spec 21), given at run time by NUXT_DATABASE_URL: a secret, never built in.
+    databaseUrl: '',
     // Whether the sharing images exist (Spec 15): a preview build may lack them, the production guard requires them.
     public: { ogImages: Object.values(OG_IMAGE).every(image => existsSync(fileURLToPath(new URL(`./public${image}`, import.meta.url)))) },
   },

@@ -86,14 +86,17 @@ Asked by Arthur on 2026-12-21 (“rajoute système auth”). The sections “Sig
 |---|---|
 | `passkeys` | credential id (unique), public key, counter, backed-up flag, device type, transports, label, created, last used |
 | `auth_challenges` | attempt id, challenge, created; deleted when read, purged after 5 minutes |
-| `sessions` | id, created, expires, last seen, last fresh sign-in, browser label, hashed IP, revoked |
+| `setup_tokens` | hash of a setup token already used, date |
+| `sessions` | id, passkey (removing it ends the sessions it opened), created, expires, last seen, last fresh sign-in, browser label, hashed IP, revoked |
 | `applications`, `application_contacts`, `application_events` | the applications, their people and their trail (Spec 28): the job, the offer and its pasted text, status and outcome, how it left, the CV sent, next action and its date, notes |
 | `contacts` | first name, last name, professional e-mail (unique, lower case), company, role, language (`fr`/`en`), **source of the address**, notes, created, updated, last contact, hashed opposition token |
 | `mails` | application, contact, template, language, subject, the HTML and text **as sent**, the variant of the CV attached, state (`draft`, `sent`, `failed`), provider message id, created, sent, error |
 | `letters`, `letter_blocks` | the cover letters and the base paragraphs (Spec 26): a letter belongs to an application (Spec 28) and holds only text |
 | `suppressions` | keyed hash (HMAC-SHA-256, key `NUXT_SUPPRESSION_KEY` kept in Secret Manager, not in the database) of an address that objected, date: kept so the address is never written to again, without keeping the address itself |
-| `audit_log` | date, action, target, result, hashed IP, browser label; append-only: the database role of the site can insert and read it, not change nor delete it |
+| `audit_log` | date, action, target, result, hashed IP, browser label; append-only: a trigger refuses any change, and any deletion before twelve months (see “What Scaleway allows”) |
 
+- **The database refuses what must never happen (built with #233):** a mail or a letter without its application, a second letter for one application, an unknown status, an outcome on an application that is not closed, an offer address that is not `http(s)`, a text over its bound. The deletion rules of Spec 28 are carried by the foreign keys, and by a trigger for the notes of the trail that name a deleted contact.
+- **What Scaleway allows (its documentation, read on 2026-12-25):** `GRANT` and `REVOKE` are refused, so “insert only” on `audit_log` cannot be a right of the role: the trigger carries it. Rights come from IAM: `ServerlessSQLDatabaseDataReadWrite` reads and writes rows but cannot change the tables, so it cannot lift the trigger either; `ServerlessSQLDatabaseReadWrite` can. The site gets the first, the migrations the second (#234). Locks (`pg_advisory_lock`) and session settings (`SET`) are not reliable there: the code uses neither. Not found in the documentation, to check on the real database before the area is switched on: its PostgreSQL version (16 in development and CI) and that a checked certificate is accepted.
 - The statuses are those of the applications (Spec 28: `to-prepare`, `sent`, `answered`, `interview`, `offer`, `closed`); a contact has none since 2026-12-22. Someone who objected is no longer a contact (see “Personal data”): only the hash kept in `suppressions` remains, and the private area shows how many there are, never who.
 - **Fast by construction:** one query per screen (the dashboard’s counts come from a single `GROUP BY`), keyset pagination, indexes on `applications(status, next_action_at)`, `contacts(lower(email))`, `mails(contact_id, created_at)`. **Should:** an answer of `/api/admin` in under 200 ms once the database is awake.
 - **Cold start, to know:** with `min_cpu = 0` the database sleeps when idle and Scaleway documents “a couple of seconds” for the first query. The sign-in itself wakes it (it reads the passkey), so the screens behind are warm; the connection timeout is 10 s and the screens show their skeleton meanwhile. Keeping one vCPU awake would remove the wait and is billed all month: Arthur’s call (open questions).
@@ -139,7 +142,7 @@ The contacts are personal data of other people: Spec 22 gives the rules of the o
 | Setup token leaked or used twice | In the body of the request only, constant-time comparison, one passkey per token, rate limit, 404 when unset |
 | Cloned passkey | Counter check, alert |
 | Session fixation | New session id at each sign-in |
-| Audit log altered after an intrusion | Insert-only for the database role of the site |
+| Audit log altered after an intrusion | Trigger that refuses it, which the role of the site cannot lift |
 | Forged client address (rate limit, audit) | Address taken from the platform; keyed hash |
 | A pasted job offer that carries instructions for the language model (Spec 26) | The offer is passed as data; the model has no tool and no web access; its answer is plain text that Arthur reads before any export |
 | A bill run up through the model draft | Session required, 20 drafts a day counted by the server, spend limit at the provider, key used by nothing else |

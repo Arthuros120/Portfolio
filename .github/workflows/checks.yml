@@ -50,6 +50,31 @@ jobs:
           include-hidden-files: true
           retention-days: 7
 
+  # The private area against a real PostgreSQL, of the same major version as compose.yaml (Spec 21).
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      database:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: portfolio
+          POSTGRES_PASSWORD: portfolio
+          POSTGRES_DB: portfolio
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: node pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:server
+      # The commands of the release, as they are run: Node alone, without Nuxt.
+      - run: pnpm db:migrate && pnpm db:seed
+      # The schema and its migrations say the same thing.
+      - run: pnpm db:generate && git add --all server/database && git diff --cached --exit-code
+
   e2e:
     needs: checks
     runs-on: ubuntu-latest
