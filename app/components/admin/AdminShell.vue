@@ -16,6 +16,13 @@ async function readCounts() {
 }
 watch(() => route.path, readCounts, { immediate: true })
 
+/** Asks the site again when he comes back to the tab: a session revoked meanwhile must not leave its screen open. */
+function checkSession() {
+  if (!document.hidden) readCounts()
+}
+onMounted(() => document.addEventListener('visibilitychange', checkSession))
+onBeforeUnmount(() => document.removeEventListener('visibilitychange', checkSession))
+
 const device = computed(() => session.value?.browser.split(' sur ')[1])
 const now = ref(Date.now())
 const clock = setInterval(() => {

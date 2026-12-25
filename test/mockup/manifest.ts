@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test'
+import { adminEntries } from './admin'
 import type { Property } from './measure'
 
 /** One element compared: where it is on the board and on the site. */
@@ -67,4 +68,5 @@ const errorDifferences: KnownDifference[] = [
 /** Every screen compared with its board. The boards without an entry are reported by `coverage.spec.ts`. */
 export const manifest: Entry[] = [
   { board: 'Erreur', url: '/adresse-inconnue', theme: 'light', pairs: errorPairs, known: errorDifferences, maxDifference: 0.14 },
+  ...adminEntries,
 ]

@@ -80,6 +80,109 @@
       "title": "Rien à cette adresse",
       "text": "Cet écran n’existe pas, ou pas encore.",
       "action": "Tableau de bord"
+    },
+    "date": {
+      "today": "aujourd’hui à {time}",
+      "time": "à {time}",
+      "day": "le {day} à {time}",
+      "short": "{day} {time}",
+      "minutesAgo": "il y a {count} min",
+      "hoursAgo": "il y a {count} h",
+      "now": "à l’instant"
+    },
+    "security": {
+      "what": "les clés, les sessions et le journal",
+      "passkeys": {
+        "title": "Clés d’accès",
+        "used": "Créée le {created} · utilisée {used}",
+        "unused": "Créée le {created} · jamais utilisée",
+        "remove": "Retirer",
+        "removeNamed": "Retirer la clé {label}",
+        "add": "Ajouter une clé",
+        "advice": "Deux clés au moins : perdre un appareil ne doit pas t’enfermer dehors."
+      },
+      "sessions": {
+        "title": "Sessions ouvertes",
+        "current": "Cette session · ouverte {opened} · expire {expires} au plus tard",
+        "other": "Ouverte {opened} · vue {seen}",
+        "here": "ici",
+        "revoke": "Révoquer",
+        "revokeNamed": "Révoquer la session {browser}",
+        "everywhere": "Se déconnecter partout",
+        "limits": "Douze heures au plus, deux heures sans activité."
+      },
+      "adding": {
+        "title": "Ajouter une clé",
+        "text": "Ton appareil te demandera Touch ID, Face ID ou son code. Pour la clé d’un autre appareil, choisis-le dans la fenêtre du navigateur.",
+        "label": "Nom de la clé",
+        "hint": "Pour la reconnaître ici : MacBook d’Arthur, iPhone d’Arthur…",
+        "action": "Ajouter la clé",
+        "failure": "Clé pas ajoutée. Cet appareil en a peut-être déjà une : réessaie, ou choisis-en un autre."
+      },
+      "removing": {
+        "title": "Retirer cette clé ?",
+        "text": "« {label} » n’ouvrira plus l’espace privé, et les sessions ouvertes avec elle se terminent.",
+        "action": "Retirer la clé",
+        "failure": "Clé pas retirée. Réessaie dans un instant."
+      },
+      "revoking": {
+        "title": "Révoquer cette session ?",
+        "text": "{browser} devra se reconnecter à sa prochaine action.",
+        "action": "Révoquer la session",
+        "failure": "Session pas révoquée. Réessaie dans un instant."
+      },
+      "leaving": {
+        "title": "Se déconnecter partout ?",
+        "text": "Toutes les sessions se terminent, celle-ci aussi. Tes clés d’accès restent valables.",
+        "action": "Se déconnecter partout",
+        "failure": "Déconnexion impossible. Réessaie dans un instant."
+      },
+      "log": {
+        "title": "Journal",
+        "date": "Date",
+        "action": "Action",
+        "result": "Résultat",
+        "browser": "Navigateur",
+        "unknownBrowser": "Navigateur jamais vu",
+        "on": "{action} : {target}",
+        "to": "{action} à {target}",
+        "empty": "Rien au journal pour l’instant.",
+        "ok": "Réussi",
+        "refused": "Refusé",
+        "okFeminine": "Réussie",
+        "refusedFeminine": "Refusée",
+        "objections": "Aucune adresse ne s’est opposée à tes e-mails. | Une adresse s’est opposée à tes e-mails : le site ne lui écrira plus. | {count} adresses se sont opposées à tes e-mails : le site ne leur écrira plus."
+      },
+      "actions": {
+        "setup": {
+          "used": "Jeton d’installation utilisé"
+        },
+        "passkey": {
+          "added": "Clé d’accès ajoutée",
+          "removed": "Clé d’accès retirée",
+          "counter-went-back": "Clé d’accès au compteur incohérent"
+        },
+        "session": {
+          "opened": "Connexion",
+          "confirmed": "Vérification de la clé d’accès",
+          "closed": "Déconnexion",
+          "revoked": "Session révoquée",
+          "allRevoked": "Déconnexion partout"
+        },
+        "mail": {
+          "sent": "E-mail envoyé"
+        },
+        "contact": {
+          "exported": "Export d’un contact",
+          "deleted": "Suppression d’un contact"
+        },
+        "application": {
+          "deleted": "Suppression d’une candidature"
+        },
+        "letter": {
+          "drafted": "Brouillon de lettre demandé"
+        }
+      }
     }
   }
 }

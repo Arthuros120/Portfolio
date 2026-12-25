@@ -1,9 +1,9 @@
-import { randomBytes } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
 import { createError, getCookie, useRuntimeConfig } from 'nuxt/server'
 import type { RequestEvent } from 'nuxt/server'
 import { SESSION_IDLE_LENGTH } from '../../shared/admin/session'
-import { deleteOldSessions, insertSession, markRevoked, sessionById, updateSession } from '../repositories/sessions'
-import type { Session } from '../repositories/sessions'
+import { deleteOldSessions, insertSession, listOpenSessions, markRevoked, sessionById, updateSession } from '../repositories/sessions'
+import type { ListedSession, Session } from '../repositories/sessions'
 import { browserLabel, hashedAddress } from './clientAddress'
 
 /** One minute, in milliseconds. */
@@ -90,6 +90,23 @@ export async function requireFreshSession(event: RequestEvent): Promise<Session>
  */
 export async function refreshSession(id: string): Promise<void> {
   await updateSession(id, { freshAt: new Date() })
+}
+
+/**
+ * Names a session in the browser. The id stays on the server: it is what the sealed cookie holds.
+ * @param id The session's id.
+ * @returns Its fingerprint; the id is random, so it cannot be found back.
+ */
+export function sessionFingerprint(id: string): string {
+  return createHash('sha256').update(id).digest('hex')
+}
+
+/**
+ * Lists the sessions that a request could still use, under the same limits as `findSession`.
+ * @returns The sessions.
+ */
+export async function openSessions(): Promise<ListedSession[]> {
+  return listOpenSessions(new Date(Date.now() - SESSION_IDLE_LENGTH))
 }
 
 /**

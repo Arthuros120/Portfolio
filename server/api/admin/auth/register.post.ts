@@ -1,5 +1,6 @@
 import { createError } from 'nuxt/server'
 import { z } from 'zod'
+import { PASSKEY_LABEL_LENGTH } from '../../../../shared/admin/security'
 import { insertPasskey, savedCredentials } from '../../../repositories/passkeys'
 import { relyingParty } from '../../../utils/areaRequest'
 import { writeAudit } from '../../../utils/audit'
@@ -11,7 +12,7 @@ import { requireSetupToken } from '../../../utils/setupToken'
 /** What both requests carry: the passkey's label, and the setup token when nobody is signed in. */
 const common = {
   // The module calls it `user.userName`; here it is the label Arthur types for the passkey.
-  user: z.strictObject({ userName: z.string().trim().min(1).max(60) }),
+  user: z.strictObject({ userName: z.string().trim().min(1).max(PASSKEY_LABEL_LENGTH) }),
   setupToken: z.string().max(200).optional(),
 }
 
