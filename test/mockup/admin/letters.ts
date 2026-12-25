@@ -124,7 +124,11 @@ const editorPairs: Pair[] = [
   { name: 'insert', board: '.rw .ub', site: page => page.getByRole('button', { name: /^Insérer/ }) },
 ]
 
-/** The parts both styles have, by their class on the board. */
+/**
+ * Pairs the parts both styles have, by their class on the board.
+ * @param board The sheet on the board.
+ * @returns The pairs.
+ */
 const sharedPairs = (board: string): Pair[] => [
   { name: 'sheet', board, site: page => page.locator('.letter') },
   { name: 'name', board: `${board} h1`, site: onPage('h1') },
@@ -148,7 +152,10 @@ const sitePairs: Pair[] = [
   { name: 'last line', board: '.lt .pg', site: onPage('.letter__foot') },
 ]
 
-/** Shows the page at the top of the window, as on its board: the buttons above it are not printed. */
+/**
+ * Shows the page at the top of the window, as on its board: the buttons above it are not printed.
+ * @param page The print view.
+ */
 const showPage: Entry['act'] = async (page) => {
   await page.getByText('Cette lettre n’est pas prête à partir').waitFor()
   await page.locator('.print__bar').evaluate(bar => bar.remove())

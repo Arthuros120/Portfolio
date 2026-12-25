@@ -80,6 +80,11 @@ function put(fact: LetterFact) {
   padding: 0.375rem 0;
   border-top: 1px solid var(--ui-border);
   font-size: 0.875rem;
+
+  // Its text takes a line of its own where the file and the button leave it too little.
+  @media (width <= 23.4rem) {
+    flex-wrap: wrap;
+  }
 }
 
 .facts__text {
@@ -88,6 +93,10 @@ function put(fact: LetterFact) {
   overflow-wrap: anywhere;
   color: var(--ui-text-highlighted);
   font-size: 0.875rem;
+
+  @media (width <= 23.4rem) {
+    flex-basis: 100%;
+  }
 }
 
 .facts__file {

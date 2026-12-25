@@ -65,7 +65,10 @@ test('a letter is created for an application, found, and copied for another', as
 const LETTER = `/admin/lettres/${boards.boardLetters[0]!.id}`
 const PRINT = 'Imprimer ou enregistrer en PDF'
 
-/** Reads the letter of the tests in the database. */
+/**
+ * Reads the letter of the tests in the database.
+ * @returns Its row.
+ */
 const readLetter = async () => (await database!.select().from(letters).where(eq(letters.id, boards.boardLetters[0]!.id!)))[0]!
 
 test('a letter is written, printed on one page and marked as sent', async ({ page }) => {
