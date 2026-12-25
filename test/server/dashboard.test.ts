@@ -1,7 +1,7 @@
 import { ne } from 'drizzle-orm'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { applicationId, BOARD_NOW, contactId } from '../../server/database/boardData'
-import { applicationEvents, applications, contacts, suppressions } from '../../server/database/schema'
+import { applicationEvents, applications, auditLog, contacts, suppressions } from '../../server/database/schema'
 import { seedDatabase } from '../../server/database/seed'
 import type { Dashboard } from '../../shared/admin/dashboard'
 import { retentionEnd } from '../../shared/admin/retention'
@@ -92,12 +92,27 @@ describe('the dashboard', () => {
     }
   })
 
+  it('warns when the purge did not run for two days', async () => {
+    const { database } = area.test
+    const [day, hour] = [86_400_000, 3_600_000]
+    // Just switched on, the timer has not had the time to run: the first entry of the log counts.
+    const [first] = await database.select().from(auditLog).orderBy(auditLog.createdAt).limit(1)
+    expect((await dashboardAt(new Date(first!.createdAt.getTime() + day))).isPurgeLate).toBe(false)
+    expect((await dashboardAt(new Date(first!.createdAt.getTime() + 3 * day))).isPurgeLate).toBe(true)
+    const now = new Date()
+    await database.insert(auditLog).values({ action: 'data.purged', result: 'ok', createdAt: now })
+    expect((await dashboardAt(new Date(now.getTime() + 2 * day - hour))).isPurgeLate).toBe(false)
+    expect((await dashboardAt(new Date(now.getTime() + 2 * day + hour))).isPurgeLate).toBe(true)
+  })
+
   it('is empty on the first day', async () => {
     await area.test.database.delete(applications)
     await area.test.database.delete(contacts)
     await area.test.database.delete(suppressions)
+    // The log of the seed is older than two days, and cannot be emptied.
+    await area.test.database.insert(auditLog).values({ action: 'data.purged', result: 'ok', createdAt: BOARD_NOW })
     expect(await dashboardAt()).toEqual({
-      followUps: { total: 0, rows: [] }, answers: { total: 0, rows: [] }, mailsToday: 0, objections: 0, leaving: { contacts: [], moreContacts: 0, applications: 0, letters: 0 },
+      followUps: { total: 0, rows: [] }, answers: { total: 0, rows: [] }, mailsToday: 0, objections: 0, leaving: { contacts: [], moreContacts: 0, applications: 0, letters: 0 }, isPurgeLate: false,
       counts: { 'to-prepare': 0, 'sent': 0, 'answered': 0, 'interview': 0, 'offer': 0, 'closed': 0 },
     })
   })

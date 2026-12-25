@@ -3,7 +3,7 @@ import type { RequestEvent } from 'nuxt/server'
 import { deleteOldChallenges, insertChallenge, removeChallenge } from '../repositories/challenges'
 
 /** How long a challenge can be answered, in milliseconds. */
-const CHALLENGE_LENGTH = 5 * 60_000
+export const CHALLENGE_LENGTH = 5 * 60_000
 
 /**
  * Keeps the challenge of an attempt, and forgets those nobody answered in time.

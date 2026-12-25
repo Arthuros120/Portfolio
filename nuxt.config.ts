@@ -52,6 +52,9 @@ export default defineNuxtConfig({
     // forgotten.
     suppressionKey: '',
     adminSetupToken: '',
+    // What the daily run of the retention sends (server/api/internal/purge.post.ts), NUXT_PURGE_SECRET. Without it the
+    // route does not exist.
+    purgeSecret: '',
     // The only origin the private area answers under; the passkeys are bound to its domain.
     adminOrigin: SITE_URL,
     // The sealed cookie of the session (Spec 21); its limits are read from the database (server/utils/session.ts).

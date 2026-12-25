@@ -23,7 +23,9 @@ export async function removeChallenge(attemptId: string): Promise<typeof authCha
 /**
  * Deletes the challenges nobody answered.
  * @param before The moment they were created before.
+ * @returns How many were.
  */
-export async function deleteOldChallenges(before: Date): Promise<void> {
-  await useDatabase().delete(authChallenges).where(lt(authChallenges.createdAt, before))
+export async function deleteOldChallenges(before: Date): Promise<number> {
+  const { rowCount } = await useDatabase().delete(authChallenges).where(lt(authChallenges.createdAt, before))
+  return rowCount ?? 0
 }

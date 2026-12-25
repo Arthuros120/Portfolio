@@ -9,6 +9,8 @@ import { useDatabase } from '../utils/database'
 import { readCursor, writeCursor } from '../utils/listCursor'
 import { searchPattern } from '../utils/searchPattern'
 import { touchPerson } from './applicationPeople'
+import type { Transaction } from './applicationPeople'
+import { applicationsEndingBefore } from './retention'
 
 /** An application, as the database holds it. */
 export type Application = typeof applications.$inferSelect
@@ -179,6 +181,16 @@ export async function addEvent(id: string, event: ApplicationEventInput): Promis
     await touchPerson(transaction, id, step.happensAt ?? new Date(), contactId)
     return true
   })
+}
+
+/**
+ * Deletes the applications whose retention is over, with their trail, their e-mails and their letter.
+ * @param transaction The transaction it belongs to.
+ * @param now The moment.
+ * @returns How many were.
+ */
+export async function deleteOldApplications(transaction: Transaction, now: Date): Promise<number> {
+  return (await transaction.delete(applications).where(applicationsEndingBefore(sql`${now.toISOString()}::timestamptz`))).rowCount ?? 0
 }
 
 /**

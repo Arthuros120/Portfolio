@@ -39,6 +39,8 @@ export const privateAreaRules: NonNullable<NuxtConfig['routeRules']> = {
     },
   },
   '/api/admin/**': { headers, security: limit(600) },
+  // Called once a day by the timer of Scaleway, with its own secret.
+  '/api/internal/**': { headers, security: limit(20) },
   // Ten tries: each one takes two requests, the challenge and its answer.
   '/api/admin/auth/authenticate': { security: limit(20) },
   '/api/admin/auth/register': { security: limit(20) },

@@ -189,6 +189,13 @@ defineShortcuts({ c: create })
               >{{ index ? ', ' : '' }}<NuxtLink :to="`/admin/contacts/${contact.id}`">{{ contact.name }}</NuxtLink></template>{{ dashboard.leaving.contacts.length && leaving ? t('admin.dashboard.data.then') : '' }}{{ leaving }}.
             </span>
           </p>
+          <p
+            v-if="dashboard.isPurgeLate"
+            class="admin-check admin-check--warning"
+          >
+            <AdminIcon name="triangle-alert" />
+            <span>{{ t('admin.dashboard.data.late') }}</span>
+          </p>
           <p class="admin-check">
             <AdminIcon name="info" />
             <span>{{ t('admin.dashboard.data.objections', { count: dashboard.objections }, dashboard.objections) }}</span>

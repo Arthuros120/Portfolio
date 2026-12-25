@@ -182,6 +182,9 @@
         },
         "letter": {
           "drafted": "Brouillon de lettre demandé"
+        },
+        "data": {
+          "purged": "Suppression automatique"
         }
       }
     },
@@ -635,6 +638,7 @@
       "data": {
         "title": "Données",
         "none": "Aucun contact à supprimer ce mois-ci (conservation : trois ans).",
+        "late": "La suppression automatique ne s’est pas faite depuis plus de deux jours : regarde le minuteur du conteneur.",
         "leaving": "Supprimés avant la fin du mois, trois ans après le dernier échange :",
         "then": ", avec ",
         "moreContacts": "{count} autre contact | {count} autres contacts",

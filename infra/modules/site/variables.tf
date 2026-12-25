@@ -43,3 +43,16 @@ variable "secret_environment" {
   default     = {}
   sensitive   = true
 }
+
+variable "enable_purge" {
+  description = "Calls the purge of the personal data every night. Needs the private area and purge_secret."
+  type        = bool
+  default     = false
+}
+
+variable "purge_secret" {
+  description = "What the nightly call sends, the NUXT_PURGE_SECRET of the container."
+  type        = string
+  default     = ""
+  sensitive   = true
+}
