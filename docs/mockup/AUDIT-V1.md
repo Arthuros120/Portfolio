@@ -2,7 +2,7 @@
 
 Measured on 2026-12-25, after the corrections of issue 223, on the 34 boards of the site, by `pnpm test:mockup` (Spec 18, “Mockup fidelity”). The same rows are in `test/mockup/audit.ts`, which says which measures each one explains: a difference that no row explains fails the CI, and so does a row that explains nothing any more. What is fixed therefore leaves both files and cannot come back.
 
-The first comparison found 24 defects, and fixing them showed one more: the scene was laid out as if the mini-map had no height until the first resize. Arthur asked for all of them to be fixed (“Tout corriger”, 2026-12-25, README decision 106). None is left.
+The first comparison found 24 defects, and fixing them showed one more: the scene was laid out as if the mini-map had no height until the first resize. Arthur asked for all of them to be fixed (“Tout corriger”, 2026-12-25, README decision 107). None is left.
 
 Each image shows the board on the left and the site on the right. “(eye)” marks a row that no measure holds.
 
@@ -11,9 +11,9 @@ Each image shows the board on the left and the site on the right. “(eye)” ma
 | Id | What | The site, against the board | Reason | Boards | Image |
 |---|---|---|---|---|---|
 | W1 | Muted text | slate-600 on the site, slate-500 on the board | Spec 12, one deliberate gap: the board falls under the AA contrast on the washed sections. | Main, Mobile2, Mobile3, EtatContact and 9 more |  |
-| W2 | Error pages sent by the server alone (403, 500, 503) | No header, no footer, title in the system typeface, so everything sits higher | Decision 48: one static file, no script, no request. Confirmed by Arthur on 2026-12-25 (decision 106). | Erreur403, Erreur500, Erreur503, MobileErreur | [view](audit-v1/W2.webp) |
+| W2 | Error pages sent by the server alone (403, 500, 503) | No header, no footer, title in the system typeface, so everything sits higher | Decision 48: one static file, no script, no request. Confirmed by Arthur on 2026-12-25 (decision 107). | Erreur403, Erreur500, Erreur503, MobileErreur | [view](audit-v1/W2.webp) |
 | W3 | Download of the CV | Absent from the hero, the menu and the contact card | Decision 88: withdrawn until his TOEIC result. | (eye) | [view](audit-v1/W3.webp) |
-| W4 | Height of the contact section | As high as its content; a whole screen on the board | Decision 45, confirmed by Arthur on 2026-12-25 (decision 106). | (eye) | [view](audit-v1/W4.webp) |
+| W4 | Height of the contact section | As high as its content; a whole screen on the board | Decision 45, confirmed by Arthur on 2026-12-25 (decision 107). | (eye) | [view](audit-v1/W4.webp) |
 | W5 | Recommendations and publications | No section, no entry in the menus | Specs 10 and 20: the site shows nothing empty. They come with the first real one. | (eye) | [view](audit-v1/W5.webp) |
 | W6 | Height of the sail button | Lower: halfway between the boat and the bottom of the scene | Spec 04, asked by Arthur on 2026-12-14, after the board. | Main, MainSombre, Mobile | [view](audit-v1/W6.webp) |
 
