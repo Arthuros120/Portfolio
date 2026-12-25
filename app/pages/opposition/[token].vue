@@ -37,7 +37,7 @@ useHead({ title: () => `${title.value} · Arthur Hamelin`, meta: [{ name: 'robot
         class="objection__language"
         :href="switchLocalePath(other.code)"
         :lang="other.language"
-        :aria-label="t(`lang.to.${other.code}`)"
+        :aria-label="`${other.code.toUpperCase()}, ${other.name}`"
         :label="other.code.toUpperCase()"
       />
       <ThemeSwitch />
