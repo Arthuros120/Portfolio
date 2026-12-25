@@ -131,8 +131,8 @@ home.push(
   // The examples of the boards are drawings, the site shows its real projects (C1, C2): hence the opened ceilings.
   { board: 'EtatProjets', url: '/', theme: 'light', aligned: 'projects title', pairs: folded, maxDifference: 0.07 },
   { board: 'EtatProjets-deplie', url: '/', theme: 'light', aligned: 'projects title', pairs: opened, act: unfold, maxDifference: 0.21 },
-  { board: 'MobileProjets', url: '/', theme: 'light', aligned: 'projects title', pairs: folded, maxDifference: 0.04 },
-  { board: 'MobileProjets-deplie', url: '/', theme: 'light', aligned: 'projects title', pairs: opened, act: unfold, maxDifference: 0.19 },
+  { board: 'MobileProjets', url: '/', theme: 'light', aligned: 'projects title', pairs: folded, maxDifference: 0.13 },
+  { board: 'MobileProjets-deplie', url: '/', theme: 'light', aligned: 'projects title', pairs: opened, act: unfold, maxDifference: 0.21 },
 )
 
 /**

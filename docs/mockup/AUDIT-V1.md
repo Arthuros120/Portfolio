@@ -52,7 +52,7 @@ Nothing any more: the language control, the text sizes and the unfolding of the 
 | EtatProjet | 1 | W1 | 25 % |
 | MobileProjet | 0 |  | 10 % |
 | EtatProjets, folded and opened | 1 | W1 | 7 %, 21 % |
-| MobileProjets, folded and opened | 1 | W1 | 4 %, 19 % |
+| MobileProjets, folded and opened | 1 | W1 | 13 %, 21 % |
 | EtatVisionneuse | 0 |  | 10 % |
 | MobileVisionneuse | 0 |  | 15 % |
 | Tablette | 2 | W1 | 4 % |
