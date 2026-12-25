@@ -8,7 +8,7 @@ import { OG_IMAGE, SITE_URL } from './shared/seo'
 
 export default defineNuxtConfig({
   // The site's own modules, in modules/, are added by Nuxt after these.
-  modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org', 'nuxt-umami', 'nuxt-security', 'nuxt-svgo', 'nuxt-auth-utils'],
+  modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org', 'nuxt-umami', 'nuxt-security', 'nuxt-svgo', 'nuxt-auth-utils', 'nuxt-email-renderer'],
   $development: {
     // The private area on this machine, with the database of compose.yaml: nothing here is a secret.
     runtimeConfig: {
@@ -69,6 +69,8 @@ export default defineNuxtConfig({
     '/projects/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/about/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/og/**': { headers: { 'cache-control': 'public, max-age=86400' } },
+    // The images and the typeface of the e-mails are read from the reader's mail app, so from another origin (Spec 22).
+    '/mail/**': { headers: { 'cache-control': 'public, max-age=86400', 'access-control-allow-origin': '*' } },
     ...privateAreaRules,
   },
   // No app manifest: the site has no client-side route rules and checks for no new deployment, and the manifest
@@ -138,6 +140,8 @@ export default defineNuxtConfig({
     // Drawings of the mockup that Lucide lacks (the accessibility button).
     customCollections: [{ prefix: 'site', dir: './app/assets/icons' }],
   },
+  // The e-mails of the private area (Spec 22). The code highlighter of the module would weigh on the server for nothing.
+  nuxtEmailRenderer: { emailsDir: 'server/emails', codeHighlighting: false },
   robots: {
     // The static error pages and the e2e fixtures are never indexed (Spec 15).
     disallow: ['/errors/', '/e2e/'],
