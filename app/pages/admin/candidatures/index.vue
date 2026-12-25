@@ -50,7 +50,7 @@ const fields = computed<QuickAddField[]>(() => [
   { key: 'company', label: t('admin.applications.field.company'), share: 1, limit: APPLICATION_BOUNDS.company, isRequired: true },
   {
     key: 'offerUrl', label: t('admin.applications.field.offerUrl'), placeholder: t('admin.applications.field.offerUrlHint'), type: 'url', share: 1.6,
-    limit: APPLICATION_BOUNDS.offerUrl, pattern: '\\s*[Hh][Tt][Tt][Pp][Ss]?://.+', help: t('admin.applications.field.offerUrlHelp'),
+    limit: APPLICATION_BOUNDS.offerUrl, pattern: WEB_ADDRESS, help: t('admin.applications.field.offerUrlHelp'),
   },
   { key: 'offerSource', label: t('admin.applications.field.offerSource'), share: 1.1, limit: APPLICATION_BOUNDS.offerSource },
 ])

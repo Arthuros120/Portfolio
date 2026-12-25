@@ -8,6 +8,10 @@ export interface AdminWords {
   t: (key: string, values?: Record<string, string | number>, count?: number) => string
   /** “08/12”. */
   dayMonth: (date: string) => string
+  /** “08/12/2026”. */
+  day: (date: string) => string
+  /** “08/12/2026 à 09:12”, the day alone at midnight. */
+  full: (date: string) => string
   /** “10:00”. */
   time: (date: string) => string
   /** Whole days from today, negative in the past. */
@@ -48,15 +52,29 @@ export function sendingText(row: Pick<ApplicationRow, 'sentAt' | 'sentVia' | 'fo
  * @returns “Relancer · depuis le 15/12”, “Visio le 06/01 à 10:00”, “Sans réponse”.
  */
 export function nextActionText(row: Pick<ApplicationRow, 'status' | 'outcome' | 'nextAction' | 'nextActionAt'>, words: AdminWords): string {
-  const { t, dayMonth, time, daysAhead } = words
+  const { t } = words
   if (row.outcome) return t(`admin.applications.outcome.${row.outcome}`)
   if (row.status === 'closed' || !row.nextAction) return t('admin.applications.noAction')
-  if (!row.nextActionAt) return row.nextAction
-  const days = daysAhead(row.nextActionAt)
-  const values = { action: row.nextAction, day: dayMonth(row.nextActionAt), time: time(row.nextActionAt) }
-  if (days < 0) return t('admin.applications.action.since', values)
+  return datedActionText(row.nextAction, row.nextActionAt, words.dayMonth, 'admin.applications.action', words)
+}
+
+/**
+ * Says an action with its date.
+ * @param action The action.
+ * @param date Its date, if it has one.
+ * @param writeDay What writes the day: without its year in the list, in full on the sheet.
+ * @param texts Where its texts are.
+ * @param words What translates and writes the dates.
+ * @returns “Relancer · depuis le 15/12”.
+ */
+export function datedActionText(action: string, date: string | null, writeDay: (date: string) => string, texts: string, words: AdminWords): string {
+  const { t, time, daysAhead } = words
+  if (!date) return action
+  const days = daysAhead(date)
+  const values = { action, day: writeDay(date), time: time(date) }
+  if (days < 0) return t(`${texts}.since`, values)
   // Midnight is a day without an hour: an action rarely has one, an interview always does.
   const hasTime = values.time !== '00:00'
-  if (days === 0) return t(`admin.applications.action.${hasTime ? 'todayAt' : 'today'}`, values)
-  return t(`admin.applications.action.${hasTime ? 'dayAt' : 'day'}`, values)
+  if (days === 0) return t(`${texts}.${hasTime ? 'todayAt' : 'today'}`, values)
+  return t(`${texts}.${hasTime ? 'dayAt' : 'day'}`, values)
 }
