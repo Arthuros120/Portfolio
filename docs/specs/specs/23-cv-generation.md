@@ -15,7 +15,7 @@ The CV is no longer a file Arthur redraws: it is built from the same YAML files 
 
 - All in `public/cv/`, A4 portrait. The one-page site style keeps the names of Spec 16: it stays the file behind “Télécharger le CV”.
 - **Never invent facts (Must):** every line comes from `profile.yaml`, `path.yaml`, `skills.yaml`, `projects.yaml`, `contact.yaml`, `interests.yaml` and the CV block below. A placeholder (`[TO PROVIDE]`) reaching a CV fails the production build (Spec 14).
-- **A degree is stated only once obtained (Must, Arthur, 2026-12-24: “Enlève diplôme d’ingénieur en poche, J'attend d'avoir mon Toeic pour le confirmer”):** an education step is printed as a degree only when `path.yaml` marks it `awarded: true`. Without the mark the CV prints the step’s own title, its school and its dates as studies, and no line, heading, pill or summary calls it a degree or him a graduate. Today that is the engineering course at Polytech Nantes: the studies stay on every CV, and the degree comes back when Arthur confirms it. The same rule binds the e-mails (Spec 22), the letters (Spec 26) and the descriptions (Spec 29).
+- **A degree is stated only once obtained (Must, Arthur, 2026-12-24: “Enlève diplôme d’ingénieur en poche, J'attend d'avoir mon Toeic pour le confirmer”):** an education step is printed as a degree only when `path.yaml` marks it `awarded: true`. Without the mark the CV prints the step’s own title, its school and its dates as studies, and no line, heading, pill or summary calls it a degree or him a graduate. Today that is the engineering course at Polytech Nantes: the studies stay on every CV, and the degree comes back when Arthur confirms it. The build stops when a text of one of the eight CVs names a degree outside the steps so marked (`shared/cv/degree.ts`). The same rule binds the e-mails (Spec 22), the letters (Spec 26) and the descriptions (Spec 29).
 - **Privacy (Must, as Spec 16):** no postal address, no personal phone number, no birth date; the public contact e-mail, the city, the site, LinkedIn and GitHub. No photo (**Recommendation (V2)**: none is provided, and it weighs on the file and on the reading; his call).
 
 ## Site style (Must)
@@ -55,7 +55,8 @@ One sentence right under the heading “Compétences” / “Skills”, before t
   5. projects: the first three of `projects.yaml`, one line each (title, kind, stack);
   6. skills: the skills note, then the families, the tools in their file order;
   7. languages and interests: one line each.
-- The CV block of `cv.yaml` can override the rule (which steps, how many bullets, which projects) per length. Dropping an item there is how Arthur makes room; the build tells him when he must.
+- **As built (#244, decision 103):** 87 tools (2026-12-24) do not fit on one page, so `onePage.skills` names those that stay, in the order of `skills.yaml`; the full version holds them all. A highlighted step that has details prints them without its summary.
+- The CV block of `cv.yaml` can override the rule (which steps, how many bullets, which projects, which tools) for the one-page files. Dropping an item there is how Arthur makes room; the build tells him when he must.
 
 ## Full version (Must)
 - Everything, in reverse chronological order by start date: each step with its summary and all its details, each degree with its details, each project with its summary and stack, every skill family, the interests.
@@ -81,19 +82,23 @@ One sentence right under the heading “Compétences” / “Skills”, before t
 ## Data expected
 ```yaml
 # cv.yaml, illustrative shape only
-headline: { fr: "…", en: "…" }            # two lines under the name; [TO PROVIDE]
+offered: false                            # the public download (Spec 16)
+headline: { fr: "…", en: "…" }            # two lines under the name
 skillsNote: { fr: "…", en: "…" }          # one sentence under “Compétences”; proposed wording above
-languages:                                # spoken languages; [TO PROVIDE]
+languages:                                # spoken languages
   - { name: { fr: "Français", en: "French" }, level: { fr: "…", en: "…" } }
 onePage:
   bullets: 3
   steps: []                               # empty: the rule above
   projects: []
+  skills: []                              # empty: every tool
 ```
+The rules live in `shared/cv/buildCv.ts`, the eight ids and file names in `shared/cv/files.ts` (`CV_FILES`), the words that are not content (headings, “present”) in `i18n/locales/cv.*.json`, apart from the site’s so that no public page downloads them.
+
 The `file` and `updated` keys of today’s `cv.yaml` disappear: paths follow the table above, the date is the build’s.
 
 ## Open questions (ask Arthur)
-- The headline under his name and his spoken languages with their level: not in the content files today.
+- The headline under his name: proposed on 2026-12-25 from his December CV and `contact.yaml`, in `cv.yaml`; his spoken languages come from that same CV. To confirm.
 - The wording of the skills note, in French and in English, and whether the same sentence goes on the skills section of the site (Spec 07): not asked, not done.
 - A Word version (`.docx`) of the ATS style: some recruiting tools ask for it. Not planned; say if needed.
 - Photo or not on the site style.

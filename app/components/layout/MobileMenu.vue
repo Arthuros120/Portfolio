@@ -2,7 +2,7 @@
 // Phone menu (Spec 01, mockup board MobileMenu): a Nuxt UI modal that traps focus, Esc closes,
 // focus returns to the button. Hydrated on first interaction (Spec 18 blocking time budget).
 const { t, locale, locales, setLocale } = useI18n()
-await useContentData('cv')
+await useCvOffer()
 const cvLink = useCv()
 const anchor = useHomeAnchor()
 

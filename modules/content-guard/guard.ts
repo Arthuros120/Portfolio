@@ -1,6 +1,9 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'yaml'
+import { cvPath, CV_FILES } from '../../shared/cv/files'
+import { buildCv } from '../../shared/cv/buildCv'
+import { degreeClaims } from '../../shared/cv/degree'
 import { contentSchemas, MARKERS, type Content } from '../../shared/content/schemas'
 import { OG_IMAGE } from '../../shared/seo'
 
@@ -59,15 +62,25 @@ export function findMissingLetters(content: Content, rootDir: string): string[] 
 }
 
 /**
- * Files a production build needs: the CV of each locale, while one is offered, and the sharing images.
+ * The texts of the CVs that name a degree Arthur has not confirmed (Spec 23): never allowed, in any build.
+ * @param content The validated content.
+ * @returns One message per text, however many of the eight CVs print it.
+ */
+export function findDegreeClaims(content: Content): string[] {
+  const claims = CV_FILES.flatMap(file => degreeClaims(buildCv(content, { ...file, builtOn: '2000-01-01' })))
+  return [...new Set(claims)].map(claim => `the CVs name a degree that content/path.yaml does not mark \`awarded: true\`: "${claim}"`)
+}
+
+/**
+ * Files a production build needs: the eight CVs, while they are offered, and the sharing images.
  * @param content The validated content.
  * @param rootDir The project root, where `public/` is.
  * @returns One message per missing file.
  */
 export function findMissingFiles(content: Content, rootDir: string): string[] {
-  const missing = (['fr', 'en'] as const)
-    .filter(locale => content.cv.offered !== false && !existsSync(join(rootDir, 'public', content.cv[locale].file)))
-    .map(locale => `content/cv.yaml: ${locale}.file: ${content.cv[locale].file} does not exist`)
+  const missing = CV_FILES
+    .filter(file => content.cv.offered && !existsSync(join(rootDir, 'public', cvPath(file))))
+    .map(file => `public${cvPath(file)} (CV offered by content/cv.yaml) does not exist`)
   // The sharing images are static files too (Spec 15), at fixed paths.
   const images = Object.values(OG_IMAGE)
     .filter(image => !existsSync(join(rootDir, 'public', image)))
