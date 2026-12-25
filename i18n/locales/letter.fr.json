@@ -5,5 +5,22 @@
     "reference": " (réf. {reference})"
   },
   "greeting": "Madame, Monsieur,",
-  "closing": "Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées."
+  "closing": "Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.",
+  "subjectLabel": "Objet :",
+  "enclosure": "Pièce jointe : CV",
+  "dated": "{city}, le {date}",
+  "foot": "Lettre du {date}",
+  "country": "France",
+  "motivation": "[Ta motivation pour ce poste et cette entreprise : le paragraphe à écrire à chaque lettre.]",
+  "fileName": "arthur-hamelin-lettre",
+  "facts": {
+    "at": "{title} chez {company}",
+    "in": "à {city}",
+    "since": "depuis {date}",
+    "from": "({start} à {end})",
+    "on": "({date})",
+    "available": "Disponible à partir du {date}",
+    "availableNow": "Disponible dès maintenant",
+    "project": "{title} : {summary}"
+  }
 }

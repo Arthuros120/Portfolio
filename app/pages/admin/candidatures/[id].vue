@@ -2,8 +2,7 @@
 import type { ApplicationSheet, ApplicationStatus } from '#shared/admin/applicationRows'
 import type { TrailLine } from '~/utils/adminApplicationSheet'
 
-// Everything about one application (Spec 28; mockup V2 boards AdminCandidature and AdminCandidatureMobile). “Lettre”
-// comes with the letters (issue 253).
+// Everything about one application (Spec 28; mockup V2 boards AdminCandidature and AdminCandidatureMobile).
 const { id } = defineProps<{ id: string }>()
 const words = useAdminDate()
 const { t } = words
@@ -13,7 +12,8 @@ const { data: sheet, state, isUnknown, load } = useAdminData<ApplicationSheet>((
 const lines = computed(() => sheet.value ? trailLines(sheet.value, new Date(), words) : [])
 
 const composer = composerPath(id)
-defineShortcuts({ e: () => void navigateTo(composer) })
+const { isOpening, hasOpeningFailed, openLetter } = useLetterOpening(() => sheet.value && { id, letterId: sheet.value.letter?.id })
+defineShortcuts({ e: () => void navigateTo(composer), l: () => void openLetter() })
 
 const isMarking = ref(false)
 const isInterviewing = ref(false)
@@ -90,6 +90,13 @@ async function remove() {
         :label="t('admin.write')"
       />
       <AdminButton
+        icon="pen-line"
+        shortcut="L"
+        :pending="isOpening"
+        :label="t('admin.applications.sheet.letter')"
+        @click="openLetter"
+      />
+      <AdminButton
         icon="check"
         :small="isPhone"
         :label="t('admin.applications.sheet.mark')"
@@ -129,6 +136,10 @@ async function remove() {
       </div>
     </template>
     <template v-if="sheet">
+      <AdminMessage
+        v-if="hasOpeningFailed"
+        :text="t('admin.letters.choosing.failure')"
+      />
       <div class="admin-columns">
         <div class="sheet__column">
           <ApplicationOffer

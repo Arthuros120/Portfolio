@@ -1,5 +1,6 @@
 import type { CvFileId } from '../cv/files'
 import type { ApplicationStatus } from './applicationRows'
+import type { MailLetter } from './letterMail'
 import type { APPLICATION_KINDS, CONTRACTS, LANGUAGES, MAIL_STATES, MAIL_TEMPLATES } from './vocabulary'
 
 // The e-mails of the private area (Spec 22), read by the server, which renders and sends them, and by the composer.
@@ -50,6 +51,8 @@ export interface Composer {
   template: MailTemplate
   /** The subjects proposed for a new e-mail, by language and template; none for the others. */
   subjects: Record<MailLanguage, Partial<Record<MailTemplate, string>>>
+  /** The letter of the application, whose text can be copied; null without one. */
+  letter: MailLetter | null
   /** The address it leaves from, empty while no mailbox is set. */
   from: string
   /** The address the answers go to, and the tests. */

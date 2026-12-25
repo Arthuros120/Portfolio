@@ -1,15 +1,14 @@
 <script setup lang="ts">
 import type { ApplicationList, ApplicationRow } from '#shared/admin/applicationRows'
-import type { LetterRow } from '#shared/admin/letterRows'
+import type { OpenedLetter } from '#shared/admin/letterRows'
 
 // The application of a new letter, or of the copy of one (Spec 26): only those without a letter are offered, since an
 // application has one at most.
 const open = defineModel<boolean>('open', { required: true })
 const props = defineProps<{
   /** The letter to copy; without it, the new one starts from the base paragraphs. */
-  source?: LetterRow
+  source?: Pick<OpenedLetter, 'id' | 'company'>
 }>()
-const emit = defineEmits<{ created: [company: string] }>()
 const { t } = useI18n()
 const words = useAdminDate()
 const { request } = useAdminArea()
@@ -45,16 +44,16 @@ watch(open, (isOpen) => {
 })
 
 /**
- * Creates the letter.
+ * Creates the letter, then opens it.
  * @param application Its application.
  */
 async function choose(application: ApplicationRow) {
   isPending.value = true
   failure.value = ''
   try {
-    await request(props.source ? `letters/${props.source.id}/duplicate` : 'letters', { method: 'POST', body: { applicationId: application.id } })
+    const { id } = await request<{ id: string }>(props.source ? `letters/${props.source.id}/duplicate` : 'letters', { method: 'POST', body: { applicationId: application.id } })
     open.value = false
-    emit('created', application.company)
+    await navigateTo(`/admin/lettres/${id}`)
   }
   catch (error) {
     failure.value = letterFailure(error, t)

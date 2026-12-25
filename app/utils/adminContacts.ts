@@ -1,6 +1,6 @@
 import type { ContactRow, ContactSheet } from '#shared/admin/contactRows'
 import { followUpState } from '#shared/admin/followUps'
-import { composerPath, isFollowedUpHere, sentMailLink } from './adminApplicationSheet'
+import { composerPath, isFollowedUpHere, letterLink, sentMailLink } from './adminApplicationSheet'
 import type { TrailLine } from './adminApplicationSheet'
 
 // The sentences of the contacts (Spec 22; mockup V2 boards AdminContacts and AdminContact).
@@ -57,7 +57,7 @@ export function historyLines(sheet: ContactSheet, now: Date, words: AdminWords):
     ...sheet.mails.map(({ id, template, subject, sentAt }) =>
       ({ date: sentAt, key: id, title: t(`admin.contacts.sent.${template}`), text: `${full(sentAt)} · « ${subject} »`, link: sentMailLink(id, t) })),
     ...sheet.letters.map(({ id, state, style, jobTitle, updatedAt }) =>
-      ({ date: updatedAt, key: id, title: t(`admin.contacts.letter.${state}`), text: `${full(updatedAt)} · ${jobTitle}, ${t(`admin.applications.sheet.letterStyle.${style}`)}` })),
+      ({ date: updatedAt, key: id, title: t(`admin.contacts.letter.${state}`), text: `${full(updatedAt)} · ${jobTitle}, ${t(`admin.applications.sheet.letterStyle.${style}`)}`, link: letterLink(id, t) })),
     { date: sheet.createdAt, key: 'created', title: t('admin.contacts.sheet.created'), text: full(sheet.createdAt) },
   ].sort((first, second) => Date.parse(second.date) - Date.parse(first.date))
   const proposals = sheet.applications.flatMap((application): HistoryLine[] => {

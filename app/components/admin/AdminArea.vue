@@ -9,6 +9,8 @@ import SignIn from '~/pages/admin/connexion.vue'
 defineProps<{
   /** Drawn without a session and without the menu: the setup. */
   bare?: boolean
+  /** Drawn without the menu, but with a session: a page to print. */
+  alone?: boolean
 }>()
 const { t, mergeLocaleMessage } = useI18n()
 mergeLocaleMessage('fr', messages)
@@ -43,6 +45,7 @@ start()
     </main>
     <template v-else-if="state === 'ready'">
       <SignIn v-if="!session" />
+      <slot v-else-if="alone" />
       <AdminShell v-else>
         <slot />
       </AdminShell>
@@ -55,6 +58,12 @@ start()
 .area {
   min-height: 100dvh;
   background: var(--site-tint);
+
+  // On paper there is the document alone, whatever the height of the window.
+  @media print {
+    min-height: 0;
+    background: none;
+  }
 }
 
 .area__failure {

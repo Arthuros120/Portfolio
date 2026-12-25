@@ -36,6 +36,14 @@ For each application, Arthur gets from the private area (Spec 21) a one-page let
   - The first paragraphs, in both languages, come with a migration of the database: production has them from its first day, and he changes them on the screen.
   - A copy is a draft in the same language and style, to read again. Its subject, address, opening and closing take the names of the new application, its greeting is the default one, and the name of the first person becomes `[destinataire]`. “Parcours” is left alone but for that name, since it says who he is. In “Motivation” the company changes and the job becomes `[poste]`.
   - The place and the date are written at the export.
+- **How the editor is built (#253, 2026-12-25; choices to confirm, README decision 112):**
+  - What is typed saves itself, 600 ms after the last key. When the connection is lost, the text stays on the screen, the area says so and tries again by itself; the letter cannot be left while something is unsaved. A text typed over a letter that changed elsewhere since (another tab, a person deleted) is refused: he reads the letter again.
+  - The company, the job and the recipient are read from the application and changed there; a draft follows its main person until it leaves. The page shows today’s date; the export writes it.
+  - Any change makes an exported or sent letter a draft again. “Marquer envoyée” appears once the letter was exported.
+  - Changing the language swaps the default subject, greeting and closing formula; what he wrote is not translated.
+  - The first export of a draft adds the step “Lettre de motivation exportée” to its application. The server refuses the export of a letter with a missing recipient or motivation, or a bracket left; only the browser can measure the page, so the print view refuses to print one that is too long.
+  - “Lettre” on the sheet of an application, and of a person for the latest application, opens the letter, or creates it first.
+  - “Reprendre le texte de la lettre”, in the composer, adds the paragraphs under what is typed, never the subject, the greeting or the closing formula: the e-mail has its own. The letter is marked as sent when it was ready to leave and at least one of its paragraphs (40 characters or more) left unchanged in that e-mail.
 - **Should:** a panel “Faits de mon parcours” beside the editor lists facts read from the content files (current role and employer, studies, availability date, the steps of `path.yaml` and the projects of `projects.yaml`, the highlighted ones first) with the file each comes from; “Insérer” copies one at the cursor, so he picks what to put forward. It is the letter’s counterpart of the “En bref” block of the e-mails.
 
 ## Draft proposed by a language model (Should; chosen by Arthur on 2026-12-22)
@@ -82,7 +90,7 @@ A letter is made on request, for one person: the build-time printing of the CVs 
 - **No PDF is stored** (**Recommendation (V2)**): the letter lives in the database and prints again at any time.
 
 ## Managing it (Must)
-- **Screen “Lettres”:** a table of the letters (company and job, contact, language, style, state, last change), filtered by state and searched by company, each row leading to its application; “Nouvelle lettre”, “Dupliquer”, “Supprimer” (in the editor). The first two ask for the application, among those without a letter. A second tab holds the base paragraphs, in both languages; the default ones in French also show under the letters.
+- **Screen “Lettres”:** a table of the letters (company and job, contact, language, style, state, last change), filtered by state and searched by company, each row leading to the letter, whose own title leads to its application (#253); “Nouvelle lettre”, “Dupliquer”, “Supprimer” (in the editor). The first two ask for the application, among those without a letter. A second tab holds the base paragraphs, in both languages; the default ones in French also show under the letters.
 - **Editor:** the fields on the left (application, style, language, subject, greeting, paragraphs, closing), the real page on the right, the checks under the form (one page, no field in square brackets, read when it was drafted by the model). It saves as he types.
 - **States:** `draft`; `exported` once the print view has been opened from the button (editing it again makes it a draft); `sent` when Arthur says so, with the date, or when the e-mail of its application leaves with its text. The site cannot know that a PDF was saved or sent: these are his marks, like the statuses of the applications.
 - **In the sheet of the application:** the letter shows with the documents and in the trail; the contact sheet still lists the letters addressed to the person, between the mails.

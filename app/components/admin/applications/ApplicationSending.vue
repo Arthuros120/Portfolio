@@ -42,7 +42,11 @@ const letter = computed(() => {
       <dt>{{ t('admin.applications.sheet.cv') }}</dt>
       <dd>{{ cv }}</dd>
       <dt>{{ t('admin.applications.sheet.letter') }}</dt>
-      <dd>{{ letter }}</dd>
+      <dd>
+        {{ letter }}<template v-if="sheet.letter">
+          · <NuxtLink :to="`/admin/lettres/${sheet.letter.id}`">{{ t('admin.letters.open') }}</NuxtLink>
+        </template>
+      </dd>
       <dt>{{ t('admin.applications.sheet.people', sheet.people.length || 1) }}</dt>
       <dd v-if="!sheet.people.length">
         {{ t('admin.applications.sheet.none') }}

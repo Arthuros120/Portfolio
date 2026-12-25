@@ -26,7 +26,7 @@ const trail = (sheet: Partial<ApplicationSheet>) =>
 describe('trailLines', () => {
   it('writes the trail of the board', () => {
     expect(trail({
-      sentVia: 'site-mail', sentAt: '2026-12-08T09:12:00+01:00', cvFile: 'site-one-page-fr', letter: { state: 'draft', style: 'site', updatedAt: '2026-12-21T09:20:00+01:00' },
+      sentVia: 'site-mail', sentAt: '2026-12-08T09:12:00+01:00', cvFile: 'site-one-page-fr', letter: { id: 'letter', state: 'draft', style: 'site', updatedAt: '2026-12-21T09:20:00+01:00' },
       steps: [step('sent', '2026-12-08T09:12:00+01:00', { contact: 'Camille Martin', isByMail: true }), step('created', '2026-12-08T09:03:00+01:00')],
     })).toEqual([
       'Relance proposée: Sept jours sans réponse : tu peux relancer (1 relance sur 2).',

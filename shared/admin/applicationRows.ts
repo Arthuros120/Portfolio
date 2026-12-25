@@ -80,5 +80,5 @@ export interface ApplicationSheet extends Omit<ApplicationRow, 'contact' | 'foll
   people: ApplicationPerson[]
   /** The newest first. */
   steps: ApplicationStep[]
-  letter: { state: typeof LETTER_STATES[number], style: typeof DOCUMENT_STYLES[number], updatedAt: string } | null
+  letter: { id: string, state: typeof LETTER_STATES[number], style: typeof DOCUMENT_STYLES[number], updatedAt: string } | null
 }

@@ -1,6 +1,7 @@
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import { applicationContacts, applications, contacts } from '../database/schema'
 import { useDatabase } from '../utils/database'
+import { readdressDraft } from './letters'
 
 /** A transaction of the database. */
 export type Transaction = Parameters<Parameters<ReturnType<typeof useDatabase>['transaction']>[0]>[0]
@@ -14,14 +15,17 @@ export type Transaction = Parameters<Parameters<ReturnType<typeof useDatabase>['
  */
 export async function setPerson(applicationId: string, contactId: string, isMain = false): Promise<boolean> {
   return useDatabase().transaction(async (transaction) => {
+    // The person first, as when a contact is deleted.
+    const [person] = await transaction.select({ id: contacts.id }).from(contacts).where(eq(contacts.id, contactId)).for('key share')
     // Locked, so that two people added at once do not both become the main one.
     const [application] = await transaction.select({ id: applications.id }).from(applications).where(eq(applications.id, applicationId)).for('update')
-    if (!application || !await transaction.$count(contacts, eq(contacts.id, contactId))) return false
+    if (!application || !person) return false
     const mains = and(eq(applicationContacts.applicationId, applicationId), eq(applicationContacts.isMain, true))
     if (isMain) await transaction.update(applicationContacts).set({ isMain: false }).where(mains)
     const becomesMain = isMain || !await transaction.$count(applicationContacts, mains)
     await transaction.insert(applicationContacts).values({ applicationId, contactId, isMain: becomesMain })
       .onConflictDoUpdate({ target: [applicationContacts.applicationId, applicationContacts.contactId], set: { isMain: sql`${applicationContacts.isMain} or excluded.is_main` } })
+    if (becomesMain) await readdressDraft(transaction, applicationId)
     return true
   })
 }
@@ -33,9 +37,13 @@ export async function setPerson(applicationId: string, contactId: string, isMain
  * @returns False when they were not on it.
  */
 export async function removePerson(applicationId: string, contactId: string): Promise<boolean> {
-  return (await useDatabase().delete(applicationContacts)
-    .where(and(eq(applicationContacts.applicationId, applicationId), eq(applicationContacts.contactId, contactId)))
-    .returning({ contactId: applicationContacts.contactId })).length > 0
+  return useDatabase().transaction(async (transaction) => {
+    const [removed] = await transaction.delete(applicationContacts)
+      .where(and(eq(applicationContacts.applicationId, applicationId), eq(applicationContacts.contactId, contactId)))
+      .returning({ isMain: applicationContacts.isMain })
+    if (removed?.isMain) await readdressDraft(transaction, applicationId)
+    return !!removed
+  })
 }
 
 /**

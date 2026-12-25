@@ -29,3 +29,16 @@ export function lastGestureText(row: Pick<LetterRow, 'state' | 'updatedAt' | 'ex
  */
 export const letterFailure = (error: unknown, t: (key: string) => string): string =>
   t(`admin.letters.choosing.${(error as { status?: number }).status === 409 ? 'taken' : 'failure'}`)
+
+/**
+ * Says when a letter was last saved, or what became of it.
+ * @param standing Where the letter stands.
+ * @param words What translates and writes the dates.
+ * @returns “Enregistrée à 09:20”, or its last gesture once it left.
+ */
+export function savedText(standing: Pick<LetterRow, 'state' | 'updatedAt' | 'exportedAt' | 'sentAt'>, words: AdminWords): string {
+  if (standing.state !== 'draft') return lastGestureText(standing, words)
+  const { t, time, dayMonth, daysAhead } = words
+  const { updatedAt } = standing
+  return daysAhead(updatedAt) === 0 ? t('admin.letters.editor.savedToday', { time: time(updatedAt) }) : t('admin.letters.editor.saved', { day: dayMonth(updatedAt) })
+}

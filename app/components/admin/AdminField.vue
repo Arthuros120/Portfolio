@@ -11,6 +11,8 @@ const props = withDefaults(defineProps<{
   rows?: number
   /** The most characters it takes; shown beside the label once half of them are used. */
   limit?: number
+  /** Shows the count from the first character. */
+  alwaysCounted?: boolean
   /** What is wrong, said under the field. */
   error?: string
   /** Shows "Réessayer" beside the error. */
@@ -24,7 +26,7 @@ defineOptions({ inheritAttrs: false })
 const { t } = useI18n()
 const id = useId()
 const descriptions = computed(() => [props.hint && `${id}-hint`, props.error && `${id}-error`].filter(Boolean).join(' ') || undefined)
-const hasCounter = computed(() => !!props.limit && model.value.length > props.limit / 2)
+const hasCounter = computed(() => !!props.limit && (props.alwaysCounted || model.value.length > props.limit / 2))
 </script>
 
 <template>

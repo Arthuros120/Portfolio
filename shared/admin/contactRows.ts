@@ -40,6 +40,8 @@ export interface ContactList {
 export interface ContactApplication extends Pick<ApplicationSheet, 'id' | 'jobTitle' | 'company' | 'status' | 'outcome' | 'sentVia' | 'sentAt' | 'nextAction' | 'nextActionAt'> {
   followUps: number
   lastFollowUpAt: string | null
+  /** Its letter, if it has one. */
+  letterId?: string | null
 }
 
 /** Everything a sheet shows about one person. */

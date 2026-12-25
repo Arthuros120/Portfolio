@@ -1,10 +1,12 @@
-import { and, count, desc, eq, ilike, or, sql } from 'drizzle-orm'
+import { and, count, desc, eq, ilike, ne, or, sql } from 'drizzle-orm'
 import { z } from 'zod'
+import { letterPlaceAndDate } from '../../shared/admin/letterDocument'
+import { letterIssues } from '../../shared/admin/letterIssues'
 import type { LetterState } from '../../shared/admin/letterRows'
-import type { LetterFilter } from '../../shared/admin/letters'
+import type { LetterDraftInput, LetterFilter } from '../../shared/admin/letters'
 import { copyLetter, letterRecipient, startLetter } from '../../shared/admin/letterStart'
 import { LETTER_STATES } from '../../shared/admin/vocabulary'
-import { applicationContacts, applications, contacts, letterBlocks, letters } from '../database/schema'
+import { applicationContacts, applicationEvents, applications, contacts, letterBlocks, letters } from '../database/schema'
 import { useDatabase } from '../utils/database'
 import { readCursor, writeCursor } from '../utils/listCursor'
 import { searchPattern } from '../utils/searchPattern'
@@ -52,15 +54,29 @@ export async function listLetters(filter: LetterFilter = {}) {
   }
 }
 
+/** What a save, an export or a mark answers. */
+const standing = { state: letters.state, recipient: letters.recipient, placeAndDate: letters.placeAndDate, updatedAt: letters.updatedAt, exportedAt: letters.exportedAt, sentAt: letters.sentAt }
+
 /**
- * Reads one letter, with the names of its application.
+ * Reads one letter, with what its application says. A draft is always for the main contact of the application as it is
+ * now; what left keeps the address it left with.
  * @param id Its id.
  * @returns The letter, or undefined.
  */
 export async function getLetter(id: string) {
-  const [found] = await useDatabase().select({ letter: letters, company: applications.company, jobTitle: applications.jobTitle }).from(letters)
-    .innerJoin(applications, eq(applications.id, letters.applicationId)).where(eq(letters.id, id))
-  return found && { ...found.letter, company: found.company, jobTitle: found.jobTitle }
+  const [found] = await useDatabase().select({
+    letter: letters,
+    application: { company: applications.company, jobTitle: applications.jobTitle, place: applications.place, kind: applications.kind, offerReference: applications.offerReference },
+    person: { id: contacts.id, firstName: contacts.firstName, lastName: contacts.lastName, role: contacts.role },
+  }).from(letters)
+    .innerJoin(applications, eq(applications.id, letters.applicationId))
+    .leftJoin(applicationContacts, and(eq(applicationContacts.applicationId, applications.id), eq(applicationContacts.isMain, true)))
+    .leftJoin(contacts, eq(contacts.id, applicationContacts.contactId))
+    .where(eq(letters.id, id))
+  if (!found) return undefined
+  const { letter, application, person } = found
+  const { place: _place, ...shown } = application
+  return { ...letter, ...shown, ...(letter.state === 'draft' && { contactId: person?.id ?? null, recipient: letterRecipient(application, person ?? undefined) }) }
 }
 
 /** What came of a new letter: its id, or why there is none. */
@@ -134,6 +150,92 @@ export async function duplicateLetter(id: string, applicationId: string): Promis
     // What the model wrote is to read again: it was read for another job.
     return addLetter(transaction, { applicationId, contactId: person?.id, recipient: letterRecipient(application, person), language, style, placeAndDate: '', draftedByModel, ...text })
   })
+}
+
+/**
+ * Holds a letter and its application, in the order a new letter takes them.
+ * @param transaction The transaction of the change.
+ * @param id The letter.
+ * @returns The letter, its application and its main contact, or undefined.
+ */
+async function holdLetter(transaction: Transaction, id: string) {
+  const [found] = await transaction.select({ applicationId: letters.applicationId }).from(letters).where(eq(letters.id, id))
+  if (!found) return undefined
+  const { application, person } = await readAddressee(transaction, found.applicationId)
+  const [letter] = await transaction.select().from(letters).where(eq(letters.id, id)).for('update')
+  return application && letter && { letter, application, person }
+}
+
+/**
+ * Saves what he typed: the letter is a draft again, whatever it was, for the main contact of its application.
+ * @param id The letter.
+ * @param draft Its whole text.
+ * @param readAt The last change he had seen.
+ * @returns Where the letter stands; `stale` when it has changed since, or undefined without such a letter.
+ */
+export async function saveLetter(id: string, draft: LetterDraftInput, readAt: Date) {
+  return useDatabase().transaction(async (transaction) => {
+    const held = await holdLetter(transaction, id)
+    if (!held) return undefined
+    const { application, person, letter } = held
+    if (letter.updatedAt.getTime() !== readAt.getTime()) return 'stale'
+    const now = new Date()
+    const [saved] = await transaction.update(letters)
+      .set({ ...draft, contactId: person?.id ?? null, recipient: letterRecipient(application, person), state: 'draft', placeAndDate: '', exportedAt: null, sentAt: null, updatedAt: now })
+      .where(eq(letters.id, id)).returning(standing)
+    await transaction.update(applications).set({ updatedAt: now }).where(eq(applications.id, application.id))
+    return saved
+  })
+}
+
+/**
+ * Gives the draft of an application to its main person of now: a letter is exported and deleted with who it is for.
+ * @param transaction The transaction that changed the people.
+ * @param applicationId The application.
+ */
+export async function readdressDraft(transaction: Transaction, applicationId: string): Promise<void> {
+  const { application, person } = await readAddressee(transaction, applicationId)
+  if (!application) return
+  // Not a change of the text: an editor left open goes on.
+  await transaction.update(letters).set({ contactId: person?.id ?? null, recipient: letterRecipient(application, person), updatedAt: sql`${letters.updatedAt}` })
+    .where(and(eq(letters.applicationId, applicationId), eq(letters.state, 'draft')))
+}
+
+/**
+ * Marks a letter as exported, on the day it is printed (Spec 26, “States”). The trail of its application tells the first
+ * export of each text; a letter already sent stays so, with its date.
+ * @param id The letter.
+ * @param city The city it is written from.
+ * @returns Where the letter stands, what keeps it from leaving, or undefined without such a letter.
+ */
+export async function exportLetter(id: string, city: string) {
+  return useDatabase().transaction(async (transaction) => {
+    const held = await holdLetter(transaction, id)
+    if (!held) return undefined
+    const { application, person, letter } = held
+    const recipient = letter.state === 'draft' ? letterRecipient(application, person) : letter.recipient
+    const issues = letterIssues({ ...letter, recipient })
+    if (issues.length) return { issues }
+    if (letter.state === 'sent') return { standing: letter }
+    const now = new Date()
+    const [exported] = await transaction.update(letters)
+      .set({ state: 'exported', exportedAt: now, placeAndDate: letterPlaceAndDate(city, now, letter.language), recipient, ...(letter.state === 'draft' && { contactId: person?.id ?? null }) })
+      .where(eq(letters.id, id)).returning(standing)
+    if (letter.state === 'draft') await transaction.insert(applicationEvents).values({ applicationId: application.id, type: 'letter-exported', letterId: id, happensAt: now })
+    await transaction.update(applications).set({ updatedAt: now }).where(eq(applications.id, application.id))
+    return { standing: exported! }
+  })
+}
+
+/**
+ * Marks an exported letter as sent, on the day he says.
+ * @param id The letter.
+ * @param sentAt The day.
+ * @returns Where the letter stands; undefined when there is no such letter, or when it was not exported.
+ */
+export async function markLetterSent(id: string, sentAt: Date) {
+  const [marked] = await useDatabase().update(letters).set({ state: 'sent', sentAt }).where(and(eq(letters.id, id), ne(letters.state, 'draft'))).returning(standing)
+  return marked
 }
 
 /**

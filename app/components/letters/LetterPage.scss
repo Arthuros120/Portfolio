@@ -1,0 +1,172 @@
+// What a letter adds to the sheet of the CVs (assets/scss/_print.scss): 11 pt, and 20 mm of margin.
+.letter.paper {
+  font-size: 14.7px;
+  line-height: 1.5;
+}
+
+// The lines he typed are kept, inside a paragraph too.
+.letter__paragraph {
+  margin-top: 11px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.letter__recipient span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.letter__subject {
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.letter__greeting {
+  margin-top: 20px;
+}
+
+.letter.paper--site {
+  .letter__band {
+    position: relative;
+    height: 112px;
+    overflow: hidden;
+  }
+
+  .letter__name {
+    position: absolute;
+    top: 22px;
+    right: 280px;
+    left: 76px;
+
+    h1 {
+      color: var(--paper-strong);
+      font-family: var(--site-font-title);
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.005em;
+    }
+
+    p {
+      margin-top: 3px;
+      color: var(--paper-link);
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+  }
+
+  // Down to the last line of the sheet, with the room of a paragraph above it.
+  .letter__body {
+    margin-bottom: 73px;
+  }
+
+  .letter__content {
+    padding: 20px 76px 0;
+  }
+
+  .letter__sender {
+    color: var(--paper-muted);
+  }
+
+  .letter__recipient {
+    width: 300px;
+    margin: 18px 0 0 auto;
+    color: var(--paper-strong);
+
+    span:first-child {
+      font-weight: 700;
+    }
+  }
+
+  .letter__date {
+    width: 300px;
+    margin: 16px 0 0 auto;
+  }
+
+  .letter__subject {
+    margin-top: 22px;
+    color: var(--paper-link);
+  }
+
+  // Only in the editor: a letter does not leave with a field to fill.
+  .letter__field {
+    padding: 0 4px;
+    border-radius: 4px;
+    background: var(--paper-field-ground);
+    color: var(--paper-field);
+  }
+
+  .letter__signature {
+    margin-top: 24px;
+
+    svg {
+      display: block;
+      width: 150px;
+      height: 8px;
+      margin-bottom: 8px;
+    }
+
+    path {
+      fill: none;
+      stroke: var(--scene-day-jib);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+    }
+
+    p {
+      color: var(--paper-strong);
+      font-family: var(--site-font-title);
+      font-size: 22px;
+      line-height: 1.1;
+    }
+  }
+
+  .letter__enclosure {
+    margin-top: 14px;
+    color: var(--paper-muted);
+  }
+
+  .letter__foot {
+    position: absolute;
+    right: 76px;
+    bottom: 40px;
+    left: 76px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--paper-muted);
+
+    a {
+      color: inherit;
+    }
+  }
+}
+
+.letter.paper--ats {
+  padding: 76px 76px 0;
+
+  .letter__body {
+    height: calc(297mm - 152px);
+  }
+
+  h1 {
+    font-size: 21px;
+    line-height: 1.25;
+  }
+
+  .letter__recipient {
+    margin-top: 26px;
+  }
+
+  .letter__date,
+  .letter__subject {
+    margin-top: 20px;
+  }
+
+  .letter__signature {
+    margin-top: 26px;
+  }
+
+  .letter__enclosure {
+    margin-top: 16px;
+  }
+}

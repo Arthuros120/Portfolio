@@ -1,12 +1,40 @@
 import { z } from 'zod'
 import { NO_NULL, requiredText } from './fields'
 import { LETTER_BOUNDS } from './letterRows'
-import { LANGUAGES, LETTER_PARTS, LETTER_STATES } from './vocabulary'
+import { DOCUMENT_STYLES, LANGUAGES, LETTER_PARTS, LETTER_STATES } from './vocabulary'
 
 // What the routes of the letters accept (Spec 26). Read by the server alone, like applications.ts.
 
 /** A new letter, or the copy of one: the application gives everything else. */
 export const letterInput = z.strictObject({ applicationId: z.uuid() })
+
+/**
+ * A text of a letter, kept as he types it: a draft may be empty, and a space at the end is a word to come.
+ * @param length The most characters.
+ * @returns The schema.
+ */
+const typedText = (length: number) => z.string().max(length).regex(NO_NULL)
+
+/** What the editor saves: always the whole text. */
+export const letterDraft = z.strictObject({
+  style: z.enum(DOCUMENT_STYLES),
+  language: z.enum(LANGUAGES),
+  subject: typedText(LETTER_BOUNDS.subject),
+  greeting: typedText(LETTER_BOUNDS.greeting),
+  paragraphs: z.array(typedText(LETTER_BOUNDS.paragraph)).length(LETTER_PARTS.length),
+  closing: typedText(LETTER_BOUNDS.closing),
+})
+
+/** A save: the text, and the change of the letter it was typed over. */
+export const letterSaving = letterDraft.extend({ readAt: z.iso.datetime().transform(moment => new Date(moment)) })
+
+/** No letter of this site is older: anything before is a mistake. */
+const FIRST_DAY = new Date('2026-01-01T00:00:00Z')
+
+/** The day he sent a letter himself. */
+export const letterSending = z.strictObject({
+  sentAt: z.iso.datetime().transform(moment => new Date(moment)).refine(date => date >= FIRST_DAY && date <= new Date(), 'Not a possible day'),
+})
 
 /** What the list is asked: a state, words of the job or of the company, and where the previous page ended. */
 export const letterFilter = z.strictObject({
@@ -30,3 +58,4 @@ export const letterBlockPatch = letterBlockInput.partial()
 export type LetterFilter = z.output<typeof letterFilter>
 export type LetterBlockInput = z.output<typeof letterBlockInput>
 export type LetterBlockPatch = z.output<typeof letterBlockPatch>
+export type LetterDraftInput = z.output<typeof letterDraft>

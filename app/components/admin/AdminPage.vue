@@ -131,24 +131,6 @@ onBeforeUnmount(() => clearTimeout(timer))
       grid-column: span 3;
     }
 
-    // The place of “Lettre” beside “Écrire” is kept until it is there (issue 253): the others stand where the board has them.
-    &:has(> .admin-button--primary:nth-last-child(3)) > *,
-    &:has(> .admin-button--primary:nth-last-child(4)) > :first-child {
-      grid-column: span 3;
-    }
-
-    &:has(> .admin-button--primary:nth-last-child(3)) > :nth-child(2) {
-      grid-column: 1 / span 3;
-    }
-
-    &:has(> .admin-button--primary:nth-last-child(4)) > :nth-child(n + 2) {
-      grid-column: span 2;
-    }
-
-    &:has(> .admin-button--primary:nth-last-child(4)) > :nth-child(2) {
-      grid-column: 1 / span 2;
-    }
-
     // Five buttons: the first two share a row.
     &:has(> :nth-child(5)) > :nth-child(-n + 2) {
       grid-column: span 3;

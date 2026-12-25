@@ -5,5 +5,22 @@
     "reference": " (ref. {reference})"
   },
   "greeting": "Dear Hiring Manager,",
-  "closing": "Yours sincerely,"
+  "closing": "Yours sincerely,",
+  "subjectLabel": "Re:",
+  "enclosure": "Enclosure: CV",
+  "dated": "{city}, {date}",
+  "foot": "Letter of {date}",
+  "country": "France",
+  "motivation": "[Your motivation for this job and this company: the paragraph to write for each letter.]",
+  "fileName": "arthur-hamelin-cover-letter",
+  "facts": {
+    "at": "{title} at {company}",
+    "in": "in {city}",
+    "since": "since {date}",
+    "from": "({start} to {end})",
+    "on": "({date})",
+    "available": "Available from {date}",
+    "availableNow": "Available now",
+    "project": "{title}: {summary}"
+  }
 }

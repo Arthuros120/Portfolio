@@ -45,6 +45,8 @@ test('a contact is added in one line, found, and corrected', async ({ page }) =>
   await page.getByRole('textbox', { name: 'Adresse professionnelle' }).fill('elise.legoff@entreprise-z.example')
   await page.keyboard.press('Enter')
   await expect(page.getByText('Élise Le Goff est dans le carnet.')).toBeVisible()
+  // The line takes the focus back once the list is read again: typed before, the search would go in it.
+  await expect(page.getByRole('textbox', { name: 'Prénom et nom' })).toBeFocused()
 
   await page.getByRole('searchbox').fill('le goff')
   await expect(page.getByRole('row')).toHaveCount(2)

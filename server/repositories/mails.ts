@@ -1,8 +1,9 @@
 import { and, asc, desc, eq, inArray, ne, sql } from 'drizzle-orm'
 import type { SQL } from 'drizzle-orm'
 import type { MailDraftInput, MailNext } from '../../shared/admin/mailInputs'
+import { carriesLetter, letterCopyRefusal } from '../../shared/admin/letterMail'
 import { nextStatus } from '../../shared/admin/statusRules'
-import { applicationContacts, applicationEvents, applications, contacts, mails, passkeys, suppressions } from '../database/schema'
+import { applicationContacts, applicationEvents, applications, contacts, letters, mails, passkeys, suppressions } from '../database/schema'
 import { useDatabase } from '../utils/database'
 import { touchPerson } from './applicationPeople'
 import type { Transaction } from './applicationPeople'
@@ -45,18 +46,19 @@ const isAttempt = (id: string, attemptedAt: Date) => and(eq(mails.id, id), eq(ma
 /**
  * Reads what the composer opens with.
  * @param applicationId The application.
- * @returns The application, its people, the main one first, and the e-mails that have not left; undefined when there is none.
+ * @returns The application, its people, the main one first, the e-mails that have not left and its letter; undefined when there is none.
  */
 export async function readComposer(applicationId: string) {
   const database = useDatabase()
-  const [[application], people, unsent] = await Promise.all([
+  const [[application], people, unsent, [letter]] = await Promise.all([
     database.select({ application: applications, followUps: followUpsOf(applications.id) }).from(applications).where(eq(applications.id, applicationId)),
     database.select({ id: contacts.id, name: sql<string>`${contacts.firstName} || ' ' || ${contacts.lastName}`, email: contacts.email, language: contacts.language })
       .from(applicationContacts).innerJoin(contacts, eq(contacts.id, applicationContacts.contactId))
       .where(eq(applicationContacts.applicationId, applicationId)).orderBy(desc(applicationContacts.isMain), asc(contacts.lastName)),
     database.select().from(mails).where(and(eq(mails.applicationId, applicationId), ne(mails.state, 'sent'))),
+    database.select().from(letters).where(eq(letters.applicationId, applicationId)),
   ])
-  return application && { ...application, people, unsent }
+  return application && { ...application, people, unsent, letter }
 }
 
 /**
@@ -160,6 +162,20 @@ export async function recordDoubt(id: string, attemptedAt: Date, error: string):
 }
 
 /**
+ * Marks the letter of an application as sent when an e-mail left with its text (Spec 26, “States”); one already sent keeps
+ * its date.
+ * @param transaction The transaction, which holds the application.
+ * @param applicationId The application.
+ * @param message The message sent.
+ * @param sentAt When it left.
+ */
+async function markLetterCarried(transaction: Transaction, applicationId: string, message: string, sentAt: Date): Promise<void> {
+  const [letter] = await transaction.select().from(letters)
+    .where(and(eq(letters.applicationId, applicationId), ne(letters.state, 'sent'))).for('update')
+  if (letter && !letterCopyRefusal(letter) && carriesLetter(message, letter.paragraphs)) await transaction.update(letters).set({ state: 'sent', sentAt }).where(eq(letters.id, letter.id))
+}
+
+/**
  * Notes that an e-mail left, with what it changes in its application: its trail, and for the first one its status, the way
  * it left and the CV (Spec 28).
  * @param id The e-mail.
@@ -190,6 +206,7 @@ export async function recordSending(id: string, attemptedAt: Date, sending: { pr
       .set({ status, ...next, ...(isFirst && { sentVia: 'site-mail', sentAt, cvFile, cvBuiltOn: cvFile && sending.cvBuiltOn }), updatedAt: new Date() })
       .where(eq(applications.id, applicationId))
     await transaction.insert(applicationEvents).values({ applicationId, contactId, mailId: id, type, happensAt: sentAt, status: status === application!.status ? null : status })
+    if (type === 'sent') await markLetterCarried(transaction, applicationId, mail.message, sentAt)
     return true
   })
 }

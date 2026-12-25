@@ -1,4 +1,4 @@
-import { applicationId, boardApplicationContacts, boardApplications, boardContacts, boardMails, contactId } from '../../../server/database/boardData'
+import { applicationId, boardApplicationContacts, boardApplications, boardContacts, boardLetters, boardMails, contactId } from '../../../server/database/boardData'
 import type { ApplicationList, ApplicationSheet } from '../../../shared/admin/applicationRows'
 import { answerWith, NOTE, panel, SESSION, shellPairs, TODAY } from '../admin'
 import type { Entry, Pair } from '../manifest'
@@ -55,7 +55,7 @@ const SHEET = {
     { id: 'sent', type: 'sent', happensAt: '2026-12-08T09:12:00+01:00', status: null, interviewFormat: null, contact: 'Camille Martin', note: null, isByMail: true, mailId: boardMails[0]!.id },
     { id: 'created', type: 'created', happensAt: '2026-12-08T09:03:00+01:00', status: null, interviewFormat: null, contact: null, note: null, isByMail: false, mailId: null },
   ],
-  letter: { state: 'draft', style: 'site', updatedAt: '2026-12-21T09:20:00+01:00' },
+  letter: { id: boardLetters[0]!.id, state: 'draft', style: 'site', updatedAt: '2026-12-21T09:20:00+01:00' },
 } as unknown as ApplicationSheet
 
 const SHEET_PATH = `applications/${applicationId(1)}`
@@ -82,21 +82,11 @@ const sheetPairs: Pair[] = [
   { name: 'trail', board: '.pn >> nth=2', site: panel('Étapes') },
   { name: 'proposal', board: '.tl li >> nth=0', site: page => page.getByRole('main').getByRole('listitem').first() },
   { name: 'proposal button', board: '.tl .ub', site: page => page.getByRole('link', { name: 'Préparer la relance' }) },
+  { name: 'letter button', board: '.ub.pri + .ub', site: page => page.getByRole('main').getByRole('button', { name: 'Lettre', exact: true }) },
+  { name: 'letter link', board: '.tl li >> nth=1 >> a', site: page => page.getByRole('listitem').getByRole('link', { name: 'Ouvrir la lettre' }) },
   { name: 'sent mail', board: '.tl li >> nth=2 >> a', site: page => page.getByRole('link', { name: /^Revoir l’e-mail/ }) },
   { name: 'step', board: '.tl li >> nth=3 >> b', site: page => page.getByText('Offre repérée') },
   { name: 'step text', board: '.tl li >> nth=3 >> small', site: page => page.getByText(/candidature créée/) },
-]
-
-const LETTERS = 'The letters (#253)'
-
-/** “Lettre” keeps its place on a phone, where it shares the row of “Écrire”: hidden rather than taken out. */
-const LETTER_BUTTON = { board: '.acts .ub.pri + .ub', site: '.no-letter' }
-
-/** What the letters will add to the sheet. */
-const sheetLater = [
-  { board: '.act .ub.pri + .ub', issue: LETTERS },
-  { board: '.card + .card .dl dd:nth-of-type(3) a', issue: LETTERS },
-  { board: '.tl li:nth-child(2) > a', issue: LETTERS },
 ]
 
 /** The screens of the applications. */
@@ -145,11 +135,11 @@ export const applicationEntries: Entry[] = [
   },
   {
     board: 'AdminCandidature', url: `/admin/candidatures/${applicationId(1)}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [SHEET_PATH]: SHEET }), masks: [NOTE],
-    pairs: [...shellPairs, ...sheetPairs], later: sheetLater, maxDifference: 0.01,
+    pairs: [...shellPairs, ...sheetPairs], maxDifference: 0.01,
   },
   {
-    board: 'AdminCandidatureMobile', url: `/admin/candidatures/${applicationId(1)}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [SHEET_PATH]: SHEET }), masks: [NOTE, LETTER_BUTTON],
-    pairs: [{ name: 'title', board: 'h1', site: page => page.getByRole('heading', { level: 1 }) }, ...sheetPairs], later: sheetLater, maxDifference: 0.01,
+    board: 'AdminCandidatureMobile', url: `/admin/candidatures/${applicationId(1)}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [SHEET_PATH]: SHEET }), masks: [NOTE],
+    pairs: [{ name: 'title', board: 'h1', site: page => page.getByRole('heading', { level: 1 }) }, ...sheetPairs], maxDifference: 0.01,
   },
   {
     // The session ends while he types: the notes keep their text under the dialog.
@@ -169,6 +159,6 @@ export const applicationEntries: Entry[] = [
       { name: 'reassurance', board: 'dialog .ck', site: page => page.locator('.admin-dialog .admin-check') },
       { name: 'button', board: 'dialog .ub', site: page => page.getByRole('dialog').getByRole('button') },
     ],
-    later: sheetLater, maxDifference: 0.01,
+    maxDifference: 0.01,
   },
 ]

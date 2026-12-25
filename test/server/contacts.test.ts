@@ -163,6 +163,8 @@ describe('the rights of the person', () => {
     // Typed by hand, without a link to the person.
     await database.insert(applicationEvents).values({ applicationId: applicationId(1), type: 'follow-up', note: 'Laissé un message à camille  martin (camille.martin@entreprise-a.example).' })
     await database.update(applications).set({ notes: 'Camille Martin rappelle lundi.', nextAction: 'Relancer Camille Martin', offerText: 'Contact : Camille Martin' }).where(eq(applications.id, applicationId(1)))
+    // An e-mail to somebody else of the same application.
+    await database.insert(mails).values({ applicationId: applicationId(1), contactId: contactId(2), template: 'follow-up', language: 'fr', subject: 'Avec Camille Martin', message: 'Vu avec Camille Martin.', html: '<p>Vu avec Camille Martin.</p>', text: 'Vu avec Camille Martin.' })
     expect((await call('remove', { params })).status).toBe(200)
     const tables = (await database.execute<{ name: string }>(sql`select table_name as name from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE'`)).rows
     expect(tables.length).toBeGreaterThan(12)

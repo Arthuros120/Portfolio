@@ -49,7 +49,7 @@ export const fillBlock = (text: string, application: Pick<LetterApplication, 'jo
  * @returns “Candidature au poste de chef de projet IT (réf. CP-IT-2026-12)”, cut to its bound; the reference is left out
  * when it does not fit.
  */
-export function letterSubject(application: LetterApplication, language: Language): string {
+export function letterSubject(application: Omit<LetterApplication, 'place'>, language: Language): string {
   const words = WORDS[language].subject
   const subject = fillBlock(fill(words[application.kind], { job: '[poste]' }), application)
   const reference = application.offerReference ? fill(words.reference, { reference: application.offerReference }) : ''
