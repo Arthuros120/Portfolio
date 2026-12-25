@@ -141,14 +141,16 @@ const sharedPairs = (board: string): Pair[] => [
   { name: 'enclosure', board: `${board} .pj`, site: onPage('.letter__enclosure') },
 ]
 
+/** What stands under the paragraphs, whose lines the typeface of the machine breaks on the board: only their order is sure. */
+const WRAPPED: Partial<Record<string, Pair['ignored']>> = { 'paragraph': ['height'], 'signature': ['y'], 'enclosure': ['y'], 'field to fill': ['y', 'width', 'height'] }
+
 /** What the style of the site adds. */
 const sitePairs: Pair[] = [
-  ...sharedPairs('.lt'),
+  ...sharedPairs('.lt').map(pair => ({ ...pair, ignored: WRAPPED[pair.name] })),
   { name: 'band', board: '.lt .band', site: onPage('.letter__band') },
   { name: 'role', board: '.lt .role', site: onPage('.letter__name p') },
   { name: 'sender', board: '.lt .me', site: onPage('.letter__sender') },
-  { name: 'field to fill', board: '.lt .ph', site: onPage('.letter__field'), // As wide as its words.
-    ignored: ['width'] },
+  { name: 'field to fill', board: '.lt .ph', site: onPage('.letter__field'), ignored: WRAPPED['field to fill'] },
   { name: 'last line', board: '.lt .pg', site: onPage('.letter__foot') },
 ]
 
