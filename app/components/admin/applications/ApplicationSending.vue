@@ -3,6 +3,7 @@ import type { ApplicationSheet } from '#shared/admin/applicationRows'
 
 // How an application left, with which documents, and its people (Spec 28; mockup V2 board AdminCandidature).
 const props = defineProps<{ sheet: ApplicationSheet }>()
+const emit = defineEmits<{ people: [] }>()
 const { t, day } = useAdminDate()
 
 const sending = computed(() => {
@@ -26,6 +27,15 @@ const letter = computed(() => {
     icon="file-text"
     :title="t('admin.applications.sheet.sending')"
   >
+    <template #action>
+      <button
+        type="button"
+        class="admin-link sending__edit"
+        @click="emit('people')"
+      >
+        {{ t('admin.applications.peopling.open') }}
+      </button>
+    </template>
     <dl class="admin-facts">
       <dt>{{ t('admin.applications.sheet.by') }}</dt>
       <dd>{{ sending }}</dd>
@@ -49,6 +59,11 @@ const letter = computed(() => {
 </template>
 
 <style lang="scss" scoped>
+.admin .sending__edit {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
 .sending__person {
   grid-column: 2;
 }

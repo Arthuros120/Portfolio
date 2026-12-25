@@ -126,6 +126,11 @@ onBeforeUnmount(() => clearTimeout(timer))
       }
     }
 
+    // Two buttons, or four: two on a row (board AdminContactMobile).
+    &:has(> :nth-child(2):last-child, > :nth-child(4):last-child) > * {
+      grid-column: span 3;
+    }
+
     // Five buttons: the first two share a row.
     &:has(> :nth-child(5)) > :nth-child(-n + 2) {
       grid-column: span 3;

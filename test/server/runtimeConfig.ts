@@ -5,6 +5,7 @@ export const runtimeConfig = {
   databaseUrl: '',
   appSecret: 'a-secret-of-the-tests-long-enough-to-seal',
   ipHashKey: 'a-key-of-the-tests',
+  suppressionKey: 'another-key-of-the-tests',
   adminSetupToken: '',
   adminOrigin: 'https://site.example',
   session: { name: '__Host-session', maxAge: 43_200, cookie: { sameSite: 'strict', httpOnly: true, secure: true, path: '/' } },

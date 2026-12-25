@@ -3,7 +3,7 @@ import { z } from 'zod'
 // The pieces the `zod` schemas of the private area share (Spec 21, “Access control”): every text has a bound.
 
 /** A PostgreSQL text cannot hold this character: refused here, it does not end as an error of the database. */
-const NO_NULL = /^[^\0]*$/
+export const NO_NULL = /^[^\0]*$/
 
 /**
  * A text that must be given.

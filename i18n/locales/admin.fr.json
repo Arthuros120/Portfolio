@@ -307,9 +307,6 @@
           "day": "{action}, le {day}",
           "dayAt": "{action}, le {day} à {time}"
         },
-        "notes": "Notes",
-        "notesHint": "Rien de sensible : ni adresse privée, ni téléphone personnel.",
-        "saved": "Notes enregistrées.",
         "by": "Par",
         "cv": "CV",
         "letter": "Lettre",
@@ -445,8 +442,119 @@
         "day": "Envoyée le",
         "action": "Noter la relance",
         "failure": "Relance non notée. Réessaie."
+      },
+      "peopling": {
+        "open": "Contacts…",
+        "title": "Contacts de la candidature",
+        "present": "Sur cette candidature",
+        "main": "Contact principal",
+        "makeMain": "Rendre principal",
+        "makeMainOf": "Rendre principal : {name}",
+        "remove": "Retirer",
+        "removeOf": "Retirer {name} de la candidature",
+        "search": "Chercher dans le carnet",
+        "add": "Ajouter {name}",
+        "none": "Personne d’autre ne correspond.",
+        "book": "Ouvrir le carnet pour l’ajouter",
+        "failure": "Pas enregistré. Réessaie.",
+        "unread": "Le carnet n’a pas pu être lu. Réessaie."
       }
     },
-    "modify": "Modifier"
+    "modify": "Modifier",
+    "notes": {
+      "label": "Notes",
+      "hint": "Rien de sensible : ni adresse privée, ni téléphone personnel.",
+      "saved": "Notes enregistrées."
+    },
+    "contacts": {
+      "what": "le carnet de contacts",
+      "new": "Nouveau contact",
+      "open": "Ouvrir la fiche de {name}",
+      "added": "{name} est dans le carnet.",
+      "search": "Rechercher un contact",
+      "searchHint": "Nom ou entreprise",
+      "filters": "Contacts par statut de leur candidature",
+      "all": "Tous",
+      "column": {
+        "person": "Contact",
+        "status": "Candidature",
+        "mail": "Dernier e-mail"
+      },
+      "field": {
+        "name": "Prénom et nom",
+        "nameHelp": "Le prénom puis le nom, séparés par une espace",
+        "firstName": "Prénom",
+        "lastName": "Nom",
+        "email": "Adresse professionnelle",
+        "company": "Entreprise",
+        "role": "Rôle",
+        "language": "Langue",
+        "source": "Source de l’adresse",
+        "sourceRequired": "Source de l’adresse (obligatoire)"
+      },
+      "language": {
+        "fr": "Français",
+        "en": "Anglais"
+      },
+      "mail": {
+        "application": "Candidature",
+        "first-contact": "Premier contact",
+        "follow-up": "Relance",
+        "thank-you": "Merci"
+      },
+      "sent": {
+        "application": "Candidature envoyée",
+        "first-contact": "Premier contact envoyé",
+        "follow-up": "Relance envoyée",
+        "thank-you": "Merci envoyé"
+      },
+      "letter": {
+        "draft": "Lettre de motivation en brouillon",
+        "exported": "Lettre de motivation exportée",
+        "sent": "Lettre de motivation envoyée"
+      },
+      "noMail": "Aucun",
+      "noApplication": "Aucune",
+      "taken": "Cette adresse est déjà dans le carnet.",
+      "refused": "Cette adresse ne peut pas être ajoutée.",
+      "shown": "{shown} contact affiché sur {total} | {shown} contacts affichés sur {total}",
+      "next": "Suivants",
+      "empty": {
+        "title": "Aucun contact pour l’instant",
+        "text": "Ajoute le premier avec la ligne du dessus : son nom, son adresse professionnelle, son entreprise, et où tu as trouvé l’adresse.",
+        "textPhone": "Ajoute le premier avec les champs du dessous : son nom, son adresse professionnelle, son entreprise, et où tu as trouvé l’adresse."
+      },
+      "none": {
+        "title": "Aucun contact ne correspond"
+      },
+      "sheet": {
+        "what": "le contact",
+        "title": "Contact",
+        "person": "La personne",
+        "history": "Historique",
+        "export": "Exporter",
+        "remove": "Supprimer",
+        "applications": "Candidature | Candidatures",
+        "noApplication": "Aucune",
+        "sentOn": "envoyée le {day}",
+        "notSent": "pas encore envoyée",
+        "created": "Contact créé",
+        "openApplication": "Ouvrir la candidature",
+        "retention": "Supprimé automatiquement le {day} sans nouvel échange (trois ans).",
+        "exportFailed": "Export impossible. Rien n’a été téléchargé : réessaie."
+      },
+      "editing": {
+        "title": "Modifier le contact",
+        "action": "Enregistrer",
+        "failure": "Pas enregistré. Ce que tu as tapé est toujours là.",
+        "sourceHint": "Où tu l’as trouvée : elle est imprimée dans le premier e-mail d’une candidature spontanée."
+      },
+      "removing": {
+        "title": "Supprimer ce contact ?",
+        "text": "{name} disparaît du carnet, avec ses e-mails et ses lettres. Ses candidatures restent, et son nom complet y est effacé ; un prénom seul dans tes notes y reste. Rien ne peut faire revenir cette fiche.",
+        "action": "Supprimer le contact",
+        "failure": "Suppression impossible. Le contact n’a pas bougé : réessaie."
+      }
+    }
   }
 }

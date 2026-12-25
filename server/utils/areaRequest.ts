@@ -27,8 +27,8 @@ export function relyingParty(): { rpID: string, rpName: string } {
  * @returns False on staging, and in production until Arthur opens it.
  */
 export function isAreaOpen(): boolean {
-  const { databaseUrl, ipHashKey, appSecret } = useRuntimeConfig()
-  return Boolean(databaseUrl && ipHashKey && appSecret)
+  const { databaseUrl, ipHashKey, suppressionKey, appSecret } = useRuntimeConfig()
+  return Boolean(databaseUrl && ipHashKey && suppressionKey && appSecret)
 }
 
 /**

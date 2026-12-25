@@ -79,7 +79,6 @@ const RouteLink = resolveComponent('NuxtLink')
         <th
           v-if="to"
           scope="col"
-          class="table__open"
         >
           <span class="admin-hidden">{{ t('admin.open') }}</span>
         </th>
@@ -140,10 +139,6 @@ const RouteLink = resolveComponent('NuxtLink')
   tr:last-child td {
     border-bottom: 0;
   }
-}
-
-.table__open {
-  width: 8%;
 }
 
 // The name of a row and the small line under it, wherever they are.

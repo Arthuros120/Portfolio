@@ -15,6 +15,7 @@ const lines = computed(() => sheet.value ? trailLines(sheet.value, new Date(), w
 const isMarking = ref(false)
 const isInterviewing = ref(false)
 const isEditing = ref(false)
+const isPeopling = ref(false)
 const isRemoving = ref(false)
 const isNoting = ref(false)
 const proposed = ref<ApplicationStatus>('sent')
@@ -108,7 +109,7 @@ async function remove() {
       </template>
     </template>
     <template #skeleton>
-      <div class="sheet">
+      <div class="admin-columns">
         <AdminSkeleton
           v-for="panel in 2"
           :key="panel"
@@ -118,13 +119,16 @@ async function remove() {
       </div>
     </template>
     <template v-if="sheet">
-      <div class="sheet">
+      <div class="admin-columns">
         <div class="sheet__column">
           <ApplicationOffer
             :sheet="sheet"
             @edit="isEditing = true"
           />
-          <ApplicationSending :sheet="sheet" />
+          <ApplicationSending
+            :sheet="sheet"
+            @people="isPeopling = true"
+          />
         </div>
         <ApplicationTrail
           :lines="lines"
@@ -144,6 +148,11 @@ async function remove() {
       />
       <ApplicationEdit
         v-model:open="isEditing"
+        :sheet="sheet"
+        @saved="load"
+      />
+      <ApplicationPeople
+        v-model:open="isPeopling"
         :sheet="sheet"
         @saved="load"
       />
@@ -181,16 +190,6 @@ async function remove() {
 </template>
 
 <style lang="scss" scoped>
-.sheet {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-
-  @media (width <= 43.75rem) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .sheet__column {
   display: grid;
   gap: 0.75rem;

@@ -6,24 +6,26 @@ const props = defineProps<{
   fields: QuickAddField[]
   /** What to do; it throws when it fails. */
   run: () => Promise<void>
+  /** Says a refusal of its own; undefined for the usual ones. */
+  failure?: (error: unknown, t: (key: string) => string) => string | undefined
 }>()
 const { t } = useI18n()
 const id = useId()
 const first = useTemplateRef<HTMLInputElement[]>('inputs')
 const isPending = ref(false)
-const failure = ref('')
+const refusal = ref('')
 
 /** Adds the entry, then empties the fields and goes back to the first one, ready for the next. */
 async function add() {
   isPending.value = true
-  failure.value = ''
+  refusal.value = ''
   try {
     await props.run()
     values.value = {}
     focus()
   }
   catch (error) {
-    if (!(error instanceof PasskeyDismissed)) failure.value = quickAddFailure(error, t)
+    if (!(error instanceof PasskeyDismissed)) refusal.value = props.failure?.(error, t) ?? quickAddFailure(error, t)
   }
   isPending.value = false
 }
@@ -73,9 +75,9 @@ defineExpose({ focus })
       :pending="isPending"
     />
     <AdminMessage
-      v-if="failure"
+      v-if="refusal"
       class="quick__failure"
-      :text="failure"
+      :text="refusal"
     />
   </form>
 </template>
