@@ -81,6 +81,11 @@
   }
 }
 
+// Out of view, they wait (issue 230).
+.path-scene[data-away="true"] :is(.scene-bubble, .scene-bubble__dots span) {
+  animation-play-state: paused;
+}
+
 @keyframes scene-bubble-hop {
   0%,
   60%,
@@ -176,6 +181,6 @@
   }
 }
 
-:global(html.reduce-motion) :is(.scene-bubble, .scene-bubble__dots span, .scene-bubble-full) {
+html.reduce-motion :is(.scene-bubble, .scene-bubble__dots span, .scene-bubble-full) {
   animation: none;
 }

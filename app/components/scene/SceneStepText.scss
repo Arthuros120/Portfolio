@@ -136,27 +136,47 @@
   margin: 0.35rem 0 0;
 
   &--call {
+    // Keeps the call's halo, which sits behind its button, in front of the scene.
+    isolation: isolate;
     margin: 0.8rem 0 0.5rem;
   }
 }
 
 // At the final port of call, the way to the contact port calls softly (Spec 09); still with reduced motion.
-.step-text__contact {
-  animation: step-text-call 2.4s ease-in-out infinite;
+// `:deep`: a button that is a link does not carry this component's scope.
+.step-text__actions--call :deep(.step-text__contact) {
+  position: relative;
+
+  // Its halo is a layer behind it that grows and fades: an animated shadow is painted again at each frame (issue 230).
+  &::before {
+    position: absolute;
+    z-index: -1;
+    inset: -0.45rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--site-accent) 55%, transparent);
+    content: "";
+    pointer-events: none;
+    animation: step-text-call 2.4s ease-in-out infinite;
+  }
+}
+
+.path-scene[data-away="true"] .step-text__actions--call :deep(.step-text__contact)::before {
+  animation-play-state: paused;
 }
 
 @keyframes step-text-call {
+  // About the size of the button, which hides it.
   0%,
-  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--site-accent) 55%, transparent); }
-  50% { box-shadow: 0 0 0 0.45rem color-mix(in srgb, var(--site-accent) 0%, transparent); }
+  100% { transform: scale(0.89, 0.69); }
+  50% { opacity: 0; transform: scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .step-text__contact { animation: none; }
+  .step-text__actions--call :deep(.step-text__contact)::before { content: none; }
 }
 
-:global(html.reduce-motion) .step-text__contact {
-  animation: none;
+html.reduce-motion .step-text__actions--call :deep(.step-text__contact)::before {
+  content: none;
 }
 
 .step-text__more {

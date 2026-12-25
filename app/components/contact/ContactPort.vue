@@ -7,12 +7,17 @@ defineProps<{
   /** Whether the message in a bottle has left. */
   sent: boolean
 }>()
+
+const root = useTemplateRef<HTMLElement>('root')
+const away = useOutOfView(root)
 </script>
 
 <template>
   <div
+    ref="root"
     class="port"
     :class="{ 'port--sent': sent }"
+    :data-away="away"
     aria-hidden="true"
   >
     <SvgoContactPort />
@@ -130,6 +135,11 @@ defineProps<{
 .port--sent .port__bottle {
   opacity: 1;
   animation: port-bottle 3s cubic-bezier(0.3, 0.5, 0.3, 1) both;
+}
+
+// Out of view, the loops wait (issue 230); the boat's arrival and the bottle play once and are left alone.
+.port[data-away="true"] :is(.port__swell, .port__boat-rock, .port__beam) {
+  animation-play-state: paused;
 }
 
 @keyframes port-beam {
