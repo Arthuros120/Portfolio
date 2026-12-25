@@ -1,6 +1,8 @@
-import type { Browser, Page } from '@playwright/test'
+import type { Browser, Locator, Page } from '@playwright/test'
 import { openBoard, findBoard, stopMotion } from '../../scripts/mockup/boards'
-import type { Entry, KnownDifference } from './manifest'
+import { audit } from './audit'
+import type { AuditRow } from './audit'
+import type { Entry } from './manifest'
 import { compareMeasures, measure } from './measure'
 import type { Property } from './measure'
 
@@ -24,6 +26,27 @@ async function screenSize(board: Page) {
 }
 
 /**
+ * Scrolls the site until an element stands at the height it has on the board.
+ * @param board The element on the board.
+ * @param site The element on the site.
+ */
+async function align(board: Locator, site: Locator) {
+  const height = await board.evaluate(element => element.getBoundingClientRect().y)
+  await site.evaluate(async (element, target) => {
+    // Several times: what comes near the screen takes its real height only then, and pushes the element.
+    for (let still = 0; still < 5; still++) {
+      const gap = element.getBoundingClientRect().y - target
+      if (Math.abs(gap) > 0.5) {
+        const before = window.scrollY
+        window.scrollBy({ top: gap, behavior: 'instant' })
+        if (window.scrollY !== before) still = 0
+      }
+      await new Promise(resolve => setTimeout(resolve, 100))
+    }
+  }, height)
+}
+
+/**
  * Opens the board and the screen of an entry in the same browser, at the same size.
  * @param browser The browser.
  * @param entry The entry.
@@ -38,12 +61,18 @@ export async function openSides(browser: Browser, entry: Entry): Promise<Sides> 
   await boardPage.setViewportSize(viewport)
   const sitePage = await browser.newPage({ ...options, viewport, baseURL: 'http://localhost:4173' })
   if (entry.date) await sitePage.clock.setFixedTime(new Date(entry.date))
-  // Seen already, so that it covers nothing: its own boards take it back.
-  await sitePage.addInitScript(() => localStorage.setItem('cookie-notice', 'seen'))
+  // Seen already, so that it covers nothing.
+  if (!entry.firstVisit) await sitePage.addInitScript(() => localStorage.setItem('cookie-notice', 'seen'))
   await entry.prepare?.(sitePage)
   await sitePage.goto(entry.url)
-  await sitePage.waitForFunction(() => Boolean((document.querySelector('#__nuxt') as { __vue_app__?: unknown } | null)?.__vue_app__))
+  // The static error pages hold no app to wait for.
+  await sitePage.waitForFunction(() => {
+    const root = document.querySelector('#__nuxt') as { __vue_app__?: unknown } | null
+    return !root || Boolean(root.__vue_app__)
+  })
   await sitePage.waitForLoadState('networkidle')
+  const aligned = entry.pairs.find(({ name }) => name === entry.aligned)
+  if (aligned) await align(boardPage.locator(aligned.board).first(), aligned.site(sitePage).first())
   await entry.act?.(sitePage)
   await sitePage.evaluate(() => document.fonts.ready)
   await stopMotion(sitePage)
@@ -54,7 +83,7 @@ export async function openSides(browser: Browser, entry: Entry): Promise<Sides> 
  * Measures every pair of an entry on both sides.
  * @param sides The two pages.
  * @param entry The entry.
- * @returns The properties that differ, the known ones included.
+ * @returns The properties that differ.
  */
 export async function findDifferences(sides: Sides, entry: Entry): Promise<Difference[]> {
   const found: Difference[] = []
@@ -77,24 +106,21 @@ export async function findDifferences(sides: Sides, entry: Entry): Promise<Diffe
 }
 
 /**
- * Sorts the differences found from those the audit already holds.
- * @param differences What the comparison found.
- * @param known What the entry declares.
- * @returns The new differences, and the declared ones that are gone, as sentences.
+ * Finds the row of the audit that explains a difference.
+ * @param board The board compared.
+ * @param difference The difference found.
+ * @returns The row; nothing when the difference is new.
  */
-export function judge(differences: Difference[], known: KnownDifference[] = []) {
-  /**
-   * Finds whether a property of a pair is declared.
-   * @param difference The difference found.
-   * @returns True when the entry holds it.
-   */
-  const declared = (difference: Difference) =>
-    known.some(({ pair, properties }) => pair === difference.pair && properties.includes(difference.property))
-  return {
-    fresh: differences.filter(difference => !declared(difference))
-      .map(({ pair, property, expected, found }) => `${pair}: ${property} is ${found} on the site, ${expected} on the board`),
-    gone: known.flatMap(({ pair, properties }) => properties
-      .filter(property => !differences.some(difference => difference.pair === pair && difference.property === property))
-      .map(property => `${pair}: ${property} matches the board now, remove it from "known"`)),
-  }
+export function explain(board: string, difference: Difference): AuditRow | undefined {
+  return audit.find(row => (!row.boards || row.boards.includes(board)) && row.covers[difference.pair]?.includes(difference.property))
+}
+
+/**
+ * Writes a difference for whoever reads the result.
+ * @param difference The difference.
+ * @returns One sentence.
+ */
+export function describe(difference: Difference): string {
+  const { pair, property, expected, found } = difference
+  return `${pair}: ${property} is ${found} on the site, ${expected} on the board`
 }
