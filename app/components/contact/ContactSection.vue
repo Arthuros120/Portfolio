@@ -141,7 +141,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
             {{ paragraph }}
           </p>
         </div>
-        <p
+        <div
           v-if="cvLink"
           class="contact__cv"
         >
@@ -154,7 +154,15 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
               aria-hidden="true"
             />{{ t('hero.cv') }} <span class="contact__cv-details">({{ cvLink.details }})</span>
           </a>
-        </p>
+          <span
+            v-if="cvLink.updated"
+            class="contact__cv-date"
+          ><time :datetime="cvLink.updated.date">{{ cvLink.updated.text }}</time></span>
+          <LazyCvFormats
+            class="contact__cv-formats"
+            :links="cvLink.others"
+          />
+        </div>
         <ul
           v-if="links.length"
           class="contact__social"

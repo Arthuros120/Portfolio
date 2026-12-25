@@ -126,6 +126,11 @@
   }
 }
 
+.hero-cv-details {
+  color: var(--ui-text-muted);
+  font-weight: 400;
+}
+
 // The floating return to the scene (mockup board Main `.totop`): bottom right, under the dialogs and the sea crossing,
 // only its boat on phones (the name stays for assistive technology).
 .to-scene {

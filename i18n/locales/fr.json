@@ -232,12 +232,19 @@
   },
   "cv": {
     "label": "Télécharger le CV ({details})",
-    "pdfIn": "PDF en {language}",
-    "language": {
-      "fr": "français",
-      "en": "anglais"
+    "updated": "Mis à jour le {date}",
+    "details": "PDF, {size} Ko",
+    "longDetails": "PDF, {pages} pages, {size} Ko",
+    "others": "Autres formats",
+    "formats": {
+      "site-full": "Version complète",
+      "ats-one-page": "Version ATS, une page",
+      "ats-full": "Version ATS complète"
     },
-    "updated": "Mis à jour le {date}"
+    "styles": {
+      "site": "Style du site",
+      "ats": "Pour les logiciels de recrutement"
+    }
   },
   "legal": {
     "title": "Mentions légales",

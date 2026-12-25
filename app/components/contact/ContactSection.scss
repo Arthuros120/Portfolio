@@ -166,6 +166,12 @@
   font-size: 0.8125rem;
 }
 
+// On its own line, from the left edge of the card: its list is nearly as wide as the card, and would leave the page.
+.contact__cv-formats {
+  flex: 0 0 100%;
+  margin-top: 0.25rem;
+}
+
 // What the mail app opens on (mockup `.ct-dr`): a dashed page, the address, the subject, the first lines.
 .contact__draft {
   margin: 1rem 0 0;

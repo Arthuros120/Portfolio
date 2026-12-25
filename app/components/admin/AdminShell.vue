@@ -14,6 +14,12 @@ const counts = shallowRef<MenuCounts | null>(null)
 async function readCounts() {
   counts.value = await request<MenuCounts>('menu').catch(() => counts.value)
 }
+/**
+ * Finds the count of an entry of the menu.
+ * @param entry The entry.
+ * @returns Its count; nothing when it has none, or when it is not read yet.
+ */
+const countOf = (entry: AdminMenuEntry) => (typeof entry.count === 'number' ? entry.count : entry.count && counts.value?.[entry.count])
 watch(() => route.path, readCounts, { immediate: true })
 
 /** Asks the site again when he comes back to the tab: a session revoked meanwhile must not leave its screen open. */
@@ -105,9 +111,9 @@ async function leave() {
           <AdminIcon :name="entry.icon" />
           {{ t(`admin.menu.${entry.key}`) }}
           <span
-            v-if="entry.count && counts?.[entry.count]"
+            v-if="countOf(entry)"
             class="side__count"
-          >{{ counts[entry.count] }}</span>
+          >{{ countOf(entry) }}</span>
         </NuxtLink>
       </nav>
       <div class="side__session">

@@ -29,6 +29,7 @@ export const audit: AuditRow[] = [
       'stop year': ['colour'],
       'setting note': ['colour'],
       'note': ['colour'],
+      'format details': ['colour'],
     },
   },
   {
