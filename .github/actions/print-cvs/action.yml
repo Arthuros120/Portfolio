@@ -1,0 +1,15 @@
+# Prints the eight CVs from the build in `.output` and checks them (Spec 23, issue 246): the files are then in `.cv/`,
+# where the Docker build takes them. The build must hold the print pages (PRINT_PAGES or E2E_FIXTURES).
+name: Print the CVs
+description: Prints the CVs of the build in .output to .cv/ and checks them
+
+runs:
+  using: composite
+  steps:
+    # Never from the cache of the test jobs: this browser also runs in the workflows that publish the image.
+    - shell: bash
+      run: pnpm exec playwright install --with-deps --only-shell chromium
+    - shell: bash
+      run: sudo apt-get install -y --no-install-recommends poppler-utils
+    - shell: bash
+      run: pnpm cv:print

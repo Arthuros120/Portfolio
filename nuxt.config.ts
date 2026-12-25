@@ -63,10 +63,10 @@ export default defineNuxtConfig({
     '/mentions-legales': { robots: false },
     '/en/legal-notice': { robots: false },
     // Cache rules of the node server (Spec 15, decision 53): hashed build files never change; pages, robots and
-    // sitemaps change with each release, so they are checked again on every visit; media for a day.
+    // sitemaps change with each release, so they are checked again on every visit, and so are the CVs, which Arthur may
+    // withdraw; media for a day.
     '/**': { headers: { 'cache-control': 'no-cache' } },
     '/_nuxt/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
-    '/cv/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/projects/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/about/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/og/**': { headers: { 'cache-control': 'public, max-age=86400' } },

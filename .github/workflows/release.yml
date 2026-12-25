@@ -32,6 +32,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.tag || github.ref }}
+          persist-credentials: false
       # A manual run publishes a version tag only, never a branch's head.
       - name: Check the version tag
         env:
@@ -47,6 +48,11 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      # The CVs are printed here, by a browser the image never holds (Spec 23), then packed by the build of the image.
+      - run: pnpm build
+        env:
+          PRINT_PAGES: 'true'
+      - uses: ./.github/actions/print-cvs
       - uses: docker/setup-buildx-action@v4
       # Strict build: no ALLOW_PLACEHOLDERS, so the content guard (Spec 14) stops a release that still has a marker.
       - name: Build the image
