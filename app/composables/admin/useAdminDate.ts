@@ -1,6 +1,9 @@
 /** One minute, in milliseconds. */
 const MINUTE = 60_000
 
+/** One day, in milliseconds. */
+const DAY = 24 * 60 * MINUTE
+
 /**
  * Writes the dates of the private area as its mockup does, at the time of the device.
  * @returns What writes them, from the ISO strings of the server.
@@ -21,11 +24,35 @@ export function useAdminDate() {
   const day = (date: string) => formats.day.format(new Date(date))
 
   /**
+   * Writes a day of the months around, without its year.
+   * @param date The date.
+   * @returns “21/12”.
+   */
+  const dayMonth = (date: string) => formats.shortDay.format(new Date(date))
+
+  /**
+   * Writes an hour.
+   * @param date The date.
+   * @returns “09:12”.
+   */
+  const time = (date: string) => formats.time.format(new Date(date))
+
+  /**
+   * Counts the days from today to a date. Counted on the calendar, so that a change of clocks does not lose one.
+   * @param date The date.
+   * @returns The number of days, negative in the past.
+   */
+  function daysAhead(date: string) {
+    const [then, now] = [new Date(date), new Date()].map(moment => Date.UTC(moment.getFullYear(), moment.getMonth(), moment.getDate()))
+    return (then! - now!) / DAY
+  }
+
+  /**
    * Writes a moment for a column.
    * @param date The date.
    * @returns “21/12 09:12”.
    */
-  const short = (date: string) => t('admin.date.short', { day: formats.shortDay.format(new Date(date)), time: formats.time.format(new Date(date)) })
+  const short = (date: string) => t('admin.date.short', { day: dayMonth(date), time: time(date) })
 
   /**
    * Writes a moment inside a sentence.
@@ -34,8 +61,8 @@ export function useAdminDate() {
    * @returns “aujourd’hui à 09:02”, “à 09:02” or “le 20/12 à 18:01”.
    */
   function moment(date: string, isTodaySaid = true) {
-    const time = formats.time.format(new Date(date))
-    return day(date) === formats.day.format(new Date()) ? t(`admin.date.${isTodaySaid ? 'today' : 'time'}`, { time }) : t('admin.date.day', { day: formats.shortDay.format(new Date(date)), time })
+    const values = { time: time(date) }
+    return day(date) === formats.day.format(new Date()) ? t(`admin.date.${isTodaySaid ? 'today' : 'time'}`, values) : t('admin.date.day', { day: dayMonth(date), ...values })
   }
 
   /**
@@ -49,5 +76,5 @@ export function useAdminDate() {
     return minutes < 60 ? t('admin.date.minutesAgo', { count: minutes }) : t('admin.date.hoursAgo', { count: Math.floor(minutes / 60) })
   }
 
-  return { day, short, moment, ago }
+  return { t, day, dayMonth, time, daysAhead, short, moment, ago }
 }

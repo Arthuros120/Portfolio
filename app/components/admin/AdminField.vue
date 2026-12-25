@@ -50,8 +50,8 @@ const hasCounter = computed(() => !!props.limit && model.value.length > props.li
         :is="rows ? 'textarea' : 'input'"
         :id="id"
         v-bind="{ ...$attrs, class: undefined }"
-        class="field__input"
-        :class="{ 'field__input--wrong': error }"
+        class="admin-input"
+        :class="{ 'admin-input--wrong': error }"
         :type="rows ? undefined : type"
         :rows="rows"
         :maxlength="limit"
@@ -105,35 +105,6 @@ const hasCounter = computed(() => !!props.limit && model.value.length > props.li
 .field__hint {
   color: var(--ui-text-muted);
   font-size: 0.75rem;
-}
-
-.field__input {
-  display: block;
-  width: 100%;
-  min-height: 2.75rem;
-  margin: 0;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--ui-border-accented);
-  border-radius: 0.5rem;
-  background: var(--ui-bg);
-  color: var(--ui-text-highlighted);
-  font-size: 0.875rem;
-  line-height: 1.5;
-  resize: none;
-
-  &:focus-visible {
-    outline: 2px solid var(--ui-primary);
-    outline-offset: 1px;
-  }
-
-  &--wrong {
-    border-color: var(--admin-warning);
-  }
-
-  // Safari on iPhone zooms on a field whose text is under 16 px.
-  @media (pointer: coarse) {
-    font-size: 1rem;
-  }
 }
 
 .field__error {

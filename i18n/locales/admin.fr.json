@@ -183,6 +183,97 @@
           "drafted": "Brouillon de lettre demandé"
         }
       }
+    },
+    "quickAdd": {
+      "title": "Ajout rapide",
+      "action": "Ajouter",
+      "refused": "Pas enregistré : un des champs n’est pas valable. Ce que tu as tapé est toujours là."
+    },
+    "applications": {
+      "what": "les candidatures",
+      "new": "Nouvelle candidature",
+      "list": "Candidatures",
+      "open": "Ouvrir la candidature {job}",
+      "added": "« {job} » est ajoutée, « À préparer ».",
+      "search": "Rechercher une candidature",
+      "searchHint": "Poste ou entreprise",
+      "filters": "Candidatures par statut",
+      "all": "Toutes",
+      "status": {
+        "to-prepare": "À préparer",
+        "sent": "Envoyée",
+        "answered": "Réponse reçue",
+        "interview": "Entretien",
+        "offer": "Proposition",
+        "closed": "Close"
+      },
+      "filter": {
+        "to-prepare": "À préparer",
+        "sent": "Envoyées",
+        "answered": "Réponse reçue",
+        "interview": "Entretien",
+        "offer": "Proposition",
+        "closed": "Closes"
+      },
+      "outcome": {
+        "accepted": "Acceptée",
+        "refused": "Refusée",
+        "declined": "Déclinée par toi",
+        "no-answer": "Sans réponse",
+        "withdrawn": "Retirée"
+      },
+      "contract": {
+        "cdi": "CDI",
+        "cdd": "CDD",
+        "freelance": "mission",
+        "interim": "intérim"
+      },
+      "way": {
+        "site-mail": "e-mail du site",
+        "own-mail": "ta messagerie",
+        "form": "site carrière",
+        "linkedin": "LinkedIn",
+        "other": "autre voie"
+      },
+      "column": {
+        "job": "Poste",
+        "status": "Statut",
+        "sent": "Envoyée",
+        "contact": "Contact",
+        "next": "Prochaine action"
+      },
+      "field": {
+        "company": "Entreprise",
+        "offerUrl": "Adresse de l’offre",
+        "offerUrlHint": "Adresse de l’offre (si elle existe)",
+        "offerUrlHelp": "L’adresse complète, qui commence par http:// ou https://",
+        "offerSource": "Où tu l’as trouvée"
+      },
+      "notSent": "Pas encore",
+      "followUps": "{count} relance | {count} relances",
+      "noContact": "Aucun",
+      "noAction": "Aucune",
+      "action": {
+        "since": "{action} · depuis le {day}",
+        "today": "{action} · aujourd’hui",
+        "todayAt": "{action} · aujourd’hui à {time}",
+        "day": "{action} le {day}",
+        "dayAt": "{action} le {day} à {time}"
+      },
+      "shown": "{shown} candidature affichée sur {total} | {shown} candidatures affichées sur {total}",
+      "next": "Suivantes",
+      "empty": {
+        "title": "Aucune candidature pour l’instant",
+        "text": "Ajoute la première avec la ligne du dessus : le poste et l’entreprise suffisent. Elle arrivera ici, « À préparer ».",
+        "textPhone": "Ajoute la première avec les champs du dessous : le poste et l’entreprise suffisent. Elle arrivera ici, « À préparer »."
+      },
+      "none": {
+        "title": "Aucune candidature ne correspond",
+        "search": "Rien pour « {search} ».",
+        "filter": "Rien dans « {filter} ».",
+        "both": "Rien pour « {search} » dans « {filter} ».",
+        "all": "Tout afficher"
+      }
     }
   }
 }
