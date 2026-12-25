@@ -125,7 +125,9 @@ jobs:
         with:
           ref: ${{ steps.version.outputs.tag }}
           path: release
-      # The cloud key is of no use to the packages installed here: they never see it.
+      # The cloud key is of no use to the packages of the release: they are installed without running any of their code,
+      # then run in a container that holds the address of the database and nothing else of this job. Unsetting the key
+      # would not do: a program can read the environment of the shell that started it.
       - name: Install what the migrations need
         if: vars.ENABLE_PRIVATE_AREA == 'true'
         env: { SCW_ACCESS_KEY: '', SCW_SECRET_KEY: '', AWS_ACCESS_KEY_ID: '', AWS_SECRET_ACCESS_KEY: '', TF_VAR_private_area_secrets: '' }
@@ -135,6 +137,7 @@ jobs:
         run: |
           url=$(terraform -chdir=environments/production output -raw migration_url)
           echo "::add-mask::$url"
-          env -u SCW_ACCESS_KEY -u SCW_SECRET_KEY -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY -u TF_VAR_private_area_secrets \
-            MIGRATION_DATABASE_URL="$url" node ../release/server/database/migrate.ts
+          MIGRATION_DATABASE_URL="$url" docker run --rm --user node --cap-drop ALL --security-opt no-new-privileges \
+            --env MIGRATION_DATABASE_URL --volume "$PWD/../release:/release:ro" --workdir /release \
+            "node:$(node --version | tr -d v)-alpine" node server/database/migrate.ts
       - run: terraform -chdir=environments/production apply -auto-approve -lock-timeout=5m
