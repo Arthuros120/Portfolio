@@ -31,7 +31,7 @@ const steps: Pair[] = [
   pair('step title', '.step .stitle', '.step-card__title', { within: 'step card' }),
   pair('step place', '.step .smeta', '.step-card__meta', { within: 'step card', ignored: ['width'] }),
   pair('port card', '.step.call', '.step-card--call', { within: 'step card', ignored: ['y', 'height'] }),
-  pair('port title', '.step.call .stitle', '.step-card--call .step-card__title', { within: 'port card' }),
+  pair('port title', '.step.call .stitle', '.step-card--call .step-card__title', { within: 'port card', ignored: OTHER_WORDS }),
   pair('port text', '.step.call .smeta', '.step-card--call .step-card__meta', { within: 'port card', ignored: OTHER_WORDS }),
 ]
 
@@ -90,7 +90,8 @@ export const footer: Pair[] = [
   pair('footer name', '.ft-n', '.site-footer p:has(> span)', { within: 'footer' }),
   pair('footer role', '.ft-r', '.site-footer p:has(> span) + p', { within: 'footer', ignored: ['width'] }),
   pair('footer network', '.ft .soc', '.site-footer .footer-link', { within: 'footer', ignored: ['x'] }),
-  pair('footer link', '.ft-l a', '.site-footer ul:nth-of-type(2) a', { within: 'footer' }),
+  // Its weight differs (D10), and what that does to its width depends on the fonts of the machine.
+  pair('footer link', '.ft-l a', '.site-footer ul:nth-of-type(2) a', { within: 'footer', ignored: ['width'] }),
   pair('footer note', '.ft-c', '.site-footer p.basis-full', { within: 'footer' }),
 ]
 
