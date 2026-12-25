@@ -6,7 +6,7 @@ Specs 21 to 26 and 28 to 30. The brand kit (Spec 27) has no board of its own on 
 
 Status: **validated by Arthur on 2026-12-24** (`docs/specs/README.md`: decision 95 for the V2 as planned, decision 100 for
 the resources screen and the review of the controls; the earlier decisions are 66, 69 to 74, 78 to 80, 82 and 90 to 92).
-The nine boards of 2026-12-25 (the screens that were missing, decision 101) are drawn and **wait for his validation**.
+The nine boards of 2026-12-25 (the screens that were missing, decision 101) were **validated by Arthur the same day**.
 His open calls are in the open topics of that README. Choices marked **Recommendation (V2)** in the specs are the specs'
 own: follow them unless he says otherwise.
 
@@ -86,14 +86,14 @@ on déplie les projets”, “revois si les outils sont dans les bonne catégori
 
 Arthur started the development of the V2 on 2026-12-25 (“Commence le développement de la V2”). The specs described states
 that no board showed; they are drawn before the code so that no screen is invented while coding (README decision 101).
-**Drawn, waiting for Arthur’s validation.** Nothing is redrawn: each board is cut from the existing ones.
+**Validated by Arthur on 2026-12-25** (his answer: “Oui, je valide les neuf”). Nothing is redrawn: each board is cut from the existing ones.
 
 A board that shows several states starts with the real screen, at its size, in its main state (`data-mockup="screen"`,
 with a fixed height); the other states follow in an annex under a dashed line (`data-mockup="annex"`), at their real
 size. The annex and the “maquette” notes are not part of the screen: leave them out when a screen is compared with its board.
 
 - **`Installation`** (screen: 1280 × 860): `/admin/setup` (Spec 21, flow 1). The layout of the sign-in screen, one field
-  for the token, one button. Annex: the refusal (one sentence, which does not say why) and the passkey created (remove
+  for the token, one button. Annex: the refusal (one sentence, which does not say why, and the field emptied) and the passkey created (remove
   the token from the container, add a second passkey, go to the sign-in screen).
 - **`AdminErreur`** (screen: 1280 × 800): the session ends while a sheet is being edited. The sign-in opens over the
   screen, the fields keep what was typed, and the save leaves again afterwards. Annex: a failed load (one block in place
