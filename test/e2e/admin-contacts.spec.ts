@@ -59,6 +59,28 @@ test('a contact is added in one line, found, and corrected', async ({ page }) =>
   await expect(page.getByText('Directrice')).toBeVisible()
 })
 
+test('the quick add leaves the focus where he took it while the list loads', async ({ page }) => {
+  await enter(page, '/admin/contacts')
+  await expect(page.getByText('17 contacts affichés sur 17')).toBeVisible()
+  const { promise: isAnswered, resolve: answer } = Promise.withResolvers<true>()
+  await page.route('**/api/admin/contacts', async (route) => {
+    if (route.request().method() === 'GET') await isAnswered
+    await route.continue()
+  })
+  const name = page.getByRole('textbox', { name: 'Prénom et nom' })
+  await name.fill('Élise Le Goff')
+  await page.getByRole('textbox', { name: 'Adresse professionnelle' }).fill('elise.legoff@entreprise-z.example')
+  await page.getByRole('textbox', { name: 'Entreprise', exact: true }).fill('Entreprise Z')
+  await page.getByRole('textbox', { name: /^Source/ }).fill('Son site')
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('Élise Le Goff est dans le carnet.')).toBeVisible()
+  await page.getByRole('searchbox').focus()
+  answer(true)
+  // Emptied once the list is there: the moment the line used to take the focus back.
+  await expect(name).toHaveValue('')
+  await expect(page.getByRole('searchbox')).toBeFocused()
+})
+
 test('the person is exported, then deleted, after a check of the passkey', async ({ page }) => {
   await enter(page, `/admin/contacts/${ID}`)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Camille Martin')

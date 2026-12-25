@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test'
 import type { Entry, Pair } from '../manifest'
 import { LINE_ONLY, OTHER_WORDS, OVER_SEA, pair } from './pair'
 
@@ -114,6 +115,25 @@ export const home: Entry[] = [
   { board: 'EtatContact', url: '/', theme: 'light', aligned: 'contact title', pairs: contact, maxDifference: 0.27 },
   { board: 'MobileContact', url: '/', theme: 'dark', aligned: 'contact title', pairs: [...contact, ...footer], maxDifference: 0.19 },
 ]
+
+/** The grid before and after "Voir tous les projets": the movement itself is compared by eye. */
+const folded = projects.map(unrooted)
+const opened = folded.filter(({ name }) => name !== 'projects button')
+/**
+ * Presses "Voir tous les projets".
+ * @param page The page.
+ */
+const unfold = async (page: Page) => {
+  await page.locator('.project-grid__more').click()
+  await page.locator('.project-card').nth(4).waitFor()
+}
+home.push(
+  // The examples of the boards are drawings, the site shows its real projects (C1, C2): hence the opened ceilings.
+  { board: 'EtatProjets', url: '/', theme: 'light', aligned: 'projects title', pairs: folded, maxDifference: 0.07 },
+  { board: 'EtatProjets-deplie', url: '/', theme: 'light', aligned: 'projects title', pairs: opened, act: unfold, maxDifference: 0.21 },
+  { board: 'MobileProjets', url: '/', theme: 'light', aligned: 'projects title', pairs: folded, maxDifference: 0.13 },
+  { board: 'MobileProjets-deplie', url: '/', theme: 'light', aligned: 'projects title', pairs: opened, act: unfold, maxDifference: 0.21 },
+)
 
 /**
  * Frees a pair from the section before it, absent from the boards that start further down.

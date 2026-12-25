@@ -51,5 +51,4 @@ export const audit: AuditRow[] = [
   { id: 'W6', kind: 'wanted', covers: { 'sail button': ['y'] } },
   { id: 'C1', kind: 'content', covers: {} },
   { id: 'C2', kind: 'content', covers: {} },
-  { id: 'P3', kind: 'planned', covers: {} },
 ]

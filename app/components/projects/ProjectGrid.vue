@@ -16,6 +16,8 @@ const labels = useSkillLabels()
 /** How many projects show before "Voir tous les projets": the grid's first row, the wide card and the one beside it. */
 const FIRST = 2
 const expanded = ref(false)
+/** Whether the hidden projects came by the button: a link to one of them shows them all without the movement. */
+const unfolded = ref(false)
 const shown = computed(() => (expanded.value ? props.projects : props.projects.slice(0, FIRST)))
 const others = computed(() => props.projects.slice(FIRST))
 const cards = useTemplateRef<HTMLElement>('cards')
@@ -25,13 +27,31 @@ watch(() => route.query.project, (id) => {
   if (others.value.some(project => project.id === id)) expanded.value = true
 }, { immediate: import.meta.client })
 
+/** How long the grid's area takes to open, in milliseconds. */
+const OPENING = 450
+
 /**
- * Shows every project and moves the focus to the first one that was hidden, where the reading goes on.
+ * Shows every project and moves the focus to the first one that was hidden, where the reading goes on. The area opens
+ * from the height it had, button included, so the sections below slide instead of jumping (Spec 05, decision 99): the
+ * one animation of a height on the site, short enough for its shifts not to count (CLS, Spec 18).
  */
 async function showAll() {
+  const grid = cards.value
+  const section = grid?.parentElement
+  if (!grid || !section) return
+  const moves = !motionReduced()
+  const folded = moves ? section.offsetHeight : 0
+  unfolded.value = moves
   expanded.value = true
   await nextTick()
-  cards.value?.querySelectorAll<HTMLElement>('.project-card__open')[FIRST]?.focus()
+  grid.querySelectorAll<HTMLElement>('.project-card__open')[FIRST]?.focus({ preventScroll: true })
+  if (!moves) return
+  const height = grid.offsetHeight
+  const start = height - (section.offsetHeight - folded)
+  grid.animate(
+    [{ height: `${start}px`, overflow: 'clip' }, { height: `${height}px`, overflow: 'clip' }],
+    { duration: OPENING, easing: 'cubic-bezier(.2, .8, .2, 1)' },
+  )
 }
 
 /**
@@ -89,7 +109,8 @@ function hasVideo(project: Project): boolean {
         v-for="(project, index) in shown"
         :key="project.id"
         class="project-card"
-        :class="{ 'project-card--wide': index === 0 }"
+        :class="{ 'project-card--wide': index === 0, 'project-card--new': unfolded && index >= FIRST }"
+        :style="unfolded && index >= FIRST ? { '--rank': index - FIRST } : undefined"
       >
         <div class="project-card__thumb">
           <!-- Nuxt Content stores the YAML as written: the schema's defaults are not applied to nested fields. -->
@@ -177,6 +198,9 @@ function hasVideo(project: Project): boolean {
         class="project-grid__more"
         color="neutral"
         variant="outline"
+        trailing-icon="i-lucide-chevron-down"
+        :ui="{ trailingIcon: 'size-4' }"
+        aria-expanded="false"
         :label="t('projectGrid.more', { count: props.projects.length })"
         @click="showAll"
       />
