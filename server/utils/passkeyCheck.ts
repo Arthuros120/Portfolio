@@ -1,12 +1,13 @@
-import { createError, defineEventHandler, readValidatedBody } from 'nuxt/server'
+import { createError } from 'nuxt/server'
 import type { RequestEvent } from 'nuxt/server'
 import { z } from 'zod'
 import type { AuditAction } from '../../shared/admin/vocabulary'
 import { notePasskeyUse, passkeyByCredential } from '../repositories/passkeys'
 import type { Passkey } from '../repositories/passkeys'
-import { relyingParty, requireAreaRequest } from './areaRequest'
+import { relyingParty } from './areaRequest'
 import { writeAudit } from './audit'
 import { storeChallenge, takeChallenge } from './challenge'
+import { defineAdminHandler } from './defineAdminHandler'
 
 /** The two requests of a check: ask for a challenge, then send its answer. The answer itself is read by SimpleWebAuthn. */
 const checkBody = z.discriminatedUnion('verify', [
@@ -46,10 +47,11 @@ async function useCounter(event: RequestEvent, passkey: Passkey, counter: number
  * follows it.
  * @param action What the audit log records.
  * @param onChecked What to do once the passkey is checked.
- * @param before What the request must satisfy first.
+ * @param options Whether a visitor without a session may ask for it.
+ * @param options.open True for the sign-in only.
  * @returns The handler of both requests of the check.
  */
-export function definePasskeyCheck(action: AuditAction, onChecked: (event: RequestEvent, passkey: Passkey) => Promise<void>, before?: (event: RequestEvent) => Promise<unknown>) {
+export function definePasskeyCheck(action: AuditAction, onChecked: (event: RequestEvent, passkey: Passkey) => Promise<void>, { open }: { open: boolean }) {
   const ceremony = defineWebAuthnAuthenticateEventHandler({
     storeChallenge,
     getChallenge: takeChallenge,
@@ -68,11 +70,8 @@ export function definePasskeyCheck(action: AuditAction, onChecked: (event: Reque
       throw createError({ status: 401, message: 'Sign-in refused' })
     },
   })
-  return defineEventHandler(async (event) => {
-    requireAreaRequest(event)
-    await before?.(event)
-    const { verify } = await readValidatedBody(event, checkBody.parse)
+  return defineAdminHandler({ body: checkBody, open }, async (event, { body }) => {
     const answer = await ceremony(event)
-    return verify ? { verified: true } : answer
+    return body.verify ? { verified: true } : answer
   })
 }

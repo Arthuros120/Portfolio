@@ -69,8 +69,10 @@ Asked by Arthur on 2026-12-21 (“rajoute système auth”). The sections “Sig
 ## Access control (Must)
 - **Deny by default.** One server middleware refuses every request under `/admin` and `/api/admin` without a valid session, except an explicit allow-list (the sign-in page and its two WebAuthn endpoints, the setup route). Each data handler checks the session again (`requireSession`, which reads the database: the module’s `requireUserSession` only reads the cookie): two locks, not one.
 - A test lists every server route under `/api/admin` and fails if one answers anything but 401 without a session. A new route cannot ship unprotected by oversight.
+- **As built (#236):** `server/middleware/admin.ts` refuses, `server/utils/areaPath.ts` holds the allow-list, and every route is made by `defineAdminHandler`, which checks the request and the session again, then the input. `test/server/routes.test.ts` reads the routes Nuxt generates: one that is not made by it fails the build. A page asked without a session gets the same empty shell whatever its address, with the status 401, and the browser draws the sign-in in it: the address stays, so Arthur lands on the screen he asked for once signed in. `/admin/setup` answers 404 unless a setup token waits for its passkey.
+- An unexpected error of the area is never shown nor logged as it is: those of the database quote the values of the request. The log keeps its code and the name of the constraint (`server/utils/areaErrors.ts`).
 - State-changing requests (`POST`, `PUT`, `PATCH`, `DELETE`) are refused unless they are same-origin (`Origin` equal to the site, `Sec-Fetch-Site: same-origin`) and JSON (`Content-Type: application/json`). With `SameSite=Strict` this closes cross-site request forgery without a token to manage.
-- Every input (body, query, route parameter) is validated by a `zod` schema (already a dependency); unknown fields are rejected; sizes are bounded (a JSON body of 100 KB at most).
+- Every input (body, query, route parameter) is validated by a `zod` schema (already a dependency); unknown fields are rejected; sizes are bounded (a JSON body of 100 KB at most, whose length is announced).
 
 ## Rendering and headers (Must)
 - The area is **client-rendered** (`routeRules`: `ssr: false` under `/admin`): the HTML shell holds no data and no secret; data comes from `/api/admin`, answered with `Cache-Control: no-store`.
@@ -118,7 +120,7 @@ The contacts are personal data of other people: Spec 22 gives the rules of the o
 - **Should:** an e-mail to Arthur when a passkey is added and when a sign-in comes from a browser never seen before.
 
 ## Abuse and cost (Must)
-- Rate limit on the sign-in and setup endpoints (ten tries per ten minutes per address) and on `/api/admin` as a whole, through `nuxt-security` (already a dependency). A passkey cannot be guessed; the limit protects the database and the bill. **To know:** the limiter counts per running instance, so with several instances the real ceiling is that many times higher; accepted, with the instance ceiling of `infra/`.
+- Rate limit on the sign-in and setup endpoints (ten tries per ten minutes per address) and on `/api/admin` as a whole, through `nuxt-security` (already a dependency): 20 requests, since a try takes two, and 600 for the rest of the area (`config/privateArea.ts`). A passkey cannot be guessed; the limit protects the database and the bill. **To know:** the limiter counts per running instance, so with several instances the real ceiling is that many times higher; accepted, with the instance ceiling of `infra/`.
 - The container keeps its instance ceiling (`infra/`), requests have a timeout, bodies a size limit.
 
 ## Secrets and supply chain (Must)
@@ -199,7 +201,7 @@ Asked by Arthur on 2026-12-21: “rajoute un gros contrôle sécurité avec fabl
 | A test mail or a send could name any recipient | Spec 22, “Sending” |
 
 Left to check when implementing, because paper cannot settle it:
-- The nonce of the CSP on a client-rendered page (`ssr: false`): `nuxt-security` must give one per answer there; otherwise hashes.
+- ~~The nonce of the CSP on a client-rendered page (`ssr: false`).~~ `nuxt-security` gives one per answer there, on every script (#236).
 - ~~The header Scaleway sets for the client address.~~ `X-Real-IP` (#235).
 - That the container receives the site’s own name in `Host`: the area refuses any other. To check on the real container before the area is switched on.
 - The counter his own passkeys report (zero for a synced passkey).

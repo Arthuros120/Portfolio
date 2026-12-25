@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { contentLastChange } from './config/contentLastChange'
 import { inlineScripts } from './config/inlineScripts'
+import { privateAreaRules } from './config/privateArea'
 import { security } from './config/security'
 import { OG_IMAGE, SITE_URL } from './shared/seo'
 
@@ -65,6 +66,7 @@ export default defineNuxtConfig({
     '/projects/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/about/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/og/**': { headers: { 'cache-control': 'public, max-age=86400' } },
+    ...privateAreaRules,
   },
   // No app manifest: the site has no client-side route rules and checks for no new deployment, and the manifest
   // costs a request and its code on every visit (Spec 18 budgets, decision 64).

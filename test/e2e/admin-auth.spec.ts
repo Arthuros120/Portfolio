@@ -5,8 +5,6 @@ import { ADMIN_ENVIRONMENT, prepareAdminDatabase } from './adminArea'
 // The passkeys of a real browser, with Chromium's virtual authenticator (Spec 21). The refusals are in
 // test/server/auth.test.ts: they need answers no browser would give.
 
-test.skip(({ browserName }) => browserName !== 'chromium', 'only Chromium has a virtual authenticator')
-
 /** The answer of a route: its status and its body. */
 interface Answer { status: number, body: Record<string, unknown> }
 
