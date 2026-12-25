@@ -1,6 +1,7 @@
 import type { Locator, Page } from '@playwright/test'
 import { adminEntries } from './admin'
 import { cvEntries } from './cv'
+import { applicationEntries } from './admin/applications'
 import type { Property } from './measure'
 
 /** One element compared: where it is on the board and on the site. */
@@ -71,4 +72,5 @@ export const manifest: Entry[] = [
   { board: 'Erreur', url: '/adresse-inconnue', theme: 'light', pairs: errorPairs, known: errorDifferences, maxDifference: 0.14 },
   ...adminEntries,
   ...cvEntries,
+  ...applicationEntries,
 ]

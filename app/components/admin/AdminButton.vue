@@ -33,7 +33,7 @@ withDefaults(defineProps<{
     <slot>{{ label }}</slot>
     <kbd
       v-if="shortcut"
-      class="admin-button__key"
+      class="admin-key"
       aria-hidden="true"
     >{{ shortcut }}</kbd>
     <AdminIcon
@@ -78,21 +78,6 @@ withDefaults(defineProps<{
     width: 100%;
     min-height: 3rem;
     font-size: 0.9375rem;
-  }
-}
-
-.admin-button__key {
-  padding: 0 0.3125rem;
-  border: 1px solid var(--ui-border-accented);
-  border-radius: 0.25rem;
-  background: var(--ui-bg);
-  color: var(--ui-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1rem;
-
-  @media (hover: none), (width <= 43.75rem) {
-    display: none;
   }
 }
 </style>
