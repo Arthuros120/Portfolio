@@ -1,8 +1,9 @@
-import { randomBytes } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
 import { createError, getCookie, useRuntimeConfig } from 'nuxt/server'
 import type { RequestEvent } from 'nuxt/server'
-import { deleteOldSessions, insertSession, markRevoked, sessionById, updateSession } from '../repositories/sessions'
-import type { Session } from '../repositories/sessions'
+import { SESSION_IDLE_LENGTH } from '../../shared/admin/session'
+import { deleteOldSessions, insertSession, listOpenSessions, markRevoked, sessionById, updateSession } from '../repositories/sessions'
+import type { ListedSession, Session } from '../repositories/sessions'
 import { browserLabel, hashedAddress } from './clientAddress'
 
 /** One minute, in milliseconds. */
@@ -10,9 +11,6 @@ const MINUTE = 60_000
 
 /** How long a session lasts, whatever is done with it. */
 const SESSION_LENGTH = 12 * 60 * MINUTE
-
-/** How long a session lasts without a request. */
-const IDLE_LENGTH = 2 * 60 * MINUTE
 
 /** How long a passkey check allows the sensitive actions. */
 const FRESH_LENGTH = 5 * MINUTE
@@ -45,7 +43,7 @@ export async function findSession(event: RequestEvent): Promise<Session | null> 
   const id = (await getUserSession(event)).user?.sessionId
   const session = id ? await sessionById(id) : undefined
   const now = Date.now()
-  const isOpen = session && !session.revokedAt && session.expiresAt.getTime() > now && now - session.lastSeenAt.getTime() < IDLE_LENGTH
+  const isOpen = session && !session.revokedAt && session.expiresAt.getTime() > now && now - session.lastSeenAt.getTime() < SESSION_IDLE_LENGTH
   if (!isOpen) {
     await clearUserSession(event)
     return null
@@ -92,6 +90,23 @@ export async function requireFreshSession(event: RequestEvent): Promise<Session>
  */
 export async function refreshSession(id: string): Promise<void> {
   await updateSession(id, { freshAt: new Date() })
+}
+
+/**
+ * Names a session in the browser. The id stays on the server: it is what the sealed cookie holds.
+ * @param id The session's id.
+ * @returns Its fingerprint; the id is random, so it cannot be found back.
+ */
+export function sessionFingerprint(id: string): string {
+  return createHash('sha256').update(id).digest('hex')
+}
+
+/**
+ * Lists the sessions that a request could still use, under the same limits as `findSession`.
+ * @returns The sessions.
+ */
+export async function openSessions(): Promise<ListedSession[]> {
+  return listOpenSessions(new Date(Date.now() - SESSION_IDLE_LENGTH))
 }
 
 /**

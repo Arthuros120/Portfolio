@@ -1,0 +1,24 @@
+{
+  "greeting": "Hello {name},",
+  "thanks": "Thank you, {name}!",
+  "offer": "Your job offer: {job}",
+  "offerWithReference": "Your job offer: {job}, reference {reference}",
+  "attached": "My CV is attached to this message, as a PDF.",
+  "brief": { "title": "In short", "today": "Today", "studies": "Studies", "tools": "Tools", "job": "{title} at {company}, in {city}" },
+  "path": "See my path",
+  "cv": "Download my CV (PDF)",
+  "files": { "site": "CV in the style of the site", "ats": "CV for recruitment software (ATS)", "format": "PDF, one page" },
+  "closing": "Best regards,",
+  "footer": {
+    "source": "Why this message? I found your address {source}.",
+    "sourceNamed": "Why this message? I found your address here: {source}.",
+    "application": "I only use it to send you my application.",
+    "mission": "I only use it to write to you about this.",
+    "exchange": "You are receiving this message following our conversation.",
+    "exchangeOn": "You are receiving this message following our conversation on {date}.",
+    "siret": "SIRET {siret}",
+    "object": "Stop receiving my e-mails",
+    "legal": "Legal notice"
+  },
+  "colon": ": "
+}

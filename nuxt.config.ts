@@ -8,7 +8,7 @@ import { OG_IMAGE, SITE_URL } from './shared/seo'
 
 export default defineNuxtConfig({
   // The site's own modules, in modules/, are added by Nuxt after these.
-  modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org', 'nuxt-umami', 'nuxt-security', 'nuxt-svgo', 'nuxt-auth-utils'],
+  modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org', 'nuxt-umami', 'nuxt-security', 'nuxt-svgo', 'nuxt-auth-utils', 'nuxt-email-renderer'],
   $development: {
     // The private area on this machine, with the database of compose.yaml: nothing here is a secret.
     runtimeConfig: {
@@ -18,6 +18,10 @@ export default defineNuxtConfig({
       adminOrigin: 'http://localhost:3000',
     },
   },
+  // The screens of the private area are not routes of their own: app/pages/admin.vue finds them, so that the public
+  // pages, which carry the list of the routes, do not grow with each screen (Spec 21). The pages that print the CVs
+  // exist only in the builds that ask for them (modules/print-pages.ts).
+  pages: { pattern: ['**/*.vue', '!admin/**', '!print/**'] },
   // Components are sorted in folders by domain (layout, scene, sections…); their names stay the file names.
   components: [{ path: '~/components', pathPrefix: false }],
   // Composables and utilities are sorted in folders too, and auto-imported from all of them.
@@ -59,13 +63,15 @@ export default defineNuxtConfig({
     '/mentions-legales': { robots: false },
     '/en/legal-notice': { robots: false },
     // Cache rules of the node server (Spec 15, decision 53): hashed build files never change; pages, robots and
-    // sitemaps change with each release, so they are checked again on every visit; media for a day.
+    // sitemaps change with each release, so they are checked again on every visit, and so are the CVs, which Arthur may
+    // withdraw; media for a day.
     '/**': { headers: { 'cache-control': 'no-cache' } },
     '/_nuxt/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
-    '/cv/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/projects/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/about/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/og/**': { headers: { 'cache-control': 'public, max-age=86400' } },
+    // The images and the typeface of the e-mails are read from the reader's mail app, so from another origin (Spec 22).
+    '/mail/**': { headers: { 'cache-control': 'public, max-age=86400', 'access-control-allow-origin': '*' } },
     ...privateAreaRules,
   },
   // No app manifest: the site has no client-side route rules and checks for no new deployment, and the manifest
@@ -135,15 +141,17 @@ export default defineNuxtConfig({
     // Drawings of the mockup that Lucide lacks (the accessibility button).
     customCollections: [{ prefix: 'site', dir: './app/assets/icons' }],
   },
+  // The e-mails of the private area (Spec 22). The code highlighter of the module would weigh on the server for nothing.
+  nuxtEmailRenderer: { emailsDir: 'server/emails', codeHighlighting: false },
   robots: {
     // The static error pages and the e2e fixtures are never indexed (Spec 15).
-    disallow: ['/errors/', '/e2e/'],
+    disallow: ['/errors/', '/e2e/', '/print/'],
   },
   // Only the nodes of shared/content/jsonLd.ts, with the identifiers of Spec 06, and on the home pages only.
   schemaOrg: { defaults: false },
   security,
   // One sitemap per locale, with hreflang alternates, listed in sitemap.xml.
-  sitemap: { exclude: [/^\/(en\/)?e2e\//] },
+  sitemap: { exclude: [/^\/(en\/)?(e2e|print)\//] },
   // The static drawings are SVG files of app/assets/svg/, inlined as components (they follow the theme's CSS variables,
   // which an <img> cannot) and optimised by SVGO at build. Their ids, classes and groups carry the bands' gradients and
   // animations (bands.css), so SVGO keeps them.

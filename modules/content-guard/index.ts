@@ -1,6 +1,6 @@
 import { addTemplate, addTypeTemplate, defineNuxtModule, updateTemplates, useLogger } from '@nuxt/kit'
 import { checkReferences, MARKERS } from '../../shared/content/schemas'
-import { findMarkers, findMissingFiles, findMissingLetters, readContent } from './guard'
+import { findDegreeClaims, findMarkers, findMissingFiles, findMissingLetters, readContent } from './guard'
 
 /**
  * Nuxt Content reads `content/*.yaml` but does not validate data against the collection schemas.
@@ -29,10 +29,10 @@ export default defineNuxtModule({
     function check(report: boolean) {
       const { content, errors } = readContent(root)
       if (errors.length) return errors
-      const links = [...checkReferences(content), ...findMissingLetters(content, root)]
+      const links = [...checkReferences(content), ...findMissingLetters(content, root), ...findDegreeClaims(content)]
       if (links.length) return links
       markers = findMarkers(content, root)
-      if (strict) return [...markers, ...findMissingFiles(content, root)].map(marker => `placeholder guard: ${marker}`)
+      if (strict) return [...markers, ...findMissingFiles(root, process.env.PRINT_PAGES === 'true')].map(marker => `placeholder guard: ${marker}`)
       if (report && markers.length) logger.warn(`${markers.length} placeholders left (blocked in production):\n  ${markers.join('\n  ')}`)
       return []
     }

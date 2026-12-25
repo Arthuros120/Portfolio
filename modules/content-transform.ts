@@ -1,7 +1,5 @@
-import { join } from 'node:path'
 import { defineNuxtModule } from '@nuxt/kit'
 import { micromark } from 'micromark'
-import { measureCv, type CvEntry } from '../shared/content/cv'
 
 /** What the transforms read of `path.yaml`: the recommendations of each step. */
 interface PathContent { path?: { recommendations?: { consent?: string }[] }[] }
@@ -18,11 +16,8 @@ export default defineNuxtModule({
    * @param nuxt The Nuxt instance.
    */
   setup(_options, nuxt) {
-    const publicDir = join(nuxt.options.rootDir, 'public')
     // After a change here, delete `.data/content`: Nuxt Content keeps the parsed files there.
     nuxt.hook('content:file:afterParse', ({ collection, content }) => {
-      // The size of the CV files, for their download label (Spec 16).
-      if (collection.name === 'cv') measureCv(content as unknown as Record<'fr' | 'en', CvEntry>, publicDir)
       if (collection.name === 'path') dropConsents(content as PathContent)
       if (collection.name === 'projects') renderDescriptions(content as ProjectsContent)
     })

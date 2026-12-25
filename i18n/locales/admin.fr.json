@@ -1,0 +1,452 @@
+{
+  "admin": {
+    "area": "espace privé",
+    "title": "Espace privé",
+    "skip": "Aller au contenu",
+    "backToSite": "Retour au site",
+    "retry": "Réessayer",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "open": "Ouvrir",
+    "menu": {
+      "label": "Espace privé",
+      "open": "Menu",
+      "dashboard": "Tableau de bord",
+      "applications": "Candidatures",
+      "contacts": "Carnet de contacts",
+      "letters": "Lettres",
+      "cvs": "CV",
+      "resources": "Ressources",
+      "security": "Sécurité"
+    },
+    "session": {
+      "openOn": "Session ouverte sur ce {device}.",
+      "openHere": "Session ouverte sur cet appareil.",
+      "expires": "Expire dans {time} sans activité.",
+      "hours": "{hours} h {minutes}",
+      "minutes": "{minutes} min",
+      "signOut": "Se déconnecter",
+      "stillOpen": "Déconnexion impossible : ta session est encore ouverte. Réessaie."
+    },
+    "signIn": {
+      "title": "Bon retour à bord",
+      "text": "Cet espace est réservé à Arthur.",
+      "action": "Se connecter avec ma clé d’accès",
+      "hint": "Aucun mot de passe : ton appareil te reconnaît.",
+      "refused": "Connexion impossible. Réessaie avec ta clé d’accès."
+    },
+    "setup": {
+      "title": "Embarquement",
+      "text": "Pour créer ta clé d’accès : la première, ou une nouvelle si tu as perdu les autres.",
+      "token": "Jeton d’installation",
+      "tokenHint": "Celui que tu as posé sur le conteneur. Il sert une seule fois.",
+      "action": "Créer ma clé d’accès",
+      "hint": "Ton appareil te demandera ensuite Touch ID, Face ID ou son code.",
+      "refused": "Installation impossible. Vérifie le jeton, puis réessaie.",
+      "device": "Appareil",
+      "done": {
+        "title": "Clé d’accès créée",
+        "text": "Cet appareil est maintenant ta clé. C’est écrit au journal.",
+        "next": "Il te reste deux gestes :",
+        "removeToken": "Retire le jeton des variables du conteneur : cette page répondra de nouveau 404.",
+        "addSecond": "Ajoute une deuxième clé sur un autre appareil, depuis « Sécurité ».",
+        "action": "Aller à la connexion"
+      }
+    },
+    "again": {
+      "title": "Ta session est terminée",
+      "text": "Reconnecte-toi pour continuer là où tu en étais.",
+      "kept": "Ce que tu as tapé reste à l’écran. L’enregistrement repartira tout seul.",
+      "action": "Me reconnecter avec ma clé d’accès"
+    },
+    "confirm": {
+      "title": "C’est bien toi ?",
+      "text": "Cette action demande ta clé d’accès, vérifiée il y a moins de cinq minutes.",
+      "action": "Confirmer avec ma clé d’accès",
+      "refused": "Vérification impossible. Réessaie avec ta clé d’accès."
+    },
+    "loading": {
+      "label": "Chargement…",
+      "waking": "La base de données se réveille, quelques secondes…",
+      "awake": "La base de données est réveillée."
+    },
+    "failed": {
+      "title": "Impossible de charger {what}",
+      "text": "Le serveur n’a pas répondu. Tes données n’ont pas bougé : réessaie dans un instant.",
+      "area": "l’espace privé",
+      "save": "Pas enregistré. Ce que tu as tapé est toujours là."
+    },
+    "unknown": {
+      "title": "Rien à cette adresse",
+      "text": "Cet écran n’existe pas, ou pas encore.",
+      "action": "Tableau de bord"
+    },
+    "date": {
+      "today": "aujourd’hui à {time}",
+      "time": "à {time}",
+      "day": "le {day} à {time}",
+      "short": "{day} {time}",
+      "minutesAgo": "il y a {count} min",
+      "hoursAgo": "il y a {count} h",
+      "now": "à l’instant",
+      "full": "{day} à {time}"
+    },
+    "security": {
+      "what": "les clés, les sessions et le journal",
+      "passkeys": {
+        "title": "Clés d’accès",
+        "used": "Créée le {created} · utilisée {used}",
+        "unused": "Créée le {created} · jamais utilisée",
+        "remove": "Retirer",
+        "removeNamed": "Retirer la clé {label}",
+        "add": "Ajouter une clé",
+        "advice": "Deux clés au moins : perdre un appareil ne doit pas t’enfermer dehors."
+      },
+      "sessions": {
+        "title": "Sessions ouvertes",
+        "current": "Cette session · ouverte {opened} · expire {expires} au plus tard",
+        "other": "Ouverte {opened} · vue {seen}",
+        "here": "ici",
+        "revoke": "Révoquer",
+        "revokeNamed": "Révoquer la session {browser}",
+        "everywhere": "Se déconnecter partout",
+        "limits": "Douze heures au plus, deux heures sans activité."
+      },
+      "adding": {
+        "title": "Ajouter une clé",
+        "text": "Ton appareil te demandera Touch ID, Face ID ou son code. Pour la clé d’un autre appareil, choisis-le dans la fenêtre du navigateur.",
+        "label": "Nom de la clé",
+        "hint": "Pour la reconnaître ici : MacBook d’Arthur, iPhone d’Arthur…",
+        "action": "Ajouter la clé",
+        "failure": "Clé pas ajoutée. Cet appareil en a peut-être déjà une : réessaie, ou choisis-en un autre."
+      },
+      "removing": {
+        "title": "Retirer cette clé ?",
+        "text": "« {label} » n’ouvrira plus l’espace privé, et les sessions ouvertes avec elle se terminent.",
+        "action": "Retirer la clé",
+        "failure": "Clé pas retirée. Réessaie dans un instant."
+      },
+      "revoking": {
+        "title": "Révoquer cette session ?",
+        "text": "{browser} devra se reconnecter à sa prochaine action.",
+        "action": "Révoquer la session",
+        "failure": "Session pas révoquée. Réessaie dans un instant."
+      },
+      "leaving": {
+        "title": "Se déconnecter partout ?",
+        "text": "Toutes les sessions se terminent, celle-ci aussi. Tes clés d’accès restent valables.",
+        "action": "Se déconnecter partout",
+        "failure": "Déconnexion impossible. Réessaie dans un instant."
+      },
+      "log": {
+        "title": "Journal",
+        "date": "Date",
+        "action": "Action",
+        "result": "Résultat",
+        "browser": "Navigateur",
+        "unknownBrowser": "Navigateur jamais vu",
+        "on": "{action} : {target}",
+        "to": "{action} à {target}",
+        "empty": "Rien au journal pour l’instant.",
+        "ok": "Réussi",
+        "refused": "Refusé",
+        "okFeminine": "Réussie",
+        "refusedFeminine": "Refusée",
+        "objections": "Aucune adresse ne s’est opposée à tes e-mails. | Une adresse s’est opposée à tes e-mails : le site ne lui écrira plus. | {count} adresses se sont opposées à tes e-mails : le site ne leur écrira plus."
+      },
+      "actions": {
+        "setup": {
+          "used": "Jeton d’installation utilisé"
+        },
+        "passkey": {
+          "added": "Clé d’accès ajoutée",
+          "removed": "Clé d’accès retirée",
+          "counter-went-back": "Clé d’accès au compteur incohérent"
+        },
+        "session": {
+          "opened": "Connexion",
+          "confirmed": "Vérification de la clé d’accès",
+          "closed": "Déconnexion",
+          "revoked": "Session révoquée",
+          "allRevoked": "Déconnexion partout"
+        },
+        "mail": {
+          "sent": "E-mail envoyé"
+        },
+        "contact": {
+          "exported": "Export d’un contact",
+          "deleted": "Suppression d’un contact"
+        },
+        "application": {
+          "deleted": "Suppression d’une candidature"
+        },
+        "letter": {
+          "drafted": "Brouillon de lettre demandé"
+        }
+      }
+    },
+    "quickAdd": {
+      "title": "Ajout rapide",
+      "action": "Ajouter",
+      "refused": "Pas enregistré : un des champs n’est pas valable. Ce que tu as tapé est toujours là."
+    },
+    "applications": {
+      "what": "les candidatures",
+      "new": "Nouvelle candidature",
+      "list": "Candidatures",
+      "open": "Ouvrir la candidature {job}",
+      "added": "« {job} » est ajoutée, « À préparer ».",
+      "search": "Rechercher une candidature",
+      "searchHint": "Poste ou entreprise",
+      "filters": "Candidatures par statut",
+      "all": "Toutes",
+      "status": {
+        "to-prepare": "À préparer",
+        "sent": "Envoyée",
+        "answered": "Réponse reçue",
+        "interview": "Entretien",
+        "offer": "Proposition",
+        "closed": "Close"
+      },
+      "filter": {
+        "to-prepare": "À préparer",
+        "sent": "Envoyées",
+        "answered": "Réponse reçue",
+        "interview": "Entretien",
+        "offer": "Proposition",
+        "closed": "Closes"
+      },
+      "outcome": {
+        "accepted": "Acceptée",
+        "refused": "Refusée",
+        "declined": "Déclinée par toi",
+        "no-answer": "Sans réponse",
+        "withdrawn": "Retirée"
+      },
+      "contract": {
+        "cdi": "CDI",
+        "cdd": "CDD",
+        "freelance": "mission",
+        "interim": "intérim"
+      },
+      "way": {
+        "site-mail": "e-mail du site",
+        "own-mail": "ta messagerie",
+        "form": "site carrière",
+        "linkedin": "LinkedIn",
+        "other": "autre voie"
+      },
+      "column": {
+        "job": "Poste",
+        "status": "Statut",
+        "sent": "Envoyée",
+        "contact": "Contact",
+        "next": "Prochaine action"
+      },
+      "field": {
+        "company": "Entreprise",
+        "offerUrl": "Adresse de l’offre",
+        "offerUrlHint": "Adresse de l’offre (si elle existe)",
+        "offerUrlHelp": "L’adresse complète, qui commence par http:// ou https://",
+        "offerSource": "Où tu l’as trouvée"
+      },
+      "notSent": "Pas encore",
+      "followUps": "{count} relance | {count} relances",
+      "noContact": "Aucun",
+      "noAction": "Aucune",
+      "action": {
+        "since": "{action} · depuis le {day}",
+        "today": "{action} · aujourd’hui",
+        "todayAt": "{action} · aujourd’hui à {time}",
+        "day": "{action} le {day}",
+        "dayAt": "{action} le {day} à {time}"
+      },
+      "shown": "{shown} candidature affichée sur {total} | {shown} candidatures affichées sur {total}",
+      "next": "Suivantes",
+      "empty": {
+        "title": "Aucune candidature pour l’instant",
+        "text": "Ajoute la première avec la ligne du dessus : le poste et l’entreprise suffisent. Elle arrivera ici, « À préparer ».",
+        "textPhone": "Ajoute la première avec les champs du dessous : le poste et l’entreprise suffisent. Elle arrivera ici, « À préparer »."
+      },
+      "none": {
+        "title": "Aucune candidature ne correspond",
+        "search": "Rien pour « {search} ».",
+        "filter": "Rien dans « {filter} ».",
+        "both": "Rien pour « {search} » dans « {filter} ».",
+        "all": "Tout afficher"
+      },
+      "sheet": {
+        "what": "la candidature",
+        "crumb": "{job} · {company}",
+        "title": "Candidature",
+        "offer": "L’offre",
+        "sending": "Envoi et documents",
+        "trail": "Étapes",
+        "mark": "Marquer…",
+        "interview": "Entretien",
+        "remove": "Supprimer",
+        "company": "Entreprise",
+        "kind": "Type",
+        "reference": "Référence",
+        "url": "Adresse de l’offre",
+        "found": "Trouvée",
+        "text": "Texte de l’offre",
+        "next": "Prochaine action",
+        "kinds": {
+          "offer": "Réponse à une offre",
+          "spontaneous": "Candidature spontanée"
+        },
+        "foundOn": "{source}, le {day}",
+        "added": "Le {day}",
+        "textKept": "Gardé ({count} signe) | Gardé ({count} signes)",
+        "reread": "Relire",
+        "action": {
+          "since": "{action}, depuis le {day}",
+          "today": "{action}, aujourd’hui",
+          "todayAt": "{action}, aujourd’hui à {time}",
+          "day": "{action}, le {day}",
+          "dayAt": "{action}, le {day} à {time}"
+        },
+        "notes": "Notes",
+        "notesHint": "Rien de sensible : ni adresse privée, ni téléphone personnel.",
+        "saved": "Notes enregistrées.",
+        "by": "Par",
+        "cv": "CV",
+        "letter": "Lettre",
+        "people": "Contact | Contacts",
+        "sentBy": "{way}, le {day}",
+        "notSent": "Pas encore envoyée",
+        "none": "Aucun",
+        "noLetter": "Aucune",
+        "cvStyle": {
+          "site": "Style du site",
+          "ats": "Style sobre (ATS)"
+        },
+        "cvLength": {
+          "one-page": "une page",
+          "full": "complet"
+        },
+        "cvLocale": {
+          "fr": "en français",
+          "en": "en anglais"
+        },
+        "cvBuilt": "{cv} · fichier du {day}",
+        "letterState": {
+          "draft": "En brouillon",
+          "exported": "Exportée",
+          "sent": "Envoyée"
+        },
+        "letterStyle": {
+          "site": "style du site",
+          "plain": "style sobre"
+        },
+        "retention": "Supprimée automatiquement trois ans après son dernier changement."
+      },
+      "step": {
+        "due": "Relance proposée",
+        "dueText": "Sept jours sans réponse : tu peux relancer (1 relance sur 2).",
+        "dueLastText": "Sept jours sans réponse après la première : tu peux relancer une dernière fois (2 relances sur 2).",
+        "dueAction": "Noter la relance",
+        "closing": "Clôture proposée",
+        "closingText": "Deux relances, et toujours pas de réponse depuis sept jours.",
+        "closingAction": "Marquer « Sans réponse »",
+        "created": "Offre repérée",
+        "createdSpontaneous": "Candidature créée",
+        "createdText": "candidature créée, « À préparer »",
+        "createdSpontaneousText": "« À préparer »",
+        "sent": "Candidature envoyée",
+        "follow-up": "Relance envoyée",
+        "answered": "Réponse reçue",
+        "interview": "Entretien",
+        "offer": "Proposition reçue",
+        "letter-exported": "Lettre de motivation exportée",
+        "closed": "Candidature close",
+        "status-changed": "Statut changé",
+        "statusText": "de nouveau « {status} »",
+        "letterDraft": "Lettre de motivation en brouillon",
+        "letterDraftText": "pas encore exportée",
+        "way": "{way} à {contact}",
+        "withCv": {
+          "one-page": "avec le CV d’une page",
+          "full": "avec le CV complet"
+        },
+        "format": {
+          "phone": "par téléphone",
+          "video": "en visio",
+          "on-site": "sur place"
+        },
+        "with": "avec {contact}"
+      },
+      "mark": {
+        "title": "Marquer la candidature",
+        "action": "Enregistrer",
+        "failure": "Statut non changé. Réessaie.",
+        "status": "Statut",
+        "outcome": "Issue",
+        "via": "Envoyée par",
+        "day": "Le",
+        "cv": "CV envoyé",
+        "noCv": "Aucun, ou un autre",
+        "followUp": "Relancer",
+        "lastFollowUp": "Dernière relance"
+      },
+      "interviewing": {
+        "title": "Ajouter un entretien",
+        "action": "Ajouter",
+        "failure": "Entretien non ajouté. Réessaie.",
+        "day": "Le",
+        "time": "À",
+        "format": "Forme",
+        "with": "Avec",
+        "someone": "Personne en particulier",
+        "note": "Note",
+        "status": "Passer la candidature à « Entretien »",
+        "formats": {
+          "phone": "Téléphone",
+          "video": "Visio",
+          "on-site": "Sur place"
+        }
+      },
+      "editing": {
+        "title": "Modifier la candidature",
+        "action": "Enregistrer",
+        "failure": "Pas enregistré. Ce que tu as tapé est toujours là.",
+        "place": "Lieu",
+        "placeHint": "Une ville, ou « télétravail »",
+        "contract": "Contrat",
+        "none": "Non précisé",
+        "reference": "Référence de l’offre",
+        "next": "Prochaine action",
+        "nextDay": "Le",
+        "nextTime": "À (si elle a une heure)",
+        "contracts": {
+          "cdi": "CDI",
+          "cdd": "CDD",
+          "freelance": "Mission",
+          "interim": "Intérim"
+        }
+      },
+      "removing": {
+        "title": "Supprimer la candidature ?",
+        "text": "« {job} », chez {company}, disparaît avec ses étapes, ses e-mails et sa lettre. Les contacts restent dans le carnet. Rien ne peut la faire revenir.",
+        "action": "Supprimer la candidature",
+        "failure": "Suppression impossible. La candidature n’a pas bougé : réessaie."
+      },
+      "wayName": {
+        "site-mail": "E-mail du site",
+        "own-mail": "Ta messagerie",
+        "form": "Site carrière",
+        "linkedin": "LinkedIn",
+        "other": "Autre voie"
+      },
+      "noting": {
+        "title": "Noter une relance",
+        "text": "Pour une relance que tu as envoyée toi-même. La suivante, ou la clôture, te sera proposée sept jours plus tard.",
+        "day": "Envoyée le",
+        "action": "Noter la relance",
+        "failure": "Relance non notée. Réessaie."
+      }
+    },
+    "modify": "Modifier"
+  }
+}

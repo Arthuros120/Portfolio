@@ -1,0 +1,189 @@
+import { and, asc, count, desc, eq, ilike, or, sql } from 'drizzle-orm'
+import type { SQL } from 'drizzle-orm'
+import { z } from 'zod'
+import type { ApplicationStatus } from '../../shared/admin/applicationRows'
+import type { ApplicationEventInput, ApplicationFilter, ApplicationInput, ApplicationPatch, StatusChange } from '../../shared/admin/applications'
+import { APPLICATION_STATUSES } from '../../shared/admin/vocabulary'
+import { applicationContacts, applicationEvents, applications, contacts, letters } from '../database/schema'
+import { useDatabase } from '../utils/database'
+import { readCursor, writeCursor } from '../utils/listCursor'
+import { searchPattern } from '../utils/searchPattern'
+
+/** An application, as the database holds it. */
+export type Application = typeof applications.$inferSelect
+
+/** How many applications a page of the list holds. */
+const PAGE_LENGTH = 20
+
+/** The date of what has none: after all the others. */
+const NEVER = '9999-12-31T00:00:00.000Z'
+
+/** The full name of a contact. */
+const fullName = sql<string | null>`${contacts.firstName} || ' ' || ${contacts.lastName}`
+
+/** The sort keys of an application: the closed ones last, then the next action, then the newest. */
+const cursorKeys = z.tuple([z.boolean(), z.iso.datetime(), z.iso.datetime(), z.uuid()])
+
+// To the millisecond, as the cursor carries them: a finer date would show its application twice.
+const nextActionKey = sql<Date>`coalesce(date_trunc('milliseconds', ${applications.nextActionAt}), ${NEVER}::timestamptz)`.mapWith(applications.nextActionAt)
+const createdKey = sql<Date>`date_trunc('milliseconds', ${applications.createdAt})`.mapWith(applications.createdAt)
+const closedKey = sql<boolean>`(${applications.status} = 'closed')`
+
+/**
+ * Keeps what comes after a cursor. The newest come first, hence the dates of creation compared the other way round.
+ * @param cursor The cursor.
+ * @returns The condition.
+ */
+function isAfter(cursor: string): SQL {
+  const [isClosed, nextActionAt, createdAt, id] = readCursor(cursor, cursorKeys)
+  return sql`(${closedKey}, ${nextActionKey}, ${createdAt}::timestamptz - ${createdKey}, ${applications.id}) > (${isClosed}, ${nextActionAt}::timestamptz, interval '0', ${id}::uuid)`
+}
+
+/**
+ * Lists the applications, a page at a time, with their counts by status. One query for the whole screen (Spec 21, “Fast
+ * by construction”): the counts are a line of their own, there even when no application matches.
+ * @param filter The status, the words searched and the page.
+ * @returns The page, what asks for the next one, and the counts.
+ */
+export async function listApplications(filter: ApplicationFilter = {}) {
+  const database = useDatabase()
+  const pattern = filter.search && searchPattern(filter.search)
+  const isFound = pattern ? or(ilike(applications.jobTitle, pattern), ilike(applications.company, pattern)) : undefined
+  const byStatus = database.select({ status: applications.status, total: count().as('total') }).from(applications).where(isFound).groupBy(applications.status).as('by_status')
+  const totals = database.select({ counts: sql<Partial<Record<ApplicationStatus, number>> | null>`json_object_agg(${byStatus.status}, ${byStatus.total})`.as('counts') }).from(byStatus).as('totals')
+  const page = database.select({
+    id: applications.id, jobTitle: applications.jobTitle, company: applications.company, place: applications.place, contract: applications.contract,
+    status: applications.status, outcome: applications.outcome, sentVia: applications.sentVia, sentAt: applications.sentAt,
+    nextAction: applications.nextAction, nextActionAt: applications.nextActionAt, createdAt: applications.createdAt,
+    contact: fullName.as('contact'),
+    followUps: sql<number>`(select count(*)::int from ${applicationEvents} where ${applicationEvents.applicationId} = ${applications.id} and ${applicationEvents.type} = 'follow-up')`.as('follow_ups'),
+    rank: sql<number>`row_number() over (order by ${closedKey}, ${nextActionKey}, ${createdKey} desc, ${applications.id})`.as('rank'),
+  }).from(applications)
+    .leftJoin(applicationContacts, and(eq(applicationContacts.applicationId, applications.id), eq(applicationContacts.isMain, true)))
+    .leftJoin(contacts, eq(contacts.id, applicationContacts.contactId))
+    .where(and(isFound, filter.status && eq(applications.status, filter.status), filter.after ? isAfter(filter.after) : undefined))
+    .orderBy(sql`rank`)
+    // One more than shown, which says whether there is a next page.
+    .limit(PAGE_LENGTH + 1)
+    .as('page')
+  const lines = await database.select({ counts: totals.counts, page: page._.selectedFields }).from(totals).leftJoin(page, sql`true`).orderBy(asc(page.rank))
+  const found = lines.flatMap(({ page: row }) => row ? [row] : [])
+  const rows = found.slice(0, PAGE_LENGTH)
+  const last = rows.at(-1)
+  return {
+    rows: rows.map(({ createdAt: _createdAt, rank: _rank, ...row }) => row),
+    next: last && found.length > PAGE_LENGTH ? writeCursor([last.status === 'closed', last.nextActionAt ?? NEVER, last.createdAt, last.id]) : null,
+    counts: Object.fromEntries(APPLICATION_STATUSES.map(status => [status, lines[0]?.counts?.[status] ?? 0])) as Record<ApplicationStatus, number>,
+  }
+}
+
+/**
+ * Reads one application.
+ * @param id Its id.
+ * @returns The application, or undefined.
+ */
+export async function getApplication(id: string): Promise<Application | undefined> {
+  return (await useDatabase().select().from(applications).where(eq(applications.id, id)))[0]
+}
+
+/**
+ * Reads everything about one application, for its sheet.
+ * @param id Its id.
+ * @returns The application, its people, its trail and its letter, or undefined.
+ */
+export async function getApplicationSheet(id: string) {
+  const database = useDatabase()
+  const [application, people, steps, [letter]] = await Promise.all([
+    getApplication(id),
+    database.select({ id: contacts.id, name: fullName, role: contacts.role, isMain: applicationContacts.isMain })
+      .from(applicationContacts).innerJoin(contacts, eq(contacts.id, applicationContacts.contactId))
+      .where(eq(applicationContacts.applicationId, id)).orderBy(desc(applicationContacts.isMain), asc(contacts.lastName)),
+    database.select({
+      id: applicationEvents.id, type: applicationEvents.type, happensAt: applicationEvents.happensAt, status: applicationEvents.status,
+      interviewFormat: applicationEvents.interviewFormat, contact: fullName, note: applicationEvents.note, isByMail: sql<boolean>`${applicationEvents.mailId} is not null`,
+    }).from(applicationEvents).leftJoin(contacts, eq(contacts.id, applicationEvents.contactId))
+      .where(eq(applicationEvents.applicationId, id)).orderBy(desc(applicationEvents.happensAt), desc(applicationEvents.createdAt)),
+    database.select({ state: letters.state, style: letters.style, updatedAt: letters.updatedAt }).from(letters).where(eq(letters.applicationId, id)),
+  ])
+  return application && { ...application, people, steps, letter: letter ?? null }
+}
+
+/**
+ * Creates an application, “À préparer”, with the first event of its trail.
+ * @param input What Arthur typed.
+ * @returns The application.
+ */
+export async function createApplication(input: ApplicationInput): Promise<Application> {
+  return useDatabase().transaction(async (transaction) => {
+    const [application] = await transaction.insert(applications).values(input).returning()
+    await transaction.insert(applicationEvents).values({ applicationId: application!.id, type: 'created' })
+    return application!
+  })
+}
+
+/**
+ * Changes the fields of an application.
+ * @param id Its id.
+ * @param patch The fields that change.
+ * @returns The application, or undefined when there is none.
+ */
+export async function updateApplication(id: string, patch: ApplicationPatch): Promise<Application | undefined> {
+  // Named one by one by the schema of the route, so that a patch without any field is still a valid command.
+  return (await useDatabase().update(applications).set({ ...patch, updatedAt: new Date() }).where(eq(applications.id, id)).returning())[0]
+}
+
+/** The event that says a status was reached. Going back to one, or to an interview, is a plain change of status. */
+const EVENT_OF_STATUS = { 'to-prepare': 'status-changed', 'sent': 'sent', 'answered': 'answered', 'interview': 'status-changed', 'offer': 'offer', 'closed': 'closed' } as const
+
+/**
+ * Changes the status of an application and adds the event to its trail, both or neither.
+ * @param id Its id.
+ * @param change The new status, whichever it was before, with how it ended for `closed`, how it left for a first
+ * `sent`, and what comes next.
+ * @returns The application, or undefined when there is none.
+ */
+export async function setStatus(id: string, change: StatusChange): Promise<Application | undefined> {
+  const { status, outcome = null, sentVia, sentAt = new Date(), cvFile, ...next } = change
+  return useDatabase().transaction(async (transaction) => {
+    const [before] = await transaction.select({ sentAt: applications.sentAt }).from(applications).where(eq(applications.id, id)).for('update')
+    if (!before) return undefined
+    const isFirstSending = status === 'sent' && !before.sentAt
+    const [application] = await transaction.update(applications)
+      .set({ status, outcome, ...next, ...(isFirstSending && { sentAt, sentVia, cvFile }) })
+      .where(eq(applications.id, id)).returning()
+    const type = status === 'sent' && !isFirstSending ? 'status-changed' : EVENT_OF_STATUS[status]
+    await transaction.insert(applicationEvents).values({ applicationId: id, type, status, happensAt: isFirstSending ? sentAt : new Date() })
+    return application
+  })
+}
+
+/**
+ * Adds a step to the trail of an application, which counts as a change of the application.
+ * @param id The application's id.
+ * @param event The step, with the status and the next action it brings.
+ * @returns False when there is no such application.
+ */
+export async function addEvent(id: string, event: ApplicationEventInput): Promise<boolean> {
+  const { status, nextAction, nextActionAt, contactId, ...step } = event
+  return useDatabase().transaction(async (transaction) => {
+    const changed = await transaction.update(applications)
+      .set({ ...(status && { status, outcome: null }), nextAction, nextActionAt, updatedAt: new Date() })
+      .where(eq(applications.id, id)).returning({ id: applications.id })
+    if (changed.length === 0) return false
+    // Only a person of this application can be named.
+    const [person] = contactId
+      ? await transaction.select({ id: applicationContacts.contactId }).from(applicationContacts).where(and(eq(applicationContacts.applicationId, id), eq(applicationContacts.contactId, contactId)))
+      : []
+    await transaction.insert(applicationEvents).values({ ...step, status, contactId: person?.id, applicationId: id })
+    return true
+  })
+}
+
+/**
+ * Deletes an application, with its trail, its e-mails and its letter (foreign keys).
+ * @param id Its id.
+ * @returns What it was, or undefined when there is none.
+ */
+export async function deleteApplication(id: string): Promise<Pick<Application, 'jobTitle' | 'company'> | undefined> {
+  return (await useDatabase().delete(applications).where(eq(applications.id, id)).returning({ jobTitle: applications.jobTitle, company: applications.company }))[0]
+}

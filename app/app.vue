@@ -16,17 +16,20 @@ useHead(() => ({ htmlAttrs: localeHead.value.htmlAttrs, link: localeHead.value.l
 const uiLocale = computed(() => (locale.value === 'en' ? en : fr))
 // Language cookie notice, on a first visit only (Spec 17); loaded after mount, so it costs no first-load JS.
 const cookieNotice = ref(false)
+// The private area draws its own frame (app/pages/admin.vue); no link leads from one to the other without a load.
+// The CVs are printed alone on their page too.
+const isPublic = !/^\/(admin|print)(\/|$)/.test(useRoute().path)
 onMounted(() => {
-  cookieNotice.value = !localStorage.getItem('cookie-notice')
+  cookieNotice.value = isPublic && !localStorage.getItem('cookie-notice')
 })
 </script>
 
 <template>
   <SiteApp :locale="uiLocale">
-    <IdleHeader />
+    <IdleHeader v-if="isPublic" />
     <NuxtPage />
-    <IdleFooter />
-    <TripLayer />
+    <IdleFooter v-if="isPublic" />
+    <TripLayer v-if="isPublic" />
     <LazyCookieNotice
       v-if="cookieNotice"
       @close="cookieNotice = false"

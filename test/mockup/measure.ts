@@ -14,6 +14,8 @@ export interface Measure {
   border: string
   colour: string
   ground: string
+  /** The line of a drawing; `none` for a text or a box. */
+  stroke: string
 }
 
 /** A name of a measured property. */
@@ -23,7 +25,7 @@ export type Property = keyof Measure
 export const TOLERANCE = 2
 
 const BOX = ['x', 'y', 'width', 'height'] as const
-const STYLE = ['font', 'size', 'weight', 'line', 'radius', 'border', 'colour', 'ground'] as const
+const STYLE = ['font', 'size', 'weight', 'line', 'radius', 'border', 'colour', 'ground', 'stroke'] as const
 
 /**
  * Measures an element the way both sides are compared.
@@ -104,6 +106,10 @@ function readElement(element: Element): Measure {
     // A transparent border only takes room, which the size already tells.
     return width === 0 || line === 'none' ? 'none' : `${width}px ${style.getPropertyValue(`border-${side}-style`)} ${line}`
   })
+  // Nuxt UI draws the outline of its buttons with an inner shadow, `<colour> 0px 0px 0px 1px inset`: the eye sees a border.
+  const ring = /((?:[a-z-]+\([^)]*\)|#\w+)) 0px 0px 0px (\d+(?:\.\d+)?px) inset/.exec(style.boxShadow)
+  const ringColour = ring ? paint([ring[1]!]) : 'none'
+  const outline = ring && ringColour !== 'none' ? `${ring[2]} solid ${ringColour}` : 'none'
   // A pill is a pill, written 9999px or 3.35e7px: a radius past half the height changes nothing.
   const radius = Math.min(Number.parseFloat(style.borderTopLeftRadius) || 0, box.height / 2)
   return {
@@ -116,9 +122,10 @@ function readElement(element: Element): Measure {
     weight: style.fontWeight,
     line: style.lineHeight === 'normal' ? 'normal' : `${Math.round(Number.parseFloat(style.lineHeight) * 10) / 10}px`,
     radius: radius === box.height / 2 && radius > 0 ? 'pill' : `${Math.round(radius * 10) / 10}px`,
-    border: new Set(borders).size === 1 ? borders[0]! : borders.join(' / '),
+    border: borders.every(border => border === 'none') ? outline : new Set(borders).size === 1 ? borders[0]! : borders.join(' / '),
     colour: paint([style.color]),
     ground: ground(),
+    stroke: element instanceof SVGElement && style.stroke !== 'none' ? paint([style.stroke]) : 'none',
   }
 }
 
