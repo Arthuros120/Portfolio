@@ -3,14 +3,19 @@
 // trap (Spec 01). The settings load at the first opening (A11ySettings).
 const { t } = useI18n()
 const open = ref(false)
+const button = useTemplateRef<{ $el: HTMLElement }>('button')
+// Lined up with the end of the controls, not with its own button: the menu button may follow it (mockup `.pp`).
+const controls = computed(() => button.value?.$el.parentElement ?? undefined)
 </script>
 
 <template>
   <UPopover
     v-model:open="open"
     :content="{ align: 'end' }"
+    :reference="controls"
   >
     <UButton
+      ref="button"
       variant="ghost"
       color="neutral"
       icon="i-site-universal-access"

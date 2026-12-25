@@ -14,6 +14,8 @@ const lang = useLang()
 
 /** The tip's and the panel's opening, as the mockup's `.sk-tip` slides up (issue 180); the closing stays Nuxt UI's. */
 const TIP_IN = 'site-motion data-[state=delayed-open]:animate-[site-tip-in_150ms_ease] data-[state=instant-open]:animate-[site-tip-in_150ms_ease] data-[state=open]:animate-[site-tip-in_150ms_ease]'
+/** The pinned panel is the same dark bubble as the tip (app.config.ts), with more lines (mockup `.sk-tip.show`). */
+const PANEL = `rounded-lg border-0 bg-inverted text-inverted shadow-none ${TIP_IN}`
 // Groups in the order of their first tool in skills.yaml.
 const groups = computed(() => {
   const byCategory = new Map<string, Skill[]>()
@@ -173,7 +175,7 @@ function unpin() {
       :open="pinned !== null"
       :reference="pinned?.element"
       :content="{ side: 'top', sideOffset: 8 }"
-      :ui="{ content: TIP_IN }"
+      :ui="{ content: PANEL }"
       @update:open="value => value || unpin()"
     >
       <template #content>

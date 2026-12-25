@@ -7,7 +7,11 @@ $radius: 0.85rem;
 .step-list {
   width: min(100%, 80rem);
   margin-inline: auto;
-  padding: 1.75rem 1rem 1rem;
+  padding: 2.85rem 1rem 3rem;
+
+  @media (min-width: 40rem) {
+    padding-bottom: 4rem;
+  }
 }
 
 .step-list__title {
@@ -16,6 +20,9 @@ $radius: 0.85rem;
 
 .step-list__lead {
   @include section-lead;
+
+  // Closer to its title than the other sections' (mockup `.steps-lead`).
+  margin-top: -0.35rem;
 }
 
 .step-list__cards {

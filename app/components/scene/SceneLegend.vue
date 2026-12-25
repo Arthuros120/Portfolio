@@ -57,7 +57,6 @@ const { t } = useI18n()
 .scene-legend__glyph {
   width: 1.125rem;
   height: 1.125rem;
-  color: var(--ui-primary);
 }
 
 .scene-legend__line {
@@ -72,7 +71,7 @@ const { t } = useI18n()
   box-sizing: border-box;
   width: 0.75rem;
   height: 0.75rem;
-  border: 2px solid var(--ui-primary);
+  border: 2px solid var(--site-sail);
   border-radius: 50%;
   background: var(--site-chip);
 }

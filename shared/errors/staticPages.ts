@@ -28,12 +28,13 @@ export interface StaticErrorPage {
 /**
  * Turns the site's stylesheets into what a page without the app needs: the scene's palettes and the accent from
  * main.css, the band rules from bands.css with their dark palette behind the system preference (no theme switch
- * without a script), and the few page colours, borrowed from the scene's tokens.
+ * without a script), and the few page colours, on the same scales as Nuxt UI's (app.config.ts).
  * @param mainCss The text of app/assets/css/main.css.
  * @param bandsCss The text of app/assets/css/bands.css.
+ * @param themeCss The text of Tailwind's theme.css, for the greys that Nuxt UI takes from it.
  * @returns The CSS to inline.
  */
-export function staticStyles(mainCss: string, bandsCss: string) {
+export function staticStyles(mainCss: string, bandsCss: string, themeCss: string) {
   const root = mainCss.slice(mainCss.indexOf('\n:root {'), mainCss.indexOf('\n}', mainCss.indexOf('\n:root {')))
   const dark = mainCss.slice(mainCss.indexOf('\n.dark {'), mainCss.indexOf('\n}', mainCss.indexOf('\n.dark {')))
   /**
@@ -50,31 +51,38 @@ export function staticStyles(mainCss: string, bandsCss: string) {
   const bands = `${bandsCss.slice(0, nightStart)}@media (prefers-color-scheme: dark) {\n${bandsCss.slice(nightStart, nightEnd).replace('.dark ', '')}\n}${bandsCss.slice(nightEnd)}`
   return `:root {
   ${pick(root, tokens)}
-  --ui-bg: var(--scene-day-white-cap);
-  --page-text: var(--scene-day-crew-4);
-  --page-strong: var(--scene-day-hull);
-  --page-muted: var(--scene-day-crew-3);
+  ${pick(mainCss, /^--color-sky-(400|700)$/)}
+  ${pick(themeCss, /^--color-(white$|slate-(200|300|400|600|700|900)$)/)}
+  --ui-bg: var(--color-white);
+  --page-text: var(--color-slate-700);
+  --page-strong: var(--color-slate-900);
+  --page-muted: var(--color-slate-600);
+  --page-line: var(--color-slate-300);
+  --page-primary: var(--color-sky-700);
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     ${pick(dark, /^--(scene-(?!day|night)|port-hatch$)/)}
-    --ui-bg: var(--scene-night-sky-1);
-    --page-text: var(--scene-night-crew-1);
-    --page-strong: var(--scene-night-hull);
-    --page-muted: var(--scene-night-crew-2);
+    --ui-bg: var(--color-slate-900);
+    --page-text: var(--color-slate-200);
+    --page-strong: var(--color-white);
+    --page-muted: var(--color-slate-400);
+    --page-line: var(--color-slate-700);
+    --page-primary: var(--color-sky-400);
   }
 }
 ${bands}
-body { margin: 0; background: var(--ui-bg); color: var(--page-text); font: 1.0625rem/1.6 ui-sans-serif, system-ui, sans-serif; }
+body { margin: 0; background: var(--ui-bg); color: var(--page-text); font: 1.125rem/1.5 ui-sans-serif, system-ui, sans-serif; }
 main { display: block; }
-.error-page__body { width: min(100%, 40rem); margin-inline: auto; padding: 2rem 1rem 4rem; box-sizing: border-box; text-align: center; }
-.error-page__code { margin: 0 0 0.5rem; color: var(--page-muted); font: 0.875rem ui-monospace, monospace; }
-h1 { margin: 0 0 0.75rem; color: var(--page-strong); font: 400 clamp(2.25rem, 4.6vw, 3.5rem)/1.04 ui-rounded, system-ui, sans-serif; }
+.error-page__body { width: min(100%, 40rem); margin-inline: auto; padding: 1.5rem 1rem 4rem; box-sizing: border-box; text-align: center; }
+.error-page__code { margin: 0 0 0.35rem; color: var(--page-muted); font-size: 0.875rem; font-weight: 500; }
+h1 { margin: 0 0 0.9rem; color: var(--page-strong); font: 400 clamp(2.25rem, 4.6vw, 3.5rem)/1.04 ui-rounded, system-ui, sans-serif; }
 p { margin: 0; overflow-wrap: anywhere; }
-.error-page__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; }
-.error-page__actions a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border: 1px solid var(--page-strong); border-radius: 999px; color: var(--page-strong); font-weight: 600; text-decoration: none; }
-.error-page__actions a:first-child { background: var(--page-strong); color: var(--ui-bg); }
+.error-page__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 1.5rem; }
+.error-page__actions a { display: inline-flex; align-items: center; min-height: 3rem; box-sizing: border-box; padding: 0 1.375rem 0 1.125rem; border: 1px solid var(--page-line); border-radius: 999px; color: var(--page-text); font-size: 1rem; font-weight: 600; text-decoration: none; }
+.error-page__actions a:first-child { border: 0; background: var(--page-primary); color: var(--ui-bg); }
+@media (min-width: 40rem) { .error-page__body { padding-top: 2.25rem; } }
 .error-page__actions a:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 3px; }
 `
 }
