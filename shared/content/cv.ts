@@ -1,30 +1,28 @@
-import { existsSync, statSync } from 'node:fs'
-import { join } from 'node:path'
+import { z } from 'zod'
+import { localized, slug, text } from './base'
 
-type Locale = 'fr' | 'en'
-/** One locale's CV as `cv.yaml` gives it, with what the build adds. */
-export interface CvEntry { file: string, updated: string, size?: number | null, language?: Locale }
+/** One line of the ATS style, four of the side column in the site style (Spec 23, “Skills note”). */
+const SKILLS_NOTE_LENGTH = 110
 
-/**
- * Adds to each locale's CV the size of its file and its language, read in `public/` at build (Spec 16: the size is
- * computed, not typed). A locale without its own file uses the other one, and says so through `language`.
- * @param cv The parsed `cv.yaml`, changed in place.
- * @param publicDir The `public/` folder.
- */
-export function measureCv(cv: Record<Locale, CvEntry>, publicDir: string) {
-  /**
-   * The size of a CV file, if it exists.
-   * @param file Its path under `public/`.
-   * @returns Its size in bytes, or null.
-   */
-  const sizeOf = (file: string) => (existsSync(join(publicDir, file)) ? statSync(join(publicDir, file)).size : null)
-  const sizes = { fr: sizeOf(cv.fr.file), en: sizeOf(cv.en.file) }
-  for (const locale of ['fr', 'en'] as const) {
-    const other = locale === 'fr' ? 'en' : 'fr'
-    const own = sizes[locale] !== null
-    const borrowed = !own && sizes[other] !== null
-    if (borrowed) cv[locale].file = cv[other].file
-    cv[locale].size = own ? sizes[locale] : sizes[other]
-    cv[locale].language = borrowed ? other : locale
-  }
-}
+/** `cv.yaml`: what the CVs say that no other content file holds, and how the one-page files make room (Spec 23). */
+export const cvSchema = z.strictObject({
+  /** False while no CV is offered on the public site: it shows no download (Spec 16, decision 88). */
+  offered: z.boolean().default(true),
+  /** The two lines under the name. */
+  headline: localized,
+  /** The sentence under the skills heading; left out, nothing is printed. */
+  skillsNote: z.strictObject({ fr: text.max(SKILLS_NOTE_LENGTH), en: text.max(SKILLS_NOTE_LENGTH) }).optional(),
+  /** Spoken languages. */
+  languages: z.array(z.strictObject({ name: localized, level: localized })).min(1),
+  /** The one-page files; an empty list follows the rule of Spec 23. */
+  onePage: z.strictObject({
+    /** Details printed under a highlighted step, at most. */
+    bullets: z.number().int().min(0).default(3),
+    /** The only steps printed, education included. */
+    steps: z.array(slug).default([]),
+    /** The only projects printed, in this order. */
+    projects: z.array(slug).default([]),
+    /** The only tools printed, in the order of `skills.yaml`. */
+    skills: z.array(slug).default([]),
+  }).prefault({}),
+})
