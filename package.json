@@ -24,6 +24,7 @@
     "generate:preview": "ALLOW_PLACEHOLDERS=true nuxt generate",
     "build:preview": "ALLOW_PLACEHOLDERS=true nuxt build",
     "test:e2e": "playwright test",
+    "perf:safari": "node scripts/perf/safari.mjs",
     "lighthouse": "lhci autorun"
   },
   "dependencies": {
