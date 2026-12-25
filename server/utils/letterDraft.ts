@@ -98,25 +98,42 @@ const CONTACT_DETAILS = [
 ]
 
 /**
- * Writes the pattern of a name, however it is written: in capitals or not, with its accents or not, its words joined or
- * not.
- * @param name The name.
- * @returns The pattern, for a text whose accents are apart from their letters (NFD).
+ * Reduces a name to what makes it the same name: its letters, without capitals, accents, spaces or hyphens.
+ * @param text The name, or words that may be one.
+ * @returns “marieclairelegall” for “Marie-Claire LE GALL”.
  */
-const nameAnyhow = (name: string): string => (name.normalize('NFD').match(/[\p{L}\p{N}]/gu) ?? []).join(String.raw`\p{M}*[\s\-'’.]{0,2}`)
+const nameKey = (text: string): string => text.normalize('NFKD').replaceAll(/[^\p{L}\p{N}]/gu, '').toLowerCase()
 
 /**
- * Takes the names of people out of a text.
+ * Takes the names of people out of a text, however they are written. It reads the text word by word and looks each group
+ * of words up, so that its time does not grow with the contact book.
  * @param text The text.
  * @param people Everyone in the contact book. Of those on the application, each part of the name goes; of the others only
  * the whole one, since a name alone is often a word.
  * @returns The text.
  */
 function withoutNames(text: string, people: DraftPerson[]): string {
-  const names = people.flatMap(({ firstName, lastName, isConcerned }) => [`${firstName}${lastName}`, `${lastName}${firstName}`, ...isConcerned ? [lastName, firstName] : []])
-    .map(nameAnyhow).filter(name => name.length > 1)
-  if (!names.length) return text
-  return text.normalize('NFD').replaceAll(new RegExp(String.raw`(?<![\p{L}\p{N}])(?:${names.join('|')})\p{M}*(?![\p{L}\p{N}])`, 'giu'), '…').normalize('NFC')
+  const names = new Set(people.flatMap(({ firstName, lastName, isConcerned }) => [`${firstName}${lastName}`, `${lastName}${firstName}`, ...isConcerned ? [lastName, firstName] : []])
+    .map(nameKey).filter(name => name.length > 1))
+  const longest = Math.max(0, ...[...names].map(name => name.length))
+  const words = [...text.matchAll(/[\p{L}\p{N}\p{M}]+/gu)].map(({ 0: word, index }) => ({ key: nameKey(word), start: index, end: index + word.length }))
+  let result = ''
+  let copied = 0
+  for (let first = 0; first < words.length; first++) {
+    let key = ''
+    let last = -1
+    // The longest group wins: the whole name before the first name alone.
+    for (let next = first; next < words.length && key.length < longest; next++) {
+      if (next > first && !/^[\s\-'’.]{1,2}$/.test(text.slice(words[next - 1]!.end, words[next]!.start))) break
+      key += words[next]!.key
+      if (names.has(key)) last = next
+    }
+    if (last < 0) continue
+    result += `${text.slice(copied, words[first]!.start)}…`
+    copied = words[last]!.end
+    first = last
+  }
+  return result + text.slice(copied)
 }
 
 /**
