@@ -1,0 +1,119 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Scene bench</title>
+<script type="module">
+// Runs the scene's engine by hand, frame after frame, with a fixed clock and fixed random numbers (issue 224): the same
+// frames every time, to measure what they cost and to compare their pixels. Driven by safari.mjs.
+const FRAME = 1000 / 60
+let clock = 0
+let pending = null
+let onPlane = (name, draw) => draw()
+globalThis.requestAnimationFrame = callback => ((pending = callback), 1)
+globalThis.cancelAnimationFrame = () => (pending = null)
+globalThis.plane = (name, draw) => onPlane(name, draw)
+
+const [{ SceneEngine }, { toSceneStops }, data] = await Promise.all([
+  import('/app/scene/engine/engine.ts'),
+  import('/app/scene/model/stops.ts'),
+  fetch('/data.json').then(response => response.json()),
+])
+
+/** Runs one frame of the engine. */
+function step() {
+  clock += FRAME
+  const callback = pending
+  pending = null
+  callback?.(clock)
+}
+
+/**
+ * Starts a scene and brings it to a moment.
+ * @param {{ moment: 'port' | 'step' | 'crossing', stop?: number, night?: boolean, width: number, height: number, ratio: number }} setup The moment and the size.
+ * @returns {{ canvas: HTMLCanvasElement, engine: object }} The scene, its next frame ready to run.
+ */
+function prepare({ moment, stop = 3, night = false, width, height, ratio }) {
+  let seed = 7
+  // A fixed sequence (Park and Miller), so that every run has the same clouds, gusts and fauna.
+  Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647
+  document.querySelector('canvas')?.remove()
+  const canvas = document.body.appendChild(document.createElement('canvas'))
+  canvas.style.cssText = `position:absolute;inset:0;width:${width}px;height:${height}px`
+  clock = 0
+  pending = null
+  const engine = new SceneEngine(canvas, {
+    stops: toSceneStops(data.path, { locale: 'fr', today: 'aujourd’hui' }),
+    position: moment === 'port' ? 0 : stop, night, reduced: false, coarse: false, tokens: data.tokens, onStatus: () => {},
+  })
+  engine.resize({ width, height, pixelRatio: ratio, textZone: width < 700 ? 300 : 0, minimapBottom: 0 })
+  for (let index = 0; index < 60; index++) step()
+  if (moment === 'crossing') {
+    engine.wind(1)
+    for (let index = 0; index < 60; index++) step()
+  }
+  return { canvas, engine }
+}
+
+/**
+ * Waits until everything drawn so far is really on the canvas: reading one pixel back forces it.
+ * @param {HTMLCanvasElement} canvas The canvas.
+ */
+const flush = canvas => canvas.getContext('2d').getImageData(0, 0, 1, 1)
+
+/**
+ * The cost of a moment: of its whole frame, then of each plane alone, drawn many times in a row before one flush.
+ * @param {object} setup The moment and the size, as for `prepare`.
+ * @param {number} repeats How many times each plane is drawn.
+ * @returns {{ frame: number, planes: Record<string, number> }} The costs, in milliseconds.
+ */
+globalThis.measure = (setup, repeats) => {
+  const { canvas, engine } = prepare(setup)
+  const names = new Set()
+  let frames = 0
+  onPlane = (name, draw) => {
+    names.add(name)
+    if (name === 'drawSky') frames++
+    draw()
+  }
+  /** Runs one frame, a new crossing starting as soon as one ends: the engine ignores the wind in between. */
+  const advance = () => {
+    if (setup.moment === 'crossing') engine.wind(1)
+    step()
+  }
+  flush(canvas)
+  let start = performance.now()
+  while (frames < repeats) advance()
+  flush(canvas)
+  const frame = (performance.now() - start) / frames
+  const planes = {}
+  for (const wanted of names) {
+    let cost = null
+    onPlane = (name, draw) => {
+      if (name !== wanted || cost !== null) return draw()
+      flush(canvas)
+      start = performance.now()
+      for (let index = 0; index < repeats; index++) draw()
+      flush(canvas)
+      cost = (performance.now() - start) / repeats
+    }
+    while (cost === null) advance()
+    planes[wanted] = Math.round(cost * 1000) / 1000
+  }
+  onPlane = (name, draw) => draw()
+  engine.destroy()
+  return { frame: Math.round(frame * 100) / 100, planes }
+}
+
+/**
+ * The picture of a moment.
+ * @param {object} setup The moment and the size, as for `prepare`.
+ * @returns {string} A PNG, as a data address.
+ */
+globalThis.picture = (setup) => {
+  const { canvas, engine } = prepare(setup)
+  step()
+  step()
+  engine.destroy()
+  return canvas.toDataURL('image/png')
+}
+globalThis.ready = true
+</script>

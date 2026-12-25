@@ -28,6 +28,7 @@
     "db:migrate": "MIGRATION_DATABASE_URL=${MIGRATION_DATABASE_URL:-postgres://portfolio:portfolio@localhost:5432/portfolio} node server/database/migrate.ts",
     "db:seed": "NUXT_DATABASE_URL=${NUXT_DATABASE_URL:-postgres://portfolio:portfolio@localhost:5432/portfolio} node server/database/seed.ts",
     "test:e2e": "playwright test",
+    "perf:safari": "node scripts/perf/safari.mjs",
     "test:mockup": "playwright test --config playwright.mockup.config.ts",
     "mockup:render": "node scripts/mockup/render.mjs",
     "cv:print": "node scripts/cv/print.mjs && node scripts/cv/check.mjs",

@@ -40,6 +40,12 @@ test('scrolls without restyling the page nor reading its layout (#225)', async (
       reads++
       return read.call(this)
     }
+    // The header measures the page twice as it starts: at once, then at the first call of its ResizeObserver, which may
+    // come after the docking on a slow machine. Only what a scrolled frame costs counts, so wait for ten quiet frames.
+    for (let quiet = 0, seen = reads; quiet < 10; quiet = reads === seen ? quiet + 1 : 0, seen = reads) {
+      await new Promise(requestAnimationFrame)
+    }
+    reads = 0
     const watch = new MutationObserver(records => rootWrites += records.length)
     watch.observe(document.documentElement, { attributes: true })
     for (let step = 1; step <= 30; step++) {
