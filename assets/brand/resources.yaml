@@ -1,0 +1,55 @@
+# What the screen "Ressources" of the private area shows of the kit and of the site's drawings (Spec 30), in its order.
+# modules/resources finds the files of a resource by its key: `<key>[-fr|-en][-clair|-sombre][-avec-adresse].<format>`.
+# A visual added to the kit needs one entry here, and nothing on the screen.
+kit:
+  - { key: banniere, title: Bannière LinkedIn, size: 1584 × 396 px, note: PNG en double densité, alt: "La bannière : ton rôle, ta ville et le voilier en mer", isWide: true }
+  - { key: partage, title: Image de partage, size: 1200 × 630 px, alt: L’image de partage du site }
+  - { key: avatar, title: Avatar, size: 800 × 800 px, alt: "L’avatar : le voilier dans un rond de mer" }
+  - { key: logo, title: Logo, size: 1240 × 360 px, alt: "Le logo : le voilier et ton nom" }
+  - { key: voilier, title: Voilier seul, size: 1024 × 1024 px, alt: "Le voilier seul, sans fond" }
+  - { key: fond-post, title: Fond de post, size: 1080 × 1350 px, alt: "Le fond d’un post LinkedIn, en hauteur" }
+  - { key: fond-visio, title: Fond de visio, size: 1920 × 1080 px, alt: Le fond d’écran d’une visio }
+  - { key: image-post, title: Image de post, size: 1200 × 627 px, note: à compléter, alt: "L’image d’un post, la place du texte libre" }
+  - { key: exemple-post, title: Exemple de post, size: 1200 × 627 px, alt: L’image d’un post avec son texte }
+  - { key: github, title: Aperçu GitHub, size: 1280 × 640 px, alt: "L’aperçu d’un dépôt GitHub : ton nom, ton rôle et le voilier" }
+  - { key: cadre-photo, title: Cadre photo, size: 800 × 800 px, note: à poser sur ta photo, alt: "Un cadre rond de ciel et de mer, vide au milieu" }
+  - { key: logo-une-couleur, title: "Logo, une couleur", size: 1240 × 360 px, alt: "Le logo en une seule couleur" }
+  - { key: voilier-une-couleur, title: "Voilier, une couleur", size: 1024 × 1024 px, alt: "Le voilier en une seule couleur" }
+  - { key: signature, title: Signature d’e-mail, size: 600 px au plus, alt: "La signature : ton nom, ton rôle et tes liens" }
+  - { key: mode-d-emploi, title: Mode d’emploi, size: "A4, une page", alt: "La feuille qui dit quel fichier va où" }
+card:
+  - { key: carte-de-visite, title: Recto et verso, size: 85 × 55 mm, note: "une seule carte, en français et en anglais · PDF avec fond perdu, pour l’imprimeur", alt: "La carte de visite, de nuit" }
+scene:
+  - { key: scene-voilier, title: Le voilier }
+  - { key: scene-marin, title: Le marin }
+  - { key: scene-equipier, title: L’équipier }
+  - { key: scene-bouteille, title: La bouteille }
+  - { key: scene-phare, title: Le phare }
+  - { key: scene-port, title: Le port }
+  - { key: scene-bouee-poste, title: Bouée d’un poste }
+  - { key: scene-bouee-formation, title: Bouée d’une formation }
+  - { key: scene-bouee-stage, title: Bouée d’un stage }
+interests:
+  - { key: interet-voile, title: Voile }
+  - { key: interet-sports-de-combat, title: Sports de combat }
+  - { key: interet-escalade, title: Escalade }
+  - { key: interet-entrepreneuriat, title: Entrepreneuriat }
+  - { key: interet-platines, title: Platines }
+bands:
+  - { key: erreur-404-cap-perdu, title: "404, cap perdu" }
+  - { key: erreur-500-avarie-a-bord, title: "500, avarie à bord" }
+  - { key: erreur-403-eaux-reservees, title: "403, eaux réservées" }
+  - { key: erreur-503-en-cale-seche, title: "503, en cale sèche" }
+  - { key: mentions-legales-capitainerie, title: La capitainerie }
+  - { key: contact-port-d-arrivee, title: Le port d’arrivée }
+projects:
+  - { key: projet-monorga-presentation, title: "MonOrga, présentation" }
+  - { key: projet-monorga-annuaire, title: "MonOrga, annuaire" }
+  - { key: projet-monorga-suivi, title: "MonOrga, suivi" }
+  - { key: projet-monorga-livraison, title: "MonOrga, livraison" }
+  - { key: projet-portfolio-scene, title: "Portfolio, la scène" }
+  - { key: projet-portfolio-mini-carte, title: "Portfolio, la mini-carte" }
+  - { key: projet-portfolio-themes, title: "Portfolio, les thèmes" }
+  - { key: projet-portfolio-mesures, title: "Portfolio, les mesures" }
+  - { key: projet-reservation, title: Réservation }
+  - { key: projet-visuel-a-venir, title: Visuel à venir }

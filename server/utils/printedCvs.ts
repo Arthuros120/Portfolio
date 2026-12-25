@@ -27,6 +27,15 @@ export async function countCvs(): Promise<{ builtOn: string | null, files: numbe
 }
 
 /**
+ * Lists the CVs of the running version by name, without what they hold.
+ * @returns Their id, their name and their pages; none when the build was made without them.
+ */
+export async function listCvFiles(): Promise<{ id: CvFileId, fileName: string, pages: number }[]> {
+  const manifest = await useStorage('assets:cv-data').getItem<CvManifest>('cv-manifest.json')
+  return manifest?.files.map(({ id, fileName, pages }) => ({ id, fileName, pages })) ?? []
+}
+
+/**
  * Reads one CV.
  * @param id Its id.
  * @returns Its name and its bytes; null when the build was made without it.

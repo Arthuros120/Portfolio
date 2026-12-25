@@ -1,0 +1,102 @@
+.resources__head {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  margin: 0.875rem 0 0.375rem;
+}
+
+.admin .resources__title {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0;
+  color: var(--ui-text-highlighted);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.resources__count {
+  color: var(--ui-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.resources__cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+
+  &--small {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  @media (width <= 68.75rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  // One column, two for the small cards (Spec 30).
+  @media (width <= 43.75rem) {
+    grid-template-columns: minmax(0, 1fr);
+
+    &--small {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+.resources__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 0.75rem;
+  margin-top: 0.25rem;
+
+  @media (width <= 68.75rem) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.resources__half {
+  display: flex;
+  flex-direction: column;
+}
+
+.resources__one,
+.resources__cvs {
+  flex: 1;
+}
+
+.resources__cvs {
+  padding: 0.5rem 1rem 1rem;
+
+  li:first-child {
+    border-top: 0;
+  }
+}
+
+.admin .resources__note {
+  margin: 0.625rem 0 0;
+  color: var(--ui-text-muted);
+  font-size: 0.78125rem;
+}
+
+.resources__groups {
+  margin-bottom: 0.625rem;
+}
+
+.admin .resources__letters {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 1rem;
+  color: var(--ui-text-muted);
+  font-size: 0.84375rem;
+  line-height: 1.5;
+
+  p {
+    margin: 0;
+  }
+}

@@ -993,6 +993,39 @@
         "open": "Revoir l’e-mail tel qu’il est parti",
         "sentOn": "Envoyé le"
       }
+    },
+    "resources": {
+      "what": "les ressources",
+      "lead": "Tes fichiers au même endroit : kit de marque, cartes de visite, CV, illustrations.",
+      "language": "Langue des fichiers",
+      "languages": {
+        "fr": "Français",
+        "en": "English"
+      },
+      "theme": "Thème des fichiers",
+      "themes": {
+        "light": "Clair",
+        "dark": "Sombre"
+      },
+      "kit": "Kit de marque",
+      "card": "Carte de visite",
+      "cvs": "CV",
+      "perLanguage": "{n} par langue",
+      "drawings": "Illustrations du site",
+      "archive": "Tout le kit (ZIP)",
+      "archiveNamed": "Télécharger tout le kit de marque en ZIP, {size} Mo",
+      "address": "Avec l’adresse du site",
+      "download": "Télécharger « {title} » en {format}",
+      "missing": "Fichier absent de cette version",
+      "cvChecks": "Leurs contrôles (une page, texte copiable, champs à compléter) sont sur l’écran",
+      "group": "Sorte d’illustration",
+      "groups": {
+        "scene": "Pièces de la scène",
+        "interests": "Centres d’intérêt",
+        "bands": "Bandeaux de page",
+        "projects": "Projets"
+      },
+      "letters": "Les lettres de motivation ne sont pas ici : aucun PDF n’en est gardé, chacune s’imprime depuis l’écran"
     }
   }
 }

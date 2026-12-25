@@ -17,6 +17,7 @@ export default defineConfig({
     alias: {
       '#shared': file('./shared'),
       '#mail-content': file('./test/server/mailContent.ts'),
+      '#resources': file('./test/server/resourceList.ts'),
       // What the server build would provide to the routes of the private area (test/server/areaRequests.ts).
       'nuxt/internal/server-runtime-config': file('./test/server/runtimeConfig.ts'),
       '#auth-server': file('./node_modules/nuxt-auth-utils/dist/runtime/server'),
