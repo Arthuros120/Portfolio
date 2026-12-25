@@ -1,5 +1,5 @@
 {
-  "id": "dcb600c6-c859-43d8-a4ac-2d9d66c2e032",
+  "id": "ac2045e3-8e16-4a59-abf1-4418ac552474",
   "prevId": "4fa93166-a75a-4555-a6e7-a18a03f58667",
   "version": "7",
   "dialect": "postgresql",
@@ -40,9 +40,9 @@
             }
           ],
           "isUnique": false,
-          "concurrently": false,
+          "with": {},
           "method": "btree",
-          "with": {}
+          "concurrently": false
         },
         "application_contacts_one_main_index": {
           "name": "application_contacts_one_main_index",
@@ -55,38 +55,38 @@
             }
           ],
           "isUnique": true,
-          "where": "\"application_contacts\".\"is_main\"",
-          "concurrently": false,
+          "with": {},
           "method": "btree",
-          "with": {}
+          "where": "\"application_contacts\".\"is_main\"",
+          "concurrently": false
         }
       },
       "foreignKeys": {
         "application_contacts_application_id_applications_id_fk": {
           "name": "application_contacts_application_id_applications_id_fk",
           "tableFrom": "application_contacts",
-          "tableTo": "applications",
           "columnsFrom": [
             "application_id"
           ],
+          "tableTo": "applications",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "cascade"
         },
         "application_contacts_contact_id_contacts_id_fk": {
           "name": "application_contacts_contact_id_contacts_id_fk",
           "tableFrom": "application_contacts",
-          "tableTo": "contacts",
           "columnsFrom": [
             "contact_id"
           ],
+          "tableTo": "contacts",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "cascade"
         }
       },
       "compositePrimaryKeys": {
@@ -195,9 +195,9 @@
             }
           ],
           "isUnique": false,
-          "concurrently": false,
+          "with": {},
           "method": "btree",
-          "with": {}
+          "concurrently": false
         },
         "application_events_contact_id_index": {
           "name": "application_events_contact_id_index",
@@ -210,9 +210,9 @@
             }
           ],
           "isUnique": false,
-          "concurrently": false,
+          "with": {},
           "method": "btree",
-          "with": {}
+          "concurrently": false
         },
         "application_events_mail_id_index": {
           "name": "application_events_mail_id_index",
@@ -225,9 +225,9 @@
             }
           ],
           "isUnique": false,
-          "concurrently": false,
+          "with": {},
           "method": "btree",
-          "with": {}
+          "concurrently": false
         },
         "application_events_letter_id_index": {
           "name": "application_events_letter_id_index",
@@ -240,63 +240,63 @@
             }
           ],
           "isUnique": false,
-          "concurrently": false,
+          "with": {},
           "method": "btree",
-          "with": {}
+          "concurrently": false
         }
       },
       "foreignKeys": {
         "application_events_application_id_applications_id_fk": {
           "name": "application_events_application_id_applications_id_fk",
           "tableFrom": "application_events",
-          "tableTo": "applications",
           "columnsFrom": [
             "application_id"
           ],
+          "tableTo": "applications",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "cascade"
         },
         "application_events_contact_id_contacts_id_fk": {
           "name": "application_events_contact_id_contacts_id_fk",
           "tableFrom": "application_events",
-          "tableTo": "contacts",
           "columnsFrom": [
             "contact_id"
           ],
+          "tableTo": "contacts",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "set null"
         },
         "application_events_mail_id_mails_id_fk": {
           "name": "application_events_mail_id_mails_id_fk",
           "tableFrom": "application_events",
-          "tableTo": "mails",
           "columnsFrom": [
             "mail_id"
           ],
+          "tableTo": "mails",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "set null"
         },
         "application_events_letter_id_letters_id_fk": {
           "name": "application_events_letter_id_letters_id_fk",
           "tableFrom": "application_events",
-          "tableTo": "letters",
           "columnsFrom": [
             "letter_id"
           ],
+          "tableTo": "letters",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "set null"
         }
       },
       "compositePrimaryKeys": {},
@@ -476,9 +476,9 @@
             }
           ],
           "isUnique": false,
-          "concurrently": false,
+          "with": {},
           "method": "btree",
-          "with": {}
+          "concurrently": false
         },
         "applications_sent_at_index": {
           "name": "applications_sent_at_index",
@@ -491,9 +491,9 @@
             }
           ],
           "isUnique": false,
-          "concurrently": false,
+          "with": {},
           "method": "btree",
-          "with": {}
+          "concurrently": false
         }
       },
       "foreignKeys": {},
@@ -566,15 +566,15 @@
           "primaryKey": true,
           "notNull": true,
           "identity": {
-            "type": "always",
             "name": "audit_log_id_seq",
-            "schema": "public",
             "increment": "1",
-            "startWith": "1",
             "minValue": "1",
             "maxValue": "9223372036854775807",
+            "startWith": "1",
             "cache": "1",
-            "cycle": false
+            "cycle": false,
+            "schema": "public",
+            "type": "always"
           }
         },
         "created_at": {
@@ -627,9 +627,9 @@
             }
           ],
           "isUnique": false,
-          "concurrently": false,
+          "with": {},
           "method": "btree",
-          "with": {}
+          "concurrently": false
         }
       },
       "foreignKeys": {},
@@ -680,9 +680,9 @@
             }
           ],
           "isUnique": false,
-          "concurrently": false,
+          "with": {},
           "method": "btree",
-          "with": {}
+          "concurrently": false
         }
       },
       "foreignKeys": {},
@@ -785,15 +785,15 @@
           "columns": [
             {
               "expression": "lower(\"email\")",
-              "asc": true,
               "isExpression": true,
+              "asc": true,
               "nulls": "last"
             }
           ],
           "isUnique": true,
-          "concurrently": false,
+          "with": {},
           "method": "btree",
-          "with": {}
+          "concurrently": false
         }
       },
       "foreignKeys": {},
@@ -801,10 +801,10 @@
       "uniqueConstraints": {
         "contacts_objection_token_hash_unique": {
           "name": "contacts_objection_token_hash_unique",
-          "nullsNotDistinct": false,
           "columns": [
             "objection_token_hash"
-          ]
+          ],
+          "nullsNotDistinct": false
         }
       },
       "policies": {},
@@ -892,10 +892,10 @@
             }
           ],
           "isUnique": true,
-          "where": "\"letter_blocks\".\"is_default\"",
-          "concurrently": false,
+          "with": {},
           "method": "btree",
-          "with": {}
+          "where": "\"letter_blocks\".\"is_default\"",
+          "concurrently": false
         }
       },
       "foreignKeys": {},
@@ -1052,47 +1052,47 @@
             }
           ],
           "isUnique": false,
-          "concurrently": false,
+          "with": {},
           "method": "btree",
-          "with": {}
+          "concurrently": false
         }
       },
       "foreignKeys": {
         "letters_application_id_applications_id_fk": {
           "name": "letters_application_id_applications_id_fk",
           "tableFrom": "letters",
-          "tableTo": "applications",
           "columnsFrom": [
             "application_id"
           ],
+          "tableTo": "applications",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "cascade"
         },
         "letters_contact_id_contacts_id_fk": {
           "name": "letters_contact_id_contacts_id_fk",
           "tableFrom": "letters",
-          "tableTo": "contacts",
           "columnsFrom": [
             "contact_id"
           ],
+          "tableTo": "contacts",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "cascade"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "letters_application_id_unique": {
           "name": "letters_application_id_unique",
-          "nullsNotDistinct": false,
           "columns": [
             "application_id"
-          ]
+          ],
+          "nullsNotDistinct": false
         }
       },
       "policies": {},
@@ -1165,46 +1165,17 @@
           "primaryKey": false,
           "notNull": true
         },
-        "preheader": {
-          "name": "preheader",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "''"
-        },
-        "message": {
-          "name": "message",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "''"
-        },
-        "brief": {
-          "name": "brief",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": true
-        },
-        "met_on": {
-          "name": "met_on",
-          "type": "date",
-          "primaryKey": false,
-          "notNull": false
-        },
         "html": {
           "name": "html",
           "type": "text",
           "primaryKey": false,
-          "notNull": true,
-          "default": "''"
+          "notNull": true
         },
         "text": {
           "name": "text",
           "type": "text",
           "primaryKey": false,
-          "notNull": true,
-          "default": "''"
+          "notNull": true
         },
         "cv_file": {
           "name": "cv_file",
@@ -1231,12 +1202,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": "now()"
-        },
-        "attempted_at": {
-          "name": "attempted_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
         },
         "sent_at": {
           "name": "sent_at",
@@ -1269,9 +1234,9 @@
             }
           ],
           "isUnique": false,
-          "concurrently": false,
+          "with": {},
           "method": "btree",
-          "with": {}
+          "concurrently": false
         },
         "mails_application_id_index": {
           "name": "mails_application_id_index",
@@ -1284,37 +1249,37 @@
             }
           ],
           "isUnique": false,
-          "concurrently": false,
+          "with": {},
           "method": "btree",
-          "with": {}
+          "concurrently": false
         }
       },
       "foreignKeys": {
         "mails_application_id_applications_id_fk": {
           "name": "mails_application_id_applications_id_fk",
           "tableFrom": "mails",
-          "tableTo": "applications",
           "columnsFrom": [
             "application_id"
           ],
+          "tableTo": "applications",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "cascade"
         },
         "mails_contact_id_contacts_id_fk": {
           "name": "mails_contact_id_contacts_id_fk",
           "tableFrom": "mails",
-          "tableTo": "contacts",
           "columnsFrom": [
             "contact_id"
           ],
+          "tableTo": "contacts",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "cascade"
         }
       },
       "compositePrimaryKeys": {},
@@ -1331,19 +1296,11 @@
         },
         "mails_state": {
           "name": "mails_state",
-          "value": "\"mails\".\"state\" in ('draft', 'sending', 'sent', 'failed')"
+          "value": "\"mails\".\"state\" in ('draft', 'sent', 'failed')"
         },
         "mails_sent_at_when_sent": {
           "name": "mails_sent_at_when_sent",
           "value": "(\"mails\".\"state\" = 'sent') = (\"mails\".\"sent_at\" is not null)"
-        },
-        "mails_attempted_at_when_sending": {
-          "name": "mails_attempted_at_when_sending",
-          "value": "\"mails\".\"state\" <> 'sending' or \"mails\".\"attempted_at\" is not null"
-        },
-        "mails_message_length": {
-          "name": "mails_message_length",
-          "value": "char_length(\"mails\".\"message\") <= 5000"
         }
       },
       "isRLSEnabled": false
@@ -1423,10 +1380,10 @@
       "uniqueConstraints": {
         "passkeys_credential_id_unique": {
           "name": "passkeys_credential_id_unique",
-          "nullsNotDistinct": false,
           "columns": [
             "credential_id"
-          ]
+          ],
+          "nullsNotDistinct": false
         }
       },
       "policies": {},
@@ -1507,24 +1464,24 @@
             }
           ],
           "isUnique": false,
-          "concurrently": false,
+          "with": {},
           "method": "btree",
-          "with": {}
+          "concurrently": false
         }
       },
       "foreignKeys": {
         "sessions_passkey_id_passkeys_id_fk": {
           "name": "sessions_passkey_id_passkeys_id_fk",
           "tableFrom": "sessions",
-          "tableTo": "passkeys",
           "columnsFrom": [
             "passkey_id"
           ],
+          "tableTo": "passkeys",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "cascade"
         }
       },
       "compositePrimaryKeys": {},
@@ -1588,10 +1545,10 @@
   },
   "enums": {},
   "schemas": {},
+  "views": {},
   "sequences": {},
   "roles": {},
   "policies": {},
-  "views": {},
   "_meta": {
     "columns": {},
     "schemas": {},

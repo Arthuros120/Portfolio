@@ -47,27 +47,28 @@ const systemReduced = computed(() => settings.value.rm === null && reduced.value
         @update:model-value="set({ dys: $event })"
       />
     </div>
-    <div class="a11y-row">
-      <span id="a11y-size">{{ t('a11y.size') }}<small>{{ label('a11y.sizeNotes', settings.size) }}</small></span>
+    <div class="a11y-row a11y-row--sizes">
+      <span id="a11y-size">{{ t('a11y.size') }}</span>
       <div
         role="group"
         aria-labelledby="a11y-size"
-        class="flex gap-1"
+        class="a11y-sizes"
       >
-        <UButton
+        <button
           v-for="size in sizes"
           :key="size"
-          :variant="settings.size === size ? 'solid' : 'outline'"
+          type="button"
+          class="a11y-size"
           :aria-pressed="settings.size === size"
-          :aria-label="label('a11y.sizes', size)"
-          class="size-11 px-0 font-semibold"
           @click="set({ size })"
         >
           <span
+            class="a11y-size__letter"
             aria-hidden="true"
-            :class="['text-sm', 'text-base', 'text-lg'][size]"
           >A</span>
-        </UButton>
+          <span class="a11y-size__name">{{ label('a11y.sizes', size) }}</span>
+          <span class="a11y-size__share">{{ label('a11y.sizeNotes', size) }}</span>
+        </button>
       </div>
     </div>
     <div class="a11y-row">
@@ -107,7 +108,8 @@ const systemReduced = computed(() => settings.value.rm === null && reduced.value
   gap: 0.5rem 1rem;
   align-items: center;
   justify-content: space-between;
-  min-height: 3.5rem;
+  // The 3.5rem of the mockup do not count the line above.
+  min-height: calc(3.5rem + 1px);
   border-top: 1px solid var(--ui-border);
 
   > span {
@@ -125,6 +127,91 @@ const systemReduced = computed(() => settings.value.rm === null && reduced.value
     font-weight: 400;
     line-height: 1.3;
   }
+}
+
+// Three named choices (decision 99): the title above, the boxes on the whole width.
+.a11y-row--sizes {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0.8rem 0 0.9rem;
+}
+
+// Three boxes of the same width; on a small phone at the largest size, where the system's typeface is too wide for them,
+// one goes on the next line instead of cutting its name.
+.a11y-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.a11y-size {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0.15rem;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 4.75rem;
+  padding: 0.4rem 0.2rem 0.5rem;
+  border: 1px solid var(--ui-border-accented);
+  border-radius: 0.5rem;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: var(--ui-bg-elevated);
+  }
+
+  &[aria-pressed="true"] {
+    border-color: var(--ui-primary);
+    background: var(--ui-primary);
+    color: var(--ui-bg);
+
+    // The system's own colours take the fill away: its selection colours keep the current choice apart.
+    @media (forced-colors: active) {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
+}
+
+// The letter grows with what the choice gives, on one baseline.
+.a11y-size__letter {
+  display: flex;
+  align-items: flex-end;
+  height: 1.9rem;
+  color: var(--ui-text-highlighted);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+
+  .a11y-size:nth-child(2) & {
+    font-size: 1.3125rem;
+  }
+
+  .a11y-size:nth-child(3) & {
+    font-size: 1.875rem;
+  }
+}
+
+.a11y-size__name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.a11y-size__share {
+  color: var(--ui-text-muted);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+}
+
+.a11y-size[aria-pressed="true"] :is(.a11y-size__letter, .a11y-size__share) {
+  color: inherit;
 }
 
 .a11y-reset {

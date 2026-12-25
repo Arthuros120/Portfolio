@@ -54,9 +54,9 @@
     "dys": "Police adaptée à la dyslexie",
     "size": "Taille du texte",
     "sizes": [
-      "Taille normale",
-      "Grande taille",
-      "Très grande taille"
+      "Normale",
+      "Grande",
+      "Très grande"
     ],
     "sizeNotes": [
       "100 %",

@@ -42,6 +42,11 @@ const settings: Pair[] = [
   pair('setting note', '.ax-l small', '#a11y-dys small', { within: 'panel' }),
   pair('switch', '.ax-sw', '[role=dialog] [role=switch]', { within: 'panel', ignored: ['font', 'size', 'weight', 'line', 'colour'] }),
   pair('text sizes', '.ax-szs', '[role=group][aria-labelledby=a11y-size]', { within: 'panel' }),
+  pair('text size', '.ax-so:not(.solid)', '.a11y-size[aria-pressed=false]', { within: 'text sizes' }),
+  pair('current text size', '.ax-so.solid', '.a11y-size[aria-pressed=true]', { within: 'text sizes' }),
+  pair('text size letter', '.ax-so .a2', '.a11y-size:nth-child(3) .a11y-size__letter', { within: 'text sizes', ignored: ['x', 'width'] }),
+  pair('text size name', '.ax-so .ax-sn', '.a11y-size__name', { within: 'text sizes' }),
+  pair('text size share', '.ax-so:not(.solid) .ax-sp', '.a11y-size[aria-pressed=false] .a11y-size__share', { within: 'text sizes' }),
   pair('reset', '.ax-f .more', '.a11y-reset', { within: 'panel', ignored: ['width'] }),
 ]
 

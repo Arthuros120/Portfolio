@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, ilike, or, sql } from 'drizzle-orm'
+import { and, asc, count, desc, eq, ilike, notExists, or, sql } from 'drizzle-orm'
 import type { SQL } from 'drizzle-orm'
 import { z } from 'zod'
 import type { ApplicationStatus } from '../../shared/admin/applicationRows'
@@ -51,7 +51,10 @@ function isAfter(cursor: string): SQL {
 export async function listApplications(filter: ApplicationFilter = {}) {
   const database = useDatabase()
   const pattern = filter.search && searchPattern(filter.search)
-  const isFound = pattern ? or(ilike(applications.jobTitle, pattern), ilike(applications.company, pattern)) : undefined
+  const isFound = and(
+    pattern ? or(ilike(applications.jobTitle, pattern), ilike(applications.company, pattern)) : undefined,
+    filter.letter ? notExists(database.select({ id: letters.id }).from(letters).where(eq(letters.applicationId, applications.id))) : undefined,
+  )
   const byStatus = database.select({ status: applications.status, total: count().as('total') }).from(applications).where(isFound).groupBy(applications.status).as('by_status')
   const totals = database.select({ counts: sql<Partial<Record<ApplicationStatus, number>> | null>`json_object_agg(${byStatus.status}, ${byStatus.total})`.as('counts') }).from(byStatus).as('totals')
   const page = database.select({

@@ -28,7 +28,6 @@ Each image shows the board on the left and the site on the right. “(eye)” ma
 
 | Id | What | The site, against the board | Issue | Boards | Image |
 |---|---|---|---|---|---|
-| P2 | Text sizes | Three circles instead of three named boxes | #274 | EtatAccessibilite, MobileAccessibilite | [view](audit-v1/P2.webp) |
 | P3 | “Voir tous les projets” | No chevron and no movement | #275 | (eye) | [view](audit-v1/P3.webp) |
 
 ## Result of each board
@@ -44,8 +43,8 @@ Each image shows the board on the left and the site on the right. “(eye)” ma
 | Mobile3 | 1 | W1 | 15 % |
 | EtatContact | 1 | W1 | 27 % |
 | MobileContact | 0 |  | 19 % |
-| EtatAccessibilite | 6 | P2 | 9 % |
-| MobileAccessibilite | 7 | W1, P2 | 10 % |
+| EtatAccessibilite | 0 |  | 9 % |
+| MobileAccessibilite | 1 | W1 | 10 % |
 | EtatTheme | 0 |  | 3 % |
 | EtatPlus | 0 |  | 10 % |
 | MobileMenu | 0 |  | 25 % |

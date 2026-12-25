@@ -1,0 +1,9 @@
+{
+  "subject": {
+    "offer": "Candidature au poste de {job}",
+    "spontaneous": "Candidature spontanée au poste de {job}",
+    "reference": " (réf. {reference})"
+  },
+  "greeting": "Madame, Monsieur,",
+  "closing": "Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées."
+}

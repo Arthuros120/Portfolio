@@ -148,7 +148,7 @@ describe('the rights of the person', () => {
     expect(body.applications).toMatchObject([{ jobTitle: 'Ingénieur logiciel', isMain: true }])
     expect(body.steps).toMatchObject([{ type: 'interview', note: 'Avec Dominique Leroy.' }])
     expect(body.mails).toMatchObject([{ subject: 'Thank you for our call', text: expect.any(String), html: expect.any(String) }])
-    expect(body.letters).toMatchObject([{ recipient: ['Dominique Leroy', 'Agence E', 'Nantes'], paragraphs: [expect.any(String)] }])
+    expect(body.letters).toMatchObject([{ recipient: ['Dominique Leroy', 'Agence E', 'Nantes'], paragraphs: Array(4).fill(expect.any(String)) }])
     expect(await area.test.database.select({ target: auditLog.target }).from(auditLog).where(eq(auditLog.action, 'contact.exported'))).toContainEqual({ target: null })
     // Every column of a table that names the person is exported, or known here to say nothing of them.
     const exported = JSON.stringify(body)
