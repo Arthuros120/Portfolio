@@ -1,0 +1,14 @@
+{
+  "objection": {
+    "title": "Ne plus recevoir mes e-mails",
+    "text": "Vous avez reçu un message de ma part et vous ne souhaitez pas que je vous réécrive : c’est votre droit, sans avoir à vous justifier.",
+    "note": "En confirmant, vos coordonnées et nos échanges sont supprimés de mon carnet de contacts.",
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "doneTitle": "C’est noté, bon vent !",
+    "doneText": "Vos coordonnées et nos échanges sont supprimés. Je ne vous écrirai plus.",
+    "doneNote": "Seule une empreinte chiffrée de votre adresse est gardée, pour être sûr de ne jamais vous recontacter.",
+    "site": "Voir le site",
+    "legal": "Mentions légales et données personnelles"
+  }
+}

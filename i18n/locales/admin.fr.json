@@ -175,7 +175,8 @@
         },
         "contact": {
           "exported": "Export d’un contact",
-          "deleted": "Suppression d’un contact"
+          "deleted": "Suppression d’un contact",
+          "objected": "Opposition d’un contact"
         },
         "application": {
           "deleted": "Suppression d’une candidature"

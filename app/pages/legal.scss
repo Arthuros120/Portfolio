@@ -173,7 +173,8 @@
   margin-top: 2.75rem;
 }
 
-.legal__rights {
+// Also in LegalContacts.
+:deep(.legal__rights) {
   margin: 0.25rem 0 0;
 
   > div {

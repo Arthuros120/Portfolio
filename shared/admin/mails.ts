@@ -58,7 +58,7 @@ export function footerFor(kind: ApplicationKind, contract: Contract | null): Mai
 /**
  * The page where a person asks not to be written to again.
  * @param language The language of the e-mail.
- * @param token The random token of the contact.
+ * @param token The token of the contact (server/utils/objectionToken.ts).
  * @returns Its path on the site.
  */
 export const objectionPath = (language: MailLanguage, token: string) => `${language === 'en' ? '/en' : ''}/opposition/${encodeURIComponent(token)}`

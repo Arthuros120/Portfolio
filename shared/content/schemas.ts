@@ -50,6 +50,8 @@ export const legalSchema = z.strictObject({
     /** Left out when the host publishes none: the page then says no number is known. */
     phone: text.optional(),
   }),
+  /** Whether the notice tells about the people Arthur writes to and the private cookie: once the private area is open. */
+  outreach: z.boolean(),
   /** The date of the last change to the legal notice's text (Spec 17). */
   updated: z.union([isoDate, marker]),
 })

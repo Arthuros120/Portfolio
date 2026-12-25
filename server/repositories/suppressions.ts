@@ -1,6 +1,7 @@
 import { eq } from 'drizzle-orm'
 import { suppressions } from '../database/schema'
 import { useDatabase } from '../utils/database'
+import type { Transaction } from './applicationPeople'
 
 /**
  * Looks for an objection.
@@ -14,7 +15,8 @@ export async function hasSuppression(emailHash: string): Promise<boolean> {
 /**
  * Adds an objection; a second one changes nothing.
  * @param emailHash The keyed hash of an address.
+ * @param database The transaction it belongs to, if any.
  */
-export async function insertSuppression(emailHash: string): Promise<void> {
-  await useDatabase().insert(suppressions).values({ emailHash }).onConflictDoNothing()
+export async function insertSuppression(emailHash: string, database: Transaction | ReturnType<typeof useDatabase> = useDatabase()): Promise<void> {
+  await database.insert(suppressions).values({ emailHash }).onConflictDoNothing()
 }

@@ -123,7 +123,7 @@ The contacts are personal data of other people: Spec 22 gives the rules of the o
 - Logs (container output, audit log) never hold a secret, a session id, the body of a mail or a full address (`a…@domaine.fr`).
 
 ## Audit and alerts
-- **Must:** the audit log records sign-ins (kept and refused), setup route use, passkey changes, sessions revoked, mails sent, exports and deletions, and each draft asked to the language model of Spec 26 (never its content). The security screen shows the last twenty entries and, apart, the last five refusals (anyone can cause a refusal, and would push the rest out), the passkeys, the open sessions and the number of objections. It names a session by a fingerprint of its id: the id itself never leaves the server. Entries are kept twelve months.
+- **Must:** the audit log records sign-ins (kept and refused), setup route use, passkey changes, sessions revoked, mails sent, exports, deletions and objections, and each draft asked to the language model of Spec 26 (never its content). The security screen shows the last twenty entries and, apart, the last five refusals (anyone can cause a refusal, and would push the rest out), the passkeys, the open sessions and the number of objections. It names a session by a fingerprint of its id: the id itself never leaves the server. Entries are kept twelve months.
 - **Should:** an e-mail to Arthur when a passkey is added and when a sign-in comes from a browser never seen before.
 
 ## Abuse and cost (Must)

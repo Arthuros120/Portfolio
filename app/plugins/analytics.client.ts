@@ -18,8 +18,8 @@ export default defineNuxtPlugin({
    * @param nuxtApp The Nuxt app.
    */
   setup(nuxtApp) {
-    // The private area is never counted; no link leads from the site to it, nor back without a new load.
-    if (declined() || location.pathname.startsWith('/admin')) return
+    // Never on a page that draws its own frame: the address of the objection page holds a token.
+    if (declined() || isStandalonePage(location.pathname)) return
     nuxtApp.hook('page:finish', () => {
       umTrackView()
     })
