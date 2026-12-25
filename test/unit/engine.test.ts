@@ -29,7 +29,7 @@ function crossingAt(rate: number): number {
   const canvas = { width: 0, height: 0, getContext: () => ({ setTransform: () => {} }) } as unknown as OffscreenCanvas
   const engine = new SceneEngine(canvas, {
     stops: [stop, { ...stop, kind: 'job' }, { ...stop, kind: 'call' }],
-    position: 0, night: false, reduced: false, coarse: false, tokens: {}, onStatus: next => (status = next),
+    position: 0, night: false, reduced: false, coarse: false, tokens: {}, onStatus: next => (status = next), onMotion: () => {},
   })
   engine.resize({ width: 1280, height: 735, pixelRatio: 1, textZone: 0, minimapBottom: 0 })
   engine.wind(1)

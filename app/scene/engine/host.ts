@@ -1,6 +1,6 @@
 import { readSceneTokens } from '../core/palette'
 import type { SceneStop } from '../core/types/stops'
-import type { SceneStatus } from '../core/types/view'
+import type { SceneMotion, SceneStatus } from '../core/types/view'
 import type { EngineOptions, SceneEngine, SceneSize } from './engine'
 
 /** The engine's methods the page may call, wherever the engine runs. */
@@ -13,11 +13,14 @@ export type EngineCall = { [Method in EngineMethod]: { kind: 'call', method: Met
 export interface WorkerStart {
   kind: 'start'
   canvas: OffscreenCanvas
-  options: Omit<EngineOptions, 'onStatus'>
+  options: Omit<EngineOptions, 'onStatus' | 'onMotion'>
 }
 
 /** What the page sends to the worker. */
 export type WorkerMessage = WorkerStart | EngineCall
+
+/** What the worker sends to the page. */
+export type SceneMessage = { kind: 'status', status: SceneStatus } | { kind: 'motion', motion: SceneMotion }
 
 /** What the page gives the scene. */
 export interface HostOptions {
@@ -33,6 +36,11 @@ export interface HostOptions {
    * @param status The new status.
    */
   onStatus: (status: SceneStatus) => void
+  /**
+   * Called when what follows the picture on the page has moved, up to once per frame.
+   * @param motion Where it is now.
+   */
+  onMotion: (motion: SceneMotion) => void
 }
 
 /**
@@ -61,7 +69,7 @@ export class SceneHost {
   constructor(canvas: HTMLCanvasElement, options: HostOptions) {
     this.canvas = canvas
     this.options = options
-    const engineOptions: Omit<EngineOptions, 'onStatus'> = {
+    const engineOptions: WorkerStart['options'] = {
       stops: options.stops.map(plainStop),
       position: options.position,
       night: options.night,
@@ -72,7 +80,10 @@ export class SceneHost {
     if ('transferControlToOffscreen' in canvas && typeof Worker !== 'undefined') {
       const offscreen = canvas.transferControlToOffscreen()
       this.worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })
-      this.worker.addEventListener('message', (event: MessageEvent<SceneStatus>) => options.onStatus(event.data))
+      this.worker.addEventListener('message', ({ data }: MessageEvent<SceneMessage>) => {
+        if (data.kind === 'status') options.onStatus(data.status)
+        else options.onMotion(data.motion)
+      })
       this.worker.postMessage({ kind: 'start', canvas: offscreen, options: engineOptions } satisfies WorkerStart, [offscreen])
     }
     else void this.loadEngine(engineOptions)
@@ -150,10 +161,10 @@ export class SceneHost {
    * Loads the engine on the main thread, for browsers with no OffscreenCanvas, and replays the calls made meanwhile.
    * @param engineOptions What the engine needs.
    */
-  private async loadEngine(engineOptions: Omit<EngineOptions, 'onStatus'>): Promise<void> {
+  private async loadEngine(engineOptions: WorkerStart['options']): Promise<void> {
     const { SceneEngine } = await import('./engine')
     if (this.destroyed) return
-    this.engine = new SceneEngine(this.canvas, { ...engineOptions, onStatus: this.options.onStatus })
+    this.engine = new SceneEngine(this.canvas, { ...engineOptions, onStatus: this.options.onStatus, onMotion: this.options.onMotion })
     for (const call of this.waiting.splice(0)) this.call(call)
   }
 

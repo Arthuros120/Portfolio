@@ -56,8 +56,26 @@ test('a scroll frame restyles few elements', async ({ page, browser }) => {
   expect(restyledPerFrame).toBeLessThanOrEqual(80)
 })
 
-test('a crossing', async ({ page, browser }) => {
+test('a crossing leaves the page almost idle', async ({ page, browser }) => {
+  // Each status the worker sends makes PathScene render once.
+  await page.addInitScript(() => {
+    const counter = window as unknown as { sceneStatuses: number }
+    counter.sceneStatuses = 0
+    const listen = Worker.prototype.addEventListener as (this: Worker, type: string, listener: (event: MessageEvent) => void) => void
+    Worker.prototype.addEventListener = function (this: Worker, type: string, listener: (event: MessageEvent) => void) {
+      listen.call(this, type, (event) => {
+        if (event.data.kind === 'status') counter.sceneStatuses++
+        listener(event)
+      })
+    } as typeof Worker.prototype.addEventListener
+  })
   await openHome(page)
+  /**
+   * The statuses received so far.
+   * @returns Their number.
+   */
+  const statuses = () => page.evaluate(() => (window as unknown as { sceneStatuses: number }).sceneStatuses)
+  const statusesBefore = await statuses()
   let frames = 0
   const work = await countWork(browser, async () => {
     frames = await page.evaluate(async () => {
@@ -71,7 +89,12 @@ test('a crossing', async ({ page, browser }) => {
       return count
     })
   })
-  note('crossing', { ...work, frames, restyledPerFrame: Math.round(work.restyled / frames) })
+  const restyledPerFrame = Math.round(work.restyled / frames)
+  const renders = await statuses() - statusesBefore
+  note('crossing', { ...work, frames, restyledPerFrame, renders })
+  expect(renders).toBeGreaterThan(0)
+  expect(renders).toBeLessThanOrEqual(4)
+  expect(restyledPerFrame).toBeLessThanOrEqual(40)
 })
 
 test('the scene at rest draws 30 frames per second at most', async ({ page }) => {

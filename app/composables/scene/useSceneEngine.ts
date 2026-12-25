@@ -1,7 +1,7 @@
 // The host is small and joins the page's chunk: one request less (Spec 18); the engine itself loads in the worker.
 import { SceneHost } from '~/scene/engine/host'
 import type { SceneStop } from '~/scene/core/types/stops'
-import type { SceneStatus } from '~/scene/core/types/view'
+import type { SceneMotion, SceneStatus } from '~/scene/core/types/view'
 
 /** What the scene's component gives its engine. */
 export interface SceneEngineOptions {
@@ -13,6 +13,8 @@ export interface SceneEngineOptions {
   measure: () => { textZone: number, minimapBottom: number }
   /** Called each time the engine tells where the boat is. */
   onStatus: (status: SceneStatus) => void
+  /** Called up to once per frame with what follows the picture: it is written on the elements, never in a ref. */
+  onMotion: (motion: SceneMotion) => void
 }
 
 /**
@@ -27,7 +29,7 @@ export function useSceneEngine(canvas: Readonly<Ref<HTMLCanvasElement | null>>, 
   const modalOpen = useAnyModalOpen()
   let engine: SceneHost | undefined
   // Where the boat is, for the page and its tests; the HTML layers of the scene read it too.
-  const status = ref<SceneStatus>({ position: 0, target: 0, busy: false, portShift: 0, portPresence: 1, boatBottom: 0, demo: false, demoX: 0, demoY: 0, used: false, progress: 0, speakers: '' })
+  const status = ref<SceneStatus>({ position: 0, target: 0, busy: false, portGone: false, boatBottom: 0, demo: false, demoX: 0, demoY: 0, used: false, speakers: '' })
   /** Whether the engine has drawn its first frame: until then the frame shows a skeleton of the sea (Spec 04). */
   const drawn = ref(false)
 
@@ -45,6 +47,7 @@ export function useSceneEngine(canvas: Readonly<Ref<HTMLCanvasElement | null>>, 
         status.value = next
         options.onStatus(next)
       },
+      onMotion: options.onMotion,
     })
     engine.setPaused(modalOpen.value)
   }
