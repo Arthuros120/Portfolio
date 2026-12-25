@@ -98,7 +98,7 @@ export async function findDifferences(sides: Sides, entry: Entry): Promise<Diffe
     }
     const differences = compareMeasures(
       await measure(expected, origin && sides.board.locator(origin.board)),
-      await measure(actual, origin?.site(sides.site)),
+      await measure(actual, origin?.site(sides.site), pair.line),
       pair.ignored,
     )
     found.push(...differences.map(difference => ({ pair: pair.name, ...difference })))

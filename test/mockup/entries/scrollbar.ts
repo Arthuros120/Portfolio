@@ -6,7 +6,7 @@ import { LINE_ONLY, pair } from './pair'
 // of the V1, so the page under the line is not compared here: Main and Mobile do it.
 // AscenseurEtats is a sheet of explanations with enlarged drawings: compared by eye.
 
-const line = pair('docked line', '.dln .wg', '.hp-in > svg path', { ignored: LINE_ONLY })
+const line = pair('docked line', '.dln .wg', '.hp-in', { ignored: LINE_ONLY, line: '::before' })
 const name = pair('section name', '.dln .lb', '.boat-scrollbar__label', { ignored: ['x', 'y'] })
 
 /**

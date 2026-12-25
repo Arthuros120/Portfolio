@@ -33,12 +33,9 @@ const moreCurrent = computed(() => more.value.some(id => id === current.value))
       <NuxtLink
         :to="anchor('top')"
         :prefetch="false"
-        class="inline-flex min-h-11 items-center font-mono text-[1.0625rem] font-semibold tracking-tight whitespace-nowrap text-highlighted"
+        class="inline-flex min-h-11 items-center font-mono text-[1.0625rem] font-semibold tracking-tight whitespace-nowrap text-highlighted before:text-primary before:content-['~/'/'']"
         :aria-label="t('header.home')"
-      ><span
-        class="text-primary"
-        aria-hidden="true"
-      >~/</span>arthur-hamelin</NuxtLink>
+      >arthur-hamelin</NuxtLink>
 
       <nav
         class="hidden gap-1 nav-full:flex"
@@ -97,8 +94,9 @@ const moreCurrent = computed(() => more.value.some(id => id === current.value))
             :prefetch="false"
             variant="outline"
             color="neutral"
-            :label="t('nav.contact')"
-          />
+          >
+            {{ t('nav.contact') }}
+          </UButton>
           <UButton
             v-if="cvLink"
             :to="cvLink.file"
@@ -124,14 +122,13 @@ const moreCurrent = computed(() => more.value.some(id => id === current.value))
       aria-hidden="true"
     >
       <div class="hp-in">
-        <WaveStroke class="block w-full" />
-        <span class="hp-d"><WaveStroke done /></span>
+        <!-- Its own box: the boat grows under the hand while the box sails. -->
         <span
           class="hp-b"
           :class="{ 'is-held': held }"
         ><SvgoBoat class="block" /></span>
-        <!-- Its code comes with the first docking, never with the page (Spec 18 budgets). -->
-        <LazyBoatScrollbar
+        <!-- Drawn at the first docking. Its 1 KB comes with the page: apart, it took two requests (issue 231). -->
+        <BoatScrollbar
           v-if="docked"
           v-model:held="held"
           :dock="dockedLine"
@@ -188,19 +185,21 @@ $wave: 12px;
   @media (min-width: 40rem) {
     transform: translateY(calc(var(--hp-y, 0px) + 13px * (1 - var(--hp-o, 1))));
   }
-}
 
-.hp-d {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: $wave;
-  clip-path: inset(0 calc(100% - var(--hp-s, 0px)) 0 0);
+  // The way ahead, then the way done over it, as on the sections' wave lines.
+  &::before,
+  &::after {
+    position: absolute;
+    inset: 0;
+    background: var(--ui-border-accented);
+    content: "";
+    mask: var(--site-wave-line) 0 0 / 50px $wave repeat-x;
+  }
 
-  :deep(svg) {
-    display: block;
-    width: 100%;
+  &::after {
+    background: var(--site-sail);
+    mask-image: var(--site-wave-line-done);
+    clip-path: inset(0 calc(100% - var(--hp-s, 0px)) 0 0);
   }
 }
 
@@ -208,7 +207,9 @@ $wave: 12px;
   position: absolute;
   bottom: 1px;
   left: 0;
+  z-index: 1;
   width: 2.1rem;
+  height: auto;
   transform-origin: 50% 100%;
   transform: translateX(var(--hp-b, 0px)) scale(var(--hp-k, 0.55));
 

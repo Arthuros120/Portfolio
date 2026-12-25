@@ -79,3 +79,39 @@ for (const [path, id] of [['/#projects', 'projects'], ['/mentions-legales#cookie
     expect(errors).toEqual([])
   })
 }
+
+// Issue 231: the sections far below are not drawn before they near the screen; their estimated heights decide where an
+// anchor lands, and WebKit does not correct a wrong one.
+for (const width of [1280, 390]) {
+  test(`the home page's anchors land on their titles at ${width}px`, async ({ browser }) => {
+    test.setTimeout(60_000)
+    for (const id of ['projects', 'skills', 'about', 'contact']) {
+      const page = await browser.newPage({ viewport: { width, height: 844 }, locale: 'fr-FR' })
+      await gotoHydrated(page, `/#${id}`)
+      // The section starts under the header, where `scroll-padding-top` ends (40 or 72 px).
+      /**
+       * Where the section starts.
+       * @returns Its distance from the top of the screen, in pixels.
+       */
+      const top = async () => (await page.locator(`#${id}`).boundingBox())!.y
+      await expect.poll(top).toBeLessThan(100)
+      expect(await top()).toBeGreaterThanOrEqual(0)
+      await expect(page.locator(`#${id} h2`)).toBeInViewport()
+      await page.close()
+    }
+  })
+
+  test(`the estimated heights of the sections match the drawn ones at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await gotoHydrated(page, '/')
+    /**
+     * The heights of the two sections drawn late.
+     * @returns The heights, in pixels.
+     */
+    const heights = () => page.evaluate(() => ['skills', 'about'].map(id => document.querySelector<HTMLElement>(`#${id} > *`)!.offsetHeight))
+    const estimated = await heights()
+    await page.addStyleTag({ content: '#skills > *, #about > * { content-visibility: visible !important }' })
+    const drawn = await heights()
+    drawn.forEach((height, index) => expect(Math.abs(estimated[index]! - height) / height).toBeLessThan(0.1))
+  })
+}

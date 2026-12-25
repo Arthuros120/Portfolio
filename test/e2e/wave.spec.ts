@@ -31,6 +31,8 @@ test('scrolls without restyling the page nor reading its layout (#225)', async (
   await gotoHydrated(page, '/e2e/anchors')
   await page.evaluate(() => scrollTo(0, 800))
   await expect(page.locator('html')).toHaveClass(/hp-on/)
+  // The page measures itself once more as it finishes starting: only what each scrolled frame costs counts here.
+  await page.waitForTimeout(500)
   const early = await progress(page)
   const cost = await page.evaluate(async () => {
     let reads = 0

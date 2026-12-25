@@ -21,6 +21,9 @@ export interface Measure {
 /** A name of a measured property. */
 export type Property = keyof Measure
 
+/** The parts of an element that the style sheet draws. */
+export type Pseudo = '::before' | '::after'
+
 /** Distance accepted between the board and the site, in pixels, for the position and the size. */
 export const TOLERANCE = 2
 
@@ -31,11 +34,12 @@ const STYLE = ['font', 'size', 'weight', 'line', 'radius', 'border', 'colour', '
  * Measures an element the way both sides are compared.
  * @param target The element; the first one when several match.
  * @param origin The element its position is counted from; the page when absent.
+ * @param pseudo The pseudo-element that draws the element's line, when the style sheet does.
  * @returns Its box and its style.
  */
-export async function measure(target: Locator, origin?: Locator): Promise<Measure> {
+export async function measure(target: Locator, origin?: Locator, pseudo?: Pseudo): Promise<Measure> {
   const start = origin ? await origin.first().evaluate(corner) : { x: 0, y: 0 }
-  const found = await target.first().evaluate(readElement)
+  const found = await target.first().evaluate(readElement, pseudo)
   return { ...found, x: found.x - start.x, y: found.y - start.y }
 }
 
@@ -52,9 +56,10 @@ function corner(element: Element) {
 /**
  * Reads the box and the style of an element, in the browser: it can use nothing from this file.
  * @param element The element.
+ * @param pseudo The pseudo-element that draws its line, if any.
  * @returns The measure, its position counted from the window.
  */
-function readElement(element: Element): Measure {
+function readElement(element: Element, pseudo?: Pseudo): Measure {
   /**
    * Paints layers of colour on one pixel and reads it.
    * @param layers The colours, the lowest first.
@@ -98,6 +103,15 @@ function readElement(element: Element): Measure {
     }
     return paint(['#fff', ...layers])
   }
+  /**
+   * Finds the colour of a line: the stroke of a path, or what shows through the mask of a pseudo-element, as the waves
+   * are drawn on the site.
+   * @returns The colour, or `none` when the element draws no line.
+   */
+  const stroke = () => {
+    if (pseudo) return paint([getComputedStyle(element, pseudo).backgroundColor])
+    return element instanceof SVGElement && style.stroke !== 'none' ? paint([style.stroke]) : 'none'
+  }
   const style = getComputedStyle(element)
   const box = element.getBoundingClientRect()
   const borders = (['top', 'right', 'bottom', 'left'] as const).map((side) => {
@@ -125,7 +139,7 @@ function readElement(element: Element): Measure {
     border: borders.every(border => border === 'none') ? outline : new Set(borders).size === 1 ? borders[0]! : borders.join(' / '),
     colour: paint([style.color]),
     ground: ground(),
-    stroke: element instanceof SVGElement && style.stroke !== 'none' ? paint([style.stroke]) : 'none',
+    stroke: stroke(),
   }
 }
 

@@ -6,7 +6,7 @@ import { LINE_ONLY, OTHER_WORDS, OVER_SEA, pair } from './pair'
 
 const header: Pair[] = [
   pair('header', '.site-header', '.site-header'),
-  pair('site name', '.wordmark', '.site-header a[href]:has(> span)'),
+  pair('site name', '.wordmark', '.site-header a.font-mono'),
   pair('current link', '.navl.cur', '.nav-link.is-current'),
   pair('link', '.navl:not(.cur)', '.nav-link:not(.is-current)'),
   pair('contact link', '.hcta .ub.out', '.site-header a[href$="#contact"]:not(.nav-link)', { ignored: ['x'] }),
@@ -28,13 +28,14 @@ const hero: Pair[] = [
 ]
 
 const steps: Pair[] = [
-  pair('section wave', '#wv2 path', '.sh-d path', { ignored: LINE_ONLY }),
+  pair('section wave', '#wv2 path', '.sh', { ignored: LINE_ONLY, line: '::after' }),
   pair('path title', '#t-path, .steps-h .title, .title', '.step-list__title', { within: 'scene' }),
   pair('path lead', '.lead', '.step-list__lead', { within: 'path title', ignored: ['width'] }),
   pair('step card', '.step', '.step-card', { within: 'path lead', ignored: ['height'] }),
   pair('step kind', '.step .cat', '.step-card__band', { ignored: ['x', 'y', ...OTHER_WORDS] }),
   pair('step title', '.step .stitle', '.step-card__title', { within: 'step card' }),
-  pair('step place', '.step .smeta', '.step-card__meta', { within: 'step card', ignored: ['width'] }),
+  // On the site the dates are the second line of the same paragraph, on the board a paragraph of their own.
+  pair('step place', '.step .smeta', '.step-card__meta', { within: 'step card', ignored: ['width', 'height'] }),
   pair('port card', '.step.call', '.step-card--call', { within: 'step card', ignored: ['y', 'height'] }),
   pair('port title', '.step.call .stitle', '.step-card--call .step-card__title', { within: 'port card', ignored: OTHER_WORDS }),
   pair('port text', '.step.call .smeta', '.step-card--call .step-card__meta', { within: 'port card', ignored: OTHER_WORDS }),
@@ -93,11 +94,11 @@ export const contact: Pair[] = [
 
 export const footer: Pair[] = [
   pair('footer', '.ft', '.site-footer', { ignored: ['y'] }),
-  pair('footer name', '.ft-n', '.site-footer p:has(> span)', { within: 'footer', ignored: ['width'] }),
-  pair('footer role', '.ft-r', '.site-footer p:has(> span) + p', { within: 'footer', ignored: ['width'] }),
+  pair('footer name', '.ft-n', '.site-footer p.font-mono', { within: 'footer', ignored: ['width'] }),
+  pair('footer role', '.ft-r', '.site-footer p.font-mono + p', { within: 'footer', ignored: ['width'] }),
   pair('footer network', '.ft .soc', '.site-footer .footer-link', { within: 'footer', ignored: ['x'] }),
   // Its weight differs (D10), and what that does to its width depends on the fonts of the machine.
-  pair('footer link', '.ft-l a', '.site-footer ul:nth-of-type(2) a', { within: 'footer', ignored: ['width'] }),
+  pair('footer link', '.ft-l a', '.site-footer .footer-link--page', { within: 'footer', ignored: ['width'] }),
   pair('footer note', '.ft-c', '.site-footer p.basis-full', { within: 'footer' }),
 ]
 
