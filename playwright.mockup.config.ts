@@ -12,6 +12,13 @@ export default defineConfig({
   snapshotPathTemplate: '.mockup/reference/{arg}{ext}',
   updateSnapshots: 'none',
   retries: 0,
+  // The whole home page is one image of 40 million pixels.
+  timeout: 60_000,
+  expect: { timeout: 30_000 },
   fullyParallel: true,
-  projects: [{ name: 'mockup', use: devices['Desktop Chrome'] }],
+  projects: [
+    { name: 'mockup', use: devices['Desktop Chrome'], testIgnore: '**/audit.spec.ts' },
+    // Reads what the comparison of every board wrote.
+    { name: 'audit', testMatch: '**/audit.spec.ts', dependencies: ['mockup'] },
+  ],
 })
