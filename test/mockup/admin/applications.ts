@@ -1,6 +1,6 @@
-import { boardApplicationContacts, boardApplications, boardContacts, boardMails } from '../../../server/database/boardData'
-import type { ApplicationList } from '../../../shared/admin/applicationRows'
-import { answerWith, NOTE, SESSION, shellPairs, TODAY } from '../admin'
+import { applicationId, boardApplicationContacts, boardApplications, boardContacts, boardMails, contactId } from '../../../server/database/boardData'
+import type { ApplicationList, ApplicationSheet } from '../../../shared/admin/applicationRows'
+import { answerWith, NOTE, panel, SESSION, shellPairs, TODAY } from '../admin'
 import type { Entry, Pair } from '../manifest'
 
 // The applications (Spec 28, issue 239), with the rows of the seed.
@@ -46,6 +46,59 @@ const endPairs: Pair[] = [
   { name: 'next page', board: 'text=Suivantes', site: page => page.getByRole('button', { name: 'Suivantes' }) },
 ]
 
+/** The application of the boards, with an offer as long as theirs. */
+const SHEET = {
+  ...boardApplications[0],
+  offerText: 'x'.repeat(1240),
+  people: [{ id: contactId(1), name: 'Camille Martin', role: 'Responsable recrutement', isMain: true }],
+  steps: [
+    { id: 'sent', type: 'sent', happensAt: '2026-12-08T09:12:00+01:00', status: null, interviewFormat: null, contact: 'Camille Martin', note: null, isByMail: true },
+    { id: 'created', type: 'created', happensAt: '2026-12-08T09:03:00+01:00', status: null, interviewFormat: null, contact: null, note: null, isByMail: false },
+  ],
+  letter: { state: 'draft', style: 'site', updatedAt: '2026-12-21T09:20:00+01:00' },
+} as unknown as ApplicationSheet
+
+const SHEET_PATH = `applications/${applicationId(1)}`
+
+const sheetPairs: Pair[] = [
+  { name: 'way back', board: '.lead2 a', site: page => page.getByRole('main').getByRole('link', { name: 'Candidatures' }) },
+  { name: 'status', board: '.lead2 .chip', site: page => page.getByRole('main').getByText('Envoyée', { exact: true }) },
+  { name: 'mark', board: '.ub:text("Marquer")', site: page => page.getByRole('button', { name: 'Marquer…' }) },
+  { name: 'interview', board: '.ub:text("Entretien")', site: page => page.getByRole('button', { name: 'Entretien' }) },
+  { name: 'remove', board: '.ub:text("Supprimer")', site: page => page.getByRole('button', { name: 'Supprimer' }) },
+  { name: 'offer', board: '.pn >> nth=0', site: panel('L’offre') },
+  { name: 'panel title', board: '.pn h2', site: page => page.getByRole('heading', { name: 'L’offre' }) },
+  { name: 'label', board: '.dl dt', site: page => page.getByRole('term') },
+  { name: 'value', board: '.dl dd', site: page => page.getByRole('definition') },
+  { name: 'address', board: '.dl a >> nth=0', site: page => page.getByRole('link', { name: /carrieres/ }) },
+  { name: 'reread', board: '.dl a >> nth=1', site: page => page.getByRole('button', { name: 'Relire' }),
+    // A button on the site, a link on the board: the same text at the same place.
+    ignored: ['height', 'y'] },
+  { name: 'next action', board: '.dl dd >> nth=6', site: page => page.getByRole('definition').nth(6) },
+  { name: 'notes', board: '#notes', site: page => page.getByRole('textbox', { name: 'Notes' }) },
+  { name: 'sending', board: '.pn >> nth=1', site: panel('Envoi et documents') },
+  { name: 'CV', board: '.pn >> nth=1 >> dd >> nth=1', site: page => panel('Envoi et documents')(page).getByRole('definition').nth(1) },
+  { name: 'person', board: '.dl a >> nth=3', site: page => page.getByRole('link', { name: 'Camille Martin' }) },
+  { name: 'trail', board: '.pn >> nth=2', site: panel('Étapes') },
+  { name: 'proposal', board: '.tl li >> nth=0', site: page => page.getByRole('main').getByRole('listitem').first() },
+  { name: 'proposal button', board: '.tl .ub', site: page => page.getByRole('button', { name: 'Noter la relance' }),
+    // “Préparer la relance” comes with the e-mails (#250); until then he notes the one he sent.
+    ignored: ['width'] },
+  { name: 'step', board: '.tl li >> nth=3 >> b', site: page => page.getByText('Offre repérée') },
+  { name: 'step text', board: '.tl li >> nth=3 >> small', site: page => page.getByText(/candidature créée/) },
+]
+
+const LETTERS = 'The letters (#253)'
+const MAILS = 'The e-mails (#250)'
+
+/** What the letters and the e-mails will add to the sheet. */
+const sheetLater = [
+  { board: '.mn .ub.pri', issue: MAILS },
+  { board: '.mn .ub.pri + .ub', issue: LETTERS },
+  { board: '.card + .card .dl dd:nth-of-type(3) a', issue: LETTERS },
+  { board: '.tl li > a:not(.ub)', issue: `${MAILS}, ${LETTERS}` },
+]
+
 /** The screens of the applications. */
 export const applicationEntries: Entry[] = [
   {
@@ -87,5 +140,33 @@ export const applicationEntries: Entry[] = [
       { name: 'empty title', board: '.emp h2', site: page => page.getByRole('heading', { name: 'Aucune candidature pour l’instant' }) },
       { name: 'empty text', board: '.emp p', site: page => page.getByText('Ajoute la première') },
     ],
+  },
+  {
+    board: 'AdminCandidature', url: `/admin/candidatures/${applicationId(1)}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [SHEET_PATH]: SHEET }), masks: [NOTE],
+    pairs: [...shellPairs, ...sheetPairs], later: sheetLater, maxDifference: 0.01,
+  },
+  {
+    board: 'AdminCandidatureMobile', url: `/admin/candidatures/${applicationId(1)}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [SHEET_PATH]: SHEET }), masks: [NOTE],
+    pairs: [{ name: 'title', board: 'h1', site: page => page.getByRole('heading', { level: 1 }) }, ...sheetPairs], later: sheetLater, maxDifference: 0.01,
+  },
+  {
+    // The session ends while he types: the notes keep their text under the dialog.
+    board: 'AdminErreur', url: `/admin/candidatures/${applicationId(1)}`, theme: 'light', date: TODAY, masks: [NOTE],
+    prepare: async (page) => {
+      await answerWith({ ...SESSION, [SHEET_PATH]: SHEET })(page)
+      await page.route(`**/api/admin/${SHEET_PATH}`, route => route.request().method() === 'PATCH' ? route.fulfill({ status: 401, json: {} }) : route.fallback())
+    },
+    act: async (page) => {
+      await page.getByRole('textbox', { name: 'Notes' }).pressSequentially(' Rappeler Camille Martin après le 5 janvier.')
+      await page.getByRole('dialog').waitFor()
+    },
+    pairs: [
+      { name: 'notes', board: '#notes', site: page => page.locator('textarea') },
+      { name: 'dialog', board: 'dialog', site: page => page.getByRole('dialog') },
+      { name: 'title', board: 'dialog h2', site: page => page.locator('.admin-dialog .admin-title') },
+      { name: 'reassurance', board: 'dialog .ck', site: page => page.locator('.admin-dialog .admin-check') },
+      { name: 'button', board: 'dialog .ub', site: page => page.getByRole('dialog').getByRole('button') },
+    ],
+    later: sheetLater, maxDifference: 0.01,
   },
 ]

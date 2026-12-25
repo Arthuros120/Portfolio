@@ -34,6 +34,7 @@ export async function openSides(browser: Browser, entry: Entry): Promise<Sides> 
   const options = { deviceScaleFactor: 2, colorScheme: entry.theme, locale: 'fr-FR', timezoneId: 'Europe/Paris' } as const
   const boardPage = await browser.newPage(options)
   await openBoard(boardPage, board)
+  for (const { board: part } of entry.later ?? []) await boardPage.addStyleTag({ content: `${part}{display:none!important}` })
   const viewport = await screenSize(boardPage) ?? { width: board.width, height: board.height }
   await boardPage.setViewportSize(viewport)
   const sitePage = await browser.newPage({ ...options, viewport, baseURL: 'http://localhost:4173' })

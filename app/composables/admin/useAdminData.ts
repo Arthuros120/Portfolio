@@ -1,12 +1,13 @@
 /**
  * Loads the data of a screen of the private area, and says where it stands for `AdminPage`.
  * @param path The route, after `/api/admin/`.
- * @returns The data, the state, and what loads it again.
+ * @returns The data, the state, whether nothing has this address, and what loads it again.
  */
 export function useAdminData<Answer>(path: MaybeRefOrGetter<string>) {
   const { request } = useAdminArea()
   const data = shallowRef<Answer | null>(null)
   const state = ref<'loading' | 'ready' | 'failed'>('loading')
+  const isUnknown = ref(false)
   let latest = 0
 
   /** Asks for the data; only the last request counts, whatever the order of the answers. */
@@ -19,11 +20,13 @@ export function useAdminData<Answer>(path: MaybeRefOrGetter<string>) {
       data.value = answer
       state.value = 'ready'
     }
-    catch {
-      if (own === latest) state.value = 'failed'
+    catch (error) {
+      if (own !== latest) return
+      isUnknown.value = (error as { status?: number }).status === 404
+      state.value = 'failed'
     }
   }
 
   watch(() => toValue(path), load, { immediate: true })
-  return { data, state, load }
+  return { data, state, isUnknown, load }
 }

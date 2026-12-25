@@ -38,6 +38,8 @@ export interface Entry {
   date?: string
   /** Parts whose pixels say nothing (the scene in motion), hidden on both sides. */
   masks?: { board: string, site: string }[]
+  /** Parts of the board that a later issue builds, taken out of it until then: the rest is compared as if they were not drawn. */
+  later?: { board: string, issue: string }[]
   pairs: Pair[]
   known?: KnownDifference[]
   /** Highest share of pixels that may differ. It can only go down. */

@@ -1,3 +1,6 @@
+/** The addresses a field accepts, as the site does: a web link and nothing else. */
+export const WEB_ADDRESS = '\\s*[Hh][Tt][Tt][Pp][Ss]?://.+'
+
 /** A field of `AdminQuickAdd`. */
 export interface QuickAddField {
   /** Its name in the values. */
