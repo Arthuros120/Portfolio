@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { cvSchema } from './cv'
 import { pathSchema } from './path'
 import { interestsSchema, postsSchema, projectsSchema, skillsSchema } from './sections'
 import { httpsUrl, isoDate, localized, marker, text } from './base'
@@ -53,22 +54,6 @@ export const legalSchema = z.strictObject({
   updated: z.union([isoDate, marker]),
 })
 
-const cvFile = z.strictObject({
-  file: z.string().regex(/^\/cv\/[\w-]+\.pdf$/),
-  updated: z.union([isoDate, marker]),
-  /** Added at build from the file (shared/content/cv.ts), never written in the YAML. */
-  size: z.number().int().positive().nullable().optional(),
-  /** The file's language, added at build: the other locale's when this one has no file of its own. */
-  language: z.enum(['fr', 'en']).optional(),
-})
-
-export const cvSchema = z.strictObject({
-  /** False while no CV is offered: the site shows no download and the build needs no PDF (Spec 16). */
-  offered: z.boolean().default(true),
-  fr: cvFile,
-  en: cvFile,
-})
-
 /** One entry per file of `content/`, named after the file. */
 export const contentSchemas = {
   profile: profileSchema,
@@ -109,5 +94,10 @@ export function checkReferences(content: Content): string[] {
   content.interests.interests.forEach((interest, index) => {
     if (interest.step && !steps.has(interest.step)) problems.push(`content/interests.yaml: interests.${index}.step: unknown step "${interest.step}"`)
   })
+  for (const [field, known] of [['steps', steps], ['projects', projects], ['skills', skills]] as const) {
+    content.cv.onePage[field].forEach((id, index) => {
+      if (!known.has(id)) problems.push(`content/cv.yaml: onePage.${field}.${index}: unknown ${field.slice(0, -1)} "${id}"`)
+    })
+  }
   return problems
 }

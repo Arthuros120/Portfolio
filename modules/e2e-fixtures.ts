@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { defineNuxtModule } from '@nuxt/kit'
 import { parse } from 'yaml'
+import { cvPath, CV_FILES } from '../shared/cv/files'
 
 /** The fixture pages, `test/fixtures/<Name>Fixture.vue` served at `/e2e/<name>`. */
 const FIXTURES = ['modal', 'anchors', 'bubbles', 'projects', 'recommendations', 'posts']
@@ -27,12 +28,12 @@ export default defineNuxtModule({
     nuxt.hook('nitro:config', (config) => {
       config.prerender = { ...config.prerender, routes: [...config.prerender?.routes ?? [], ...FIXTURES.map(fixture => `/e2e/${fixture}`)] }
     })
-    // Stand-in CVs where `cv.yaml` points, so the smoke test can follow the link (Spec 16). In production the content
-    // guard requires Arthur's real files.
+    // Stand-in CVs, so the smoke test can follow the link (Spec 16). In production the content
+    // guard requires the real ones.
     nuxt.hook('nitro:build:public-assets', (nitro) => {
       if (!cvOffered(nuxt.options.rootDir)) return
-      for (const locale of ['fr', 'en']) {
-        const file = join(nitro.options.output.publicDir, 'cv', `arthur-hamelin-cv-${locale}.pdf`)
+      for (const cv of CV_FILES) {
+        const file = join(nitro.options.output.publicDir, cvPath(cv))
         mkdirSync(dirname(file), { recursive: true })
         writeFileSync(file, '%PDF-1.4\n% E2E stand-in, not a CV\n%%EOF\n')
       }

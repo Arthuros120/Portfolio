@@ -154,12 +154,6 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
               aria-hidden="true"
             />{{ t('hero.cv') }} <span class="contact__cv-details">({{ cvLink.details }})</span>
           </a>
-          <span
-            v-if="cvLink.updated"
-            class="contact__cv-date"
-          >
-            {{ t('cv.updated', { date: cvLink.updated }) }}
-          </span>
         </p>
         <ul
           v-if="links.length"

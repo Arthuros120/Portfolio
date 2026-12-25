@@ -1,8 +1,7 @@
 import { z } from 'zod'
-import { httpsUrl, isoDate, localized, marker, text } from './base'
+import { httpsUrl, isoDate, localized, marker, slug, text } from './base'
 import { repeatedPost } from './posts'
 
-const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'expected a lowercase slug')
 /**
  * A path to a file under `public/`.
  * @param folder The folder under `public/`.

@@ -1,0 +1,35 @@
+{
+  "headings": {
+    "profile": "Profile",
+    "experience": { "site": "Experience", "ats": "Professional experience" },
+    "education": "Education",
+    "skills": "Skills",
+    "projects": "Projects",
+    "languages": "Languages",
+    "interests": "Interests",
+    "contact": "Contact"
+  },
+  "groups": {
+    "languages": "Languages",
+    "frameworks": "Frameworks",
+    "data": "Data",
+    "devops": "DevOps and tools",
+    "cloud": "Cloud and hosting",
+    "quality": "Quality and security",
+    "project-management": "Project management and design",
+    "ai": "AI",
+    "architecture": "Architecture and methods"
+  },
+  "present": "present",
+  "current": "current",
+  "selfEmployed": "Self-employed",
+  "studentJobs": "Student jobs",
+  "available": "Available from {date}: {contracts}.",
+  "availableNow": "Available now: {contracts}.",
+  "contracts": { "cdi": "permanent", "cdd": "fixed-term", "freelance": "freelance", "interim": "temping" },
+  "country": "France",
+  "keywords": "Keywords",
+  "colon": ":",
+  "updated": "Updated on {date}",
+  "title": "Arthur Hamelin’s CV, {role}"
+}
