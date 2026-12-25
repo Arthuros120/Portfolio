@@ -8,7 +8,6 @@ const props = defineProps<{ sheet: ApplicationSheet }>()
 const emit = defineEmits<{ edit: [] }>()
 const words = useAdminDate()
 const { t, day } = words
-const { request } = useAdminArea()
 const isReading = ref(false)
 
 const kind = computed(() => [t(`admin.applications.sheet.kinds.${props.sheet.kind}`), props.sheet.contract && t(`admin.applications.contract.${props.sheet.contract}`)].filter(Boolean).join(' · '))
@@ -20,30 +19,6 @@ const next = computed(() => {
   const { nextAction, nextActionAt } = props.sheet
   return nextAction ? datedActionText(nextAction, nextActionAt, day, 'admin.applications.sheet.action', words) : t('admin.applications.noAction')
 })
-
-/** How long he stops typing before the notes are saved, in milliseconds. */
-const PAUSE = 800
-const notes = ref(props.sheet.notes ?? '')
-const settled = useSettled(notes, PAUSE)
-let savedNotes = notes.value
-const notesState = ref<'saved' | 'failed' | ''>('')
-
-/** Saves the notes when they changed; a failure is said under the field, which keeps its text. */
-async function saveNotes() {
-  const sent = notes.value
-  if (sent === savedNotes) return
-  try {
-    await request(`applications/${props.sheet.id}`, { method: 'PATCH', body: { notes: sent } })
-    savedNotes = sent
-    notesState.value = 'saved'
-  }
-  catch {
-    notesState.value = 'failed'
-  }
-}
-watch(settled, saveNotes)
-// Leaving the screen right after a word must not lose it.
-onBeforeUnmount(saveNotes)
 </script>
 
 <template>
@@ -97,21 +72,11 @@ onBeforeUnmount(saveNotes)
       <dt>{{ t('admin.applications.sheet.next') }}</dt>
       <dd>{{ next }}</dd>
     </dl>
-    <AdminField
-      v-model="notes"
-      class="offer__notes"
-      :rows="2"
-      :label="t('admin.applications.sheet.notes')"
-      :hint="t('admin.applications.sheet.notesHint')"
+    <AdminNotes
+      :path="`applications/${sheet.id}`"
+      :text="sheet.notes"
       :limit="APPLICATION_BOUNDS.notes"
-      :error="notesState === 'failed' ? t('admin.failed.save') : undefined"
-      retryable
-      @retry="saveNotes"
     />
-    <span
-      class="admin-hidden"
-      role="status"
-    >{{ notesState === 'saved' ? t('admin.applications.sheet.saved') : '' }}</span>
     <AdminDialog
       v-model:open="isReading"
       :title="t('admin.applications.sheet.text')"
@@ -134,10 +99,6 @@ onBeforeUnmount(saveNotes)
 .admin .offer__edit {
   font-size: 0.8125rem;
   font-weight: 400;
-}
-
-.offer__notes {
-  margin: 0.875rem 0 0;
 }
 
 .admin .offer__text {

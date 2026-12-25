@@ -14,6 +14,7 @@ export default defineNuxtConfig({
     runtimeConfig: {
       databaseUrl: 'postgres://portfolio:portfolio@localhost:5432/portfolio',
       ipHashKey: 'development',
+      suppressionKey: 'development',
       adminSetupToken: 'setup-token-of-the-development-server-only-0000',
       adminOrigin: 'http://localhost:3000',
     },
@@ -47,6 +48,9 @@ export default defineNuxtConfig({
     // Key of the hashed visitor addresses, and the token that registers the first passkey: NUXT_IP_HASH_KEY and
     // NUXT_ADMIN_SETUP_TOKEN, secrets too. Without the database and its keys, the private area does not exist.
     ipHashKey: '',
+    // Key of the hashed addresses of the people who objected (Spec 21), NUXT_SUPPRESSION_KEY: never changed, or they are
+    // forgotten.
+    suppressionKey: '',
     adminSetupToken: '',
     // The only origin the private area answers under; the passkeys are bound to its domain.
     adminOrigin: SITE_URL,

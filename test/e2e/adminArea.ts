@@ -19,6 +19,7 @@ export const ADMIN_ENVIRONMENT = {
   NUXT_DATABASE_URL: address.href,
   NUXT_APP_SECRET: 'a-secret-of-the-browser-tests-long-enough',
   NUXT_IP_HASH_KEY: 'a-key-of-the-browser-tests',
+  NUXT_SUPPRESSION_KEY: 'another-key-of-the-browser-tests',
   NUXT_ADMIN_SETUP_TOKEN: 'setup-token-of-the-browser-tests-long-enough-0000',
   NUXT_ADMIN_ORIGIN: 'http://localhost:4173',
 }

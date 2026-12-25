@@ -8,6 +8,7 @@ import { applicationContacts, applicationEvents, applications, contacts, letters
 import { useDatabase } from '../utils/database'
 import { readCursor, writeCursor } from '../utils/listCursor'
 import { searchPattern } from '../utils/searchPattern'
+import { touchPerson } from './applicationPeople'
 
 /** An application, as the database holds it. */
 export type Application = typeof applications.$inferSelect
@@ -153,6 +154,7 @@ export async function setStatus(id: string, change: StatusChange): Promise<Appli
       .where(eq(applications.id, id)).returning()
     const type = status === 'sent' && !isFirstSending ? 'status-changed' : EVENT_OF_STATUS[status]
     await transaction.insert(applicationEvents).values({ applicationId: id, type, status, happensAt: isFirstSending ? sentAt : new Date() })
+    if (isFirstSending || status === 'answered' || status === 'offer') await touchPerson(transaction, id, isFirstSending ? sentAt : new Date())
     return application
   })
 }
@@ -161,20 +163,20 @@ export async function setStatus(id: string, change: StatusChange): Promise<Appli
  * Adds a step to the trail of an application, which counts as a change of the application.
  * @param id The application's id.
  * @param event The step, with the status and the next action it brings.
- * @returns False when there is no such application.
+ * @returns False when there is no such application, or when the person is not on it.
  */
 export async function addEvent(id: string, event: ApplicationEventInput): Promise<boolean> {
   const { status, nextAction, nextActionAt, contactId, ...step } = event
   return useDatabase().transaction(async (transaction) => {
+    // Only a person of this application can be named: the note of the others would stay after they are deleted.
+    const isKnown = !contactId || await transaction.$count(applicationContacts, and(eq(applicationContacts.applicationId, id), eq(applicationContacts.contactId, contactId))) > 0
+    if (!isKnown) return false
     const changed = await transaction.update(applications)
       .set({ ...(status && { status, outcome: null }), nextAction, nextActionAt, updatedAt: new Date() })
       .where(eq(applications.id, id)).returning({ id: applications.id })
     if (changed.length === 0) return false
-    // Only a person of this application can be named.
-    const [person] = contactId
-      ? await transaction.select({ id: applicationContacts.contactId }).from(applicationContacts).where(and(eq(applicationContacts.applicationId, id), eq(applicationContacts.contactId, contactId)))
-      : []
-    await transaction.insert(applicationEvents).values({ ...step, status, contactId: person?.id, applicationId: id })
+    await transaction.insert(applicationEvents).values({ ...step, status, contactId, applicationId: id })
+    await touchPerson(transaction, id, step.happensAt ?? new Date(), contactId)
     return true
   })
 }

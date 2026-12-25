@@ -95,9 +95,11 @@ describe('a step he adds', () => {
     const interview = { type: 'interview', happensAt: '2027-01-06T09:00:00.000Z', interviewFormat: 'video', contactId: contactId(1), note: 'Préparer deux questions.' }
     await send('events', { ...interview, nextAction: 'Visio', nextActionAt: interview.happensAt })
     expect((await open()).body).toMatchObject({ status: 'sent', nextAction: 'Visio', steps: [{ type: 'interview', interviewFormat: 'video', contact: 'Camille Martin', note: interview.note }, {}, {}] })
-    // Somebody of another application is not named here.
-    await send('events', { ...interview, happensAt: '2027-02-01T09:00:00.000Z', contactId: contactId(2), status: 'interview' })
-    expect((await open()).body).toMatchObject({ status: 'interview', nextAction: 'Visio', steps: [{ contact: null, status: 'interview' }, {}, {}, {}] })
+    // Somebody of another application cannot be named here: nothing changes.
+    expect((await send('events', { ...interview, happensAt: '2027-02-01T09:00:00.000Z', contactId: contactId(2), status: 'interview' })).status).toBe(404)
+    expect((await open()).body.steps).toHaveLength(3)
+    await send('events', { ...interview, happensAt: '2027-02-01T09:00:00.000Z', status: 'interview' })
+    expect((await open()).body).toMatchObject({ status: 'interview', nextAction: 'Visio', steps: [{ status: 'interview' }, {}, {}, {}] })
   })
 
   it('is nothing the site records by itself', async () => {
