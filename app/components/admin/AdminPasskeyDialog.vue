@@ -32,6 +32,7 @@ async function answer() {
   <AdminDialog
     v-model:open="isOpen"
     narrow
+    over
     :dismissible="reason === 'confirm'"
     :title="t(`admin.${reason}.title`)"
   >
@@ -48,7 +49,7 @@ async function answer() {
       :text="t(reason === 'again' ? 'admin.signIn.refused' : 'admin.confirm.refused')"
     />
     <p
-      v-else-if="reason === 'again'"
+      v-else-if="reason === 'again' && asked?.isSentAgain"
       class="admin-check admin-check--done passkey__kept"
     >
       <AdminIcon name="check" />

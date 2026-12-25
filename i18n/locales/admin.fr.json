@@ -25,7 +25,8 @@
       "expires": "Expire dans {time} sans activité.",
       "hours": "{hours} h {minutes}",
       "minutes": "{minutes} min",
-      "signOut": "Se déconnecter"
+      "signOut": "Se déconnecter",
+      "stillOpen": "Déconnexion impossible : ta session est encore ouverte. Réessaie."
     },
     "signIn": {
       "title": "Bon retour à bord",

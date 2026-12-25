@@ -7,11 +7,14 @@ export type PasskeyReason = 'again' | 'confirm'
 /** Thrown by a request when Arthur closes the passkey dialog: nothing was done, and nothing failed. */
 export class PasskeyDismissed extends Error {}
 
+/** The requests that leave again after a new sign-in: a reading, or the save of what is still in the fields. */
+const SENT_AGAIN = ['GET', 'PATCH', 'PUT']
+
 /** What a request of the area accepts. */
 interface AdminRequest { method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE', body?: Record<string, unknown>, query?: Record<string, string | number | undefined> }
 
 /** A request waiting for the passkey, with what lets it leave again or gives it up. */
-interface PasskeyRequest { reason: PasskeyReason, done: Promise<void>, resolve: () => void, reject: (error: Error) => void }
+interface PasskeyRequest { reason: PasskeyReason, isSentAgain: boolean, done: Promise<void>, resolve: () => void, reject: (error: Error) => void }
 
 // One state for the whole area. It is safe outside of a component because the area is only drawn in the browser
 // (`ssr: false`, config/privateArea.ts): on a server this would be shared between visitors.
@@ -22,16 +25,17 @@ const asked = shallowRef<PasskeyRequest | null>(null)
 /**
  * Asks for the passkey over the screen. Requests refused together wait for the same dialog.
  * @param reason Why it is asked.
+ * @param isSentAgain Whether the request leaves again by itself, which the dialog then says.
  * @returns A promise kept once the passkey is checked.
  */
-function askPasskey(reason: PasskeyReason): Promise<void> {
+function askPasskey(reason: PasskeyReason, isSentAgain = false): Promise<void> {
   if (!asked.value) {
     /**
      *
      */
     let settle: Pick<PasskeyRequest, 'resolve' | 'reject'>
     const done = new Promise<void>((resolve, reject) => (settle = { resolve, reject }))
-    asked.value = { reason, done, ...settle! }
+    asked.value = { reason, isSentAgain, done, ...settle! }
   }
   return asked.value.done
 }
@@ -63,9 +67,10 @@ async function send<Answer>(path: string, options: AdminRequest = {}): Promise<A
 /**
  * Sends a request of a screen. When the session has ended, or when the action needs a recent check, the passkey is asked
  * over the screen and the same request leaves again: what is typed never leaves the fields (Spec 21, "Session ended").
+ * After a new sign-in, a deletion or a sending does not leave by itself: it may have waited for hours.
  * @param path The route, after `/api/admin/`.
  * @param options The method, the body and the query.
- * @returns The answer; it throws `PasskeyDismissed` when he closes the dialog.
+ * @returns The answer; it throws `PasskeyDismissed` when he closes the dialog, or when he has to ask for it again.
  */
 async function request<Answer>(path: string, options: AdminRequest = {}): Promise<Answer> {
   for (;;) {
@@ -74,8 +79,11 @@ async function request<Answer>(path: string, options: AdminRequest = {}): Promis
     }
     catch (error) {
       const reason = passkeyReason(error)
-      if (!reason) throw error
-      await askPasskey(reason)
+      // Without a session on the screen, he has just signed out: nothing is asked again.
+      if (!reason || !session.value) throw error
+      const isSentAgain = SENT_AGAIN.includes(options.method ?? 'GET')
+      await askPasskey(reason, isSentAgain)
+      if (reason === 'again' && !isSentAgain) throw new PasskeyDismissed('To be asked for again')
     }
   }
 }
@@ -108,22 +116,30 @@ async function signOut(): Promise<void> {
     if (error.status !== 401) throw error
   })
   session.value = null
+  dismissPasskey()
 }
 
 /** Answers the passkey dialog: checks the passkey, then lets the waiting requests leave again. */
 async function answerPasskey(): Promise<void> {
-  if (!asked.value) return
+  const answered = asked.value
+  if (!answered) return
   try {
-    if (asked.value.reason === 'again') await signIn()
+    if (answered.reason === 'again') await signIn()
     else await checkPasskey(send, 'confirm')
   }
   catch (error) {
     // The session ended while the dialog waited: it now asks to sign in.
-    if (passkeyReason(error) === 'again') asked.value = { ...asked.value, reason: 'again' }
+    if (asked.value && passkeyReason(error) === 'again') asked.value = { ...asked.value, reason: 'again' }
     throw error
   }
-  asked.value.resolve()
-  asked.value = null
+  // Closed while the device asked: these requests are already given up.
+  answered.resolve()
+  if (asked.value === answered) asked.value = null
+}
+
+/** Asks for a new sign-in once the time without activity is over, without a request: it would count as one. */
+function expire(): void {
+  if (session.value) askPasskey('again').catch(() => {})
 }
 
 /** Closes the passkey dialog without a check: the waiting requests are given up. */
@@ -139,4 +155,4 @@ const endsAt = computed(() => session.value ? Math.min(lastAnswerAt.value + SESS
  * The private area as its screens see it: the session, and the requests (Spec 21).
  * @returns The session's state and what acts on it.
  */
-export const useAdminArea = () => ({ session, lastAnswerAt, endsAt, asked, readSession, signIn, signOut, answerPasskey, dismissPasskey, send, request })
+export const useAdminArea = () => ({ session, lastAnswerAt, endsAt, asked, readSession, signIn, signOut, expire, answerPasskey, dismissPasskey, send, request })

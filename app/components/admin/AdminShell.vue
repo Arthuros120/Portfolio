@@ -6,7 +6,7 @@ import MenuSea from '~/assets/svg/admin/menu-sea.svg'
 // the open session and the small sea; on a phone, a bar whose button opens the same menu.
 const { t } = useI18n()
 const route = useRoute()
-const { session, lastAnswerAt, endsAt, request, signOut } = useAdminArea()
+const { session, lastAnswerAt, endsAt, request, signOut, expire } = useAdminArea()
 const current = computed(() => adminMenuEntry(route.path)?.key)
 
 const counts = shallowRef<MenuCounts | null>(null)
@@ -18,7 +18,10 @@ watch(() => route.path, readCounts, { immediate: true })
 
 const device = computed(() => session.value?.browser.split(' sur ')[1])
 const now = ref(Date.now())
-const clock = setInterval(() => (now.value = Date.now()), 30_000)
+const clock = setInterval(() => {
+  now.value = Date.now()
+  if (now.value >= endsAt.value) expire()
+}, 30_000)
 onBeforeUnmount(() => clearInterval(clock))
 /** The time left, as the menu says it: “1 h 48”, then “12 min”. */
 const timeLeft = computed(() => {
@@ -30,10 +33,17 @@ const timeLeft = computed(() => {
 const isMenuOpen = ref(false)
 watch(() => route.fullPath, () => (isMenuOpen.value = false))
 
-/** Ends the session and goes back to the sign-in screen. */
+const hasFailedToLeave = ref(false)
+/** Ends the session and goes back to the sign-in screen; says so when the session is still open. */
 async function leave() {
-  await signOut()
-  await navigateTo('/admin/connexion')
+  hasFailedToLeave.value = false
+  try {
+    await signOut()
+    await navigateTo('/admin/connexion')
+  }
+  catch {
+    hasFailedToLeave.value = true
+  }
 }
 </script>
 
@@ -94,6 +104,10 @@ async function leave() {
         </NuxtLink>
       </nav>
       <div class="side__session">
+        <AdminMessage
+          v-if="hasFailedToLeave"
+          :text="t('admin.session.stillOpen')"
+        />
         <p>
           {{ device ? t('admin.session.openOn', { device }) : t('admin.session.openHere') }}
           <span class="side__expiry">{{ t('admin.session.expires', { time: timeLeft }) }}</span>

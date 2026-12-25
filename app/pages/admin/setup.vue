@@ -67,7 +67,7 @@ async function create() {
           v-model="token"
           class="setup__token"
           type="password"
-          autocomplete="off"
+          autocomplete="one-time-code"
           spellcheck="false"
           required
           :label="t('admin.setup.token')"

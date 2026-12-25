@@ -13,7 +13,14 @@ export interface AdminScreen<Loader> {
  * @returns The screen, or nothing for an unknown address.
  */
 export function findAdminScreen<Loader>(files: Record<string, Loader>, path: string): AdminScreen<Loader> | undefined {
-  const parts = path.split('/').slice(2).filter(Boolean)
+  let parts: string[]
+  try {
+    parts = path.split('/').slice(2).filter(Boolean).map(decodeURIComponent)
+  }
+  catch {
+    // Malformed (`%zz`): no screen has this address.
+    return undefined
+  }
   // A name written in full comes before one that takes any value.
   const screens = Object.entries(files).sort(([first], [second]) => Number(first.includes('[')) - Number(second.includes('[')))
   for (const [file, load] of screens) {
@@ -22,7 +29,7 @@ export function findAdminScreen<Loader>(files: Record<string, Loader>, path: str
     const params: Record<string, string> = {}
     const matches = names.every((name, index) => {
       const param = /^\[(\w+)\]$/.exec(name)?.[1]
-      if (param) params[param] = decodeURIComponent(parts[index]!)
+      if (param) params[param] = parts[index]!
       return param !== undefined || name === parts[index]
     })
     if (matches) return { load, params }

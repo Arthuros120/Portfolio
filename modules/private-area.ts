@@ -4,7 +4,10 @@ import { join } from 'node:path'
 import { addTemplate, defineNuxtModule } from '@nuxt/kit'
 
 /** Where the area names its icons. */
-const AREA_FILES = ['app/pages/admin.vue', 'app/pages/admin/**/*.vue', 'app/components/admin/**/*.vue', 'app/utils/adminMenu.ts', 'test/fixtures/Admin*.vue']
+const AREA_FILES = ['app/pages/admin.vue', 'app/pages/admin/**/*.vue', 'app/components/admin/**/*.vue', 'app/utils/adminMenu.ts']
+
+/** The fixtures of the browser tests, which name icons too. */
+const FIXTURE_FILES = process.env.E2E_FIXTURES === 'true' ? ['test/fixtures/Admin*.vue'] : []
 
 /** How it names them: `<AdminIcon name="key">`, `icon="key"`, `:icon="isOpen ? 'x' : 'menu'"` or `icon: 'key'`. */
 const ICON_ATTRIBUTE = /(?:<AdminIcon\s+name=|[\s-]icon=)("[^"]*")|:icon="([^"]*)"|\bicon: ('[^']*')/g
@@ -17,7 +20,7 @@ const ICON_ATTRIBUTE = /(?:<AdminIcon\s+name=|[\s-]icon=)("[^"]*")|:icon="([^"]*
  */
 function areaIcons(root: string): string {
   const { icons, aliases } = createRequire(join(root, 'package.json'))('@iconify-json/lucide/icons.json') as { icons: Record<string, { body: string }>, aliases: Record<string, { parent: string }> }
-  const names = globSync(AREA_FILES, { cwd: root })
+  const names = globSync([...AREA_FILES, ...FIXTURE_FILES], { cwd: root })
     .flatMap(file => [...readFileSync(join(root, file), 'utf8').matchAll(ICON_ATTRIBUTE)])
     .flatMap(([, name, expression, value]) => [...(name ?? expression ?? value ?? '').matchAll(/["']([a-z\d-]+)["']/g)].map(([, icon]) => icon!))
   const drawings = [...new Set(names)].sort().map((name) => {

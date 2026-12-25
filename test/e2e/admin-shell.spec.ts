@@ -104,6 +104,25 @@ test('a session revoked in the middle of a form keeps the text, then saves it', 
   await expect(page.locator('output')).toHaveText('Rappeler Camille après les fêtes')
 })
 
+test('a deletion refused by an ended session does not leave by itself after the sign-in', async ({ page }) => {
+  await answerFixture(page)
+  await enter(page, '/admin/e2e')
+  await expect(page.getByRole('table')).toBeVisible()
+  let deletions = 0
+  page.on('request', request => deletions += Number(request.method() === 'DELETE'))
+  await database!.update(sessions).set({ revokedAt: new Date() })
+  await page.getByRole('button', { name: 'Nouveau contact' }).click()
+  const confirmation = page.getByRole('dialog', { name: 'Supprimer ce contact ?' })
+  await confirmation.getByRole('button', { name: 'Supprimer' }).click()
+  await page.getByRole('button', { name: 'Me reconnecter avec ma clé d’accès' }).click()
+  await expect(page.getByRole('dialog', { name: 'Ta session est terminée' })).toBeHidden()
+  await expect(confirmation).toBeVisible()
+  expect(deletions).toBe(1)
+  await confirmation.getByRole('button', { name: 'Supprimer' }).click()
+  await expect(confirmation).toBeHidden()
+  expect(deletions).toBe(2)
+})
+
 test('the skeleton holds the place while the database wakes up', async ({ page }) => {
   /**
    *

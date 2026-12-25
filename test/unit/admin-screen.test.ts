@@ -16,7 +16,7 @@ describe('findAdminScreen', () => {
   })
 
   it('knows no other address', () => {
-    for (const path of ['/admin/contacts', '/admin/candidatures/1/2', '/admin/index']) expect(findAdminScreen(files, path), path).toBeUndefined()
+    for (const path of ['/admin/contacts', '/admin/candidatures/1/2', '/admin/index', '/admin/candidatures/%zz']) expect(findAdminScreen(files, path), path).toBeUndefined()
   })
 })
 

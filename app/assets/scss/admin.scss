@@ -133,6 +133,11 @@
   background: var(--admin-dim);
 }
 
+// The passkey, asked while another dialog is open: that one is later in the page.
+.admin-over {
+  z-index: 1;
+}
+
 // A grey shape in place of what loads (mockup V2 `.sk`, Spec 24).
 .admin-bone {
   display: block;
