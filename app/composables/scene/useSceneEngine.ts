@@ -27,7 +27,7 @@ export function useSceneEngine(canvas: Readonly<Ref<HTMLCanvasElement | null>>, 
   const modalOpen = useAnyModalOpen()
   let engine: SceneHost | undefined
   // Where the boat is, for the page and its tests; the HTML layers of the scene read it too.
-  const status = ref<SceneStatus>({ position: 0, target: 0, busy: false, portShift: 0, portPresence: 1, boatBottom: 0, used: false, progress: 0, speakers: '' })
+  const status = ref<SceneStatus>({ position: 0, target: 0, busy: false, portShift: 0, portPresence: 1, boatBottom: 0, demo: false, demoX: 0, demoY: 0, used: false, progress: 0, speakers: '' })
   /** Whether the engine has drawn its first frame: until then the frame shows a skeleton of the sea (Spec 04). */
   const drawn = ref(false)
 

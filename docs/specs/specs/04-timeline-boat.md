@@ -59,7 +59,7 @@ The path timeline is a scene: a **sailboat pushed by the wind** across a lively 
 - **Label of the start control (Arthur, 2026-12-13): “Naviguer”** (“Sail” in English, as in Spec 03), no longer “Lever le vent”. The wording must be obvious to a visitor. The mechanic itself does not change.
 - **The start control grows, then returns to its normal size, so that the visitor understands it must be clicked; same for the contact action of the final port of call** (Arthur, 2026-12-13). **Must (Arthur, 2026-12-14, who found the prototype’s button “perfect”):** a gentle loop, scale 1 to 1.14 and back every 3 seconds, starting shortly after load and stopping at the first interaction with the scene. The contact action does the same at the final port of call, until it is used.
 - **Visible previous/next arrows** guide visitors who have not understood the wind.
-- A short **demo animation** at the start shows that one steers by creating wind where one clicks.
+- A short **demo animation** at the start shows that one steers by creating wind where one clicks. A line beside its pointer says it in words (Spec 03).
 - **One interaction, one step:** repeated clicks never queue several steps, and the controls are disabled until the boat has arrived.
 - **Multi-step moves** happen only through the mini-map (since 2026-12-16 a card of the step list opens the details instead, see Step list): the boat sails there with chained gusts. Arthur asked for “a big wave” on such a hop. **Must (Arthur, 2026-12-14):** the form of the prototype, a larger swell that carries the boat while the gusts push it, and nothing more.
 - A click in the water makes a **splash**. **Recommendation:** it still raises the wind.

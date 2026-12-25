@@ -39,7 +39,7 @@ function writeErrorPages(root: string, publicDir: string) {
    * @returns Its text.
    */
   const read = (path: string) => readFileSync(join(root, path), 'utf8')
-  const styles = staticStyles(read('app/assets/css/main.css'), read('app/assets/css/bands.css'))
+  const styles = staticStyles(read('app/assets/css/main.css'), read('app/assets/css/bands.css'), read('node_modules/tailwindcss/theme.css'))
   const email = parse(read('content/legal.yaml')).publisher.email as string
   for (const lang of ['fr', 'en'] as const) {
     const { error } = JSON.parse(read(`i18n/locales/${lang}.json`))

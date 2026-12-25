@@ -42,9 +42,15 @@ const alongside = computed(() => shown.value ? parallelTitles(props.path, shown.
     :title="shown?.title[lang] ?? ''"
     :kicker="shown ? t(`kind.${shown.kind}`) : ''"
   >
-    <template v-if="shown">
+    <template
+      v-if="shown"
+      #kicker
+    >
+      <span class="step-details__kind"><SceneGlyph :kind="shown.kind" />{{ t(`kind.${shown.kind}`) }}</span>
+    </template>
+    <template #head>
       <p
-        v-if="shown.organization"
+        v-if="shown?.organization"
         class="step-details__organization"
       >
         <a
@@ -56,6 +62,8 @@ const alongside = computed(() => shown.value ? parallelTitles(props.path, shown.
           {{ shown.organization.name }}
         </template>
       </p>
+    </template>
+    <template v-if="shown">
       <p class="step-details__chips">
         <span>
           <template
@@ -144,10 +152,19 @@ const alongside = computed(() => shown.value ? parallelTitles(props.path, shown.
 
 // Mockup v9 `.dbody`: dates and place as chips, the summary larger, details as a list, the recommendations on a
 // tinted foot.
+.step-details__kind {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .step-details__organization {
-  margin: 0 0 0.6rem;
+  position: relative;
+  margin: 0.3rem 0 0;
   color: var(--ui-text);
+  font-size: 0.875rem;
   font-weight: 500;
+  line-height: 1.4;
 
   a {
     color: var(--ui-primary);
@@ -167,6 +184,7 @@ const alongside = computed(() => shown.value ? parallelTitles(props.path, shown.
     border-radius: 9999px;
     background: var(--site-chip);
     color: var(--ui-text-highlighted);
+    font-family: var(--font-mono);
     font-size: 0.75rem;
     line-height: 1.25rem;
   }
@@ -174,6 +192,7 @@ const alongside = computed(() => shown.value ? parallelTitles(props.path, shown.
 
 .step-details__meta {
   margin: 0 0 0.2rem;
+  font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.35;
 }
@@ -207,7 +226,9 @@ const alongside = computed(() => shown.value ? parallelTitles(props.path, shown.
   align-items: center;
   gap: 0.4rem;
   margin-top: 0.9rem;
+  font-family: inherit;
   font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 // The ring of a parallel step, as on the mini-map and in the legend.

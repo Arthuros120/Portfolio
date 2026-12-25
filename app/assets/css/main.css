@@ -73,6 +73,7 @@
 
 :root {
   --site-font-title: "Chewy", ui-rounded, system-ui, sans-serif;
+  --site-weight-title: 400;
   --site-font-text: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
   /* Primary text and buttons in sky-700 (AA on every light ground); sky-500 stays for drawings (--site-sail). */
@@ -91,7 +92,11 @@
   --site-crew-3: var(--scene-day-crew-3);
   --site-crew-4: var(--scene-day-crew-4);
   --site-deep: #0069a8; /* the deep sea, at the footer */
-  /* Texts and lines on the deep sea, the same in both themes (mockup `.ft`). */
+  --site-sea-depth: rgb(0 105 168 / 30%); /* what the near sea turns to under the contact (mockup `--ct-deep`) */
+  /* What a window lays over the page, and the picture viewer over that (mockup `.ovl`, `.ovl.lb`). */
+  --site-veil: rgb(4 18 37 / 60%);
+  --site-veil-deep: rgb(2 6 24 / 96%);
+  /* Texts and lines on the deep sea (mockup `.ft`). */
   --site-on-deep: #e8f4ff;
   --site-on-deep-muted: #d8ecfb;
   --site-on-deep-strong: #fff;
@@ -315,6 +320,9 @@
   --site-crew-3: var(--scene-night-crew-3);
   --site-crew-4: var(--scene-night-crew-4);
   --site-deep: #0a1222;
+  --site-sea-depth: rgb(6 16 34 / 55%);
+  --site-on-deep-muted: var(--ui-text-muted);
+  --site-on-deep-line: var(--ui-border);
   --site-sail: var(--ui-color-primary-400);
   --site-shadow: rgb(0 0 0 / 60%);
   --site-header: rgb(15 23 43 / 78%);
@@ -366,7 +374,7 @@
   h2,
   h3 {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: var(--site-weight-title);
   }
 }
 

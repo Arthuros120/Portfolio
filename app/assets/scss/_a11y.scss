@@ -12,7 +12,12 @@ html {
   // Dyslexia-friendly face: the file is only downloaded once this class uses it.
   &.dys {
     --site-font-title: "Atkinson Hyperlegible", var(--site-font-text);
+    --site-weight-title: 700;
     --site-font-text: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+
+    // Looser words, and titles in bold: this face has no display cut (mockup `.root.dys`).
+    letter-spacing: 0.012em;
+    word-spacing: 0.06em;
   }
 
   // Stronger contrast: texts, borders and links change; the drawn scene keeps its palette.
@@ -33,7 +38,7 @@ html {
       --ui-primary: var(--ui-color-primary-300);
     }
 
-    :is(nav a, main a, footer a) {
+    :is(nav a, main a, footer a, .a11y-reset) {
       text-decoration: underline;
       text-underline-offset: 0.18em;
     }

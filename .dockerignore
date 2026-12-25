@@ -1,4 +1,4 @@
-# Only what the build needs goes to the image's build context.
+# Only what the build needs goes to the image's build context; the printed CVs of `.cv/` are part of it.
 .git
 .github
 .husky

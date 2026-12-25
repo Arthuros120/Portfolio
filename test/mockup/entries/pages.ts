@@ -41,16 +41,16 @@ export const pages: Entry[] = [
     ...errorPairs,
     pair('header', '.site-header', '.site-header'),
     pair('footer', 'footer', 'footer'),
-  ], maxDifference: 0.15 },
+  ], maxDifference: 0.04 },
   { board: 'Erreur403', url: '/errors/fr/403.html', theme: 'dark', pairs: errorPairs, maxDifference: 0.1 },
   { board: 'Erreur500', url: '/errors/fr/500.html', theme: 'light', pairs: [
     ...errorPairs,
     pair('retry button', '.ida .pri', '.error-page__actions a:first-of-type'),
-  ], maxDifference: 0.4 },
+  ], maxDifference: 0.37 },
   { board: 'Erreur503', url: '/errors/fr/503.html', theme: 'light', pairs: [
     ...errorPairs,
     pair('retry button', '.ida .pri', '.error-page__actions a:first-of-type'),
-  ], maxDifference: 0.3 },
-  { board: 'MobileErreur', url: '/errors/fr/500.html', theme: 'dark', pairs: errorPairs, maxDifference: 0.15 },
+  ], maxDifference: 0.29 },
+  { board: 'MobileErreur', url: '/errors/fr/500.html', theme: 'dark', pairs: errorPairs, maxDifference: 0.14 },
   { board: 'Legal', url: '/mentions-legales', theme: 'light', pairs: legalPairs, maxDifference: 0.05 },
 ]

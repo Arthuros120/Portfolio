@@ -96,6 +96,7 @@ X-Frame-Options: DENY
 ## Caching (Should — performance / GreenIT)
 - `/_nuxt/*` (hashed): `Cache-Control: public, max-age=31536000, immutable`
 - HTML, `sitemap.xml`, `robots.txt`: `Cache-Control: no-cache` (revalidate)
+- `/mail/*` (images and typeface of the e-mails, Spec 22): `Cache-Control: public, max-age=86400` and `Access-Control-Allow-Origin: *`, because the mail app of the reader is another origin; they carry no `Cross-Origin-Resource-Policy`, like the other static files. Public files, the same for everyone.
 - CV PDF, images: `max-age=86400` (filenames are not hashed)
 - Compression: gzip (+ brotli if the server image supports it natively).
 

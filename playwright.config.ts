@@ -13,6 +13,8 @@ export default defineConfig({
   use: { baseURL: 'http://localhost:4173', trace: 'off' },
   projects: [
     { name: 'chromium', use: devices['Desktop Chrome'], testIgnore: ADMIN_TESTS },
+    // Smoothness, counted in a Chromium trace (issue 224), one test at a time.
+    { name: 'perf', testDir: 'test/perf', use: devices['Desktop Chrome'], workers: 1 },
     // The private area: one test at a time, because they share a database, and in Chromium only, which has a virtual
     // passkey device.
     { name: 'admin', use: devices['Desktop Chrome'], testMatch: ADMIN_TESTS, workers: 1 },

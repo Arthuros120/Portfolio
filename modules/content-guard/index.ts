@@ -32,7 +32,7 @@ export default defineNuxtModule({
       const links = [...checkReferences(content), ...findMissingLetters(content, root), ...findDegreeClaims(content)]
       if (links.length) return links
       markers = findMarkers(content, root)
-      if (strict) return [...markers, ...findMissingFiles(content, root)].map(marker => `placeholder guard: ${marker}`)
+      if (strict) return [...markers, ...findMissingFiles(root, process.env.PRINT_PAGES === 'true')].map(marker => `placeholder guard: ${marker}`)
       if (report && markers.length) logger.warn(`${markers.length} placeholders left (blocked in production):\n  ${markers.join('\n  ')}`)
       return []
     }

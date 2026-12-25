@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// A line of small waves (mockup patterns #wv and #wv2): pale for the way ahead, primary for the way done.
+// A line of small waves (mockup patterns #wv and #wv2): pale for the way ahead, the blue of the sail for the way done.
 defineProps<{ done?: boolean }>()
 const id = useId()
 </script>
@@ -21,7 +21,7 @@ const id = useId()
           d="M0 7 q12.5 -6 25 0 t25 0"
           fill="none"
           stroke-linecap="round"
-          :stroke="done ? 'var(--ui-primary)' : 'var(--ui-border-accented)'"
+          :stroke="done ? 'var(--site-sail)' : 'var(--ui-border-accented)'"
           :stroke-width="done ? 2 : 1.5"
         />
       </pattern>

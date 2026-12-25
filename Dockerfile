@@ -13,6 +13,7 @@ ARG PNPM_VERSION
 RUN --mount=type=secret,id=ca,required=false NODE_EXTRA_CA_CERTS=/run/secrets/ca npm install -g pnpm@${PNPM_VERSION}
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml* .npmrc* ./
 RUN --mount=type=secret,id=ca,required=false NODE_EXTRA_CA_CERTS=/run/secrets/ca pnpm install --frozen-lockfile
+# `.cv/` comes with it: the CVs that the workflow printed before this build (Spec 23). No browser is installed here.
 COPY . .
 # Preview images (CI) build with ALLOW_PLACEHOLDERS=true; the release workflow builds without it (strict guard).
 ARG ALLOW_PLACEHOLDERS=false

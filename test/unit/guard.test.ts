@@ -17,14 +17,14 @@ describe('findMarkers', () => {
 })
 
 describe('findMissingFiles', () => {
-  it('names each missing CV, while they are offered, and each sharing image', () => {
-    const missing = findMissingFiles({ cv: { offered: true } } as unknown as Content, '/nowhere')
+  it('names each missing CV and each sharing image', () => {
+    const missing = findMissingFiles('/nowhere')
     expect(missing).toHaveLength(10)
-    expect(missing[0]).toBe('public/cv/arthur-hamelin-cv-fr.pdf (CV offered by content/cv.yaml) does not exist')
+    expect(missing[0]).toBe('.cv/files/arthur-hamelin-cv-fr.pdf does not exist: build with PRINT_PAGES=true, then `pnpm cv:print`')
     expect(missing[9]).toBe('public/og/og-en.png (sharing image, 1200×630) does not exist')
   })
 
-  it('needs no CV while none is offered', () => {
-    expect(findMissingFiles({ cv: { offered: false } } as unknown as Content, '/nowhere')).toHaveLength(2)
+  it('needs no CV in the build they are printed from', () => {
+    expect(findMissingFiles('/nowhere', true)).toHaveLength(2)
   })
 })

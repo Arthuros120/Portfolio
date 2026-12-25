@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { defineNuxtModule } from '@nuxt/kit'
+import { addServerHandler, defineNuxtModule } from '@nuxt/kit'
 import { parse } from 'yaml'
 import { cvPath, CV_FILES } from '../shared/cv/files'
 
@@ -25,6 +25,8 @@ export default defineNuxtModule({
       // The shared pieces of the private area, in its frame; not prerendered, like the rest of the area.
       pages.push({ name: 'admin-e2e', path: '/admin/e2e', file: join(nuxt.options.rootDir, 'test/fixtures/AdminFixture.vue') })
     })
+    // The e-mails of the mockup, rendered on request as the private area does (Spec 22).
+    addServerHandler({ route: '/e2e/mails/:name', method: 'get', handler: join(nuxt.options.rootDir, 'test/fixtures/mailPage.get.ts') })
     nuxt.hook('nitro:config', (config) => {
       config.prerender = { ...config.prerender, routes: [...config.prerender?.routes ?? [], ...FIXTURES.map(fixture => `/e2e/${fixture}`)] }
     })

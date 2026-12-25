@@ -42,7 +42,7 @@ const settings: Pair[] = [
   pair('setting note', '.ax-l small', '#a11y-dys small', { within: 'panel' }),
   pair('switch', '.ax-sw', '[role=dialog] [role=switch]', { within: 'panel', ignored: ['font', 'size', 'weight', 'line', 'colour'] }),
   pair('text sizes', '.ax-szs', '[role=group][aria-labelledby=a11y-size]', { within: 'panel' }),
-  pair('reset', '.ax-f .more', '[role=dialog] .a11y-row ~ p button', { within: 'panel' }),
+  pair('reset', '.ax-f .more', '.a11y-reset', { within: 'panel', ignored: ['width'] }),
 ]
 
 const themeMenu: Pair[] = [
@@ -105,7 +105,8 @@ const projectDetails: Pair[] = [
   pair('text', '.dlg .pj-p', '.project-details__description p', { ignored: ['y', 'height'] }),
   pair('list', '.dlg .pj-ul li', '.project-details__description li', { ignored: ['y', 'height'] }),
   pair('tag', '.dlg .tag', '.project-details__tags li', { ignored: ['y', 'width'] }),
-  pair('pictures', '.pj-bn', '.project-details__bento', { within: 'head', ignored: ['height'] }),
+  // Under the summary, whose words differ.
+  pair('pictures', '.pj-bn', '.project-details__bento', { within: 'head', ignored: ['y', 'height'] }),
   pair('first picture', '.pj-bn .b1', '.project-details__tile', { within: 'pictures' }),
   pair('note', '.pj-n', '.project-details__note', { ignored: ['y'] }),
 ]
@@ -161,7 +162,7 @@ export const windows: Entry[] = [
     await press('Accessibilité')(page)
     for (const name of [/dyslexie/, /contraste/i, /réduites/]) await page.getByRole('switch', { name }).click()
     await page.getByRole('button', { name: /^Grande/ }).click()
-  }, maxDifference: 0.1 },
+  }, maxDifference: 0.09 },
   { board: 'MobileAccessibilite', url: '/', theme: 'light', sceneHidden: true, pairs: settings, act: async (page) => {
     await press('Accessibilité')(page)
     await page.getByRole('switch', { name: /réduites/ }).click()
@@ -172,18 +173,18 @@ export const windows: Entry[] = [
     await page.getByRole('button', { name: 'Sombre' }).click()
     await page.keyboard.press('Escape')
     await press('Thème')(page)
-  }, maxDifference: 0.05 },
+  }, maxDifference: 0.03 },
   { board: 'EtatPlus', url: '/', theme: 'light', aligned: 'projects title', pairs: [pair('projects title', '#t-projets', '#projects-title'), ...sectionMenu], act: press('Plus'), maxDifference: 0.1 },
-  { board: 'MobileMenu', url: '/', theme: 'light', sceneHidden: true, pairs: phoneMenu, act: press('Ouvrir le menu'), maxDifference: 0.45 },
-  { board: 'EtatCookie', url: '/', theme: 'light', firstVisit: true, sceneHidden: true, pairs: cookie, maxDifference: 0.1 },
-  { board: 'MobileCookie', url: '/', theme: 'light', firstVisit: true, sceneHidden: true, pairs: cookie, maxDifference: 0.1 },
-  { board: 'EtatEtape', url: enedis, theme: 'dark', sceneHidden: true, pairs: stepDetails, maxDifference: 0.1 },
-  { board: 'EtatProjet', url: project, theme: 'light', sceneHidden: true, pairs: projectDetails, maxDifference: 0.3 },
+  { board: 'MobileMenu', url: '/', theme: 'light', sceneHidden: true, pairs: phoneMenu, act: press('Ouvrir le menu'), maxDifference: 0.25 },
+  { board: 'EtatCookie', url: '/', theme: 'light', firstVisit: true, sceneHidden: true, pairs: cookie, maxDifference: 0.06 },
+  { board: 'MobileCookie', url: '/', theme: 'light', firstVisit: true, sceneHidden: true, pairs: cookie, maxDifference: 0.07 },
+  { board: 'EtatEtape', url: enedis, theme: 'dark', sceneHidden: true, pairs: stepDetails, maxDifference: 0.07 },
+  { board: 'EtatProjet', url: project, theme: 'light', sceneHidden: true, pairs: projectDetails, maxDifference: 0.25 },
   { board: 'MobileProjet', url: project, theme: 'dark', sceneHidden: true, pairs: projectDetails, maxDifference: 0.1 },
   { board: 'EtatVisionneuse', url: pictures, theme: 'light', pairs: viewer, maxDifference: 0.1 },
   { board: 'MobileVisionneuse', url: pictures, theme: 'light', pairs: viewer, maxDifference: 0.15 },
-  { board: 'Tablette', url: '/', theme: 'light', sceneHidden: true, pairs: [...stepText, ...legend], act: sailTo(8), maxDifference: 0.1 },
-  { board: 'MobileEtape', url: '/', theme: 'light', sceneHidden: true, pairs: stepText, act: sailTo(8), maxDifference: 0.05 },
-  { board: 'EtatEscale', url: '/', theme: 'light', sceneHidden: true, pairs: [...trip, ...legend, pair('contact button', '.now .ub.pri', '.step-text__actions a')], act: sailTo(12), maxDifference: 0.05 },
+  { board: 'Tablette', url: '/', theme: 'light', sceneHidden: true, pairs: [...stepText, ...legend], act: sailTo(8), maxDifference: 0.04 },
+  { board: 'MobileEtape', url: '/', theme: 'light', sceneHidden: true, pairs: stepText, act: sailTo(8), maxDifference: 0.03 },
+  { board: 'EtatEscale', url: '/', theme: 'light', sceneHidden: true, pairs: [...trip, ...legend, pair('contact button', '.now .ub.pri', '.step-text__actions a', { ignored: ['y'] })], act: sailTo(12), maxDifference: 0.05 },
   { board: 'EtatCompetences', url: '/', theme: 'light', aligned: 'skills title', pairs: [pair('skills title', '#t-comp', '#skills-title'), ...skill], act: page => page.locator('.skill__tile', { hasText: 'Docker' }).first().hover(), maxDifference: 0.1 },
 ]
