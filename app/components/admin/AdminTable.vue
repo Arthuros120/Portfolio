@@ -190,6 +190,15 @@ const RouteLink = resolveComponent('NuxtLink')
 .card__title {
   min-width: 0;
   font-size: 0.9375rem;
+
+  // As high as the status beside it, so that the small line stays under both.
+  :slotted(b) {
+    min-height: 1.5rem;
+  }
+
+  :slotted(small) {
+    margin-top: 1px;
+  }
 }
 
 .card__values {
