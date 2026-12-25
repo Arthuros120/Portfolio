@@ -11,6 +11,7 @@ import type { Property } from './measure'
 import { home } from './entries/home'
 import { objection } from './entries/objection'
 import { pages } from './entries/pages'
+import { scrollbar } from './entries/scrollbar'
 import { windows } from './entries/windows'
 
 /** One element compared: where it is on the board and on the site. */
@@ -68,4 +69,4 @@ export interface Entry {
 }
 
 /** Every screen compared with its board. The boards without an entry are reported by `coverage.spec.ts`. */
-export const manifest: Entry[] = [...pages, ...objection, ...home, ...windows, ...adminEntries, ...cvEntries, ...applicationEntries, ...contactEntries, ...letterEntries, ...dashboardEntries, ...composerEntries, ...mailEntries]
+export const manifest: Entry[] = [...pages, ...objection, ...home, ...windows, ...scrollbar, ...adminEntries, ...cvEntries, ...applicationEntries, ...contactEntries, ...letterEntries, ...dashboardEntries, ...composerEntries, ...mailEntries]

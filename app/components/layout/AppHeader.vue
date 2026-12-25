@@ -8,10 +8,13 @@ const anchor = useHomeAnchor()
 
 const direct = ['path', 'projects', 'skills'] as const
 const more = useShownSections(['about', 'recommendations', 'posts'] as const)
-useHeaderDock(useTemplateRef<HTMLElement>('header'), useTemplateRef<HTMLElement>('dock'))
+const dockedLine = useHeaderDock(useTemplateRef<HTMLElement>('header'), useTemplateRef<HTMLElement>('dock'))
+// The boat pulled along the line grows a little under the hand (Spec 25).
+const { docked } = dockedLine
+const held = ref(false)
 const moreOpen = ref(false)
 // The section being read: its link is marked, and "Plus" when it holds it (mockup board Main, issue 180).
-const current = useCurrentSection()
+const { current, starts } = useCurrentSection()
 // Not a prop of the phone menu: one that changes as the page scrolls would load its code before the first touch.
 provide('current-section', current)
 const moreCurrent = computed(() => more.value.some(id => id === current.value))
@@ -119,7 +122,18 @@ const moreCurrent = computed(() => more.value.some(id => id === current.value))
       <div class="hp-in">
         <WaveStroke class="block w-full" />
         <span class="hp-d"><WaveStroke done /></span>
-        <span class="hp-b"><SvgoBoat class="block" /></span>
+        <span
+          class="hp-b"
+          :class="{ 'is-held': held }"
+        ><SvgoBoat class="block" /></span>
+        <!-- Its code comes with the first docking, never with the page (Spec 18 budgets). -->
+        <LazyBoatScrollbar
+          v-if="docked"
+          v-model:held="held"
+          :dock="dockedLine"
+          :starts="starts"
+          :current="current"
+        />
       </div>
     </div>
   </header>
@@ -193,6 +207,17 @@ $wave: 12px;
   width: 2.1rem;
   transform-origin: 50% 100%;
   transform: translateX(var(--hp-b, 0px)) scale(var(--hp-k, 0.55));
+
+  :deep(svg) {
+    transform-origin: 50% 100%;
+    transition: transform 0.15s;
+
+    @media (prefers-reduced-motion: reduce) { transition: none; }
+  }
+
+  &.is-held :deep(svg) {
+    transform: scale(1.3);
+  }
 }
 
 .nav-link {
