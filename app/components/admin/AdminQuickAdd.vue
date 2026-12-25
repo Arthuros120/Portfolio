@@ -12,17 +12,22 @@ const props = defineProps<{
 const { t } = useI18n()
 const id = useId()
 const first = useTemplateRef<HTMLInputElement[]>('inputs')
+const form = useTemplateRef('form')
 const isPending = ref(false)
 const refusal = ref('')
 
-/** Adds the entry, then empties the fields and goes back to the first one, ready for the next. */
+/**
+ * Adds the entry, then empties the fields and goes back to the first one, ready for the next, unless he went elsewhere
+ * while the list was loading: what he types there must not land here.
+ */
 async function add() {
   isPending.value = true
   refusal.value = ''
   try {
     await props.run()
     values.value = {}
-    focus()
+    const active = document.activeElement
+    if (!active || active === document.body || form.value?.contains(active)) focus()
   }
   catch (error) {
     if (!(error instanceof PasskeyDismissed)) refusal.value = props.failure?.(error, t) ?? quickAddFailure(error, t)
@@ -39,6 +44,7 @@ defineExpose({ focus })
 
 <template>
   <form
+    ref="form"
     class="admin-card quick"
     :aria-labelledby="`${id}-title`"
     :style="{ '--quick-columns': `${fields.map(({ share }) => `${share}fr`).join(' ')} auto` }"
