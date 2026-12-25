@@ -80,7 +80,7 @@ A letter is made on request, for one person: the build-time printing of the CVs 
 - **Editor:** the fields on the left (application, style, language, subject, greeting, paragraphs, closing), the real page on the right, the checks under the form (one page, no field in square brackets, read when it was drafted by the model). It saves as he types.
 - **States:** `draft`; `exported` once the print view has been opened from the button (editing it again makes it a draft); `sent` when Arthur says so, with the date, or when the e-mail of its application leaves with its text. The site cannot know that a PDF was saved or sent: these are his marks, like the statuses of the applications.
 - **In the sheet of the application:** the letter shows with the documents and in the trail; the contact sheet still lists the letters addressed to the person, between the mails.
-- Keyboard and phone as in Spec 22: `L` the letter of the open application (Should); on a phone the page comes under the form.
+- Keyboard and phone as in Spec 22: `L` the letter of the open application (Should); on a phone the page comes under the fields and the facts, and the checks with the export button come last (board `AdminLettreMobile`, 2026-12-25).
 
 ## Data expected
 | Table | Holds |

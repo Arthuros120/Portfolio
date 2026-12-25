@@ -50,10 +50,36 @@ jobs:
           include-hidden-files: true
           retention-days: 7
 
+  # The private area against a real PostgreSQL, of the same major version as compose.yaml (Spec 21).
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services: &database
+      database:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: portfolio
+          POSTGRES_PASSWORD: portfolio
+          POSTGRES_DB: portfolio
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: node pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:server
+      # The commands of the release, as they are run: Node alone, without Nuxt.
+      - run: pnpm db:migrate && pnpm db:seed
+      # The schema and its migrations say the same thing.
+      - run: pnpm db:generate && git add --all server/database && git diff --cached --exit-code
+
   e2e:
     needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services: *database
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
@@ -78,6 +104,43 @@ jobs:
       - if: steps.browsers.outputs.cache-hit == 'true'
         run: pnpm exec playwright install-deps chromium webkit
       - run: pnpm test:e2e
+
+  # Compares the site with the boards of its mockup (Spec 18, "Mockup fidelity"). The images board, site, difference
+  # are in the artifact `mockup`, the differences in the summary of the run.
+  mockup:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: node pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: .output
+      - id: playwright
+        run: echo "version=$(pnpm exec playwright --version | cut -d ' ' -f 2)" >> "$GITHUB_OUTPUT"
+      # Read only: the e2e job writes this cache, with both browsers.
+      - id: browsers
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium-webkit
+      - if: steps.browsers.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install chromium
+      - run: pnpm exec playwright install-deps chromium
+      - run: pnpm test:mockup
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mockup
+          path: .mockup/report
+          # The folder's name starts with a dot: without this the upload is empty.
+          include-hidden-files: true
+          retention-days: 14
 
   lighthouse:
     needs: checks

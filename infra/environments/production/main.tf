@@ -4,17 +4,48 @@ module "database" {
 
   name       = "portfolio"
   project_id = var.project_id
+  min_cpu    = var.database_min_cpu
+}
+
+# Secrets of the private area (Spec 21). infra/README.md says how to rotate each.
+module "secrets" {
+  source = "../../modules/secrets"
+  count  = var.enable_private_area ? 1 : 0
+
+  path = "/portfolio-production"
+  generated = {
+    NUXT_APP_SECRET  = 1
+    NUXT_IP_HASH_KEY = 1
+  }
+  provided = merge(
+    {
+      NUXT_DATABASE_URL    = module.database[0].connection_url
+      NUXT_SUPPRESSION_KEY = random_password.suppression_key[0].result
+    },
+    var.private_area_secrets,
+  )
+}
+
+# Apart from the others because it must outlive them all: without it, the addresses that objected can no longer be
+# recognised, and would be written to again.
+resource "random_password" "suppression_key" {
+  count = var.enable_private_area ? 1 : 0
+
+  length  = 64
+  special = false
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 module "site" {
   source = "../../modules/site"
 
-  name           = "portfolio-production"
-  image          = var.image
-  canonical_host = var.domain
-  secret_environment = var.enable_private_area ? {
-    DATABASE_URL = module.database[0].connection_url
-  } : {}
+  name               = "portfolio-production"
+  image              = var.image
+  canonical_host     = var.domain
+  secret_environment = var.enable_private_area ? module.secrets[0].environment : {}
 }
 
 module "dns" {
@@ -22,13 +53,6 @@ module "dns" {
 
   domain             = var.domain
   container_hostname = module.site.default_hostname
-}
-
-module "email" {
-  source = "../../modules/email"
-  count  = var.enable_private_area ? 1 : 0
-
-  domain = module.dns.zone
 }
 
 # Custom domains last: Scaleway issues their certificates through an HTTP-01

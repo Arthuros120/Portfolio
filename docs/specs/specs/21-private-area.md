@@ -12,6 +12,12 @@ Arthur, and nobody else, signs in to a private area of the site. It is first his
 ## Scope
 - **One account, Arthur’s.** No sign-up, no invitation, no roles, no password-reset flow. A second person would be a new spec.
 - Screens (French only, **Recommendation (V2)**: he is the only reader, so no translation to maintain): sign-in, dashboard (“Tableau de bord”), applications (“Candidatures”) and the application sheet (Spec 28, added on 2026-12-22), contacts (“Carnet de contacts”), contact sheet, e-mail composer, cover letters (“Lettres”) and their editor (Spec 26, added on 2026-12-22), CVs, resources (“Ressources”, Spec 30, asked on 2026-12-24: every file to download, the brand kit of Spec 27 included; it replaces the brand kit screen announced on 2026-12-22), security (“Sécurité”).
+- **Setup, errors, empty lists and phone, as drawn on 2026-12-25 (boards `Installation`, `AdminErreur`, `AdminVide` and the phone boards; README decision 101, validated by Arthur the same day):**
+  - *Setup:* the layout of the sign-in screen, one field for the token, one button. A refused token, a cancelled ceremony and the rate limit give the same sentence, which does not say why, and the field is emptied. Once the passkey is saved, the card says so, reminds him to remove the token from the container and to add a second passkey, and leads to the sign-in screen: the setup opens no session.
+  - *Session ended:* when a request of an open screen answers 401, the sign-in opens over the screen instead of replacing it. The fields keep what was typed, and the refused request is sent again after the sign-in.
+  - *Failed request:* a failed load shows one block in place of the content, with “Réessayer”; the menu and the title stay. A failed save is said under its field, which keeps its text. The area has no error page of its own.
+  - *Empty lists:* one shared piece (the boat at the dock, one sentence, at most one button). With no application yet, the list shows neither search nor filters, and the menu shows no count at zero. A search with no result keeps the toolbar and has no drawing.
+  - *Phone:* one column; a table becomes one card per row, with the titles of the columns as labels; keyboard hints are not shown.
 - Path prefix `/admin` for pages and `/api/admin` for data. **Recommendation (V2):** no link to it from any public page, and it is **not listed in `robots.txt`** (a public file that would only advertise the address); `X-Robots-Tag: noindex, nofollow, noarchive` on every answer of the area does the job, and the area is out of the sitemap. This replaces the “disallowed in `robots.txt`” line of the first draft of this spec.
 
 ## Authentication system, end to end (Must)
@@ -24,13 +30,16 @@ Asked by Arthur on 2026-12-21 (“rajoute système auth”). The sections “Sig
 | Passkey ceremonies | `server/api/admin/auth/register.post.ts` and `authenticate.post.ts` (`defineWebAuthnRegisterEventHandler`, `defineWebAuthnAuthenticateEventHandler`) | create a passkey, check a passkey |
 | Challenge store | table `auth_challenges` | one random challenge per attempt, read once |
 | Session | sealed cookie and table `sessions` | who is signed in; can be listed and revoked |
-| Guard | one server middleware, and `requireUserSession` in each handler | deny by default |
+| Fresh sign-in | `server/api/admin/auth/confirm.post.ts` | check a passkey again inside an open session |
+| Guard | one server middleware, and `requireSession` in each handler | deny by default |
 | Security screen | `/admin/securite` | passkeys, open sessions, audit log |
 
 **Settings: fixed in the configuration, never taken from the request**
 - Relying party: `rpID` is `arthurhamelin.fr` and `rpName` “Arthur Hamelin” (`auth.webAuthn`). The module’s default is the host name of the request, and it takes the expected origin from the request too: so a request whose `Host` or `Origin` is not the site’s own is refused before any ceremony starts.
 - Registration, through the module’s `getOptions`: `attestation: 'none'`, `residentKey: 'required'` (a discoverable credential: signing in asks for no user name, so there is nothing to enumerate), `userVerification: 'required'`; the passkeys already saved are excluded, so a device does not register twice.
 - Authentication: `userVerification: 'required'`, checked again on the server when the answer is verified, against the stored public key.
+- **What the module does not do (read in its code, #235):** it asks for the user’s verification but does not check that it took place, and `@simplewebauthn` compares the counter before the signature, so that anybody could raise the alert of a cloned key. The site checks both itself, once the signature is known to be good. Only its server part is installed (`serverUtilsOnly`): the rest would add code and a request to every public page.
+- The one origin accepted is `NUXT_ADMIN_ORIGIN` (by default the site’s address), and the `rpID` is its domain. The area is on only where its database, `NUXT_APP_SECRET` and `NUXT_IP_HASH_KEY` are given: everywhere else its routes answer 404.
 - Challenge: generated by the module, stored under the attempt id with its time, deleted when it is read, refused after 5 minutes. `storeChallenge` and `getChallenge` are always given to both handlers: the README warns that without them the challenge is empty and a captured answer can be replayed.
 - Counter and backup: the signature counter, the `backedUp` flag and the device type are stored with the passkey. A counter that goes backwards on a passkey that counts refuses the sign-in and raises an alert; a synced passkey reports zero and is accepted as such. **To know:** a passkey synced by iCloud Keychain is as safe as the Apple account that syncs it; a hardware key, as second passkey, syncs nowhere.
 - Cookie: `runtimeConfig.session` sets the name `__Host-session` and `sameSite: 'strict'` (the module’s defaults are `nuxt-auth-session` and `lax`). The seal uses `NUXT_APP_SECRET`.
@@ -48,7 +57,7 @@ Asked by Arthur on 2026-12-21 (“rajoute système auth”). The sections “Sig
 - A passkey is bound to its domain: those of production do not work on staging nor on `localhost`, and that is wanted. **Recommendation (V2):** the area stays off on staging; if Arthur wants to try it there, it gets its own database, secrets and passkey, and production data never goes there. In development: `rpID` `localhost`, a local PostgreSQL with made-up contacts, mails caught locally and never sent.
 
 **Client address**
-- The rate limit and the audit log use the address the platform reports for the client, never a header the client can write itself (which header Scaleway Serverless Containers sets, and at which position, is checked when implementing). “Hashed IP” means a keyed hash (HMAC-SHA-256 with `NUXT_IP_HASH_KEY`): a plain hash of an IPv4 address is reversed by trying them all.
+- The rate limit and the audit log use the address the platform reports for the client, never a header the client can write itself: `X-Real-IP`, which Scaleway overwrites on every request, and not `X-Forwarded-For`, which it documents as forgeable (its “HTTP headers reference”, read on 2026-12-25). “Hashed IP” means a keyed hash (HMAC-SHA-256 with `NUXT_IP_HASH_KEY`): a plain hash of an IPv4 address is reversed by trying them all.
 
 ## Sign-in (Must)
 - **Passkey only (WebAuthn), no password.** Nothing to guess, to reuse or to phish: the credential is bound to `arthurhamelin.fr` and its private key is never sent to the site. User verification is required (Touch ID, Face ID, device PIN). Module: `nuxt-auth-utils` (official Nuxt module, sealed cookie sessions, WebAuthn helpers over `@simplewebauthn/server` and `@simplewebauthn/browser`).
@@ -64,10 +73,12 @@ Asked by Arthur on 2026-12-21 (“rajoute système auth”). The sections “Sig
 - Strictly necessary cookie: no consent banner. It is only ever set for Arthur, after a successful sign-in; the legal notice says so (Spec 17).
 
 ## Access control (Must)
-- **Deny by default.** One server middleware refuses every request under `/admin` and `/api/admin` without a valid session, except an explicit allow-list (the sign-in page and its two WebAuthn endpoints, the setup route). Each data handler checks the session again (`requireUserSession`): two locks, not one.
+- **Deny by default.** One server middleware refuses every request under `/admin` and `/api/admin` without a valid session, except an explicit allow-list (the sign-in page and its two WebAuthn endpoints, the setup route). Each data handler checks the session again (`requireSession`, which reads the database: the module’s `requireUserSession` only reads the cookie): two locks, not one.
 - A test lists every server route under `/api/admin` and fails if one answers anything but 401 without a session. A new route cannot ship unprotected by oversight.
+- **As built (#236):** `server/middleware/admin.ts` refuses, `server/utils/areaPath.ts` holds the allow-list, and every route is made by `defineAdminHandler`, which checks the request and the session again, then the input. `test/server/routes.test.ts` reads the routes Nuxt generates: one that is not made by it fails the build. A page asked without a session gets the same empty shell whatever its address, with the status 401, and the browser draws the sign-in in it: the address stays, so Arthur lands on the screen he asked for once signed in. `/admin/setup` answers 404 unless a setup token waits for its passkey.
+- An unexpected error of the area is never shown nor logged as it is: those of the database quote the values of the request. The log keeps its code and the name of the constraint (`server/utils/areaErrors.ts`).
 - State-changing requests (`POST`, `PUT`, `PATCH`, `DELETE`) are refused unless they are same-origin (`Origin` equal to the site, `Sec-Fetch-Site: same-origin`) and JSON (`Content-Type: application/json`). With `SameSite=Strict` this closes cross-site request forgery without a token to manage.
-- Every input (body, query, route parameter) is validated by a `zod` schema (already a dependency); unknown fields are rejected; sizes are bounded (a JSON body of 100 KB at most).
+- Every input (body, query, route parameter) is validated by a `zod` schema (already a dependency); unknown fields are rejected; sizes are bounded (a JSON body of 100 KB at most, whose length is announced).
 
 ## Rendering and headers (Must)
 - The area is **client-rendered** (`routeRules`: `ssr: false` under `/admin`): the HTML shell holds no data and no secret; data comes from `/api/admin`, answered with `Cache-Control: no-store`.
@@ -86,14 +97,17 @@ Asked by Arthur on 2026-12-21 (“rajoute système auth”). The sections “Sig
 |---|---|
 | `passkeys` | credential id (unique), public key, counter, backed-up flag, device type, transports, label, created, last used |
 | `auth_challenges` | attempt id, challenge, created; deleted when read, purged after 5 minutes |
-| `sessions` | id, created, expires, last seen, last fresh sign-in, browser label, hashed IP, revoked |
+| `setup_tokens` | hash of a setup token already used, date |
+| `sessions` | id, passkey (removing it ends the sessions it opened), created, expires, last seen, last fresh sign-in, browser label, hashed IP, revoked |
 | `applications`, `application_contacts`, `application_events` | the applications, their people and their trail (Spec 28): the job, the offer and its pasted text, status and outcome, how it left, the CV sent, next action and its date, notes |
 | `contacts` | first name, last name, professional e-mail (unique, lower case), company, role, language (`fr`/`en`), **source of the address**, notes, created, updated, last contact, hashed opposition token |
 | `mails` | application, contact, template, language, subject, the HTML and text **as sent**, the variant of the CV attached, state (`draft`, `sent`, `failed`), provider message id, created, sent, error |
 | `letters`, `letter_blocks` | the cover letters and the base paragraphs (Spec 26): a letter belongs to an application (Spec 28) and holds only text |
 | `suppressions` | keyed hash (HMAC-SHA-256, key `NUXT_SUPPRESSION_KEY` kept in Secret Manager, not in the database) of an address that objected, date: kept so the address is never written to again, without keeping the address itself |
-| `audit_log` | date, action, target, result, hashed IP, browser label; append-only: the database role of the site can insert and read it, not change nor delete it |
+| `audit_log` | date, action, target, result, hashed IP, browser label; append-only: a trigger refuses any change, and any deletion before twelve months (see “What Scaleway allows”) |
 
+- **The database refuses what must never happen (built with #233):** a mail or a letter without its application, a second letter for one application, an unknown status, an outcome on an application that is not closed, an offer address that is not `http(s)`, a text over its bound. The deletion rules of Spec 28 are carried by the foreign keys, and by a trigger for the notes of the trail that name a deleted contact.
+- **What Scaleway allows (its documentation, read on 2026-12-25):** `GRANT` and `REVOKE` are refused, so “insert only” on `audit_log` cannot be a right of the role: the trigger carries it. Rights come from IAM: `ServerlessSQLDatabaseDataReadWrite` reads and writes rows but cannot change the tables, so it cannot lift the trigger either; `ServerlessSQLDatabaseReadWrite` can. The site gets the first, the migrations the second (#234). Locks (`pg_advisory_lock`) and session settings (`SET`) are not reliable there: the code uses neither. The PostgreSQL version is chosen in `infra/` (16, as in development and CI). To check on the real database before the area is switched on: that a checked certificate is accepted, and that the role of the site can write to the tables that the migrations create.
 - The statuses are those of the applications (Spec 28: `to-prepare`, `sent`, `answered`, `interview`, `offer`, `closed`); a contact has none since 2026-12-22. Someone who objected is no longer a contact (see “Personal data”): only the hash kept in `suppressions` remains, and the private area shows how many there are, never who.
 - **Fast by construction:** one query per screen (the dashboard’s counts come from a single `GROUP BY`), keyset pagination, indexes on `applications(status, next_action_at)`, `contacts(lower(email))`, `mails(contact_id, created_at)`. **Should:** an answer of `/api/admin` in under 200 ms once the database is awake.
 - **Cold start, to know:** with `min_cpu = 0` the database sleeps when idle and Scaleway documents “a couple of seconds” for the first query. The sign-in itself wakes it (it reads the passkey), so the screens behind are warm; the connection timeout is 10 s and the screens show their skeleton meanwhile. Keeping one vCPU awake would remove the wait and is billed all month: Arthur’s call (open questions).
@@ -112,7 +126,7 @@ The contacts are personal data of other people: Spec 22 gives the rules of the o
 - **Should:** an e-mail to Arthur when a passkey is added and when a sign-in comes from a browser never seen before.
 
 ## Abuse and cost (Must)
-- Rate limit on the sign-in and setup endpoints (ten tries per ten minutes per address) and on `/api/admin` as a whole, through `nuxt-security` (already a dependency). A passkey cannot be guessed; the limit protects the database and the bill. **To know:** the limiter counts per running instance, so with several instances the real ceiling is that many times higher; accepted, with the instance ceiling of `infra/`.
+- Rate limit on the sign-in and setup endpoints (ten tries per ten minutes per address) and on `/api/admin` as a whole, through `nuxt-security` (already a dependency): 20 requests, since a try takes two, and 600 for the rest of the area (`config/privateArea.ts`). A passkey cannot be guessed; the limit protects the database and the bill. **To know:** the limiter counts per running instance, so with several instances the real ceiling is that many times higher; accepted, with the instance ceiling of `infra/`.
 - The container keeps its instance ceiling (`infra/`), requests have a timeout, bodies a size limit.
 
 ## Secrets and supply chain (Must)
@@ -139,7 +153,7 @@ The contacts are personal data of other people: Spec 22 gives the rules of the o
 | Setup token leaked or used twice | In the body of the request only, constant-time comparison, one passkey per token, rate limit, 404 when unset |
 | Cloned passkey | Counter check, alert |
 | Session fixation | New session id at each sign-in |
-| Audit log altered after an intrusion | Insert-only for the database role of the site |
+| Audit log altered after an intrusion | Trigger that refuses it, which the role of the site cannot lift |
 | Forged client address (rate limit, audit) | Address taken from the platform; keyed hash |
 | A pasted job offer that carries instructions for the language model (Spec 26) | The offer is passed as data; the model has no tool and no web access; its answer is plain text that Arthur reads before any export |
 | A bill run up through the model draft | Session required, 20 drafts a day counted by the server, spend limit at the provider, key used by nothing else |
@@ -193,14 +207,15 @@ Asked by Arthur on 2026-12-21: “rajoute un gros contrôle sécurité avec fabl
 | A test mail or a send could name any recipient | Spec 22, “Sending” |
 
 Left to check when implementing, because paper cannot settle it:
-- The nonce of the CSP on a client-rendered page (`ssr: false`): `nuxt-security` must give one per answer there; otherwise hashes.
-- The header Scaleway sets for the client address.
+- ~~The nonce of the CSP on a client-rendered page (`ssr: false`).~~ `nuxt-security` gives one per answer there, on every script (#236).
+- ~~The header Scaleway sets for the client address.~~ `X-Real-IP` (#235).
+- That the container receives the site’s own name in `Host`: the area refuses any other. To check on the real container before the area is switched on.
 - The counter his own passkeys report (zero for a synced passkey).
 - The role and reach of the database credential, as Scaleway issues it.
 
 ## Open questions (ask Arthur)
 - Database kept asleep when idle (free, a few seconds on the first screen after a pause) or one vCPU awake (no wait, billed).
-- Path `/admin`, French-only screens, session lengths (12 h, 2 h idle): confirm.
+- Path `/admin`, French-only screens, session lengths (12 h, 2 h idle; built so in #235, three constants of `server/utils/session.ts`): confirm.
 - Cover letters: asked on 2026-12-22, now Spec 26. He chose the first draft by a language model, re-read by him (card of 2026-12-22). Open there: the provider and the budget of that draft, how the PDF is made, a postal address or phone number typed into a letter.
 - Brand kit: asked on 2026-12-22, Spec 27. Its screen is the screen “Ressources” (Spec 30, asked on 2026-12-24, board `AdminRessources`). Open there: what “toutes les ressources” covers.
 - Applications: asked on 2026-12-22, Spec 28. Open there: the reading of “la partie deux”, the six statuses, the lighter footer of an answer to an offer. Decided the same day: an application sent by e-mail carries the text of its letter, the CV attached.

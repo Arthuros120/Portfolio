@@ -2,12 +2,22 @@ import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { contentLastChange } from './config/contentLastChange'
 import { inlineScripts } from './config/inlineScripts'
+import { privateAreaRules } from './config/privateArea'
 import { security } from './config/security'
 import { OG_IMAGE, SITE_URL } from './shared/seo'
 
 export default defineNuxtConfig({
   // The site's own modules, in modules/, are added by Nuxt after these.
-  modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org', 'nuxt-umami', 'nuxt-security', 'nuxt-svgo'],
+  modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org', 'nuxt-umami', 'nuxt-security', 'nuxt-svgo', 'nuxt-auth-utils'],
+  $development: {
+    // The private area on this machine, with the database of compose.yaml: nothing here is a secret.
+    runtimeConfig: {
+      databaseUrl: 'postgres://portfolio:portfolio@localhost:5432/portfolio',
+      ipHashKey: 'development',
+      adminSetupToken: 'setup-token-of-the-development-server-only-0000',
+      adminOrigin: 'http://localhost:3000',
+    },
+  },
   // Components are sorted in folders by domain (layout, scene, sections…); their names stay the file names.
   components: [{ path: '~/components', pathPrefix: false }],
   // Composables and utilities are sorted in folders too, and auto-imported from all of them.
@@ -28,6 +38,16 @@ export default defineNuxtConfig({
   // the full theme made a 260 KB stylesheet that the first style pass paid for (issue 102).
   ui: { prose: false, experimental: { componentDetection: true } },
   runtimeConfig: {
+    // Address of the private area's database (Spec 21), given at run time by NUXT_DATABASE_URL: a secret, never built in.
+    databaseUrl: '',
+    // Key of the hashed visitor addresses, and the token that registers the first passkey: NUXT_IP_HASH_KEY and
+    // NUXT_ADMIN_SETUP_TOKEN, secrets too. Without the database and its keys, the private area does not exist.
+    ipHashKey: '',
+    adminSetupToken: '',
+    // The only origin the private area answers under; the passkeys are bound to its domain.
+    adminOrigin: SITE_URL,
+    // The sealed cookie of the session (Spec 21); its limits are read from the database (server/utils/session.ts).
+    session: { name: '__Host-session', maxAge: 12 * 60 * 60, cookie: { sameSite: 'strict', httpOnly: true, secure: true, path: '/' } },
     // Whether the sharing images exist (Spec 15): a preview build may lack them, the production guard requires them.
     public: { ogImages: Object.values(OG_IMAGE).every(image => existsSync(fileURLToPath(new URL(`./public${image}`, import.meta.url)))) },
   },
@@ -46,6 +66,7 @@ export default defineNuxtConfig({
     '/projects/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/about/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/og/**': { headers: { 'cache-control': 'public, max-age=86400' } },
+    ...privateAreaRules,
   },
   // No app manifest: the site has no client-side route rules and checks for no new deployment, and the manifest
   // costs a request and its code on every visit (Spec 18 budgets, decision 64).
@@ -62,6 +83,8 @@ export default defineNuxtConfig({
   typescript: {
     strict: true,
   },
+  // Server side only: its browser part would add code and a request to every public page.
+  auth: { webAuthn: true, serverUtilsOnly: true },
   eslint: {
     config: {
       // JSDoc rules come with @nuxt/eslint (eslint-plugin-jsdoc): no extra dependency (Spec 18, decision 34).
