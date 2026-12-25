@@ -55,7 +55,10 @@ for (const view of views) {
     expect(page.tags['og:title']).toMatch(view.title)
     expect(page.tags['og:url']).toBe(view.url)
     expect(page.canonical).toBe(view.canonical)
-    expect(page.tags['og:image']).toBe(`${base}/og/og-${view.lang}.png`)
+    // A project has an image of its own, the other views the site's.
+    const project = /project=(.+)/.exec(view.path)?.[1]
+    expect(page.tags['og:image']).toBe(`${base}/og/${project ? `project-${project}` : 'og'}-${view.lang}.png`)
+    if (project) expect(page.tags['og:image:alt']).toBe(`${view.title.toString().replace(' — ', ', ')}. Arthur Hamelin.`)
     expect(page.tags['twitter:title']).toBe(page.tags['og:title'])
     expect(page.tags['og:description']).toBe(page.tags.description)
     if (!page.title?.startsWith('Arthur')) expect(page.title).toBe(`${page.tags['og:title']} · Arthur Hamelin`)

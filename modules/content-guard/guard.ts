@@ -5,7 +5,6 @@ import { CV_FILES, CV_FOLDER } from '../../shared/cv/files'
 import { buildCv } from '../../shared/cv/buildCv'
 import { degreeClaims } from '../../shared/cv/degree'
 import { contentSchemas, MARKERS, type Content } from '../../shared/content/schemas'
-import { OG_IMAGE } from '../../shared/seo'
 
 /**
  * Every marker left in content that would be rendered (Spec 14). Hidden steps are skipped.
@@ -72,20 +71,15 @@ export function findDegreeClaims(content: Content): string[] {
 }
 
 /**
- * Files a production build needs: the eight CVs printed by scripts/cv and the sharing images.
- * @param rootDir The project root, where `.cv/` and `public/` are.
+ * Files a production build needs: the eight CVs printed by scripts/cv.
+ * @param rootDir The project root, where `.cv/` is.
  * @param printing Whether this build is the one the CVs are printed from: it cannot hold them yet.
  * @returns One message per missing file.
  */
 export function findMissingFiles(rootDir: string, printing = false): string[] {
-  const missing = CV_FILES
+  return CV_FILES
     .filter(file => !printing && !existsSync(join(rootDir, CV_FOLDER, file.fileName)))
     .map(file => `${CV_FOLDER}/${file.fileName} does not exist: build with PRINT_PAGES=true, then \`pnpm cv:print\``)
-  // The sharing images are static files too (Spec 15), at fixed paths.
-  const images = Object.values(OG_IMAGE)
-    .filter(image => !existsSync(join(rootDir, 'public', image)))
-    .map(image => `public${image} (sharing image, 1200×630) does not exist`)
-  return [...missing, ...images]
 }
 
 /**

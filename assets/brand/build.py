@@ -1,7 +1,7 @@
 """Brand kit of the portfolio: composes the visuals from the shapes of the boat scene.
 
 Usage: python3 build.py <chewy.woff2> <figtree-500.woff2> <output folder>, then node render.cjs <output folder>.
-Needs fonttools, brotli and segno (QR code). Texts are written as outlines, so the SVG files need no font installed.
+Needs fonttools, brotli, pyyaml and segno (QR code). Texts are written as outlines, so the SVG files need no font installed.
 The drawings (boat, sailor, lighthouse, buoy) are copied from assets/illustrations.
 """
 import math
@@ -9,9 +9,11 @@ import os
 import random
 import re
 import sys
+from html import escape
 from pathlib import Path
 
 import segno
+import yaml
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
@@ -45,6 +47,19 @@ def text(string, pos_x, pos_y, size, fill, anchor='start', font=CHEWY):
         glyphs[name].draw(TransformPen(pen, (scale, 0, 0, -scale, pos_x + cursor, pos_y)))
         cursor += metrics[name][0] * scale
     return f'<path d="{pen.getCommands()}" fill="{fill}"/>'
+
+
+def fitted(string, pos_x, pos_y, sizes, room, fill):
+    """Writes a line at the largest size that fits the room, from the usual one down to the floor; below it, stops."""
+    if not string:
+        return ''
+    usual, floor = sizes
+    characters, metrics = CHEWY.getBestCmap(), CHEWY['hmtx']
+    width = sum(metrics[characters[ord(letter)]][0] for letter in string) / CHEWY['head'].unitsPerEm
+    size = min(usual, room / width)
+    if size < floor:
+        sys.exit(f'"{string}" does not fit its place in the sharing image: shorten it in content/projects.yaml')
+    return text(string, pos_x, pos_y, size, fill)
 
 
 def boat(theme, pos_x, pos_y, scale=1, sailor=True, tilt=0):
@@ -158,13 +173,15 @@ def linkedin(theme, lang, site):
     return scene(theme, 1584, 396, 180, 1.2, sky, {2: boat(theme, 1055, 233, 1.12, tilt=-2), 3: buoy(theme, 770, 272, .95)}, quiet=(480, 0, 1010, 160))
 
 
-def share(theme, lang):
-    """1200 x 630: the picture LinkedIn, Slack and others show for a link to the site."""
-    words = WORDS[lang]
+def share(theme, name, line, signature=''):
+    """1200 x 630: the picture LinkedIn, Slack and others show for a link to the site, or to a project, which the name signs."""
+    # Left of the sail; the sizes are those of Spec 29, 102 down to 66 px and 50 down to 36 px, at 1.5 px per unit.
+    room = 424
     sky = (star(theme, 98, 58, 22) + cloud(theme, 640, 62, .9) + isle(theme, -60, 252, 330, 32, 'i1') + isle(theme, 590, 252, 250, 28, 'i2', True)
            + lighthouse(theme, 728, 236, 1.05) + birds(theme, (400, 60), (426, 78))
-           + text('Arthur Hamelin', 60, 172, 68, theme['ink']) + text(words['job'], 61, 212, 33, theme['soft']))
-    return scene(theme, 1200, 630, 254, 1.5, sky, {2: boat(theme, 560, 309, 1.35, tilt=-2), 3: buoy(theme, 235, 346)}, quiet=(40, 100, 480, 230))
+           + fitted(name, 60, 172, (68, 44), room, theme['ink']) + fitted(line, 61, 212, (33, 24), room, theme['soft']))
+    return scene(theme, 1200, 630, 254, 1.5, sky, {2: boat(theme, 560, 309, 1.35, tilt=-2), 3: buoy(theme, 235, 346)},
+                 text(signature, 40, 404, 20, theme['ink']) if signature else '', quiet=(40, 100, 480, 230))
 
 
 def avatar(theme):
@@ -251,12 +268,21 @@ for name_suffix, colours in (('clair', DAY), ('sombre', NIGHT)):
     for lang in WORDS:
         save(f'linkedin/banniere-{lang}-{name_suffix}', linkedin(colours, lang, False))
         save(f'linkedin/banniere-{lang}-{name_suffix}-avec-adresse', linkedin(colours, lang, True))
-        save(f'partage/partage-{lang}-{name_suffix}', share(colours, lang))
+        save(f'partage/partage-{lang}-{name_suffix}', share(colours, 'Arthur Hamelin', WORDS[lang]['job']))
     save(f'avatar/avatar-{name_suffix}', avatar(colours))
     save(f'linkedin/fond-post-{name_suffix}', post(colours))
     save(f'visio/fond-visio-{name_suffix}', call(colours))
     save(f'logo/logo-{name_suffix}', logo(colours))
     save(f'logo/voilier-{name_suffix}', mark(colours))
+
+# One per project and per language, by day only. The title of the drawing goes with it into the PNG: the build compares it
+# with the content, and stops when the image no longer says the same (modules/content-guard/shareImages.ts).
+CONTENT = Path(__file__).parents[2] / 'content/projects.yaml'
+for project in yaml.safe_load(CONTENT.read_text(encoding='utf-8'))['projects']:
+    for lang in WORDS:
+        name, kind = project['title'][lang], project.get('kind', {}).get(lang, '')
+        drawing = share(DAY, name, kind, 'Arthur Hamelin').replace('><', f'><title>{escape(f"{name} — {kind}" if kind else name)}</title><', 1)
+        save(f'og/project-{project["id"]}-{lang}', drawing)
 
 # One card for both languages. The repository is public: the phone number is never written here, it comes from the
 # CARD_PHONE variable when the files for the printer are made.

@@ -1,6 +1,6 @@
 import type { Content } from './content/schemas'
 import { orderedSteps } from './content/steps'
-import { detailWords, documentTitle, homePath, OG_IMAGE, sharingTags, type PageView } from './seo'
+import { detailView, documentTitle, homePath, OG_IMAGE, sharingTags, type PageView } from './seo'
 
 /** The folder of the variants of the home page, among the public files. */
 export const PREVIEW_FOLDER = '/_previews'
@@ -24,10 +24,8 @@ export function linkPreviews(content: Pick<Content, 'projects' | 'path' | 'profi
   return (['fr', 'en'] as const).flatMap(lang => items.map(({ key, item }) => ({
     lang,
     view: {
-      ...detailWords(item, lang),
-      name: content.profile.name,
+      ...detailView(item, lang, { name: content.profile.name, image: withImage ? { path: OG_IMAGE[lang], alt: imageAlt[lang] } : undefined }),
       path: homePath(lang, key, item.id),
-      image: withImage ? { path: OG_IMAGE[lang], alt: imageAlt[lang] } : undefined,
     },
     file: `${PREVIEW_FOLDER}/${lang}/${key}-${item.id}.html`,
   })))

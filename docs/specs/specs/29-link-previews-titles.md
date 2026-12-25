@@ -57,6 +57,7 @@ A link to the site says what it leads to before anyone clicks. In a LinkedIn pos
 - One alternative text per image and per locale: the existing key for the site image; `<title>, <kind>. <name>.` for a project image, composed from the content.
 - One image serves light and dark applications: no dark variant.
 - **How they are made (Recommendation (V2)):** by the drawing code of the brand kit (Spec 27; as built in #139, `assets/brand/build.py` composes the SVG and `render.cjs` turns it into PNG), fed with `content/projects.yaml`: 18 files for 9 projects today, under `public/og/`. A check in CI fails when an image no longer matches the title and the kind it was drawn from, so that a change of content cannot ship with an old image; the production guard (Spec 14) fails when one is missing.
+- **As built (#257, decision 110):** `share()` of `assets/brand/build.py` draws `public/og/project-<id>-<lang>.png` for every project (20 today, about 150 KB each), by day only, and stops on a text that does not fit at the smallest size. `render.cjs` writes the title and the kind in the PNG itself (its `Title` text); `modules/content-guard/shareImages.ts` compares it with `projects.yaml` and checks the size and the weight, in the unit tests and in every production build.
 - The pages themselves never request these images: the weight and the budgets of the public pages do not change (Spec 18).
 
 ## Deep links: serving the right preview (Must)

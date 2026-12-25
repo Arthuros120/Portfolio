@@ -1,7 +1,7 @@
 import type { MaybeRefOrGetter, Ref } from 'vue'
 import type { Content } from '#shared/content/schemas'
 import type { Step } from '#shared/content/path'
-import { detailWords, homePath, type PageView } from '#shared/seo'
+import { detailView, homePath, type PageView } from '#shared/seo'
 
 /** What the home page can show: itself, or the project or the step its address opens. */
 interface HomeContent {
@@ -29,9 +29,9 @@ export function useHomeView(content: HomeContent) {
     if (!profile) return null
     const page = { name: profile.name, image: image.value }
     const project = projectId.value && toValue(content.projects)?.find(({ id }) => id === projectId.value)
-    if (project) return { ...page, ...detailWords(project, lang.value), path: homePath(lang.value, 'project', project.id) }
+    if (project) return { ...detailView(project, lang.value, page), path: homePath(lang.value, 'project', project.id) }
     const step = stepId.value && toValue(content.steps).find(({ id }) => id === stepId.value)
-    if (step) return { ...page, ...detailWords(step, lang.value), path: homePath(lang.value, 'step', step.id) }
+    if (step) return { ...detailView(step, lang.value, page), path: homePath(lang.value, 'step', step.id) }
     const role = profile.role[lang.value]
     const words = { name: profile.name, location: profile.location[lang.value] }
     return {
