@@ -55,7 +55,7 @@ path:
     awarded: true
     keywords:
       fr: ["Double cursus"]
-      en: ["Dual degree"]
+      en: ["Dual programme"]
     summary:
       fr: "Pendant deux ans, j’ai suivi le DUT Informatique en même temps que le début du cycle d’ingénieur de Polytech Nantes. À l’IUT, j’ai appris les bases de l’informatique industrielle."
       en: "For two years, I took the DUT in computer science together with the start of the Polytech Nantes engineering programme. At the IUT, I learned the basics of industrial computing."
@@ -75,13 +75,13 @@ path:
     highlight: true
     keywords:
       fr: ["Spécialité IDIA", "Data", "IA", "Double cursus", "Alternance"]
-      en: ["IDIA major", "Data", "AI", "Dual degree", "Work-study"]
+      en: ["IDIA major", "Data", "AI", "Dual programme", "Work-study"]
     summary:
       fr: "Cinq ans de formation d’ingénieur, avec la data et l’IA pour spécialité. J’y ai pris des méthodes pour apprendre, partager et être solide sur la théorie. J’y ai aussi appris à chercher la solution la plus efficace et la plus ingénieuse quand le cadre est contraint."
       en: "Five years of engineering school, majoring in data and AI. It gave me methods for learning, sharing and being solid on theory. I also learned to look for the most efficient and ingenious solution when the constraints are tight."
     details:
       fr: ["De 2021 à 2023, double cursus avec le DUT Informatique.", "De 2023 à 2026, alternance chez Enedis."]
-      en: ["From 2021 to 2023, dual degree with the DUT in computer science.", "From 2023 to 2026, work-study at Enedis."]
+      en: ["From 2021 to 2023, dual programme with the DUT in computer science.", "From 2023 to 2026, work-study at Enedis."]
 
   - id: castorama
     kind: student-job
