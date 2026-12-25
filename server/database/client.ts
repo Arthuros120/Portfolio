@@ -21,17 +21,3 @@ export function openDatabase(url: string) {
 
 /** The typed client of the database. */
 export type Database = ReturnType<typeof openDatabase>
-
-let database: Database | undefined
-
-/**
- * The client shared by the whole server, opened at its first use: the public pages never reach the database.
- * @returns The typed client.
- */
-export function useDatabase(): Database {
-  if (database) return database
-  const { databaseUrl } = useRuntimeConfig()
-  if (!databaseUrl) throw new Error('NUXT_DATABASE_URL is not set')
-  database = openDatabase(databaseUrl)
-  return database
-}

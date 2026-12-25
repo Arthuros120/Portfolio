@@ -15,6 +15,7 @@ Install [mise](https://mise.jdx.dev), run `mise install` (Node and pnpm versions
 | `app/assets/scss/` | Global SCSS and `_mixins.scss`, the patterns that several components share |
 | `app/assets/svg/` | Static drawings as SVG files (boat, page bands, contact port, icons), inlined by `nuxt-svgo` and optimised at build; `scripts/page-bands.mjs` writes `bands/` from the mockup |
 | `content/` | Site content in YAML, read with Nuxt Content (`content.config.ts`) and validated at build time (`shared/content/schemas.ts`, `modules/content-guard/`) |
+| `server/api/admin/`, `server/utils/`, `server/repositories/` | Private area: routes, sign-in and session, database queries |
 | `server/database/` | Private area: tables (`schema.ts`), migrations, client, made-up data of the mockup (Spec 21) |
 | `shared/admin/` | Private area: what its server and its screens share |
 | `modules/` | Local Nuxt modules, added by Nuxt itself: content validation and placeholder guard, content transforms, static error pages, chunk hints, e2e fixtures |
@@ -51,6 +52,10 @@ CI runs the same checks, so do not skip the hooks as a habit.
 - `pnpm test:server`: tests of the private area (`test/server/`), each file in a new database of the PostgreSQL below; not in a hook, run in CI.
 - `pnpm test:e2e`: Playwright smoke suite (`test/e2e/`) against the Nitro server (`node .output/server/index.mjs` on port 4173, as the image runs it); build it first with `pnpm build:preview`. Chromium locally (`pnpm exec playwright install chromium` once), Chromium and WebKit in CI.
 - `pnpm lighthouse`: Lighthouse CI on the static landing with the Spec 18 budgets (`lighthouserc.cjs`), median of 3 mobile runs; also run in CI. Not in a hook (too slow). The budgets may only be tightened, unless Arthur agrees otherwise.
+
+## Private area
+
+Sign-in by passkey (Spec 21), on `http://localhost:3000` only: a passkey is bound to its domain. `pnpm dev` switches the area on with the database below and development values; a build has it off unless it is given `NUXT_DATABASE_URL`, `NUXT_APP_SECRET` and `NUXT_IP_HASH_KEY`. The browser tests of the area are skipped when no PostgreSQL runs on the machine; CI always runs them.
 
 ## Database
 

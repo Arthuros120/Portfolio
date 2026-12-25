@@ -4,7 +4,7 @@ import { openDatabase } from '../../server/database/client.ts'
 import type { Database } from '../../server/database/client.ts'
 
 /** The PostgreSQL server of the tests: the one of compose.yaml, or the service of CI. */
-const SERVER_URL = process.env.TEST_DATABASE_URL ?? 'postgres://portfolio:portfolio@localhost:5432/portfolio'
+export const SERVER_URL = process.env.TEST_DATABASE_URL ?? 'postgres://portfolio:portfolio@localhost:5432/portfolio'
 
 /** An empty database made for one test file. */
 export interface TestDatabase {
@@ -20,7 +20,7 @@ export interface TestDatabase {
  * Runs one command on the server of the tests.
  * @param command The SQL command.
  */
-async function onServer(command: string): Promise<void> {
+export async function onServer(command: string): Promise<void> {
   const client = new Client(SERVER_URL)
   await client.connect()
   try {
