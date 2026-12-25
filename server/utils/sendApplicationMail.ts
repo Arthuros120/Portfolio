@@ -75,9 +75,11 @@ export async function sendApplicationMail(mailId: string, seen: string, next: Ma
     const rendered = await renderStoredMail(context, token)
     const message = await messageOf(context, rendered, { name: `${contact.firstName} ${contact.lastName}`, address: contact.email }, token)
     const hasLink = footerFor(application.kind, application.contract).objection
-    return { message, html: rendered.html, text: rendered.text, objectionTokenHash: hasLink ? hashedObjectionToken(token) : null }
+    // Kept with the link of the preview: a stolen database must give no working link (Spec 22, “Objection page”).
+    return { message, stored: { html: shown.html, text: shown.text }, objectionTokenHash: hasLink ? hashedObjectionToken(token) : null }
   })
   if (!reserved) throw createError({ status: 404, message: 'Not found' })
+  const { attemptedAt } = reserved
   const email = reserved.message.to.address
   let providerMessageId: string
   try {
@@ -86,14 +88,16 @@ export async function sendApplicationMail(mailId: string, seen: string, next: Ma
   catch (error) {
     const reason = error instanceof Error ? error.message : 'Unknown error'
     if (error instanceof MailNotSent) {
-      await recordFailure(mailId, reason)
+      await recordFailure(mailId, attemptedAt, reason)
       return { state: 'failed', email }
     }
-    await recordDoubt(mailId, reason)
+    await recordDoubt(mailId, attemptedAt, reason)
     return { state: 'sending', email }
   }
   try {
-    await recordSending(mailId, { providerMessageId, cvBuiltOn: (await countCvs()).builtOn }, next)
+    const isRecorded = await recordSending(mailId, attemptedAt, { providerMessageId, cvBuiltOn: (await countCvs()).builtOn }, next)
+    // The person was deleted, or he answered for it himself, while it was leaving: the screen reads again what is left.
+    if (!isRecorded) return { state: 'sending', email }
   }
   catch {
     // It left, but the database did not take the news: he says so himself on the screen.

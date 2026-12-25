@@ -182,6 +182,10 @@ describe('a sending', () => {
     expect(message!.html).toContain(link)
     expect(message!.headers).toEqual({ 'List-Unsubscribe': `<${link}>, <mailto:${siteContent.contact.email}?subject=Opposition>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' })
     expect(message!.attachments).toEqual([])
+    // What is kept holds no working link.
+    const { html, text } = await stored(preview.id)
+    expect(html).toContain('/opposition/apercu')
+    expect(html + text).not.toContain(objectionTokenOf(person))
     expect((await area.test.database.select().from(contacts).where(eq(contacts.id, person)))[0]!.objectionTokenHash).toBe(hashedObjectionToken(objectionTokenOf(person)))
   })
 
@@ -250,6 +254,13 @@ describe('what is refused', () => {
 
   it('a third follow-up', async () => {
     await area.test.database.insert(applicationEvents).values([{ applicationId: offer, type: 'follow-up' }, { applicationId: offer, type: 'follow-up' }])
+    const { id, seen } = await save({ template: 'follow-up' })
+    expect((await refusal(id, seen)).data).toEqual({ reason: 'follow-ups' })
+  })
+
+  it('a third follow-up while the second is leaving', async () => {
+    await area.test.database.insert(applicationEvents).values({ applicationId: offer, type: 'follow-up' })
+    await area.test.database.insert(mails).values({ applicationId: offer, contactId: contactId(2), template: 'follow-up', language: 'fr', subject: 'Relance', state: 'sending', attemptedAt: new Date() })
     const { id, seen } = await save({ template: 'follow-up' })
     expect((await refusal(id, seen)).data).toEqual({ reason: 'follow-ups' })
   })
@@ -335,6 +346,19 @@ describe('a mail server that fails', () => {
     expect((await call('settle', id, { hasLeft: true, ...next })).body).toEqual({ state: 'sent' })
     expect((await area.test.database.select().from(applications).where(eq(applications.id, offer)))[0]).toMatchObject({ status: 'sent', nextAction: 'Relancer' })
     expect((await call('settle', id, { hasLeft: false })).status).toBe(409)
+  })
+
+  it('ignores the late answer of an attempt he settled', async () => {
+    const { id, seen } = await save()
+    const { sendApplicationMail } = await import('../../server/utils/sendApplicationMail')
+    const late = await sendApplicationMail(id, seen, {}, async () => {
+      await area.test.database.update(mails).set({ attemptedAt: new Date(Date.now() - SENDING_LENGTH - 1000) }).where(eq(mails.id, id))
+      await call('settle', id, { hasLeft: false })
+      await area.test.database.update(mails).set({ state: 'sending', attemptedAt: new Date(Date.now() + 1000) }).where(eq(mails.id, id))
+      return { id: 'late' }
+    })
+    expect(late.state).toBe('sending')
+    expect(await stored(id)).toMatchObject({ state: 'sending', providerMessageId: null })
   })
 
   it('lets him send again what did not leave', async () => {

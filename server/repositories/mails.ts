@@ -2,7 +2,7 @@ import { and, asc, desc, eq, inArray, ne, sql } from 'drizzle-orm'
 import type { SQL } from 'drizzle-orm'
 import type { MailDraftInput, MailNext } from '../../shared/admin/mailInputs'
 import { nextStatus } from '../../shared/admin/statusRules'
-import { applicationContacts, applicationEvents, applications, contacts, mails, suppressions } from '../database/schema'
+import { applicationContacts, applicationEvents, applications, contacts, mails, passkeys, suppressions } from '../database/schema'
 import { useDatabase } from '../utils/database'
 import { touchPerson } from './applicationPeople'
 import type { Transaction } from './applicationPeople'
@@ -30,6 +30,17 @@ export const countsInCap = (dayStart: SQL): SQL => sql`${mails.state} in ('sent'
  */
 const followUpsOf = (applicationId: typeof applications.id | typeof mails.applicationId) =>
   sql<number>`(select count(*)::int from ${applicationEvents} where ${applicationEvents.applicationId} = ${applicationId} and ${applicationEvents.type} = 'follow-up')`
+
+/** The follow-ups of an e-mail's application that are leaving, or may have left: they have no step yet. */
+const leavingFollowUps = sql<number>`(select count(*)::int from ${mails} as leaving where leaving.application_id = ${mails.applicationId} and leaving.template = 'follow-up' and leaving.state = 'sending')`
+
+/**
+ * Keeps an attempt to send an e-mail, not the one that came after it.
+ * @param id The e-mail.
+ * @param attemptedAt When the attempt started.
+ * @returns The condition.
+ */
+const isAttempt = (id: string, attemptedAt: Date) => and(eq(mails.id, id), eq(mails.state, 'sending'), eq(mails.attemptedAt, attemptedAt))
 
 /**
  * Reads what the composer opens with.
@@ -81,7 +92,7 @@ export async function saveDraft(applicationId: string, input: MailDraftInput): P
 export async function readMailContext(id: string, hashEmail: (email: string) => string, database: Reader = useDatabase()) {
   const [found] = await database.select({
     mail: mails, application: applications, contact: contacts,
-    followUps: followUpsOf(mails.applicationId),
+    followUps: sql<number>`${followUpsOf(mails.applicationId)} + ${leavingFollowUps}`,
     isOnApplication: sql<boolean>`exists (select 1 from ${applicationContacts} where ${applicationContacts.applicationId} = ${mails.applicationId} and ${applicationContacts.contactId} = ${mails.contactId})`,
     sentToday: sql<number>`(select count(*)::int from ${mails} where ${countsInCap(today)})`,
   }).from(mails).innerJoin(applications, eq(applications.id, mails.applicationId)).innerJoin(contacts, eq(contacts.id, mails.contactId)).where(eq(mails.id, id))
@@ -89,66 +100,71 @@ export async function readMailContext(id: string, hashEmail: (email: string) => 
 }
 
 /**
- * Takes an e-mail out of the drafts before the mail server is called. One sending at a time holds the lock, so that the
- * daily cap is counted with those that are leaving; the person is locked too, so that an objection comes before or after.
+ * Takes an e-mail out of the drafts before the mail server is called. One sending at a time holds the passkeys,
+ * which every session needs, so that the daily cap is counted with those that are leaving: the advisory locks of
+ * PostgreSQL are not reliable at Scaleway (Spec 21), those on rows are; the person is locked too, so that an objection comes before or after.
  * @param id The e-mail.
  * @param hashEmail Writes an address as the list of objections keeps it.
  * @param prepare Checks the e-mail and gives what is stored of it; it throws to refuse, and nothing is changed.
- * @returns What `prepare` gives, or undefined when there is no such e-mail.
+ * @returns What `prepare` gives with the start of this attempt, or undefined when there is no such e-mail.
  */
-export async function reserveSending<Prepared extends { html: string, text: string, objectionTokenHash: string | null }>(
+export async function reserveSending<Prepared extends { stored: { html: string, text: string }, objectionTokenHash: string | null }>(
   id: string, hashEmail: (email: string) => string, prepare: (context: MailContext) => Promise<Prepared>,
-): Promise<Prepared | undefined> {
+): Promise<Prepared & { attemptedAt: Date } | undefined> {
   return useDatabase().transaction(async (transaction) => {
-    await transaction.execute(sql`select pg_advisory_xact_lock(hashtext('mails'))`)
+    await transaction.select({ id: passkeys.id }).from(passkeys).orderBy(passkeys.id).for('no key update')
     await transaction.select({ id: contacts.id }).from(contacts)
       .where(inArray(contacts.id, transaction.select({ id: mails.contactId }).from(mails).where(eq(mails.id, id)))).for('update')
     await transaction.select({ id: mails.id }).from(mails).where(eq(mails.id, id)).for('update')
     const context = await readMailContext(id, hashEmail, transaction)
     if (!context) return undefined
     const prepared = await prepare(context)
-    const { html, text, objectionTokenHash } = prepared
-    await transaction.update(mails).set({ html, text, state: 'sending', attemptedAt: new Date(), error: null }).where(eq(mails.id, id))
+    const { stored, objectionTokenHash } = prepared
+    const attemptedAt = new Date()
+    await transaction.update(mails).set({ ...stored, state: 'sending', attemptedAt, error: null }).where(eq(mails.id, id))
     if (objectionTokenHash) await transaction.update(contacts).set({ objectionTokenHash }).where(eq(contacts.id, context.contact.id))
-    return prepared
+    return { ...prepared, attemptedAt }
   })
 }
 
 /**
  * Notes that an e-mail did not leave: it can be sent again.
  * @param id The e-mail.
+ * @param attemptedAt When this attempt started.
  * @param error What the mail server said.
  * @returns False when it was not leaving.
  */
-export async function recordFailure(id: string, error: string): Promise<boolean> {
+export async function recordFailure(id: string, attemptedAt: Date, error: string): Promise<boolean> {
   return (await useDatabase().update(mails).set({ state: 'failed', error, html: '', text: '' })
-    .where(and(eq(mails.id, id), eq(mails.state, 'sending'))).returning({ id: mails.id })).length > 0
+    .where(isAttempt(id, attemptedAt)).returning({ id: mails.id })).length > 0
 }
 
 /**
  * Keeps why nobody knows whether an e-mail left; it stays `sending` until Arthur says.
  * @param id The e-mail.
+ * @param attemptedAt When this attempt started.
  * @param error What happened.
  */
-export async function recordDoubt(id: string, error: string): Promise<void> {
-  await useDatabase().update(mails).set({ error }).where(and(eq(mails.id, id), eq(mails.state, 'sending')))
+export async function recordDoubt(id: string, attemptedAt: Date, error: string): Promise<void> {
+  await useDatabase().update(mails).set({ error }).where(isAttempt(id, attemptedAt))
 }
 
 /**
  * Notes that an e-mail left, with what it changes in its application: its trail, and for the first one its status, the way
  * it left and the CV (Spec 28).
  * @param id The e-mail.
+ * @param attemptedAt When this attempt started.
  * @param sending What is known of it.
  * @param sending.providerMessageId Its id at the mail server, when it answered.
  * @param sending.cvBuiltOn The day the CV was printed.
  * @param next What the application waits for now.
  * @returns False when it was not leaving, or was deleted in the meantime.
  */
-export async function recordSending(id: string, sending: { providerMessageId: string | null, cvBuiltOn: string | null }, next: MailNext): Promise<boolean> {
+export async function recordSending(id: string, attemptedAt: Date, sending: { providerMessageId: string | null, cvBuiltOn: string | null }, next: MailNext): Promise<boolean> {
   return useDatabase().transaction(async (transaction) => {
     const [mail] = await transaction.update(mails)
       .set({ state: 'sent', sentAt: sql`${mails.attemptedAt}`, providerMessageId: sending.providerMessageId, error: null })
-      .where(and(eq(mails.id, id), eq(mails.state, 'sending'))).returning()
+      .where(isAttempt(id, attemptedAt)).returning()
     if (!mail) return false
     const { applicationId, contactId, template, cvFile } = mail
     const sentAt = mail.sentAt!

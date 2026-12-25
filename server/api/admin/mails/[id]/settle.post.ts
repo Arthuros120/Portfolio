@@ -16,8 +16,8 @@ export default defineAdminHandler({ params: idParams, body: mailSettling, fresh:
   const { state, attemptedAt } = context.mail
   const isLost = state === 'sending' && Date.now() - attemptedAt!.getTime() > SENDING_LENGTH
   const isSettled = isLost && await (hasLeft
-    ? recordSending(params.id, { providerMessageId: null, cvBuiltOn: (await countCvs()).builtOn }, next)
-    : recordFailure(params.id, 'Not sent, according to Arthur'))
+    ? recordSending(params.id, attemptedAt!, { providerMessageId: null, cvBuiltOn: (await countCvs()).builtOn }, next)
+    : recordFailure(params.id, attemptedAt!, 'Not sent, according to Arthur'))
   if (!isSettled) throw createError({ status: 409, message: 'Not waiting for an answer' })
   return { state: hasLeft ? 'sent' : 'failed' }
 })
