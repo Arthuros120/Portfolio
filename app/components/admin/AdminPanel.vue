@@ -3,7 +3,8 @@
 defineProps<{
   title: string
   icon: string
-  count?: number
+  /** How many it holds, or how many out of the most. */
+  count?: number | string
 }>()
 </script>
 
@@ -46,6 +47,7 @@ defineProps<{
 }
 
 .panel__count {
+  flex-shrink: 0;
   margin-left: auto;
   color: var(--ui-text-muted);
   font-family: var(--font-mono);
