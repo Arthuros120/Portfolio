@@ -14,7 +14,7 @@ test('a visit asks nothing of another site and leaves only the language cookie',
   await gotoHydrated(page, '/')
   await page.getByRole('contentinfo').getByRole('link', { name: 'Mentions légales' }).click()
   await expect(page).toHaveURL(/\/mentions-legales$/)
-  await page.getByRole('button', { name: 'Switch to English' }).click()
+  await page.getByRole('link', { name: 'English' }).click()
   await expect(page).toHaveURL(/\/en\/legal-notice$/)
   expect(elsewhere).toEqual([])
   expect((await context.cookies()).map(cookie => cookie.name)).toEqual(['lang'])

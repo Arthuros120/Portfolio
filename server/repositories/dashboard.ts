@@ -2,12 +2,12 @@ import { sql } from 'drizzle-orm'
 import type { ApplicationStatus } from '../../shared/admin/applicationRows'
 import { DASHBOARD_LINES } from '../../shared/admin/dashboard'
 import type { AnswerRow, Dashboard, FollowUpRow } from '../../shared/admin/dashboard'
-import { applicationContacts, applicationEvents, applications, contacts, letters, mails, suppressions } from '../database/schema'
+import { applicationContacts, applicationEvents, applications, auditLog, contacts, letters, mails, suppressions } from '../database/schema'
 import { useDatabase } from '../utils/database'
 import { applicationsEndingBefore, contactsEndingBefore } from './retention'
 
 /** What the database knows of the dashboard; which applications wait for a follow-up is a rule of `followUpState`. */
-export interface DashboardData extends Pick<Dashboard, 'mailsToday' | 'leaving' | 'objections'> {
+export interface DashboardData extends Pick<Dashboard, 'mailsToday' | 'leaving' | 'isPurgeLate' | 'objections'> {
   counts: Partial<Record<ApplicationStatus, number>>
   sent: (Omit<FollowUpRow, 'since' | 'isClosing'> & { sentAt: string, lastFollowUpAt: string | null })[]
   answers: AnswerRow[]
@@ -62,6 +62,8 @@ export async function readDashboard(now: Date): Promise<DashboardData> {
         'applications', (select count(*)::int from leaving_applications),
         'letters', (select count(*)::int from ${letters} where contact_id in (select id from leaving_contacts) or application_id in (select id from leaving_applications))
       ) as "leaving",
+      -- Before the first run, the first entry of the log counts: the area was then just switched on.
+      (select coalesce(max(created_at) filter (where action = 'data.purged'), min(created_at)) < ${now.toISOString()}::timestamptz - interval '2 days' from ${auditLog}) is true as "isPurgeLate",
       (select count(*)::int from ${suppressions}) as "objections"
   `)
   return rows[0] as unknown as DashboardData

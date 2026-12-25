@@ -12,7 +12,7 @@ test('footer holds the social links, the legal notice and the source code', asyn
   await expect(footer.getByRole('link', { name: 'Mentions légales' })).toHaveAttribute('href', '/mentions-legales')
   await expect(footer.getByRole('link', { name: /Code source/ })).toBeVisible()
 
-  await page.getByRole('button', { name: 'Switch to English' }).click()
+  await page.getByRole('link', { name: 'English' }).click()
   await expect(page).toHaveURL(/\/en$/)
   // Spec 17: the only cookie is the functional language one.
   expect((await context.cookies()).map(cookie => [cookie.name, cookie.value])).toEqual([['lang', 'en']])

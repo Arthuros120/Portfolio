@@ -56,9 +56,11 @@ export async function markRevoked(id?: string): Promise<void> {
 }
 
 /**
- * Deletes the sessions that ended long ago.
+ * Deletes the sessions that expired.
  * @param before The moment they expired before.
+ * @returns How many were.
  */
-export async function deleteOldSessions(before: Date): Promise<void> {
-  await useDatabase().delete(sessions).where(lt(sessions.expiresAt, before))
+export async function deleteOldSessions(before: Date): Promise<number> {
+  const { rowCount } = await useDatabase().delete(sessions).where(lt(sessions.expiresAt, before))
+  return rowCount ?? 0
 }

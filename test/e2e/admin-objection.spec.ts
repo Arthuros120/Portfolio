@@ -107,7 +107,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
 test('the language and the theme change on the spot, and the token follows', async ({ page }) => {
   await page.goto(`/opposition/${UNKNOWN}`, { waitUntil: 'networkidle' })
-  await page.getByRole('link', { name: 'EN, switch to English' }).click()
+  await page.getByRole('link', { name: 'English' }).click()
   await expect(page).toHaveURL(`/en/opposition/${UNKNOWN}`)
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await page.getByRole('button', { name: /theme/i }).click()

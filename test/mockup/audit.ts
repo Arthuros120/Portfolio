@@ -51,14 +51,6 @@ export const audit: AuditRow[] = [
   { id: 'C1', kind: 'content', covers: {} },
   { id: 'C2', kind: 'content', covers: {} },
   {
-    id: 'P1', kind: 'planned', boards: ['MobileMenu'],
-    covers: {
-      'current language': ['x', 'ground'],
-      'other language': ['border', 'colour'],
-      'language': ['line'],
-    },
-  },
-  {
     id: 'P2', kind: 'planned', boards: ['EtatAccessibilite', 'MobileAccessibilite'],
     covers: {
       'text sizes': ['x', 'y', 'width', 'height'],
