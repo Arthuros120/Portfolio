@@ -36,6 +36,8 @@ Sizes are to be checked against each platform’s own help pages when implementi
 - The files are an artefact of the build, not part of the public pages, which gain no weight. The private area (Spec 21) offers them for download, one by one or as a ZIP, on its screen “Ressources” (Spec 30, asked by Arthur on 2026-12-24).
 - Uploading them to LinkedIn or GitHub stays a manual step, by Arthur: no connection to these accounts.
 
+- **As built (#259):** the scripts of `assets/brand/` (Python for the drawings, Chromium for the PNG and the PDF), run by hand, with their files in `assets/brand/kit/`: Spec 30, “As built”. GitHub’s size was checked on its help page on 2026-12-25; LinkedIn’s help pages refuse automated readers, so its two sizes are still to be read there by hand.
+
 ## Open questions (ask Arthur)
 - The sentence on the banner, if any besides the role and the address.
 - Instagram and the DJ activity: same kit, or out of it.

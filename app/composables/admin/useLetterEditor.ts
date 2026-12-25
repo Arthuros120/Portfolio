@@ -93,6 +93,16 @@ export function useLetterEditor(letter: OpenedLetter) {
   const save = () => void flush().catch(() => {})
 
   /**
+   * Saves when the connection is back. A save that left before may still be failing: it is waited for, since joining it
+   * would fail with it.
+   * @returns Once the save has left.
+   */
+  async function resume(): Promise<void> {
+    await saving?.catch(() => {})
+    save()
+  }
+
+  /**
    * Saves later.
    * @param delay In how long, in milliseconds.
    */
@@ -131,12 +141,12 @@ export function useLetterEditor(letter: OpenedLetter) {
   const release = useRouter().beforeEach(async () => flush().then(() => true, (error: { status?: number }) => error.status === 404))
   onMounted(() => {
     addEventListener('beforeunload', holdPage)
-    addEventListener('online', save)
+    addEventListener('online', resume)
   })
   onBeforeUnmount(() => {
     release()
     removeEventListener('beforeunload', holdPage)
-    removeEventListener('online', save)
+    removeEventListener('online', resume)
     clearTimeout(timer)
   })
   return { draft, standing, hasFailed, isStale, flush, save, discard }

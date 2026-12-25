@@ -254,6 +254,25 @@ test('a lost connection loses no text', async ({ page }) => {
   await expect(page.getByLabel('Motivation')).toHaveValue('Écrit sans connexion.')
 })
 
+test('a connection that comes back during a failing save still saves the text', async ({ page }) => {
+  await enter(page, LETTER)
+  const saves = '**/api/admin/letters/*'
+  const { promise: isOver, resolve: fail } = Promise.withResolvers<true>()
+  const asked = page.waitForRequest(request => request.method() === 'PUT')
+  let failures = 0
+  await page.route(saves, async (route) => {
+    if (route.request().method() !== 'PUT' || failures++) return route.fallback()
+    await isOver
+    await route.abort()
+  })
+  await page.getByLabel('Motivation').fill('Écrit pendant la coupure.')
+  await asked
+  await page.evaluate(() => dispatchEvent(new Event('online')))
+  fail(true)
+  await expect.poll(async () => (await readLetter()).paragraphs[2]).toBe('Écrit pendant la coupure.')
+  await expect(page.getByText('Pas enregistré. Ton texte est toujours là')).toHaveCount(0)
+})
+
 test('the base paragraphs are written, chosen and deleted', async ({ page }) => {
   await enter(page, '/admin/lettres')
   await page.getByRole('button', { name: 'Modifier le paragraphe Motivation' }).click()

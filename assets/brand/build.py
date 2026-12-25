@@ -4,10 +4,12 @@ Usage: python3 build.py <chewy.woff2> <figtree-500.woff2> <output folder>, then 
 Needs fonttools, brotli, pyyaml and segno (QR code). Texts are written as outlines, so the SVG files need no font installed.
 The drawings (boat, sailor, lighthouse, buoy) are copied from assets/illustrations.
 """
+import json
 import math
 import os
 import random
 import re
+import shutil
 import sys
 from html import escape
 from pathlib import Path
@@ -20,6 +22,11 @@ from fontTools.ttLib import TTFont
 
 CHEWY, FIGTREE = TTFont(sys.argv[1]), TTFont(sys.argv[2])  # titles; contact lines of the business card
 OUT = Path(sys.argv[3])
+CONTENT = Path(__file__).parents[2] / 'content'
+
+# What render.cjs drew from earlier shapes goes: a card printed with the phone number must not be left beside new files.
+for stale in ('png', 'pdf', 'apercus'):
+    shutil.rmtree(OUT / stale, ignore_errors=True)
 
 DAY = dict(
     sky=('#f9fcff', '#f0f8ff', '#dcf0ff'), cloud='#e3f1fd', far='#bdd1e3', near='#97b0c9', bird='#62748e',
@@ -152,9 +159,11 @@ def save(name, svg):
     path.write_text(svg)
 
 
+PROFILE = yaml.safe_load((CONTENT / 'profile.yaml').read_text(encoding='utf-8'))
+ROLE = PROFILE['role']
 WORDS = {
-    'fr': dict(line=('Du besoin', 'à la mise en production'), job='Chef de projet IT', place='Chef de projet IT à Nantes'),
-    'en': dict(line=('From gathering needs', 'to going live'), job='IT project manager', place='IT project manager in Nantes'),
+    'fr': dict(line=('Du besoin', 'à la mise en production'), job=ROLE['fr'], place=f"{ROLE['fr']} à {PROFILE['location']['fr']}"),
+    'en': dict(line=('From gathering needs', 'to going live'), job=ROLE['en'], place=f"{ROLE['en']} in {PROFILE['location']['en']}"),
 }
 SITE = 'arthurhamelin.fr'
 EMAIL = 'arthur.hamelin12@icloud.com'
@@ -173,14 +182,18 @@ def linkedin(theme, lang, site):
     return scene(theme, 1584, 396, 180, 1.2, sky, {2: boat(theme, 1055, 233, 1.12, tilt=-2), 3: buoy(theme, 770, 272, .95)}, quiet=(480, 0, 1010, 160))
 
 
-def share(theme, name, line, signature=''):
-    """1200 x 630: the picture LinkedIn, Slack and others show for a link to the site, or to a project, which the name signs."""
+def share(theme, name, line, signature='', size=(1200, 630, 1.5)):
+    """1200 x 630 unless told otherwise: the picture LinkedIn, Slack and others show for a link to the site, or to a project,
+    which the name signs. size is the width, the height and the scale of the scene."""
     # Left of the sail; the sizes are those of Spec 29, 102 down to 66 px and 50 down to 36 px, at 1.5 px per unit.
     room = 424
+    # The tail of a g or a p would run into the line under it.
+    raised = 11 if set(name) & set('gjpqy') else 0
     sky = (star(theme, 98, 58, 22) + cloud(theme, 640, 62, .9) + isle(theme, -60, 252, 330, 32, 'i1') + isle(theme, 590, 252, 250, 28, 'i2', True)
            + lighthouse(theme, 728, 236, 1.05) + birds(theme, (400, 60), (426, 78))
-           + fitted(name, 60, 172, (68, 44), room, theme['ink']) + fitted(line, 61, 212, (33, 24), room, theme['soft']))
-    return scene(theme, 1200, 630, 254, 1.5, sky, {2: boat(theme, 560, 309, 1.35, tilt=-2), 3: buoy(theme, 235, 346)},
+           + fitted(name, 60, 172 - raised, (68, 44), room, theme['ink']) + fitted(line, 61, 212, (33, 24), room, theme['soft']))
+    width, height, scale = size
+    return scene(theme, width, height, 254, scale, sky, {2: boat(theme, 560, 309, 1.35, tilt=-2), 3: buoy(theme, 235, 346)},
                  text(signature, 40, 404, 20, theme['ink']) if signature else '', quiet=(40, 100, 480, 230))
 
 
@@ -213,6 +226,18 @@ def logo(theme):
 def mark(theme):
     """The boat alone, square, on a transparent ground."""
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-92 -161 190 190">{boat(theme, 0, 0, sailor=False)}</svg>'
+
+
+def frame(theme):
+    """800 x 800: the ground of the avatar around a round hole, for a photo that LinkedIn or GitHub crops as a circle."""
+    ground = scene(theme, 800, 800, 128, 4, star(theme, 48, 34, 9))
+    ring = '<mask id="ring"><rect width="200" height="200" fill="#fff"/><circle cx="100" cy="100" r="82" fill="#000"/></mask><g mask="url(#ring)">'
+    return re.sub(r'(<svg[^>]*>)(.*)</svg>', lambda parts: f'{parts[1]}{ring}{parts[2]}</g></svg>', ground, flags=re.S)
+
+
+def plain(theme):
+    """The same drawing in one colour, the ink of the theme: for a stamp, an engraving or a page printed in black."""
+    return {name: theme['ink'] if isinstance(value, str) else value for name, value in theme.items()}
 
 
 def qr_code(address, pos_x, pos_y, size):
@@ -264,6 +289,13 @@ def card_back(theme, phone=''):
     return scene(theme, sky=sky, afloat={1: boat(theme, 140, 198, .4, tilt=-2)}, **CARD)
 
 
+def both_sides(*sides):
+    """The two sides of the card in one drawing, one above the other; each keeps its own gradients."""
+    width, height, gap = 1092, 732, 48
+    drawings = ''.join(re.sub(r'(id="|url\(#)', rf'\g<1>s{index}-', side).replace('<svg ', f'<svg y="{index*(height+gap)}" ', 1) for index, side in enumerate(sides))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height*2+gap}">{drawings}</svg>'
+
+
 for name_suffix, colours in (('clair', DAY), ('sombre', NIGHT)):
     for lang in WORDS:
         save(f'linkedin/banniere-{lang}-{name_suffix}', linkedin(colours, lang, False))
@@ -274,11 +306,17 @@ for name_suffix, colours in (('clair', DAY), ('sombre', NIGHT)):
     save(f'visio/fond-visio-{name_suffix}', call(colours))
     save(f'logo/logo-{name_suffix}', logo(colours))
     save(f'logo/voilier-{name_suffix}', mark(colours))
+    save(f'logo/logo-une-couleur-{name_suffix}', logo(plain(colours)))
+    save(f'logo/voilier-une-couleur-{name_suffix}', mark(plain(colours)))
+    save(f'avatar/cadre-photo-{name_suffix}', frame(colours))
+    save(f'linkedin/image-post-{name_suffix}', share(colours, '', '', size=(1200, 627, 1.5)))
+    for lang in WORDS:
+        save(f'linkedin/exemple-post-{lang}-{name_suffix}', share(colours, WORDS[lang]['line'][0], WORDS[lang]['line'][1], 'Arthur Hamelin', size=(1200, 627, 1.5)))
+        save(f'github/github-{lang}-{name_suffix}', share(colours, 'Arthur Hamelin', WORDS[lang]['job'], size=(1280, 640, 1.6)))
 
 # One per project and per language, by day only. The title of the drawing goes with it into the PNG: the build compares it
 # with the content, and stops when the image no longer says the same (modules/content-guard/shareImages.ts).
-CONTENT = Path(__file__).parents[2] / 'content/projects.yaml'
-for project in yaml.safe_load(CONTENT.read_text(encoding='utf-8'))['projects']:
+for project in yaml.safe_load((CONTENT / 'projects.yaml').read_text(encoding='utf-8'))['projects']:
     for lang in WORDS:
         name, kind = project['title'][lang], project.get('kind', {}).get(lang, '')
         drawing = share(DAY, name, kind, 'Arthur Hamelin').replace('><', f'><title>{escape(f"{name} — {kind}" if kind else name)}</title><', 1)
@@ -286,5 +324,26 @@ for project in yaml.safe_load(CONTENT.read_text(encoding='utf-8'))['projects']:
 
 # One card for both languages. The repository is public: the phone number is never written here, it comes from the
 # CARD_PHONE variable when the files for the printer are made.
-save('carte/carte-recto', card_front(NIGHT))
-save('carte/carte-verso', card_back(NIGHT, os.environ.get('CARD_PHONE', '')))
+front, back = card_front(NIGHT), card_back(NIGHT, os.environ.get('CARD_PHONE', ''))
+save('carte/carte-recto', front)
+save('carte/carte-verso', back)
+save('carte/carte-de-visite', both_sides(front, back))
+
+
+def signature(lang):
+    """The signature of an e-mail, for a table layout that every mail app reads; no picture, which many of them block."""
+    words = WORDS[lang]
+    links = f'<a href="https://{SITE}" style="color:#0069a8;text-decoration:none">{SITE}</a> &nbsp;·&nbsp; <a href="https://www.{LINKEDIN}" style="color:#0069a8;text-decoration:none">LinkedIn</a>'
+    return (f'<table cellpadding="0" cellspacing="0" border="0" style="max-width:600px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;color:#314158"><tr>'
+            f'<td style="padding:2px 0 2px 14px;border-left:3px solid #00a6f4"><strong style="font-size:16px;color:#0f172b">Arthur Hamelin</strong><br>{words["place"]}<br>{links}</td></tr></table>\n')
+
+
+texts = OUT / 'texte'
+texts.mkdir(parents=True, exist_ok=True)
+for lang in WORDS:
+    (texts / f'signature-{lang}.html').write_text(signature(lang), encoding='utf-8')
+    (texts / f'signature-{lang}.txt').write_text(f"-- \nArthur Hamelin\n{WORDS[lang]['place']}\nhttps://{SITE}\nhttps://www.{LINKEDIN}\n", encoding='utf-8')
+
+# What the drawings say: a test compares it with the content, and fails once the kit has to be
+# drawn again, or when it was drawn with the phone number, which stays out of the repository.
+(OUT / 'textes.json').write_text(json.dumps(dict(role=ROLE, location=PROFILE['location'], hasPhone='CARD_PHONE' in os.environ), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

@@ -17,7 +17,7 @@
       "!.git/**", "!.turbo/**", "!node_modules/**",
       "!.nuxt/**", "!.output/**", "!.data/**", "!dist/**", "!.cache/**", "!coverage/**",
       "!test-results/**", "!playwright-report/**", "!.lighthouseci/**", "!.mockup/**",
-      "!docs/**", "!infra/**", "!assets/**", "!*.md", "!Dockerfile", "!.dockerignore", "!.gitignore",
+      "!docs/**", "!infra/**", "!*.md", "!Dockerfile", "!.dockerignore", "!.gitignore",
       "!.github/**", "!.husky/**", "!.claude/**", "!.idea/**", "!.vscode/**", "!**/.DS_Store", "!**/*.log"
     ]
   },
