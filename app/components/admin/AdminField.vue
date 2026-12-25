@@ -6,7 +6,7 @@ const props = withDefaults(defineProps<{
   label: string
   /** The small line under the label. */
   hint?: string
-  type?: 'text' | 'email' | 'url' | 'password' | 'search' | 'date'
+  type?: 'text' | 'email' | 'url' | 'password' | 'search' | 'date' | 'time'
   /** More than one line of text. */
   rows?: number
   /** The most characters it takes; shown beside the label once half of them are used. */

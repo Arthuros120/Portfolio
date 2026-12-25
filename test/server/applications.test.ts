@@ -153,17 +153,17 @@ describe('the status', () => {
   it('goes any way, each change with its event', async () => {
     const { setStatus, createApplication, getApplication } = await import('../../server/repositories/applications')
     const { id } = await createApplication(JOB as never)
-    expect(await setStatus(id, 'sent')).toMatchObject({ status: 'sent', sentAt: expect.any(Date) })
-    await setStatus(id, 'answered')
-    expect(await setStatus(id, 'closed', 'refused')).toMatchObject({ status: 'closed', outcome: 'refused' })
-    expect(await setStatus(id, 'sent')).toMatchObject({ status: 'sent', outcome: null })
+    expect(await setStatus(id, { status: 'sent' })).toMatchObject({ status: 'sent', sentAt: expect.any(Date) })
+    await setStatus(id, { status: 'answered' })
+    expect(await setStatus(id, { status: 'closed', outcome: 'refused' })).toMatchObject({ status: 'closed', outcome: 'refused' })
+    expect(await setStatus(id, { status: 'sent' })).toMatchObject({ status: 'sent', outcome: null })
     expect((await trail(id)).map(({ type, status }) => `${type} ${status}`))
       .toEqual(['created null', 'sent sent', 'answered answered', 'closed closed', 'status-changed sent'])
     // Closed without an outcome: the database refuses it, and no event stays behind.
-    await expect(setStatus(id, 'closed')).rejects.toThrow()
+    await expect(setStatus(id, { status: 'closed' })).rejects.toThrow()
     expect(await trail(id)).toHaveLength(5)
     expect((await getApplication(id))?.status).toBe('sent')
-    expect(await setStatus(applicationId(99), 'sent')).toBeUndefined()
+    expect(await setStatus(applicationId(99), { status: 'sent' })).toBeUndefined()
   })
 })
 

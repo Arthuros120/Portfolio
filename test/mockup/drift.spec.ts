@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { findBoard, openBoard } from '../../scripts/mockup/boards'
-import { findDifferences, judge } from './compare'
+import { describe, findDifferences } from './compare'
 import type { Entry } from './manifest'
 
 // The gate proved on purpose-made drifts (issue 220): the sign-in board against itself, one thing changed at a time.
@@ -30,8 +30,8 @@ for (const { name, style, expected } of drifts) {
     await openBoard(site, findBoard(entry.board))
     await entry.pairs[1]!.site(site).evaluate(card => card.setAttribute('data-drift', ''))
     await site.addStyleTag({ content: style || '/**/' })
-    const { fresh } = judge(await findDifferences({ board, site }, entry))
-    for (const sentence of expected) expect(fresh.join('\n')).toContain(sentence)
-    if (expected.length === 0) expect(fresh).toEqual([])
+    const found = (await findDifferences({ board, site }, entry)).map(describe)
+    for (const sentence of expected) expect(found.join('\n')).toContain(sentence)
+    if (expected.length === 0) expect(found).toEqual([])
   })
 }

@@ -88,7 +88,8 @@
       "short": "{day} {time}",
       "minutesAgo": "il y a {count} min",
       "hoursAgo": "il y a {count} h",
-      "now": "à l’instant"
+      "now": "à l’instant",
+      "full": "{day} à {time}"
     },
     "security": {
       "what": "les clés, les sessions et le journal",
@@ -273,7 +274,179 @@
         "filter": "Rien dans « {filter} ».",
         "both": "Rien pour « {search} » dans « {filter} ».",
         "all": "Tout afficher"
+      },
+      "sheet": {
+        "what": "la candidature",
+        "crumb": "{job} · {company}",
+        "title": "Candidature",
+        "offer": "L’offre",
+        "sending": "Envoi et documents",
+        "trail": "Étapes",
+        "mark": "Marquer…",
+        "interview": "Entretien",
+        "remove": "Supprimer",
+        "company": "Entreprise",
+        "kind": "Type",
+        "reference": "Référence",
+        "url": "Adresse de l’offre",
+        "found": "Trouvée",
+        "text": "Texte de l’offre",
+        "next": "Prochaine action",
+        "kinds": {
+          "offer": "Réponse à une offre",
+          "spontaneous": "Candidature spontanée"
+        },
+        "foundOn": "{source}, le {day}",
+        "added": "Le {day}",
+        "textKept": "Gardé ({count} signe) | Gardé ({count} signes)",
+        "reread": "Relire",
+        "action": {
+          "since": "{action}, depuis le {day}",
+          "today": "{action}, aujourd’hui",
+          "todayAt": "{action}, aujourd’hui à {time}",
+          "day": "{action}, le {day}",
+          "dayAt": "{action}, le {day} à {time}"
+        },
+        "notes": "Notes",
+        "notesHint": "Rien de sensible : ni adresse privée, ni téléphone personnel.",
+        "saved": "Notes enregistrées.",
+        "by": "Par",
+        "cv": "CV",
+        "letter": "Lettre",
+        "people": "Contact | Contacts",
+        "sentBy": "{way}, le {day}",
+        "notSent": "Pas encore envoyée",
+        "none": "Aucun",
+        "noLetter": "Aucune",
+        "cvStyle": {
+          "site": "Style du site",
+          "ats": "Style sobre (ATS)"
+        },
+        "cvLength": {
+          "one-page": "une page",
+          "full": "complet"
+        },
+        "cvLocale": {
+          "fr": "en français",
+          "en": "en anglais"
+        },
+        "cvBuilt": "{cv} · fichier du {day}",
+        "letterState": {
+          "draft": "En brouillon",
+          "exported": "Exportée",
+          "sent": "Envoyée"
+        },
+        "letterStyle": {
+          "site": "style du site",
+          "plain": "style sobre"
+        },
+        "retention": "Supprimée automatiquement trois ans après son dernier changement."
+      },
+      "step": {
+        "due": "Relance proposée",
+        "dueText": "Sept jours sans réponse : tu peux relancer (1 relance sur 2).",
+        "dueLastText": "Sept jours sans réponse après la première : tu peux relancer une dernière fois (2 relances sur 2).",
+        "dueAction": "Noter la relance",
+        "closing": "Clôture proposée",
+        "closingText": "Deux relances, et toujours pas de réponse depuis sept jours.",
+        "closingAction": "Marquer « Sans réponse »",
+        "created": "Offre repérée",
+        "createdSpontaneous": "Candidature créée",
+        "createdText": "candidature créée, « À préparer »",
+        "createdSpontaneousText": "« À préparer »",
+        "sent": "Candidature envoyée",
+        "follow-up": "Relance envoyée",
+        "answered": "Réponse reçue",
+        "interview": "Entretien",
+        "offer": "Proposition reçue",
+        "letter-exported": "Lettre de motivation exportée",
+        "closed": "Candidature close",
+        "status-changed": "Statut changé",
+        "statusText": "de nouveau « {status} »",
+        "letterDraft": "Lettre de motivation en brouillon",
+        "letterDraftText": "pas encore exportée",
+        "way": "{way} à {contact}",
+        "withCv": {
+          "one-page": "avec le CV d’une page",
+          "full": "avec le CV complet"
+        },
+        "format": {
+          "phone": "par téléphone",
+          "video": "en visio",
+          "on-site": "sur place"
+        },
+        "with": "avec {contact}"
+      },
+      "mark": {
+        "title": "Marquer la candidature",
+        "action": "Enregistrer",
+        "failure": "Statut non changé. Réessaie.",
+        "status": "Statut",
+        "outcome": "Issue",
+        "via": "Envoyée par",
+        "day": "Le",
+        "cv": "CV envoyé",
+        "noCv": "Aucun, ou un autre",
+        "followUp": "Relancer",
+        "lastFollowUp": "Dernière relance"
+      },
+      "interviewing": {
+        "title": "Ajouter un entretien",
+        "action": "Ajouter",
+        "failure": "Entretien non ajouté. Réessaie.",
+        "day": "Le",
+        "time": "À",
+        "format": "Forme",
+        "with": "Avec",
+        "someone": "Personne en particulier",
+        "note": "Note",
+        "status": "Passer la candidature à « Entretien »",
+        "formats": {
+          "phone": "Téléphone",
+          "video": "Visio",
+          "on-site": "Sur place"
+        }
+      },
+      "editing": {
+        "title": "Modifier la candidature",
+        "action": "Enregistrer",
+        "failure": "Pas enregistré. Ce que tu as tapé est toujours là.",
+        "place": "Lieu",
+        "placeHint": "Une ville, ou « télétravail »",
+        "contract": "Contrat",
+        "none": "Non précisé",
+        "reference": "Référence de l’offre",
+        "next": "Prochaine action",
+        "nextDay": "Le",
+        "nextTime": "À (si elle a une heure)",
+        "contracts": {
+          "cdi": "CDI",
+          "cdd": "CDD",
+          "freelance": "Mission",
+          "interim": "Intérim"
+        }
+      },
+      "removing": {
+        "title": "Supprimer la candidature ?",
+        "text": "« {job} », chez {company}, disparaît avec ses étapes, ses e-mails et sa lettre. Les contacts restent dans le carnet. Rien ne peut la faire revenir.",
+        "action": "Supprimer la candidature",
+        "failure": "Suppression impossible. La candidature n’a pas bougé : réessaie."
+      },
+      "wayName": {
+        "site-mail": "E-mail du site",
+        "own-mail": "Ta messagerie",
+        "form": "Site carrière",
+        "linkedin": "LinkedIn",
+        "other": "Autre voie"
+      },
+      "noting": {
+        "title": "Noter une relance",
+        "text": "Pour une relance que tu as envoyée toi-même. La suivante, ou la clôture, te sera proposée sept jours plus tard.",
+        "day": "Envoyée le",
+        "action": "Noter la relance",
+        "failure": "Relance non notée. Réessaie."
       }
-    }
+    },
+    "modify": "Modifier"
   }
 }

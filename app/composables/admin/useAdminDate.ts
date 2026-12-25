@@ -38,6 +38,13 @@ export function useAdminDate() {
   const time = (date: string) => formats.time.format(new Date(date))
 
   /**
+   * Writes a full moment. Midnight is a day without an hour: what he dates by hand has none.
+   * @param date The date.
+   * @returns “08/12/2026 à 09:12”, or “08/12/2026”.
+   */
+  const full = (date: string) => time(date) === '00:00' ? day(date) : t('admin.date.full', { day: day(date), time: time(date) })
+
+  /**
    * Counts the days from today to a date. Counted on the calendar, so that a change of clocks does not lose one.
    * @param date The date.
    * @returns The number of days, negative in the past.
@@ -76,5 +83,5 @@ export function useAdminDate() {
     return minutes < 60 ? t('admin.date.minutesAgo', { count: minutes }) : t('admin.date.hoursAgo', { count: Math.floor(minutes / 60) })
   }
 
-  return { t, day, dayMonth, time, daysAhead, short, moment, ago }
+  return { t, day, dayMonth, time, full, daysAhead, short, moment, ago }
 }

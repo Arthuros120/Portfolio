@@ -16,6 +16,10 @@ defineProps<{
         v-if="count !== undefined"
         class="panel__count"
       >{{ count }}</span>
+      <span
+        v-if="$slots.action"
+        class="panel__action"
+      ><slot name="action" /></span>
     </h2>
     <slot />
   </section>
@@ -35,6 +39,10 @@ defineProps<{
   font-family: var(--font-sans);
   font-size: 0.9375rem;
   font-weight: 700;
+}
+
+.panel__action {
+  margin-left: auto;
 }
 
 .panel__count {

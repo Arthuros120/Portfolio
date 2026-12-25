@@ -7,6 +7,8 @@ const props = withDefaults(defineProps<{
   state?: 'loading' | 'ready' | 'failed'
   /** What loads, with its article, for the sentence of a failed load. */
   what?: string
+  /** One thing and not a list: on a phone, its buttons stand on rows of three (board AdminCandidatureMobile). */
+  isSheet?: boolean
 }>(), { state: 'ready', what: '' })
 const emit = defineEmits<{ retry: [] }>()
 const { t } = useI18n()
@@ -48,6 +50,7 @@ onBeforeUnmount(() => clearTimeout(timer))
     <div
       v-if="$slots.actions && isPhone"
       class="page__actions page__actions--phone"
+      :class="{ 'page__actions--sheet': isSheet }"
     >
       <slot name="actions" />
     </div>
@@ -108,12 +111,36 @@ onBeforeUnmount(() => clearTimeout(timer))
     display: grid;
     margin: 0.625rem 0 0;
   }
+
+  &--sheet {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    > * {
+      grid-column: span 2;
+      padding-inline: 0.375rem;
+    }
+
+    @media (width <= 22.5rem) {
+      :deep(svg) {
+        display: none;
+      }
+    }
+
+    // Five buttons: the first two share a row.
+    &:has(> :nth-child(5)) > :nth-child(-n + 2) {
+      grid-column: span 3;
+    }
+  }
 }
 
 .admin .page__lead {
   margin: 0.125rem 0 0.875rem;
   color: var(--ui-text-muted);
   font-size: 0.875rem;
+
+  @media (width <= 43.75rem) {
+    margin-bottom: 0.5rem;
+  }
 }
 
 .page__content {

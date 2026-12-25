@@ -65,8 +65,8 @@ const signInPairs: Pair[] = [
 ]
 
 const mutedOnGrey: KnownDifference[] = [
-  { pair: 'area', properties: ['colour'], reason: 'Darker on the grey card, for the AA contrast (Spec 21); shown to Arthur, his answer awaited (issue 237)' },
-  { pair: 'hint', properties: ['colour'], reason: 'Darker on the grey card, for the AA contrast (Spec 21); shown to Arthur, his answer awaited (issue 237)' },
+  { pair: 'area', properties: ['colour'], reason: 'Darker on the grey card, for the AA contrast: “Oui, plus foncé” (Arthur, 2026-12-25)' },
+  { pair: 'hint', properties: ['colour'], reason: 'Darker on the grey card, for the AA contrast: “Oui, plus foncé” (Arthur, 2026-12-25)' },
 ]
 
 export const shellPairs: Pair[] = [
@@ -114,20 +114,6 @@ export const adminEntries: Entry[] = [
       { name: 'action', board: '.act .ub', site: page => page.getByRole('button', { name: 'Nouveau contact' }) },
       { name: 'waking line', board: '.mn [role=status]', site: page => page.getByRole('status') },
       { name: 'grey list', board: '.mn .card', site: page => page.getByRole('main').locator('.admin-card') },
-    ],
-  },
-  {
-    // The sheet behind the dialog is built with the applications: the dialog alone is compared until then.
-    board: 'AdminErreur', url: '/admin/e2e', theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, 'e2e/contacts': [] }), masks: [{ board: '.ad', site: '#__nuxt' }], maxDifference: 0.01,
-    act: async (page) => {
-      await page.getByRole('button', { name: 'Enregistrer' }).click()
-      await page.getByRole('dialog').waitFor()
-    },
-    pairs: [
-      { name: 'dialog', board: 'dialog', site: page => page.getByRole('dialog') },
-      { name: 'title', board: 'dialog h2', site: page => page.locator('.admin-dialog .admin-title') },
-      { name: 'reassurance', board: 'dialog .ck', site: page => page.locator('.admin-dialog .admin-check') },
-      { name: 'button', board: 'dialog .ub', site: page => page.getByRole('dialog').getByRole('button') },
     ],
   },
   {

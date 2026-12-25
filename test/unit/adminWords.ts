@@ -22,6 +22,8 @@ export function translate(key: string, values: Record<string, string | number> =
  */
 export const wordsOn = (today: string): AdminWords => ({
   t: translate,
+  day: date => date.slice(0, 10).split('-').reverse().join('/'),
+  full: date => `${date.slice(0, 10).split('-').reverse().join('/')}${date.slice(11, 16) === '00:00' ? '' : ` à ${date.slice(11, 16)}`}`,
   dayMonth: date => `${date.slice(8, 10)}/${date.slice(5, 7)}`,
   time: date => date.slice(11, 16),
   daysAhead: date => (Date.parse(date.slice(0, 10)) - Date.parse(today)) / 86_400_000,
