@@ -56,6 +56,7 @@ One sentence right under the heading “Compétences” / “Skills”, before t
   6. skills: the skills note, then the families, the tools in their file order;
   7. languages and interests: one line each.
 - **As built (#244, decision 103):** 87 tools (2026-12-24) do not fit on one page, so `onePage.skills` names those that stay, in the order of `skills.yaml`; the full version holds them all. A highlighted step that has details prints them without its summary.
+- **As built (#245, decision 104):** the sheets are filled in the browser, block by block, because only it knows how tall a text is; a step or a project is never cut between two sheets, and a section that goes on is marked “(suite)” in the style of the site and repeats nothing in the plain one. The tools the side column cannot hold go to the end of the full version. On one page, the plain style writes the keywords of the highlighted steps but not those of the degree, with lines 1 px closer and a bottom margin of 10 mm. The page says it is filled with `data-state="ready"` and by how much it overflows with `data-overflow`: the print script of #246 reads both.
 - The CV block of `cv.yaml` can override the rule (which steps, how many bullets, which projects, which tools) for the one-page files. Dropping an item there is how Arthur makes room; the build tells him when he must.
 
 ## Full version (Must)

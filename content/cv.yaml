@@ -20,7 +20,7 @@ languages:
   - name: { fr: "Français", en: "French" }
     level: { fr: "langue maternelle", en: "native" }
   - name: { fr: "Anglais", en: "English" }
-    level: { fr: "B2, trois mois de stage à Miami", en: "B2, three-month internship in Miami" }
+    level: { fr: "B2, stage à Miami", en: "B2, internship in Miami" }
 
 # The one-page files. An empty list follows the rule of Spec 23; the build says when something must go.
 onePage:
@@ -29,6 +29,5 @@ onePage:
   projects: []
   # 87 tools do not fit on one page: the ones to keep, all of them being on the full version.
   skills:
-    [typescript, javascript, php, python, sql, nuxt, symfony, adonisjs, vue, nodejs, postgresql, redis, docker, gitlab-ci,
-     git, github-actions, azure-devops, terraform, aws, azure, sonarqube, checkmarx, playwright, jira, confluence, claude,
-     codex, pytorch, rag, clean-architecture, microservices, rest, ddd, tdd]
+    [typescript, javascript, php, python, sql, nuxt, vue, adonisjs, symfony, docker, gitlab-ci, git, terraform, aws,
+     azure, jira, confluence, claude, codex, pytorch, rag, clean-architecture, ddd, tdd]

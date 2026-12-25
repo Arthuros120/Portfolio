@@ -20,6 +20,7 @@
     "ai": "IA",
     "architecture": "Architecture et méthodes"
   },
+  "continued": "{title} (suite)",
   "present": "aujourd’hui",
   "current": "en cours",
   "selfEmployed": "À mon compte",
@@ -29,7 +30,7 @@
   "contracts": { "cdi": "CDI", "cdd": "CDD", "freelance": "freelance", "interim": "intérim" },
   "country": "France",
   "keywords": "Mots-clés",
-  "colon": " :",
+  "colon": " :",
   "updated": "Mis à jour le {date}",
   "title": "CV d’Arthur Hamelin, {role}"
 }
