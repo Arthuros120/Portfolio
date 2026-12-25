@@ -172,10 +172,22 @@ jobs:
 
   # Builds the image the release will ship, without pushing it, and checks it running read-only (issue 47).
   image:
+    needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: node pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: .output
+      # The eight CVs are printed, checked and packed in this one job: never an artifact, which any GitHub account could
+      # download while Arthur has withdrawn them (Spec 23, decision 88).
+      - uses: ./.github/actions/print-cvs
       - uses: docker/setup-buildx-action@v4
       - uses: docker/build-push-action@v7
         with:

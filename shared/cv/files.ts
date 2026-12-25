@@ -9,6 +9,9 @@ export type CvStyle = typeof CV_STYLES[number]
 export type CvLength = typeof CV_LENGTHS[number]
 export type CvLocale = typeof CV_LOCALES[number]
 
+/** Where the printed files wait for the build that packs them. */
+export const CV_FOLDER = '.cv/files'
+
 /** What tells one CV from the seven others. */
 export interface CvVariant { style: CvStyle, length: CvLength, locale: CvLocale }
 /** The id of a CV, kept with the application or the e-mail that carried it (Spec 28). */
