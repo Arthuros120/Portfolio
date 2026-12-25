@@ -69,6 +69,16 @@ const pairs: Pair[] = [
   { name: 'send', board: '.ub:text("Envoyer…")', site: page => page.getByRole('button', { name: 'Envoyer…' }) },
 ]
 
+/**
+ * The same on a phone. The board makes its frame as high as the e-mail, which depends on the fonts of the machine; the
+ * frame of the site cannot know that height (`sandbox`), and scrolls. What follows it is measured from the first check.
+ */
+const phonePairs = pairs.map((pair): Pair => {
+  if (pair.name === 'rendering') return { ...pair, ignored: ['height'] }
+  if (pair.name === 'check') return { ...pair, ignored: ['y'] }
+  return ['cap', 'test', 'send'].includes(pair.name) ? { ...pair, within: 'check' } : pair
+})
+
 const common = { url: `/admin/candidatures/${applicationId(1)}/ecrire`, theme: 'light', date: TODAY, prepare, masks: [NOTE], maxDifference: 0.02 } as const
 
 /** The composer, its confirmation, and the composer on a phone. */
@@ -91,5 +101,5 @@ export const composerEntries: Entry[] = [
       { name: 'cancel', board: 'dialog .ub.out', site: page => page.getByRole('button', { name: 'Annuler' }) },
     ],
   },
-  { ...common, board: 'AdminMailMobile', pairs },
+  { ...common, board: 'AdminMailMobile', pairs: phonePairs },
 ]
