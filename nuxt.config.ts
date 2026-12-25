@@ -73,6 +73,8 @@ export default defineNuxtConfig({
     '/en': { sitemap: { lastmod: contentLastChange() } },
     '/mentions-legales': { robots: false },
     '/en/legal-notice': { robots: false },
+    // The files behind the link previews (Spec 29): the pages are served at the address of the link, not there.
+    '/_previews/**': { robots: false },
     // Cache rules of the node server (Spec 15, decision 53): hashed build files never change; pages, robots and
     // sitemaps change with each release, so they are checked again on every visit, and so are the CVs, which Arthur may
     // withdraw; media for a day.
