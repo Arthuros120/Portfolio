@@ -25,3 +25,6 @@ test-results/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# The CVs printed by the build (scripts/cv)
+.cv/
