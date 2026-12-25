@@ -13,8 +13,9 @@ const header: Pair[] = [
 ]
 
 const hero: Pair[] = [
-  pair('scene', '.scene', '.path-scene', { ignored: OVER_SEA }),
-  pair('role', '.idk', '.hero-role', { within: 'scene', ignored: [...OTHER_WORDS, ...OVER_SEA] }),
+  pair('scene', '.scene .band', '.path-scene', { ignored: OVER_SEA }),
+  // Centred with the words under it, whose length differs: its height in the scene follows them.
+  pair('role', '.idk', '.hero-role', { within: 'scene', ignored: ['y', ...OTHER_WORDS, ...OVER_SEA] }),
   pair('name', '.idn', '.hero-name', { within: 'role', ignored: ['width', ...OVER_SEA] }),
   pair('sentence', '.idl', '.hero-sentence', { within: 'role', ignored: [...OTHER_WORDS, ...OVER_SEA] }),
   pair('hero button', '.ida .ub', '.hero-actions a', { within: 'sentence', ignored: ['y'] }),
@@ -36,7 +37,8 @@ const steps: Pair[] = [
 ]
 
 const projects: Pair[] = [
-  pair('projects', '[data-sect=projets]', '#projects', { within: 'port card', ignored: ['height'] }),
+  // The port card above holds other words: the space over the section is seen from its title.
+  pair('projects', '[data-sect=projets]', '#projects', { within: 'port card', ignored: ['y', 'height'] }),
   pair('projects title', '#t-projets', '#projects-title', { within: 'projects' }),
   pair('projects lead', '[data-sect=projets] .lead', '.project-grid__lead', { within: 'projects title', ignored: OTHER_WORDS }),
   pair('project card', '.pj-c', '.project-card', { ignored: ['y', 'height'] }),
@@ -87,7 +89,7 @@ export const contact: Pair[] = [
 
 export const footer: Pair[] = [
   pair('footer', '.ft', '.site-footer', { ignored: ['y'] }),
-  pair('footer name', '.ft-n', '.site-footer p:has(> span)', { within: 'footer' }),
+  pair('footer name', '.ft-n', '.site-footer p:has(> span)', { within: 'footer', ignored: ['width'] }),
   pair('footer role', '.ft-r', '.site-footer p:has(> span) + p', { within: 'footer', ignored: ['width'] }),
   pair('footer network', '.ft .soc', '.site-footer .footer-link', { within: 'footer', ignored: ['x'] }),
   // Its weight differs (D10), and what that does to its width depends on the fonts of the machine.
@@ -102,12 +104,12 @@ const phoneHero = [...phoneHeader, ...hero.filter(({ name }) => name !== 'availa
 
 export const home: Entry[] = [
   { board: 'Main', url: '/', theme: 'light', pairs: page, sceneHidden: true, maxDifference: 0.2 },
-  { board: 'MainSombre', url: '/', theme: 'dark', pairs: page, sceneHidden: true, maxDifference: 0.2 },
-  { board: 'Mobile', url: '/', theme: 'light', pairs: phoneHero, sceneHidden: true, maxDifference: 0.1 },
-  { board: 'Mobile2', url: '/', theme: 'light', aligned: 'projects title', pairs: [...projects.map(unrooted), ...skills], maxDifference: 0.1 },
+  { board: 'MainSombre', url: '/', theme: 'dark', pairs: page, sceneHidden: true, maxDifference: 0.12 },
+  { board: 'Mobile', url: '/', theme: 'light', pairs: phoneHero, sceneHidden: true, maxDifference: 0.07 },
+  { board: 'Mobile2', url: '/', theme: 'light', aligned: 'projects title', pairs: [...projects.map(unrooted), ...skills], maxDifference: 0.08 },
   { board: 'Mobile3', url: '/', theme: 'light', aligned: 'contact title', pairs: [...contact, ...footer], maxDifference: 0.15 },
-  { board: 'EtatContact', url: '/', theme: 'light', aligned: 'contact title', pairs: contact, maxDifference: 0.3 },
-  { board: 'MobileContact', url: '/', theme: 'dark', aligned: 'contact title', pairs: [...contact, ...footer], maxDifference: 0.25 },
+  { board: 'EtatContact', url: '/', theme: 'light', aligned: 'contact title', pairs: contact, maxDifference: 0.27 },
+  { board: 'MobileContact', url: '/', theme: 'dark', aligned: 'contact title', pairs: [...contact, ...footer], maxDifference: 0.19 },
 ]
 
 /**
