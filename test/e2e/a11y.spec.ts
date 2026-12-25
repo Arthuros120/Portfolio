@@ -78,6 +78,8 @@ for (const { path, open, choice } of [{ path: '/', open: 'Accessibilité', choic
     const panel = (await page.getByRole('dialog').first().boundingBox())!
     expect(panel.x).toBeGreaterThanOrEqual(0)
     expect(panel.x + panel.width).toBeLessThanOrEqual(320)
+    // While the panel fades in, its texts are see-through and axe reads a lower contrast.
+    await page.getByRole('dialog').first().evaluate(dialog => Promise.all(dialog.getAnimations().map(animation => animation.finished)))
     const results = await new AxeBuilder({ page }).include('[role=dialog]').analyze()
     expect(results.violations.map(violation => violation.id)).toEqual([])
   })
