@@ -2,7 +2,7 @@ import { eq } from 'drizzle-orm'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { RequestEvent } from 'nuxt/server'
 import { contactId } from '../../server/database/boardData'
-import { applications, auditLog, contacts, letters, mails, suppressions } from '../../server/database/schema'
+import { applicationContacts, applications, auditLog, contacts, letters, mails, suppressions } from '../../server/database/schema'
 import { seedDatabase } from '../../server/database/seed'
 import { runtimeConfig } from './runtimeConfig'
 import { area, useAreaDatabase } from './signedIn'
@@ -71,6 +71,11 @@ describe('the token', () => {
     expect(kept).toMatch(/^[0-9a-f]{64}$/)
     expect(kept).not.toContain(token)
   })
+
+  it('is not given for somebody deleted in the meantime', async () => {
+    await object(await link(1), BUTTON)
+    await expect(link(1)).rejects.toThrow('No such contact')
+  })
 })
 
 describe('an objection', () => {
@@ -137,6 +142,23 @@ describe('an objection', () => {
     })
     await expect(recordObjection(hashedObjectionToken(token), failure)).rejects.toThrow('no key')
     expect(await contact(1)).toBeDefined()
+  })
+
+  it('is recorded although a change of an application held the person at the same time', async () => {
+    const token = await link(1)
+    const { database } = area.test
+    const [position] = await database.select({ id: applicationContacts.applicationId }).from(applicationContacts).where(eq(applicationContacts.contactId, contactId(1)))
+    let answer: ReturnType<typeof object> | undefined
+    const change = database.transaction(async (transaction) => {
+      await transaction.select().from(applications).where(eq(applications.id, position!.id)).for('update')
+      answer = object(token, BUTTON)
+      // Time for the objection to hold the person and wait for the application, which this transaction holds.
+      await new Promise(resolve => setTimeout(resolve, 300))
+      await transaction.select().from(contacts).where(eq(contacts.id, contactId(1))).for('update')
+    })
+    await Promise.allSettled([change])
+    expect((await answer!).status).toBe(303)
+    expect(await contact(1)).toBeUndefined()
   })
 
   it('does not exist while the area is closed', async () => {

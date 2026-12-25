@@ -17,6 +17,7 @@ export const hashedObjectionToken = (token: string): string => createHash('sha25
  */
 export async function giveObjectionToken(contactId: string): Promise<string> {
   const token = createHmac('sha256', useRuntimeConfig().suppressionKey).update(`objection:${contactId}`).digest('base64url')
-  await setObjectionTokenHash(contactId, hashedObjectionToken(token))
+  // Deleted in the meantime, maybe because that person objected: an e-mail must not leave.
+  if (!await setObjectionTokenHash(contactId, hashedObjectionToken(token))) throw new Error('No such contact')
   return token
 }

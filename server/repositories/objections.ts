@@ -8,9 +8,10 @@ import { insertSuppression } from './suppressions'
  * Keeps the hash that finds a contact back from the objection link of an e-mail.
  * @param contactId The contact's id.
  * @param tokenHash The hash of the token.
+ * @returns False when there is no such contact, or not any more.
  */
-export async function setObjectionTokenHash(contactId: string, tokenHash: string): Promise<void> {
-  await useDatabase().update(contacts).set({ objectionTokenHash: tokenHash }).where(eq(contacts.id, contactId))
+export async function setObjectionTokenHash(contactId: string, tokenHash: string): Promise<boolean> {
+  return (await useDatabase().update(contacts).set({ objectionTokenHash: tokenHash }).where(eq(contacts.id, contactId)).returning({ id: contacts.id })).length > 0
 }
 
 /**

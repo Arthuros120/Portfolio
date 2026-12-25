@@ -14,6 +14,9 @@ const MAX_BODY = 2_000
 /** What a mail application posts for its own “Unsubscribe” button (RFC 8058), as a form of either kind. */
 const ONE_CLICK = /(?:^|&|name="?)List-Unsubscribe(?:=|"?\s+)One-Click/i
 
+/** The code of PostgreSQL for two transactions that wait for each other. */
+const DEADLOCK = '40P01'
+
 /** What the button of the page posts. */
 const CONFIRMED = /^confirm=yes$/
 
@@ -30,6 +33,22 @@ async function readShortBody(event: RequestEvent): Promise<string> {
 }
 
 /**
+ * Records an objection, a second time when PostgreSQL gave up on the first because Arthur was changing an application of
+ * the same person: a mail application does not ask again.
+ * @param tokenHash The hash of the token.
+ * @returns False when the token belongs to nobody.
+ */
+async function recordOnce(tokenHash: string): Promise<boolean> {
+  try {
+    return await recordObjection(tokenHash, hashedEmail)
+  }
+  catch (error) {
+    if ((error as { cause?: { code?: string } }).cause?.code !== DEADLOCK) throw error
+    return recordObjection(tokenHash, hashedEmail)
+  }
+}
+
+/**
  * Makes the route that records an objection (Spec 22, “Law”), from the button of the page or from a mail application.
  * It answers the same to a token it knows, one already used and one that never existed. It asks for no origin: the token
  * is the proof, and a mail application has none to give.
@@ -42,7 +61,7 @@ export const defineObjectionHandler = (language: 'fr' | 'en') => defineEventHand
   const isOneClick = ONE_CLICK.test(body)
   if (!isOneClick && !CONFIRMED.test(body)) throw createError({ status: 400, message: 'Confirmation expected' })
   // Without the address nor the browser: whoever objects leaves nothing behind but the hash of the e-mail address.
-  if (await recordObjection(hashedObjectionToken(getRouterParam(event, 'token') ?? ''), hashedEmail)) await insertAuditEntry({ action: 'contact.objected', result: 'ok' })
+  if (await recordOnce(hashedObjectionToken(getRouterParam(event, 'token') ?? ''))) await insertAuditEntry({ action: 'contact.objected', result: 'ok' })
   // RFC 8058 forbids a redirection as the answer to a mail application.
   if (isOneClick) return 'OK'
   event.res.status = 303
