@@ -50,7 +50,9 @@ watchEffect(() => {
 })
 const awayFromScene = useAwayFromScene()
 const entries = computed(() => toMapEntries(path.value?.path ?? [], { locale: lang.value, start: t('scene.start'), call: t('scene.call') }))
-useHomeSeo(profile, social)
+usePageSeo(useHomeView({ profile, projects: () => projects.value?.projects, steps: visibleSteps }))
+const profiles = computed(() => [social.value?.github, social.value?.linkedin, social.value?.instagram].filter(href => href != null))
+useHead(() => ({ link: profiles.value.map(href => ({ rel: 'me', href })) }))
 const { data: contact } = await useContentData('contact')
 const { data: legal } = await useContentData('legal')
 // The page's JSON-LD, read from the content files (Specs 06, 15); rendered once at build, no client code.

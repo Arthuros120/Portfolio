@@ -55,13 +55,13 @@ describe('language', () => {
   it('sends an English visitor of / to /en with the query, privately', () => {
     expect(answer('/?step=isilog', { 'accept-language': 'en-US' })).toEqual({
       status: 302,
-      headers: { 'vary': 'Cookie, Accept-Language, Referer', 'location': '/en?step=isilog', 'cache-control': 'private, no-cache' },
+      headers: { 'vary': 'Cookie, Accept-Language, Referer, Accept-Encoding', 'location': '/en?step=isilog', 'cache-control': 'private, no-cache' },
     })
   })
 
   it('leaves French visitors, crawlers and other pages alone', () => {
-    expect(answer('/', { 'accept-language': 'fr-FR' })).toEqual({ headers: { vary: 'Cookie, Accept-Language, Referer' } })
-    expect(answer('/', {})).toEqual({ headers: { vary: 'Cookie, Accept-Language, Referer' } })
+    expect(answer('/', { 'accept-language': 'fr-FR' })).toEqual({ headers: { vary: 'Cookie, Accept-Language, Referer, Accept-Encoding' } })
+    expect(answer('/', {})).toEqual({ headers: { vary: 'Cookie, Accept-Language, Referer, Accept-Encoding' } })
     expect(answer('/mentions-legales', { 'accept-language': 'en' })).toEqual({ headers: {} })
   })
 })

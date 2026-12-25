@@ -4,7 +4,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 // visitor never sees the French page first. On `/` only: the language link of an English page (without JavaScript, or
 // opened in a new tab, the cookie does not say it yet), the `lang` cookie (the visitor's own choice), then
 // Accept-Language, then English. A request with neither header (a crawler) gets French, the x-default.
-// Registered by server/plugins/language.ts ahead of Nitro's static files, which would otherwise answer `/` first.
+// Registered by server/plugins/home-page.ts ahead of Nitro's static files, which would otherwise answer `/` first.
 
 /**
  * Reads the language the visitor asked for.
@@ -49,7 +49,7 @@ function comesFromEnglish(headers: IncomingMessage['headers']): boolean {
 export default function language(event: { path: string, node: { req: IncomingMessage, res: ServerResponse } }) {
   const [path, query] = event.path.split('?', 2) as [string, string | undefined]
   if (path !== '/' || !['GET', 'HEAD'].includes(event.node.req.method ?? 'GET')) return
-  event.node.res.setHeader('vary', 'Cookie, Accept-Language, Referer')
+  event.node.res.setHeader('vary', 'Cookie, Accept-Language, Referer, Accept-Encoding')
   if (preferredLanguage(event.node.req.headers) !== 'en') return
   event.node.res.writeHead(302, { 'location': query ? `/en?${query}` : '/en', 'cache-control': 'private, no-cache' })
   event.node.res.end()

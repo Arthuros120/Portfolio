@@ -16,11 +16,15 @@ const { data: profile } = await useContentData('profile')
 const outreach = legal.value?.outreach ?? false
 if (outreach) mergeLocaleMessage(locale.value, (locale.value === 'en' ? await import('~~/i18n/locales/legal.en.json') : await import('~~/i18n/locales/legal.fr.json')).default)
 
-useSeoMeta({
-  title: () => `${t('legal.title')} · ${profile.value?.name ?? ''}`,
-  description: () => t('legal.lead'),
-  robots: 'noindex',
+const image = useSiteImage()
+usePageSeo(() => profile.value && {
+  title: t('legal.title'),
+  description: t('legal.lead'),
+  name: profile.value.name,
+  path: localePath('legal'),
+  image: image.value,
 })
+useSeoMeta({ robots: 'noindex' })
 
 const updated = computed(() => {
   const date = legal.value?.updated
