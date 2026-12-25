@@ -4,7 +4,7 @@ import { DAILY_MAIL_CAP } from '#shared/admin/mails'
 import { APPLICATION_STATUSES } from '#shared/admin/vocabulary'
 
 // What the applications ask for today (Spec 28; mockup V2 boards AdminTableau, AdminSombre and AdminMobile). “Relancer”
-// opens the composer with the e-mails (issue 250): until then it opens the application, where he notes the follow-up he sent.
+// opens the composer when the application left from here, and otherwise the application, where he notes the follow-up he sent.
 const words = useAdminDate()
 const { t, long } = words
 const isPhone = useIsPhone()
@@ -72,7 +72,7 @@ defineShortcuts({ c: create })
               <AdminButton
                 small
                 icon="send"
-                :to="`/admin/candidatures/${row.id}`"
+                :to="!row.isClosing && row.contact && isFollowedUpHere(row) ? composerPath(row.id) : `/admin/candidatures/${row.id}`"
                 :label="t(`admin.dashboard.followUps.${row.isClosing ? 'close' : 'action'}`)"
                 :aria-label="`${t(`admin.dashboard.followUps.${row.isClosing ? 'close' : 'action'}`)} : ${row.jobTitle}, ${row.company}`"
               />

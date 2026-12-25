@@ -4,6 +4,7 @@ import { DASHBOARD_LINES } from '../../shared/admin/dashboard'
 import type { AnswerRow, Dashboard, FollowUpRow } from '../../shared/admin/dashboard'
 import { applicationContacts, applicationEvents, applications, auditLog, contacts, letters, mails, suppressions } from '../database/schema'
 import { useDatabase } from '../utils/database'
+import { countsInCap } from './mails'
 import { applicationsEndingBefore, contactsEndingBefore } from './retention'
 
 /** What the database knows of the dashboard; which applications wait for a follow-up is a rule of `followUpState`. */
@@ -55,7 +56,7 @@ export async function readDashboard(now: Date): Promise<DashboardData> {
         ) as last_step on true
         where status in ('answered', 'interview', 'offer') or (status <> 'closed' and is_coming)
       ) as line) as "answers",
-      (select count(*)::int from ${mails}, moment where state = 'sent' and sent_at >= today) as "mailsToday",
+      (select count(*)::int from ${mails}, moment where ${countsInCap(sql`today`)}) as "mailsToday",
       json_build_object(
         'contacts', (select coalesce(json_agg(line order by name), '[]') from (select * from leaving_contacts order by name limit ${DASHBOARD_LINES}) as line),
         'moreContacts', (select greatest(count(*) - ${DASHBOARD_LINES}, 0)::int from leaving_contacts),

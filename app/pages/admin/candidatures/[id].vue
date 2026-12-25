@@ -2,8 +2,8 @@
 import type { ApplicationSheet, ApplicationStatus } from '#shared/admin/applicationRows'
 import type { TrailLine } from '~/utils/adminApplicationSheet'
 
-// Everything about one application (Spec 28; mockup V2 boards AdminCandidature and AdminCandidatureMobile). “Écrire” and
-// “Lettre” come with the e-mails (issue 250) and the letters (issue 253).
+// Everything about one application (Spec 28; mockup V2 boards AdminCandidature and AdminCandidatureMobile). “Lettre”
+// comes with the letters (issue 253).
 const { id } = defineProps<{ id: string }>()
 const words = useAdminDate()
 const { t } = words
@@ -11,6 +11,9 @@ const { request } = useAdminArea()
 const isPhone = useIsPhone()
 const { data: sheet, state, isUnknown, load } = useAdminData<ApplicationSheet>(() => `applications/${encodeURIComponent(id)}`)
 const lines = computed(() => sheet.value ? trailLines(sheet.value, new Date(), words) : [])
+
+const composer = composerPath(id)
+defineShortcuts({ e: () => void navigateTo(composer) })
 
 const isMarking = ref(false)
 const isInterviewing = ref(false)
@@ -79,6 +82,13 @@ async function remove() {
       v-if="sheet"
       #actions
     >
+      <AdminButton
+        look="primary"
+        icon="mail"
+        shortcut="E"
+        :to="composer"
+        :label="t('admin.write')"
+      />
       <AdminButton
         icon="check"
         :small="isPhone"

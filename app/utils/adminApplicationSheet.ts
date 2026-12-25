@@ -14,6 +14,10 @@ export interface TrailLine {
   note?: string | null
   /** Not a step yet: something proposed, with its button. */
   proposal?: 'follow-up' | 'closing'
+  /** What the step left: the e-mail as it was sent. */
+  link?: { to: string, label: string }
+  /** The composer, when the proposed follow-up is written here. */
+  compose?: string
 }
 
 /**
@@ -36,6 +40,31 @@ export function followUpsOf(sheet: Pick<ApplicationSheet, 'steps'>) {
   const dates = sheet.steps.filter(({ type }) => type === 'follow-up').map(({ happensAt }) => happensAt)
   return { followUps: dates.length, lastFollowUpAt: dates[0] ?? null }
 }
+
+/**
+ * Leads to an e-mail as it was sent.
+ * @param id The e-mail.
+ * @param t What translates.
+ * @returns The link.
+ */
+export const sentMailLink = (id: string, t: AdminWords['t']) => ({ to: `/admin/e-mails/${id}`, label: t('admin.mails.sent.open') })
+
+/**
+ * Says whether a follow-up is written here: only when the application left by e-mail from the area. Otherwise he follows up
+ * where he applied, and notes it.
+ * @param application The application.
+ * @param application.sentVia How it left.
+ * @returns Whether the composer is proposed.
+ */
+export const isFollowedUpHere = ({ sentVia }: Pick<ApplicationSheet, 'sentVia'>) => sentVia === 'site-mail'
+
+/**
+ * Leads to the composer of an application.
+ * @param id The application.
+ * @param contactId The person to write to, when it is not the main one.
+ * @returns Its address.
+ */
+export const composerPath = (id: string, contactId?: string) => `/admin/candidatures/${id}/ecrire${contactId ? `?contact=${contactId}` : ''}`
 
 /** The parts of a line; the empty ones are left out. */
 type Parts = (string | false | null | undefined)[]
@@ -91,7 +120,7 @@ export function trailLines(sheet: ApplicationSheet, now: Date, words: AdminWords
   const { t, full } = words
   const steps = sheet.steps.map((step) => {
     const name = step.type === 'created' && sheet.kind === 'spontaneous' ? 'createdSpontaneous' : step.type
-    return { date: step.happensAt, key: step.id, title: t(`admin.applications.step.${name}`), text: join([full(step.happensAt), stepDetails(step, sheet, t)], ' · '), note: step.note }
+    return { date: step.happensAt, key: step.id, title: t(`admin.applications.step.${name}`), text: join([full(step.happensAt), stepDetails(step, sheet, t)], ' · '), note: step.note, ...(step.mailId && { link: sentMailLink(step.mailId, t) }) }
   })
   // An exported letter has a step of its own.
   if (sheet.letter?.state === 'draft') {
@@ -103,7 +132,7 @@ export function trailLines(sheet: ApplicationSheet, now: Date, words: AdminWords
   const state = followUpState({ status: sheet.status, sentAt: sheet.sentAt, followUps, lastFollowUpAt }, now)
   if (state === 'none') return steps
   const proposal: TrailLine = state === 'due'
-    ? { key: 'due', title: t('admin.applications.step.due'), text: t(`admin.applications.step.${followUps ? 'dueLastText' : 'dueText'}`), proposal: 'follow-up' }
+    ? { key: 'due', title: t('admin.applications.step.due'), text: t(`admin.applications.step.${followUps ? 'dueLastText' : 'dueText'}`), proposal: 'follow-up', ...(isFollowedUpHere(sheet) && sheet.people.length > 0 && { compose: composerPath(sheet.id) }) }
     : { key: 'closing', title: t('admin.applications.step.closing'), text: t('admin.applications.step.closingText'), proposal: 'closing' }
   return [proposal, ...steps]
 }

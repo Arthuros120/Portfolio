@@ -376,7 +376,8 @@
           "video": "en visio",
           "on-site": "sur place"
         },
-        "with": "avec {contact}"
+        "with": "avec {contact}",
+        "prepare": "Préparer la relance"
       },
       "mark": {
         "title": "Marquer la candidature",
@@ -843,6 +844,112 @@
         "text": "La lettre pour {company} disparaît, avec son texte. La candidature reste.",
         "action": "Supprimer la lettre",
         "failure": "Suppression impossible. La lettre est toujours là : réessaie."
+      }
+    },
+    "write": "Écrire",
+    "mails": {
+      "what": "l’e-mail",
+      "title": "Écrire à {name}",
+      "titleEmpty": "Écrire",
+      "crumb": "Nouvel e-mail",
+      "to": "À",
+      "template": "Modèle",
+      "language": "Langue",
+      "languages": {
+        "fr": "Français",
+        "en": "English"
+      },
+      "languageHint": "Celle de la fiche du contact.",
+      "subject": "Objet",
+      "preheader": "Ligne d’aperçu",
+      "message": "Ton message",
+      "messageHint": "Texte simple : les sauts de ligne sont gardés, aucune mise en forme.",
+      "brief": "Bloc « En bref »",
+      "briefHint": "Lu dans les fichiers de contenu, non modifiable ici.",
+      "briefShown": "L’afficher dans l’e-mail",
+      "cv": "CV joint",
+      "metOn": "Jour de l’échange",
+      "metOnHint": "Facultatif : il est cité au bas de l’e-mail.",
+      "check": {
+        "address": "Adresse valide, aucune opposition connue.",
+        "addressWrong": "L’adresse n’est pas valide. Corrige-la sur la fiche du contact.",
+        "objected": "Cette personne a demandé à ne plus recevoir tes e-mails.",
+        "notOnApplication": "Ce contact n’appartient plus à cette candidature.",
+        "placeholder": "Aucun champ entre crochets dans le message.",
+        "placeholderLeft": "Il reste un champ entre crochets dans le message.",
+        "incomplete": "Il manque l’objet ou le message.",
+        "header": "L’objet doit tenir sur une seule ligne.",
+        "cv": "Il manque le CV, dans la langue de l’e-mail.",
+        "cv-missing": "Ce CV n’existe pas dans cette version du site.",
+        "follow-ups": "Deux relances sont déjà parties, c’est le maximum.",
+        "not-ready": "La boîte d’envoi n’est pas encore branchée : rien ne peut partir.",
+        "left": "Il reste {count} e-mail aujourd’hui. Le compteur repart à minuit. | Il reste {count} e-mail aujourd’hui. | Il reste {count} e-mails aujourd’hui."
+      },
+      "refused": {
+        "cap": "Envoi refusé : le plafond de {cap} e-mails par jour est atteint. Ton e-mail reste en brouillon.",
+        "objected": "Envoi refusé : cette personne a demandé à ne plus recevoir tes e-mails.",
+        "address": "Envoi refusé : l’adresse du contact n’est pas valide. Corrige-la sur sa fiche.",
+        "placeholder": "Envoi refusé : il reste un champ entre crochets dans le message.",
+        "header": "Envoi refusé : l’objet doit tenir sur une seule ligne.",
+        "not-on-application": "Envoi refusé : ce contact n’appartient pas à cette candidature.",
+        "incomplete": "Envoi refusé : il manque l’objet ou le message.",
+        "cv": "Envoi refusé : il manque le CV, dans la langue de l’e-mail.",
+        "cv-missing": "Envoi refusé : ce CV n’existe pas dans cette version du site.",
+        "follow-ups": "Envoi refusé : deux relances sont déjà parties pour cette candidature.",
+        "not-ready": "Envoi refusé : la boîte d’envoi n’est pas encore branchée. Ton e-mail reste en brouillon.",
+        "changed": "Envoi refusé : l’e-mail a changé depuis l’aperçu. Relis-le, puis envoie-le.",
+        "already": "Cet e-mail est déjà parti, ou en train de partir.",
+        "provider": "L’envoi a échoué chez le prestataire d’e-mail. L’e-mail est gardé avec son erreur : tu peux réessayer."
+      },
+      "test": {
+        "action": "Envoyer un test",
+        "done": "Test envoyé à {address}."
+      },
+      "send": {
+        "action": "Envoyer…",
+        "title": "Envoyer cet e-mail ?",
+        "confirm": "Confirmer avec ma clé d’accès",
+        "failure": "Le site n’a pas répondu. Regarde la fiche de la candidature avant de réessayer : l’e-mail est peut-être parti.",
+        "template": "Modèle",
+        "from": "Depuis",
+        "replies": "Réponses",
+        "cv": "CV joint",
+        "in": {
+          "fr": "{template}, en français",
+          "en": "{template}, en anglais"
+        },
+        "rank": "Ce sera le {rank} e-mail du jour sur {cap}. Une fois parti, il ne peut pas être rappelé.",
+        "firstSuffix": "er",
+        "nthSuffix": "e"
+      },
+      "preview": {
+        "title": "Aperçu",
+        "view": "Afficher l’aperçu comme",
+        "desktop": "Ordinateur",
+        "phone": "Téléphone",
+        "dark": "Sombre",
+        "text": "Texte"
+      },
+      "nobody": {
+        "title": "Personne à qui écrire",
+        "text": "Ajoute d’abord un contact à cette candidature, avec « Contacts… » sur sa fiche.",
+        "action": "Ouvrir la candidature"
+      },
+      "lost": {
+        "title": "Cet e-mail est peut-être parti",
+        "text": "Le serveur d’e-mail n’a pas confirmé l’envoi du {date}. Regarde dans les messages envoyés de ta boîte, puis dis ce qu’il en est : rien ne repart tout seul.",
+        "wait": "L’envoi est en cours. S’il n’est pas confirmé dans deux minutes, tu pourras dire ici ce qu’il en est.",
+        "left": "Il est parti",
+        "notLeft": "Il n’est pas parti",
+        "check": "Vérifier",
+        "failure": "Pas enregistré. Réessaie."
+      },
+      "sent": {
+        "what": "l’e-mail",
+        "title": "E-mail à {name}",
+        "crumb": "Envoyé le {date}",
+        "open": "Revoir l’e-mail tel qu’il est parti",
+        "sentOn": "Envoyé le"
       }
     }
   }

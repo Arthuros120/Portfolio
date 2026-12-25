@@ -1,5 +1,6 @@
 import type { ContactRow, ContactSheet } from '#shared/admin/contactRows'
 import { followUpState } from '#shared/admin/followUps'
+import { composerPath, isFollowedUpHere, sentMailLink } from './adminApplicationSheet'
 import type { TrailLine } from './adminApplicationSheet'
 
 // The sentences of the contacts (Spec 22; mockup V2 boards AdminContacts and AdminContact).
@@ -54,7 +55,7 @@ export function historyLines(sheet: ContactSheet, now: Date, words: AdminWords):
   const { t, full } = words
   const steps = [
     ...sheet.mails.map(({ id, template, subject, sentAt }) =>
-      ({ date: sentAt, key: id, title: t(`admin.contacts.sent.${template}`), text: `${full(sentAt)} · « ${subject} »` })),
+      ({ date: sentAt, key: id, title: t(`admin.contacts.sent.${template}`), text: `${full(sentAt)} · « ${subject} »`, link: sentMailLink(id, t) })),
     ...sheet.letters.map(({ id, state, style, jobTitle, updatedAt }) =>
       ({ date: updatedAt, key: id, title: t(`admin.contacts.letter.${state}`), text: `${full(updatedAt)} · ${jobTitle}, ${t(`admin.applications.sheet.letterStyle.${style}`)}` })),
     { date: sheet.createdAt, key: 'created', title: t('admin.contacts.sheet.created'), text: full(sheet.createdAt) },
@@ -67,6 +68,7 @@ export function historyLines(sheet: ContactSheet, now: Date, words: AdminWords):
     return [{
       key: application.id, title: t(`admin.applications.step.${isDue ? 'due' : 'closing'}`), text: t(`admin.applications.step.${text}`),
       proposal: isDue ? 'follow-up' : 'closing', to: `/admin/candidatures/${application.id}`,
+      ...(isDue && isFollowedUpHere(application) && { compose: composerPath(application.id, sheet.id) }),
     }]
   })
   return [...proposals, ...steps]

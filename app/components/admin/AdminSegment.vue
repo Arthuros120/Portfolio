@@ -4,7 +4,9 @@ defineProps<{
   /** What is chosen, read aloud before the values. */
   label: string
   /** The values, with how many each one holds when it counts something. */
-  options: { value: Value, label: string, count?: number }[]
+  options: { value: Value, label: string, icon?: string, count?: number }[]
+  /** On a narrow screen: `rows` puts the values two by two, `tight` brings them closer. */
+  look?: 'rows' | 'tight'
 }>()
 const chosen = defineModel<Value>({ required: true })
 </script>
@@ -12,6 +14,7 @@ const chosen = defineModel<Value>({ required: true })
 <template>
   <div
     class="segment"
+    :class="look && `segment--${look}`"
     role="group"
     :aria-label="label"
   >
@@ -23,6 +26,10 @@ const chosen = defineModel<Value>({ required: true })
       :aria-pressed="option.value === chosen"
       @click="chosen = option.value"
     >
+      <AdminIcon
+        v-if="option.icon"
+        :name="option.icon"
+      />
       {{ option.label }}
       <span
         v-if="option.count !== undefined"
@@ -59,6 +66,23 @@ const chosen = defineModel<Value>({ required: true })
     color: var(--ui-bg);
   }
 }
+
+.segment--rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 1rem;
+
+  .segment__option {
+    justify-content: center;
+    border-radius: 0.75rem;
+  }
+}
+
+.segment--tight .segment__option {
+  padding: 0 0.5625rem;
+  font-size: 0.78125rem;
+}
+
 .segment__count {
   opacity: 0.8;
   font-family: var(--font-mono);

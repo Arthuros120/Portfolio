@@ -1,11 +1,5 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
-import { render } from '../../node_modules/nuxt-email-renderer/dist/runtime/server/utils/render.js'
-import { describe, expect, it, vi } from 'vitest'
-import EHead from '../../node_modules/nuxt-email-renderer/dist/runtime/components/head/EHead.vue'
-import EHtml from '../../node_modules/nuxt-email-renderer/dist/runtime/components/html/EHtml.vue'
-import EPreview from '../../node_modules/nuxt-email-renderer/dist/runtime/components/preview/EPreview.vue'
-import EStyle from '../../node_modules/nuxt-email-renderer/dist/runtime/components/style/EStyle.vue'
-import OutreachMessage from '../../server/emails/OutreachMessage.vue'
+import { describe, expect, it } from 'vitest'
 import { DAY, NIGHT } from '../../server/emails/palette'
 import { briefFacts } from '../../server/utils/mailDocument'
 import { renderMail } from '../../server/utils/renderMail'
@@ -14,12 +8,9 @@ import type { MailData, MailTemplate } from '../../shared/admin/mails'
 import { LANGUAGES, MAIL_TEMPLATES } from '../../shared/admin/vocabulary'
 import { boardContent, mailFixtures } from '../fixtures/mails'
 import siteContent from './mailContent'
+import './mailRenderer'
 
 // The e-mails of Spec 22, rendered as the server sends them. Nothing is sent here, and nobody in them exists.
-
-// The server build provides this function, with the components of the renderer registered.
-vi.stubGlobal('renderEmailComponent', (_name: string, props: Record<string, unknown>) =>
-  render(OutreachMessage, props, {}, { components: { EHtml, EHead, EStyle, EPreview } }))
 
 const shown = boardContent(siteContent)
 const { data: typed } = mailFixtures.MailPremierContact
