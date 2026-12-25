@@ -2,7 +2,7 @@
 import DialogSea from '~/assets/svg/admin/dialog-sea.svg'
 
 // The frame of the area's dialogs (mockup V2 `.dlg`): Nuxt UI's modal, which traps the focus and gives it back, with a
-// band of sea at its top.
+// band of sea at its top. Its veil has no blur, unlike the one of the public site.
 const open = defineModel<boolean>('open', { required: true })
 withDefaults(defineProps<{
   title: string
@@ -21,7 +21,7 @@ withDefaults(defineProps<{
     :title="title"
     :close="false"
     :dismissible="dismissible"
-    :ui="{ overlay: `admin-dim ${over ? 'admin-over' : ''}`, content: `admin admin-dialog divide-y-0 ring-0 ${narrow ? 'admin-dialog--narrow' : ''} ${over ? 'admin-over' : ''}` }"
+    :ui="{ overlay: `admin-dim backdrop-blur-none ${over ? 'admin-over' : ''}`, content: `admin admin-dialog divide-y-0 ring-0 ${narrow ? 'admin-dialog--narrow' : ''} ${over ? 'admin-over' : ''}` }"
   >
     <template #content>
       <DialogSea

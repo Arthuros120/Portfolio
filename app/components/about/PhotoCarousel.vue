@@ -130,7 +130,7 @@ function move(delta: number) {
   display: flex;
   gap: 1rem;
   margin: 0;
-  padding: 0;
+  padding: 0 0 0.6rem;
   overflow-x: auto;
   list-style: none;
   scroll-snap-type: x mandatory;

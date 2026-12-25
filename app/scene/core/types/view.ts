@@ -20,6 +20,10 @@ export interface SceneStatus {
   portPresence: number
   /** The bottom of the moored boat, in pixels from the top of the canvas: the sail control sits under it. */
   boatBottom: number
+  /** The demonstration is on, and where it clicks, in pixels from the top left of the canvas. */
+  demo: boolean
+  demoX: number
+  demoY: number
   /** The visitor has used the scene: the sail control stops inviting the click. */
   used: boolean
   /** How far the camera has gone, from 0 at the departure to 1 at the port to come: the mini-map's boat. */

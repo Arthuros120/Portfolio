@@ -12,6 +12,8 @@ useHeaderDock(useTemplateRef<HTMLElement>('header'), useTemplateRef<HTMLElement>
 const moreOpen = ref(false)
 // The section being read: its link is marked, and "Plus" when it holds it (mockup board Main, issue 180).
 const current = useCurrentSection()
+// Not a prop of the phone menu: one that changes as the page scrolls would load its code before the first touch.
+provide('current-section', current)
 const moreCurrent = computed(() => more.value.some(id => id === current.value))
 </script>
 
@@ -24,7 +26,7 @@ const moreCurrent = computed(() => more.value.some(id => id === current.value))
     ref="header"
     class="site-header relative z-20 border-b border-default bg-(--site-header) sm:sticky sm:backdrop-blur-sm sm:top-0"
   >
-    <div class="mx-auto flex min-h-14 w-full max-w-7xl flex-wrap items-center gap-x-2 gap-y-1 px-3 py-0.5 lg:min-h-16 lg:gap-x-6 lg:px-4">
+    <div class="mx-auto flex min-h-14 w-full max-w-7xl flex-wrap items-center gap-x-2 gap-y-1 px-3 py-0.5 sm:min-h-16 sm:gap-x-6 sm:px-4">
       <a
         :href="anchor('top')"
         class="inline-flex min-h-11 items-center font-mono text-[1.0625rem] font-semibold tracking-tight whitespace-nowrap text-highlighted"
@@ -46,7 +48,10 @@ const moreCurrent = computed(() => more.value.some(id => id === current.value))
           :class="{ 'is-current': current === id }"
           :aria-current="current === id ? 'true' : undefined"
         >{{ t(`nav.${id}`) }}</a>
-        <UPopover v-model:open="moreOpen">
+        <UPopover
+          v-model:open="moreOpen"
+          :content="{ align: 'start' }"
+        >
           <button
             type="button"
             class="nav-link gap-1"
@@ -69,7 +74,7 @@ const moreCurrent = computed(() => more.value.some(id => id === current.value))
                 v-for="id in more"
                 :key="id"
                 :href="anchor(id)"
-                class="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium hover:bg-elevated hover:text-highlighted"
+                class="flex min-h-11 items-center rounded-lg px-3 text-sm/normal font-medium hover:bg-elevated hover:text-highlighted"
                 :class="{ 'bg-elevated text-highlighted': current === id }"
                 :aria-current="current === id ? 'true' : undefined"
                 @click="moreOpen = false"
@@ -199,7 +204,7 @@ $wave: 12px;
   color: var(--ui-text-muted);
   font-size: 0.875rem;
   font-weight: 500;
-  line-height: 1.25rem;
+  line-height: 1.5;
   cursor: pointer;
 
   &:hover,

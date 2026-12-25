@@ -31,6 +31,18 @@ test('one click behind the boat sails exactly one step, however many clicks foll
   await expect(scene).toHaveAttribute('data-position', '1')
 })
 
+// The words of the demonstration (Spec 03): they leave with it, as soon as the visitor uses the scene.
+test('the demonstration says where the wind rises, until the scene is used', async ({ page }) => {
+  // It starts after a few seconds of the scene's own time, which counts at most 100 ms a frame: under two frames a
+  // second, as WebKit draws in CI, that is more than twenty seconds.
+  test.slow()
+  await gotoHydrated(page, '/')
+  const hint = page.locator('.path-scene__hint')
+  await expect(hint).toHaveText('The wind rises where you click.', { timeout: 60000 })
+  await page.getByRole('button', { name: 'Sail', exact: true }).click()
+  await expect(hint).toHaveCount(0, { timeout: 20000 })
+})
+
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' })
 
@@ -116,11 +128,13 @@ test.describe('on a 320 px phone', () => {
     await page.getByRole('button', { name: 'Naviguer' }).click()
     await expect(scene).toHaveAttribute('data-position', '1', { timeout: 20000 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
-    // The text slides in by half a rem as it arrives: measure once it has settled.
+    // The text slides in by half a rem as it arrives: measure once it has settled. The words themselves are measured:
+    // as on the board, the empty bottom of the last link's 44 px target may reach over the sky.
     await expect.poll(() => scene.evaluate((element) => {
-      const text = element.querySelector('.step-text')!.getBoundingClientRect()
+      const words = document.createRange()
+      words.selectNodeContents(element.querySelector('.step-text__more')!)
       const zone = element.querySelector('.path-scene__text-zone')!.getBoundingClientRect()
-      return Math.round(zone.bottom - text.bottom)
+      return Math.round(zone.bottom - words.getBoundingClientRect().bottom)
     })).toBeGreaterThanOrEqual(0)
   })
 })

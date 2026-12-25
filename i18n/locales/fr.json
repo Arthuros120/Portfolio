@@ -26,6 +26,7 @@
     "contact": "Contact",
     "menu": "Menu",
     "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
     "language": "Langue"
   },
   "header": {
@@ -78,9 +79,12 @@
     "title": "Un seul cookie à bord",
     "text": "Il retient votre langue, rien d’autre : ni pistage, ni publicité.",
     "ok": "Compris",
-    "more": "En savoir plus sur ce cookie"
+    "more": "En savoir plus",
+    "moreLabel": "En savoir plus sur ce cookie"
   },
   "scene": {
+    "hint": "Le vent se lève là où vous cliquez.",
+    "hintTouch": "Le vent se lève là où vous touchez.",
     "today": "aujourd’hui",
     "previous": "Étape précédente",
     "next": "Étape suivante",

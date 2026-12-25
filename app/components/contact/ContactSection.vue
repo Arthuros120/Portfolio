@@ -105,6 +105,8 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
         <div class="contact__actions">
           <UButton
             class="contact__write"
+            size="xl"
+            :ui="{ label: 'overflow-visible' }"
             :to="mailto!"
             external
             icon="i-lucide-mail"
@@ -113,6 +115,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
             @click="write"
           />
           <UButton
+            size="xl"
             variant="outline"
             color="neutral"
             @click="copy"

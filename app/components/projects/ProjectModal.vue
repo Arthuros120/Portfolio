@@ -13,10 +13,19 @@ const lang = useLang()
 const labels = useSkillLabels()
 const shown = useShownDetail('project', id => props.projects.find(project => project.id === id))
 
-/** The step the project belongs to, by its short name (“Enedis”). */
+/** What stands above the title: the kind of project, and whether its access is restricted. */
+const kicker = computed(() => [
+  shown.value?.kind?.[lang.value],
+  shown.value?.restricted && t('projectGrid.restricted'),
+].filter(Boolean).join(', '))
+
+/** The step the project belongs to: its short name (“Enedis”), and where and when for the head. */
 const step = computed(() => {
   const found = props.path.find(candidate => candidate.id === shown.value?.step && !candidate.hidden)
-  return found ? { id: found.id, name: found.short?.[lang.value] ?? found.title[lang.value] } : null
+  if (!found) return null
+  const name = found.short?.[lang.value] ?? found.title[lang.value]
+  const dates = stepDates(found, { locale: lang.value, today: t('scene.today') }).map(edge => edge.text).join(' – ')
+  return { id: found.id, name, when: `${found.organization?.name ?? name}, ${dates}` }
 })
 
 /**
@@ -44,23 +53,33 @@ function lightboxOf(index: number) {
     name="project"
     wide
     :title="shown?.title[lang] ?? ''"
-    :kicker="shown?.kind?.[lang]"
+    :kicker="kicker"
   >
+    <template #kicker>
+      <span class="project-details__kicker">
+        <span v-if="shown?.kind">{{ shown.kind[lang] }}</span>
+        <span
+          v-if="shown?.restricted"
+          class="project-details__lock"
+        ><UIcon
+          name="i-lucide-lock"
+          aria-hidden="true"
+        />{{ t('projectGrid.restricted') }}</span>
+      </span>
+    </template>
+    <template #head>
+      <p
+        v-if="step"
+        class="project-details__organization"
+      >
+        {{ step.when }}
+      </p>
+    </template>
     <div
       v-if="shown"
       class="project-details"
     >
       <div class="project-details__text">
-        <p
-          v-if="shown.restricted"
-          class="project-details__lock"
-        >
-          <UIcon
-            name="i-lucide-lock"
-            aria-hidden="true"
-          />
-          {{ t('projectGrid.restricted') }}
-        </p>
         <p class="project-details__summary">
           {{ shown.summary[lang] }}
         </p>

@@ -62,7 +62,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
     fullscreen
     :title="t('lightbox.label')"
     :description="title"
-    :ui="{ content: 'dark lightbox bg-default text-default', header: 'sr-only', body: 'p-0 sm:p-0 flex flex-col' }"
+    :ui="{ overlay: 'bg-transparent', content: 'dark lightbox bg-(--site-veil-deep) text-default', header: 'sr-only', body: 'p-0 sm:p-0 flex flex-col' }"
   >
     <template #body>
       <div
@@ -163,6 +163,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
   margin: 0;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
+  line-height: 1.35;
 }
 
 .lightbox__figure {

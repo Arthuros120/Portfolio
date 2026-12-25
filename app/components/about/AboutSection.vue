@@ -90,7 +90,7 @@ $radius: 0.5rem;
 }
 
 .about__title {
-  @include section-title(1.5rem);
+  @include section-title;
   text-wrap: balance;
 }
 
@@ -165,6 +165,10 @@ $radius: 0.5rem;
       .interest-card__title {
         font-size: 1.25rem;
       }
+
+      .interest-card__blurb {
+        margin-top: 0;
+      }
     }
   }
 }
@@ -200,6 +204,7 @@ $radius: 0.5rem;
 
 .interest-card__blurb {
   margin: 0;
+  margin-top: 0.25rem;
   padding-inline: 0.3rem;
   font-size: 0.875rem;
   line-height: 1.5;
@@ -209,8 +214,7 @@ $radius: 0.5rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.25rem;
-  margin: 0;
-  padding-inline: 0.3rem;
+  margin: 1rem 0;
 }
 
 .interest-card__link {

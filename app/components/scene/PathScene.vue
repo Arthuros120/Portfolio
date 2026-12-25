@@ -40,7 +40,9 @@ const portStyle = computed(() => ({
   '--port-shift': `${status.value.portShift}px`,
   '--port-presence': status.value.portPresence,
   // Until the scene has measured its boat, the style sheet's place stands.
-  ...(status.value.boatBottom ? { '--boat-bottom': `${status.value.boatBottom}px` } : {}),
+  ...(status.value.boatBottom
+    ? { '--boat-bottom': `${status.value.boatBottom}px`, '--demo-x': `${status.value.demoX}px`, '--demo-y': `${status.value.demoY}px` }
+    : {}),
 }))
 
 // Moored at the departure port, the arrows are hidden; they fade in as the port's layer leaves (Spec 04).
@@ -81,13 +83,22 @@ const announcement = computed(() => {
   return t('scene.atStep', { index: status.value.position, total: last.value - 1, title: stop.label }) + voices
 })
 
+// The words of the demonstration (Spec 03), for the pointer it shows: read once it plays, in the browser only.
+const hint = computed(() => status.value.demo && !reduced.value
+  ? t(window.matchMedia('(pointer: coarse)').matches ? 'scene.hintTouch' : 'scene.hint')
+  : '')
+
+/** Height kept for the mini-map while it does not exist yet, in rem: the picture must not move when it appears. */
+const MAP_ROOM = 6.5
+
 /**
  * Where the mini-map ends, from the top of the scene: on wide screens the picture starts under it.
  * @returns Its bottom, in pixels.
  */
 function mapBottom(): number {
   const element = minimap.value?.$el
-  if (!element || !root.value) return 0
+  if (!root.value) return 0
+  if (!element) return Math.round(MAP_ROOM * Number.parseFloat(getComputedStyle(document.documentElement).fontSize))
   return Math.round(element.getBoundingClientRect().bottom - root.value.getBoundingClientRect().top)
 }
 
@@ -151,6 +162,15 @@ function raiseWind(event: MouseEvent) {
           />
         </p>
       </div>
+      <Transition name="path-scene-hint">
+        <p
+          v-if="hint"
+          class="path-scene__hint"
+          aria-hidden="true"
+        >
+          {{ hint }}
+        </p>
+      </Transition>
       <div
         v-if="leftPort"
         class="path-scene__chrome"
@@ -159,6 +179,7 @@ function raiseWind(event: MouseEvent) {
       >
         <UButton
           variant="outline"
+          color="neutral"
           icon="i-lucide-chevron-left"
           class="path-scene__arrow path-scene__arrow--previous"
           :aria-label="t('scene.previous')"

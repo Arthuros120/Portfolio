@@ -26,6 +26,7 @@
     "contact": "Contact",
     "menu": "Menu",
     "openMenu": "Open the menu",
+    "closeMenu": "Close the menu",
     "language": "Language"
   },
   "header": {
@@ -78,9 +79,12 @@
     "title": "Just one cookie on board",
     "text": "It remembers your language, nothing else: no tracking, no ads.",
     "ok": "Got it",
-    "more": "More about this cookie"
+    "more": "About this cookie",
+    "moreLabel": "More about this cookie"
   },
   "scene": {
+    "hint": "The wind rises where you click.",
+    "hintTouch": "The wind rises where you touch.",
     "today": "today",
     "previous": "Previous step",
     "next": "Next step",
