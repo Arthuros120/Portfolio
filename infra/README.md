@@ -11,13 +11,13 @@ flowchart LR
     dns[Domains and DNS<br/>arthurhamelin.fr<br/>ALIAS @, CNAME www]
     container[Serverless Container<br/>Nitro server, scales to zero]
     sql[(Serverless SQL Database<br/>PostgreSQL)]
-    tem[Transactional Email<br/>SPF, DKIM, DMARC]
+    secrets[Secret Manager<br/>secrets of the container]
     state[(Object Storage<br/>Terraform state, versioned)]
   end
   ghcr[GHCR image<br/>released by the site repo] -->|pulled at deploy| container
   dns --> container
   container -->|IAM key, lot 2| sql
-  container -->|sign-in links, lot 2| tem
+  secrets -->|environment, lot 2| container
 ```
 
 | Piece | Why |
@@ -25,7 +25,7 @@ flowchart LR
 | Serverless Container | Runs the image of the site, sleeps when nobody visits, costs nothing inside the free tier. |
 | Domain and DNS at Scaleway | The canonical host is the bare domain, which needs an `ALIAS` record; DNS hosting is free for domains registered at Scaleway. |
 | Serverless SQL Database | PostgreSQL billed per second of query, for the private area (lot 2). Off until `enable_private_area = true`. |
-| Transactional Email | Mails of the private area. Off until `enable_private_area = true`. |
+| Secret Manager | Keeps the secrets of the private area. Off until `enable_private_area = true`. |
 | Object Storage | Remote state, versioned, locked with a lock file. |
 
 Security headers are set by the Nitro server inside the image, not here.
@@ -36,8 +36,8 @@ Security headers are set by the Nitro server inside the image, not here.
 bootstrap/                 one-off: state bucket
 modules/site/              namespace + container
 modules/dns/               web records (ALIAS @, CNAME www)
-modules/database/          Serverless SQL Database + IAM application and key
-modules/email/             TEM domain + SPF, DKIM, DMARC, MX records
+modules/database/          Serverless SQL Database + one IAM key for the site, one for the migrations
+modules/secrets/           secrets drawn or given, kept in Secret Manager
 modules/mailbox/           iCloud+ mailbox: verification, SPF, MX, DKIM records
 environments/production/   arthurhamelin.fr and www
 environments/staging/      staging.arthurhamelin.fr, same module, not indexed
@@ -81,12 +81,41 @@ source infra/scripts/scw-env.sh
 cd infra/environments/mail && terraform init && terraform apply
 ```
 
-Before the private area (lot 2) is turned on, `modules/email` (Transactional Email) must move to a subdomain: its SPF, DMARC and blackhole MX at the apex would clash with the mailbox's records.
+Mails of the private area leave from a mailbox at OVHcloud, not from Scaleway Transactional Email, whose rules exclude them (Spec 22). The module that set it up is gone: its SPF, DMARC and blackhole MX at the apex would have clashed with the records above.
+
+## Private area (lot 2)
+
+Off until the repository variable `ENABLE_PRIVATE_AREA` is `true`, which only Arthur sets, after the security review of the whole (Spec 21).
+
+**Accounts of the database.** The site gets `ServerlessSQLDatabaseDataReadWrite`: it reads and writes rows. Only the key of the migrations gets `ServerlessSQLDatabaseReadWrite`, which can change the tables; it is never given to the container. The deployment key needs `ServerlessSQLDatabaseFullAccess`, `SecretManagerFullAccess` and `IAMManager` on top of its present rights.
+
+**Deployment.** The approved run creates or updates the database, applies the migrations of the version in `PRODUCTION_IMAGE` (read at its Git tag), then deploys the image. A migration that fails stops the run, and the site keeps its present image.
+
+**Turning it off.** Setting the variable back to `false` makes the plan fail on purpose: the database and the key of the objections are protected from deletion (`prevent_destroy`). Deleting them is a change of code, not of a variable.
+
+**Database asleep.** `database_min_cpu = 0`: free when idle, a few seconds at the first screen. `1` keeps it awake, billed all month.
+
+**First sign-in, or every passkey lost:**
+
+1. `openssl rand -hex 32` gives a setup token. Keep it at hand, and put `{"NUXT_ADMIN_SETUP_TOKEN":"<token>"}` in the secret `PRIVATE_AREA_SECRETS` of the GitHub environment `production`, which no pull request can read.
+2. Run the workflow on `main` and approve it, then open `/admin/setup`, paste the token and register the passkey.
+3. Delete the secret and run the workflow again: the page answers 404 from then on.
+
+**Secrets**, all in Secret Manager under `/portfolio-production`, and in the Terraform state, whose bucket is private:
+
+| Secret | Comes from | To rotate it |
+| --- | --- | --- |
+| `NUXT_APP_SECRET` | drawn by Terraform | raise its number in `environments/production/main.tf`; every session ends |
+| `NUXT_IP_HASH_KEY` | drawn by Terraform | same; the hashes of the audit log no longer match the new ones |
+| `NUXT_SUPPRESSION_KEY` | drawn by Terraform | **never**: without it the addresses that objected are no longer recognised. Keep a copy outside Scaleway |
+| `NUXT_DATABASE_URL` | IAM key of the site | `terraform apply -replace='module.database[0].scaleway_iam_api_key.this["site"]'` |
+| key of the migrations | IAM key, in the state only | the same with `"migrations"` |
+| `NUXT_ADMIN_SETUP_TOKEN` | Arthur, for one passkey | see above; absent the rest of the time |
 
 ## Continuous integration
 
-`.github/workflows/terraform.yml` runs only when `infra/` changes. Every pull request runs `fmt`, `validate`, TFLint and a Trivy configuration scan, then comments the production plan. A merge to `main` applies it after approval on the `production` GitHub environment. A new release of the site is deployed by setting the `PRODUCTION_IMAGE` repository variable to the new tag, then running the workflow by hand on `main`.
+`.github/workflows/terraform.yml` runs only when `infra/` changes. Every pull request runs `fmt`, `validate`, TFLint and a Trivy configuration scan, then comments the production plan. A merge to `main` applies it after approval on the `production` GitHub environment, the migrations of the database included once the private area is on. A new release of the site is deployed by setting the `PRODUCTION_IMAGE` repository variable to the new tag, then running the workflow by hand on `main`.
 
 ## Cost
 
-Inside the free tiers for the public site. The private area adds the database (per second of query) and mails beyond the free 300.
+Inside the free tiers for the public site. The private area adds the database (per second of query) and Secret Manager (per secret and per read): re-read both prices before turning it on.

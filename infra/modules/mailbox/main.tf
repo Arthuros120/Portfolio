@@ -1,5 +1,5 @@
 # Mailbox of the domain, hosted by iCloud+ (Custom Email Domain): the records Apple's setup asks for.
-# TXT values without quotes, like the SPF of modules/email; host names with their final dot.
+# TXT values without quotes, as Scaleway expects them; host names with their final dot.
 resource "scaleway_domain_record" "verification" {
   dns_zone = var.domain
   name     = ""
