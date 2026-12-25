@@ -127,7 +127,7 @@ const patternOf = (text: string) => text.replace(/[^\p{L}\p{N}\s]/gu, String.raw
 /**
  * Deletes people with the e-mails and the letters to them, whoever asks: Arthur, an objection, the end of the retention.
  * Their applications stay, without them: the steps that name them lose their note (trigger `contacts_forget_events`),
- * and their full name and their address are taken out of what Arthur typed on these applications.
+ * and their full name and their address are taken out of what Arthur typed on these applications and in any letter.
  * @param transaction The transaction it belongs to.
  * @param condition Who is deleted.
  * @returns How many were.
@@ -142,11 +142,22 @@ export async function deleteContacts(transaction: Transaction, condition: SQL): 
      * @returns Its new value.
      */
     const without = (column: PgColumn) => sql`regexp_replace(${column}, ${pattern}, ${ERASED}, 'gi')`
+    /**
+     * Takes the name and the address out of a list of texts.
+     * @param column The column.
+     * @returns Its new value, in the same order.
+     */
+    const withoutInEach = (column: PgColumn) => sql`array(select regexp_replace(line, ${pattern}, ${ERASED}, 'gi') from unnest(${column}) with ordinality as lines(line, position) order by position)`
     const theirs = transaction.select({ id: applicationContacts.applicationId }).from(applicationContacts).where(eq(applicationContacts.contactId, id))
     await transaction.update(applicationEvents).set({ note: without(applicationEvents.note) }).where(inArray(applicationEvents.applicationId, theirs))
     // Not a change of the application: its own three years go on.
     await transaction.update(applications)
       .set({ notes: without(applications.notes), nextAction: without(applications.nextAction), offerText: without(applications.offerText), updatedAt: sql`${applications.updatedAt}` }).where(inArray(applications.id, theirs))
+    // Any letter: the copy of a letter to them may still name them, on an application that is not theirs.
+    const { subject, greeting, paragraphs, closing, recipient, updatedAt } = letters
+    await transaction.update(letters)
+      .set({ subject: without(subject), greeting: without(greeting), closing: without(closing), paragraphs: withoutInEach(paragraphs), recipient: withoutInEach(recipient), updatedAt: sql`${updatedAt}` })
+      .where(sql`concat_ws(' ', ${subject}, ${greeting}, ${closing}, array_to_string(${paragraphs}, ' '), array_to_string(${recipient}, ' ')) ~* ${pattern}`)
   }
   if (people.length) await transaction.delete(contacts).where(inArray(contacts.id, people.map(({ id }) => id)))
   return people.length

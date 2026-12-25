@@ -647,6 +647,124 @@
         "letters": "{count} lettre | {count} lettres",
         "objections": "Liste d’opposition : aucune adresse. | Liste d’opposition : {count} adresse, gardée sous forme d’empreinte. | Liste d’opposition : {count} adresses, gardées sous forme d’empreintes."
       }
+    },
+    "letters": {
+      "what": "les lettres",
+      "lead": "Une page par candidature, aux couleurs de tes CV.",
+      "new": "Nouvelle lettre",
+      "list": "Lettres",
+      "show": "Lettres ou paragraphes types",
+      "tab": {
+        "letters": "Lettres",
+        "blocks": "Paragraphes types"
+      },
+      "search": "Rechercher une lettre",
+      "searchHint": "Entreprise ou poste",
+      "filters": "Lettres par état",
+      "all": "Toutes",
+      "filter": {
+        "draft": "Brouillons",
+        "exported": "Exportées",
+        "sent": "Envoyées"
+      },
+      "state": {
+        "draft": "Brouillon",
+        "exported": "Exportée",
+        "sent": "Envoyée"
+      },
+      "language": {
+        "fr": "Français",
+        "en": "English"
+      },
+      "style": {
+        "site": "Style du site",
+        "plain": "Sobre"
+      },
+      "column": {
+        "application": "Candidature",
+        "contact": "Contact",
+        "language": "Langue",
+        "style": "Style",
+        "state": "État",
+        "last": "Dernier geste",
+        "duplicate": "Dupliquer"
+      },
+      "last": {
+        "draftToday": "Modifiée à {time}",
+        "draft": "Modifiée le {day}",
+        "exportedToday": "Exportée à {time}",
+        "exported": "Exportée le {day}",
+        "sentToday": "Envoyée à {time}",
+        "sent": "Envoyée le {day}"
+      },
+      "noContact": "Aucun",
+      "duplicate": "Dupliquer la lettre pour {company}",
+      "added": "La lettre pour {company} est créée, en brouillon.",
+      "shown": "{shown} lettre affichée sur {total} | {shown} lettres affichées sur {total}",
+      "next": "Suivantes",
+      "empty": {
+        "title": "Aucune lettre pour l’instant",
+        "text": "Choisis une candidature avec « Nouvelle lettre » : l’entreprise, le poste, le contact et tes paragraphes types y sont déjà."
+      },
+      "none": {
+        "title": "Aucune lettre ne correspond"
+      },
+      "choosing": {
+        "title": "Nouvelle lettre",
+        "copyTitle": "Dupliquer la lettre pour {company}",
+        "text": "Pour quelle candidature ? Une candidature a une seule lettre : celles qui en ont une ne sont pas proposées.",
+        "copyText": "Pour quelle autre candidature ? L’entreprise et le poste sont changés dans l’accroche et la conclusion. Relis le reste : ce qui parlait de l’autre poste y est encore.",
+        "search": "Chercher une candidature",
+        "list": "Candidatures sans lettre",
+        "choose": "Choisir",
+        "chooseFor": "Choisir {job}, {company}",
+        "none": "Aucune candidature sans lettre ne correspond.",
+        "applications": "Ouvrir les candidatures",
+        "unread": "Les candidatures n’ont pas pu être lues. Réessaie.",
+        "taken": "Cette candidature a déjà une lettre.",
+        "failure": "La lettre n’a pas été créée. Réessaie."
+      },
+      "part": {
+        "opening": "Accroche",
+        "path": "Parcours",
+        "motivation": "Motivation",
+        "closing": "Conclusion"
+      },
+      "blocks": {
+        "defaults": "Paragraphes types par défaut, en français",
+        "parts": "{count} partie | {count} parties",
+        "in": {
+          "fr": "En français",
+          "en": "En anglais"
+        },
+        "noDefault": "Aucun par défaut : il s’écrit à chaque lettre.",
+        "note": "Une nouvelle lettre part de ces paragraphes : [entreprise] et [poste] y sont remplacés par ceux de la candidature.",
+        "none": "Aucun paragraphe type dans cette langue.",
+        "isDefault": "Par défaut",
+        "new": "Nouveau paragraphe",
+        "edit": "Modifier",
+        "editOne": "Modifier le paragraphe {name}",
+        "remove": "Supprimer le paragraphe {name}"
+      },
+      "blockEditing": {
+        "title": "Modifier le paragraphe",
+        "newTitle": "Nouveau paragraphe",
+        "language": "Langue",
+        "part": "Partie de la lettre",
+        "label": "Nom",
+        "labelHint": "Pour le retrouver ; il n’est pas dans la lettre.",
+        "text": "Texte",
+        "textHint": "[entreprise] et [poste] sont remplacés par ceux de la candidature.",
+        "isDefault": "Mettre dans chaque nouvelle lettre de cette langue",
+        "action": "Enregistrer",
+        "failure": "Pas enregistré. Ce que tu as tapé est toujours là."
+      },
+      "blockRemoving": {
+        "title": "Supprimer ce paragraphe ?",
+        "text": "« {name} » disparaît des paragraphes types. Les lettres déjà écrites gardent leur texte.",
+        "action": "Supprimer le paragraphe",
+        "failure": "Suppression impossible. Le paragraphe est toujours là : réessaie."
+      }
     }
   }
 }

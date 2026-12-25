@@ -1,0 +1,9 @@
+{
+  "subject": {
+    "offer": "Application for the position of {job}",
+    "spontaneous": "Unsolicited application for the position of {job}",
+    "reference": " (ref. {reference})"
+  },
+  "greeting": "Dear Hiring Manager,",
+  "closing": "Yours sincerely,"
+}
