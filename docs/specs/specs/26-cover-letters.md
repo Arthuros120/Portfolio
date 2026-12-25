@@ -36,7 +36,7 @@ For each application, Arthur gets from the private area (Spec 21) a one-page let
   - The first paragraphs, in both languages, come with a migration of the database: production has them from its first day, and he changes them on the screen.
   - A copy is a draft in the same language and style, to read again. Its subject, address, opening and closing take the names of the new application, its greeting is the default one, and the name of the first person becomes `[destinataire]`. “Parcours” is left alone but for that name, since it says who he is. In “Motivation” the company changes and the job becomes `[poste]`.
   - The place and the date are written at the export.
-- **How the editor is built (#253, 2026-12-25; choices to confirm, README decision 109):**
+- **How the editor is built (#253, 2026-12-25; choices to confirm, README decision 112):**
   - What is typed saves itself, 600 ms after the last key. When the connection is lost, the text stays on the screen, the area says so and tries again by itself; the letter cannot be left while something is unsaved. A text typed over a letter that changed elsewhere since (another tab, a person deleted) is refused: he reads the letter again.
   - The company, the job and the recipient are read from the application and changed there; a draft follows its main person until it leaves. The page shows today’s date; the export writes it.
   - Any change makes an exported or sent letter a draft again. “Marquer envoyée” appears once the letter was exported.

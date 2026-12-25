@@ -7,7 +7,7 @@ Visuels de présence en ligne, composés avec les formes et les couleurs de la s
 - `trim.py` : marque la ligne de coupe dans le PDF de la carte de visite.
 - `logo/` : le logo, le voilier seul et l'avatar, en SVG.
 
-Pour tout refaire, depuis ce dossier (il faut `pip install fonttools brotli segno pypdf` et Playwright) :
+Pour tout refaire, depuis ce dossier (il faut `pip install fonttools brotli pyyaml segno pypdf` et Playwright) :
 
 ```sh
 npm pack @fontsource/figtree && tar xzf fontsource-figtree-*.tgz -C /tmp
@@ -19,3 +19,11 @@ python3 trim.py /tmp/kit/pdf
 La carte de visite, une seule pour le français et l'anglais, sort dans `pdf/` : recto et verso, 85 × 55 mm une fois coupée, 3 mm de fond perdu, vectoriel, en RVB. Le numéro de téléphone n'est jamais écrit dans ce dépôt public : pour l'imprimer au verso, lancer `build.py` avec la variable `CARD_PHONE`, et ne pas ajouter au dépôt les fichiers obtenus. Jamais d'adresse postale.
 
 Les images de partage du site, `public/og/og-fr.png` et `og-en.png`, sont `partage-fr-clair.png` et `partage-en-clair.png`.
+
+Chaque projet de `content/projects.yaml` a la sienne, par langue, dans `public/og/` (Spec 29). **Après avoir ajouté un projet, ou changé un titre ou une nature**, relancer `build.py` comme ci-dessus, puis :
+
+```sh
+node render.cjs /tmp/kit og && cp /tmp/kit/png/og/*.png ../../public/og/
+```
+
+Un texte trop long pour sa place rétrécit ; s'il ne tient toujours pas, `build.py` s'arrête et le nomme. Le titre et la nature sont aussi écrits dans le PNG : les tests et la construction de production échouent tant que l'image ne correspond plus au contenu.
