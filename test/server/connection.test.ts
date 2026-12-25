@@ -1,3 +1,4 @@
+import { inspect } from 'node:util'
 import { describe, expect, it } from 'vitest'
 import { connectionSettings } from '../../server/database/connection'
 
@@ -13,6 +14,22 @@ describe('connection to the database', () => {
   it('goes without TLS on this machine only', () => {
     expect(connectionSettings('postgres://user@localhost:5432/portfolio').ssl).toBe(false)
     expect(connectionSettings('postgres://user@localhost.example/portfolio').ssl).toEqual({ rejectUnauthorized: true })
+  })
+
+  it('never takes another host than the one it checked', () => {
+    expect(connectionSettings('postgres://user@localhost/portfolio?host=database.example&port=1').connectionString).toBe('postgres://user@localhost/portfolio')
+  })
+
+  it('does not repeat a wrong address, which holds the password', () => {
+    let error: unknown
+    try {
+      connectionSettings('postgres://user:se/cret@database.example/portfolio')
+    }
+    catch (caught) {
+      error = caught
+    }
+    expect(inspect(error)).toContain('not valid')
+    expect(inspect(error)).not.toContain('se/cret')
   })
 
   it('gives up after ten seconds', () => {
