@@ -15,6 +15,7 @@ import { raiseGust } from '../simulation/gusts'
 import { isResting } from '../simulation/rest'
 import { createSimulation, isCalm, updateSimulation } from '../simulation/simulation'
 import { throwPebble } from '../simulation/splashes'
+import { nextResolution, shouldDraw, WATCHED_DRAWS } from './pace'
 import { pickStop } from './pick'
 import { speakersOf } from './speakers'
 
@@ -62,7 +63,10 @@ export class SceneEngine {
   private visible = true
   private frame = 0
   private lastTime = 0
-  private skippedFrame = false
+  private size: SceneSize | null = null
+  /** The sharpest resolution this machine can follow: it only goes down, for as long as the scene lives. */
+  private sharpest = Infinity
+  private drawDurations: number[] = []
   private destroyed = false
 
   /**
@@ -200,12 +204,14 @@ export class SceneEngine {
    * @param size The box, measured by the page.
    */
   resize(size: SceneSize): void {
-    const { width, height, pixelRatio } = size
+    const { width, height } = size
     if (!width || !height) return
+    this.size = size
+    const pixelRatio = Math.min(size.pixelRatio, this.sharpest)
     const pixels = [Math.round(width * pixelRatio), Math.round(height * pixelRatio)] as const
     if (this.canvas.width !== pixels[0] || this.canvas.height !== pixels[1]) [this.canvas.width, this.canvas.height] = pixels
     const old = this.geometry
-    this.geometry = computeGeometry(size, this.options.stops.length)
+    this.geometry = computeGeometry({ ...size, pixelRatio }, this.options.stops.length)
     if (!this.simulation) this.simulation = createSimulation(this.geometry, this.goal, this.options.night ? 1 : 0)
     else if (!old || old.width !== width || old.spacing !== this.geometry.spacing) this.place(this.goal)
     // Settle the boat on the waves before the first picture.
@@ -289,22 +295,38 @@ export class SceneEngine {
   }
 
   /**
-   * One frame of the loop. At rest it draws every other frame.
+   * One frame of the display. The scene draws when its own pace says so, about 30 times a second at rest (Spec 04).
    * @param time The time of the frame, in milliseconds.
    */
   private tick(time: number): void {
     this.frame = 0
     if (this.destroyed || this.paused || this.reduced || !this.animated()) return
-    this.skippedFrame = !this.skippedFrame
-    if (!(isCalm(this.simulation!) && this.skippedFrame && this.lastTime)) {
-      // A slow frame still counts up to 100 ms, so a slow device keeps the crossing close to its real duration; a longer
-      // gap (a tab coming back) must not make the boat jump.
-      const seconds = this.lastTime ? Math.min(0.1, (time - this.lastTime) / 1000) : 0.016
-      this.lastTime = time
-      this.update(seconds)
-      this.paint()
-    }
     this.frame = requestAnimationFrame(next => this.tick(next))
+    const elapsed = time - this.lastTime
+    if (this.lastTime && !shouldDraw(elapsed, isCalm(this.simulation!))) return
+    // A slow frame still counts up to 100 ms, so a slow device keeps the crossing close to its real duration; a longer
+    // gap (a tab coming back) must not make the boat jump.
+    const seconds = this.lastTime ? Math.min(0.1, elapsed / 1000) : 0.016
+    this.lastTime = time
+    this.update(seconds)
+    const start = performance.now()
+    this.paint()
+    this.followMachine(performance.now() - start)
+  }
+
+  /**
+   * Lowers the resolution when the machine cannot draw the scene in time.
+   * @param duration How long the last draw took, in milliseconds.
+   */
+  private followMachine(duration: number): void {
+    this.drawDurations.push(duration)
+    if (this.drawDurations.length < WATCHED_DRAWS) return
+    const current = this.geometry!.pixelRatio
+    const next = nextResolution(this.drawDurations, current)
+    this.drawDurations = []
+    if (next === current) return
+    this.sharpest = next
+    this.resize(this.size!)
   }
 
   /**
