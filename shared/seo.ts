@@ -10,6 +10,14 @@ export const SITE_URL = 'https://arthurhamelin.fr'
  */
 export const OG_IMAGE = { fr: '/og/og-fr.png', en: '/og/og-en.png' } as const
 
+/**
+ * The sharing image of a project (Spec 29), drawn by assets/brand/build.py.
+ * @param id The project's id.
+ * @param lang The language.
+ * @returns The file's address.
+ */
+export const projectImage = (id: string, lang: Lang) => `/og/project-${id}-${lang}.png`
+
 /** A project of `projects.yaml`. */
 type Project = Content['projects']['projects'][number]
 
@@ -31,15 +39,23 @@ export interface PageView {
 }
 
 /**
- * The title and the description of a project or a step (Spec 29).
+ * The preview of a project or a step (Spec 29): a project has an image of its own, a step keeps the site's.
  * @param item The project or the step.
  * @param lang The language.
- * @returns The view's words.
+ * @param site What the site gives every view: his name, and its image when the build holds the files.
+ * @returns The view, without its address.
  */
-export function detailWords(item: Project | Step, lang: Lang): Pick<PageView, 'title' | 'description'> {
+export function detailView(item: Project | Step, lang: Lang, site: Pick<PageView, 'name' | 'image'>): Omit<PageView, 'path'> {
+  const name = item.title[lang]
   // Only a project's kind is a text; a step's is a word of the data model.
-  const title = typeof item.kind === 'object' ? `${item.title[lang]} — ${item.kind[lang]}` : item.title[lang]
-  return { title, description: item.summary?.[lang] ?? title }
+  if (typeof item.kind === 'string') return { ...site, title: name, description: item.summary?.[lang] ?? name }
+  const kind = item.kind?.[lang]
+  return {
+    ...site,
+    title: kind ? `${name} — ${kind}` : name,
+    description: item.summary?.[lang] ?? name,
+    image: site.image && { path: projectImage(item.id, lang), alt: `${kind ? `${name}, ${kind}` : name}. ${site.name}.` },
+  }
 }
 
 /**
