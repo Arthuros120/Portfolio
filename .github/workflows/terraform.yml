@@ -74,6 +74,8 @@ jobs:
       AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
       TF_VAR_image: ${{ vars.PRODUCTION_IMAGE }}
       TF_VAR_enable_private_area: ${{ vars.ENABLE_PRIVATE_AREA || 'false' }}
+      # A JSON object of environment variables; only the setup token, while a passkey is being registered (Spec 21).
+      TF_VAR_private_area_secrets: ${{ secrets.PRIVATE_AREA_SECRETS || '{}' }}
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
@@ -104,6 +106,35 @@ jobs:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
         with:
-          install_args: terraform tflint trivy
+          install_args: terraform node pnpm
       - run: terraform -chdir=environments/production init
+      # The tables change before the image that needs them starts (Spec 21): the database first, then the migrations of
+      # the version being deployed, then the rest. A migration that fails stops here, and the old image keeps running.
+      - name: Create or update the database
+        if: vars.ENABLE_PRIVATE_AREA == 'true'
+        run: terraform -chdir=environments/production apply -auto-approve -lock-timeout=5m -target=module.database
+      - name: Find the version to deploy
+        if: vars.ENABLE_PRIVATE_AREA == 'true'
+        id: version
+        run: |
+          version=${TF_VAR_image##*:}
+          echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::PRODUCTION_IMAGE has no version tag"; exit 1; }
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        if: vars.ENABLE_PRIVATE_AREA == 'true'
+        with:
+          ref: ${{ steps.version.outputs.tag }}
+          path: release
+      # The cloud key is of no use to the packages installed here: they never see it.
+      - name: Install what the migrations need
+        if: vars.ENABLE_PRIVATE_AREA == 'true'
+        env: { SCW_ACCESS_KEY: '', SCW_SECRET_KEY: '', AWS_ACCESS_KEY_ID: '', AWS_SECRET_ACCESS_KEY: '', TF_VAR_private_area_secrets: '' }
+        run: pnpm --dir ../release install --frozen-lockfile --prod --ignore-scripts
+      - name: Apply the migrations of that version
+        if: vars.ENABLE_PRIVATE_AREA == 'true'
+        run: |
+          url=$(terraform -chdir=environments/production output -raw migration_url)
+          echo "::add-mask::$url"
+          env -u SCW_ACCESS_KEY -u SCW_SECRET_KEY -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY -u TF_VAR_private_area_secrets \
+            MIGRATION_DATABASE_URL="$url" node ../release/server/database/migrate.ts
       - run: terraform -chdir=environments/production apply -auto-approve -lock-timeout=5m
