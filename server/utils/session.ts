@@ -2,7 +2,7 @@ import { createHash, randomBytes } from 'node:crypto'
 import { createError, getCookie, useRuntimeConfig } from 'nuxt/server'
 import type { RequestEvent } from 'nuxt/server'
 import { SESSION_IDLE_LENGTH } from '../../shared/admin/session'
-import { deleteOldSessions, insertSession, listOpenSessions, markRevoked, sessionById, updateSession } from '../repositories/sessions'
+import { insertSession, listOpenSessions, markRevoked, sessionById, updateSession } from '../repositories/sessions'
 import type { ListedSession, Session } from '../repositories/sessions'
 import { browserLabel, hashedAddress } from './clientAddress'
 
@@ -15,9 +15,6 @@ const SESSION_LENGTH = 12 * 60 * MINUTE
 /** How long a passkey check allows the sensitive actions. */
 const FRESH_LENGTH = 5 * MINUTE
 
-/** How long an ended session stays in the table. */
-const KEPT_LENGTH = 30 * 24 * 60 * MINUTE
-
 /**
  * Opens a session after a passkey check: a new row under a new random id, and the sealed cookie that names it.
  * @param event The request.
@@ -26,7 +23,6 @@ const KEPT_LENGTH = 30 * 24 * 60 * MINUTE
 export async function createSession(event: RequestEvent, passkeyId: string): Promise<void> {
   const now = Date.now()
   const id = randomBytes(32).toString('base64url')
-  await deleteOldSessions(new Date(now - KEPT_LENGTH))
   await insertSession({ id, passkeyId, expiresAt: new Date(now + SESSION_LENGTH), browser: browserLabel(event), ipHash: hashedAddress(event) })
   await replaceUserSession(event, { user: { sessionId: id } })
 }

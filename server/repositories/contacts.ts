@@ -144,8 +144,9 @@ export async function deleteContacts(transaction: Transaction, condition: SQL): 
     const without = (column: PgColumn) => sql`regexp_replace(${column}, ${pattern}, ${ERASED}, 'gi')`
     const theirs = transaction.select({ id: applicationContacts.applicationId }).from(applicationContacts).where(eq(applicationContacts.contactId, id))
     await transaction.update(applicationEvents).set({ note: without(applicationEvents.note) }).where(inArray(applicationEvents.applicationId, theirs))
+    // Not a change of the application: its own three years go on.
     await transaction.update(applications)
-      .set({ notes: without(applications.notes), nextAction: without(applications.nextAction), offerText: without(applications.offerText) }).where(inArray(applications.id, theirs))
+      .set({ notes: without(applications.notes), nextAction: without(applications.nextAction), offerText: without(applications.offerText), updatedAt: sql`${applications.updatedAt}` }).where(inArray(applications.id, theirs))
   }
   if (people.length) await transaction.delete(contacts).where(inArray(contacts.id, people.map(({ id }) => id)))
   return people.length

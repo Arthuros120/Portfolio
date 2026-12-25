@@ -32,3 +32,24 @@ resource "scaleway_container" "this" {
     }
   }
 }
+
+# The end of the retention of personal data (Spec 21): a container that sleeps has no clock of its own. The route answers
+# 404 to whoever does not hold the secret.
+resource "scaleway_container_trigger" "purge" {
+  count = var.enable_purge ? 1 : 0
+
+  container_id = scaleway_container.this.id
+  name         = "${var.name}-purge"
+  description  = "Deletes every night what is no longer kept."
+
+  destination_config {
+    http_path   = "/api/internal/purge"
+    http_method = "post"
+  }
+
+  cron {
+    schedule = "17 4 * * *"
+    timezone = "Europe/Paris"
+    headers  = { Authorization = "Bearer ${var.purge_secret}" }
+  }
+}

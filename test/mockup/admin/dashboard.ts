@@ -26,7 +26,7 @@ const DASHBOARD = {
     { ...named(5), step: { type: 'interview', date: '2027-01-06T10:00:00+01:00', format: 'video', contact: 'Dominique Leroy' } },
   ] },
   counts: { 'to-prepare': 3, 'sent': 5, 'answered': 1, 'interview': 1, 'offer': 0, 'closed': 4 },
-  mailsToday: 2, leaving: { contacts: [], moreContacts: 0, applications: 0, letters: 0 }, cvs: { builtOn: '2026-12-21', files: 8 }, objections: 1,
+  mailsToday: 2, leaving: { contacts: [], moreContacts: 0, applications: 0, letters: 0 }, isPurgeLate: false, cvs: { builtOn: '2026-12-21', files: 8 }, objections: 1,
 } as unknown as Dashboard
 
 const pairs: Pair[] = [

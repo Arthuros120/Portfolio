@@ -95,6 +95,10 @@
   &--done {
     color: var(--admin-success);
   }
+
+  &--warning {
+    color: var(--admin-warning);
+  }
 }
 
 // A field (mockup `.in`): in AdminField, or alone in a line of fields.

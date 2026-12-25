@@ -14,8 +14,9 @@ module "secrets" {
 
   path = "/portfolio-production"
   generated = {
-    NUXT_APP_SECRET  = 1
-    NUXT_IP_HASH_KEY = 1
+    NUXT_APP_SECRET   = 1
+    NUXT_IP_HASH_KEY  = 1
+    NUXT_PURGE_SECRET = 1
   }
   provided = merge(
     {
@@ -46,6 +47,8 @@ module "site" {
   image              = var.image
   canonical_host     = var.domain
   secret_environment = var.enable_private_area ? module.secrets[0].environment : {}
+  enable_purge       = var.enable_private_area
+  purge_secret       = var.enable_private_area ? module.secrets[0].environment["NUXT_PURGE_SECRET"] : ""
 }
 
 module "dns" {

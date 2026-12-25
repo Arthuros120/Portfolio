@@ -42,6 +42,8 @@ export interface Dashboard {
   cvs: { builtOn: string | null, files: number }
   /** What the retention deletes before the end of the month (Spec 21). */
   leaving: { contacts: { id: string, name: string }[], moreContacts: number, applications: number, letters: number }
+  /** Whether the nightly purge has not succeeded for two days. */
+  isPurgeLate: boolean
   /** How many people objected. */
   objections: number
 }
