@@ -20,6 +20,15 @@
       "x": 1360,
       "y": 920
     },
+    "AdminCandidatureMobile.dc.html": {
+      "expand": "fill",
+      "h": 1697,
+      "page": "prive",
+      "title": "Fiche d’une candidature, téléphone",
+      "w": 390,
+      "x": 470,
+      "y": 8786
+    },
     "AdminCandidatures.dc.html": {
       "expand": "fill",
       "h": 925,
@@ -28,6 +37,15 @@
       "w": 1280,
       "x": 0,
       "y": 920
+    },
+    "AdminCandidaturesMobile.dc.html": {
+      "expand": "fill",
+      "h": 1942,
+      "page": "prive",
+      "title": "Candidatures, téléphone",
+      "w": 390,
+      "x": 0,
+      "y": 8786
     },
     "AdminChargement.dc.html": {
       "expand": "fill",
@@ -47,6 +65,15 @@
       "x": 2720,
       "y": 1965
     },
+    "AdminContactMobile.dc.html": {
+      "expand": "fill",
+      "h": 1377,
+      "page": "prive",
+      "title": "Fiche d’un contact, téléphone",
+      "w": 390,
+      "x": 940,
+      "y": 8786
+    },
     "AdminContacts.dc.html": {
       "expand": "fill",
       "h": 925,
@@ -64,6 +91,15 @@
       "w": 1280,
       "x": 1360,
       "y": 3010
+    },
+    "AdminErreur.dc.html": {
+      "expand": "fill",
+      "h": 1838,
+      "page": "prive",
+      "title": "Erreurs : session terminée, requête échouée, envoi refusé",
+      "w": 1280,
+      "x": 1360,
+      "y": 6828
     },
     "AdminLettre.dc.html": {
       "expand": "fill",
@@ -83,6 +119,15 @@
       "x": 2720,
       "y": 0
     },
+    "AdminLettreMobile.dc.html": {
+      "expand": "fill",
+      "h": 3145,
+      "page": "lettres",
+      "title": "Écrire une lettre, téléphone",
+      "w": 390,
+      "x": 4080,
+      "y": 0
+    },
     "AdminLettres.dc.html": {
       "expand": "fill",
       "h": 870,
@@ -100,6 +145,15 @@
       "w": 1280,
       "x": 0,
       "y": 3010
+    },
+    "AdminMailMobile.dc.html": {
+      "expand": "fill",
+      "h": 3091,
+      "page": "prive",
+      "title": "Rédiger un e-mail, téléphone",
+      "w": 390,
+      "x": 1410,
+      "y": 8786
     },
     "AdminMobile.dc.html": {
       "expand": "fill",
@@ -145,6 +199,15 @@
       "w": 1280,
       "x": 1830,
       "y": 0
+    },
+    "AdminVide.dc.html": {
+      "expand": "fill",
+      "h": 1383,
+      "page": "prive",
+      "title": "Candidatures le premier jour, et les listes vides",
+      "w": 1280,
+      "x": 2720,
+      "y": 6828
     },
     "Ascenseur.dc.html": {
       "expand": "fill",
@@ -470,6 +533,15 @@
       "x": 2720,
       "y": 0
     },
+    "Installation.dc.html": {
+      "expand": "fill",
+      "h": 1477,
+      "page": "prive",
+      "title": "Installation : créer la clé d’accès",
+      "w": 1280,
+      "x": 0,
+      "y": 6828
+    },
     "Legal.dc.html": {
       "expand": "fill",
       "h": 2556,
@@ -512,6 +584,15 @@
       "w": 760,
       "x": 840,
       "y": 1520
+    },
+    "MailCandidature.dc.html": {
+      "expand": "fill",
+      "h": 2023,
+      "page": "mails",
+      "title": "E-mail « candidature », et le pied selon le type",
+      "w": 760,
+      "x": 3360,
+      "y": 0
     },
     "MailMerci.dc.html": {
       "expand": "fill",
@@ -839,6 +920,14 @@
       "x": 4560,
       "y": 0
     },
+    "n12": {
+      "fill": "blue",
+      "page": "prive",
+      "text": "Écrans ajoutés le 25/12/2026 pour que rien ne s’invente pendant le code (issue 221) : l’installation, les erreurs, le premier jour, et quatre écrans sur téléphone. Une planche à plusieurs états commence par le vrai écran, à sa taille ; les autres états sont en annexe, sous la ligne en pointillés, à leur taille réelle. Sur téléphone, le menu s’ouvre par le bouton en haut à droite, comme sur le tableau de bord. Candidatures, contacts et entreprises : tout est inventé.",
+      "w": 420,
+      "x": 4080,
+      "y": 6828
+    },
     "n2": {
       "fill": "blue",
       "page": "etats",
@@ -866,15 +955,15 @@
     "n5": {
       "fill": "blue",
       "page": "mails",
-      "text": "E-mails de démarchage (Spec 22). Trois modèles dessinés : premier contact, relance, merci, chacun en français et en anglais ; depuis le 22/12 chaque e-mail appartient à une candidature (Spec 28), et un quatrième modèle, « candidature », répond à une offre avec le CV joint (pas encore dessiné). Une colonne de 600 px, un seul bouton, aucun pixel de suivi. Le pied dessiné ici dit qui écrit, d’où vient l’adresse et comment s’opposer (son lien ouvre la page d’opposition, qui demande une confirmation) : c’est le pied complet, celui d’une offre de mission freelance. Proposé dans la spec, à confirmer : une candidature spontanée le garde sans le SIRET, une réponse à une offre n’a qu’une signature. Décidé le 21/12 : ils partent d’une boîte à part chez OVHcloud, avec une adresse à la racine du domaine que reçoit iCloud, et les réponses arrivent sur ton adresse de contact. L’expéditeur des planches, bonjour@arthurhamelin.fr, est l’adresse que tu as choisie. Outil choisi le 21/12 : nuxt-email-renderer, MJML en repli si le test dans Outlook échoue ; les deux comparatifs sont dans la spec. Le destinataire est inventé pour la maquette.",
+      "text": "E-mails de démarchage (Spec 22). Quatre modèles dessinés : candidature (ajouté le 25/12), premier contact, relance, merci, chacun en français et en anglais ; depuis le 22/12 chaque e-mail appartient à une candidature (Spec 28). Le modèle « candidature » répond à une offre : le texte de la lettre dans le message, le CV joint. Une colonne de 600 px, un seul bouton, aucun pixel de suivi. Le pied dessiné ici dit qui écrit, d’où vient l’adresse et comment s’opposer (son lien ouvre la page d’opposition, qui demande une confirmation) : c’est le pied complet, celui d’une offre de mission freelance. Proposé dans la spec, à confirmer : une candidature spontanée le garde sans le SIRET, une réponse à une offre n’a qu’une signature. Les trois pieds sont dessinés sous la planche « candidature ». Décidé le 21/12 : ils partent d’une boîte à part chez OVHcloud, avec une adresse à la racine du domaine que reçoit iCloud, et les réponses arrivent sur ton adresse de contact. L’expéditeur des planches, bonjour@arthurhamelin.fr, est l’adresse que tu as choisie. Outil choisi le 21/12 : nuxt-email-renderer, MJML en repli si le test dans Outlook échoue ; les deux comparatifs sont dans la spec. Le destinataire est inventé pour la maquette.",
       "w": 420,
-      "x": 3360,
+      "x": 4200,
       "y": 0
     },
     "n6": {
       "fill": "blue",
       "page": "prive",
-      "text": "Espace privé (Spec 21). Pour toi seul, en français, sans mot de passe : une clé d’accès (Touch ID, Face ID). Ta demande du 22/12 : c’est d’abord l’outil pour suivre tes candidatures (Spec 28), et le contact, l’e-mail, la lettre et le CV se rangent sous chaque candidature. Sept écrans : tableau de bord, candidatures, carnet de contacts, lettres, CV, ressources, sécurité. Ta demande du 24/12 : « Ressources » réunit tous tes fichiers à télécharger (kit de marque, cartes de visite, CV, illustrations du site) : Spec 30, dernière planche. Chaque e-mail est relu, puis confirmé avec la clé d’accès avant de partir ; 20 par jour au plus. À trancher : la base de données en veille (gratuit, quelques secondes d’attente après une pause : planche « la base se réveille ») ou gardée éveillée (payant). Candidatures, contacts et entreprises : tout est inventé.",
+      "text": "Espace privé (Spec 21). Pour toi seul, en français, sans mot de passe : une clé d’accès (Touch ID, Face ID). Ta demande du 22/12 : c’est d’abord l’outil pour suivre tes candidatures (Spec 28), et le contact, l’e-mail, la lettre et le CV se rangent sous chaque candidature. Sept écrans : tableau de bord, candidatures, carnet de contacts, lettres, CV, ressources, sécurité. Ta demande du 24/12 : « Ressources » réunit tous tes fichiers à télécharger (kit de marque, cartes de visite, CV, illustrations du site) : Spec 30, dernière planche. Chaque e-mail est relu, puis confirmé avec la clé d’accès avant de partir ; 20 par jour au plus. À trancher : la base de données en veille (gratuit, quelques secondes d’attente après une pause : planche « la base se réveille ») ou gardée éveillée (payant). Ajoutés le 25/12, en bas de la page : l’installation, les erreurs, le premier jour et quatre écrans sur téléphone (l’éditeur de lettre sur téléphone est sur la page « V2 : lettres »). Candidatures, contacts et entreprises : tout est inventé.",
       "w": 420,
       "x": 4550,
       "y": 0
@@ -898,9 +987,9 @@
     "n9": {
       "fill": "blue",
       "page": "lettres",
-      "text": "Lettres de motivation (Spec 26). Ta demande du 22/12. Une lettre d’une page par candidature, dans les deux styles des CV, en français ou en anglais. Elle arrive préremplie : ton parcours vient de content/*.yaml, l’entreprise et le destinataire de la fiche du contact, le reste de tes paragraphes types. Entre crochets, le seul paragraphe à écrire à chaque fois : ta motivation. Elle ne part pas du site : tu l’exportes en PDF par la fenêtre d’impression du navigateur. Ni téléphone, ni adresse postale, comme sur les CV. Ton choix du 22/12 : le premier jet proposé par une IA, que tu relis avant tout export (troisième planche) ; tes paragraphes types restent pour écrire sans elle. À confirmer : le fournisseur et le budget. Le destinataire est inventé pour la maquette.",
+      "text": "Lettres de motivation (Spec 26). Ta demande du 22/12. Une lettre d’une page par candidature, dans les deux styles des CV, en français ou en anglais. Elle arrive préremplie : ton parcours vient de content/*.yaml, l’entreprise et le destinataire de la fiche du contact, le reste de tes paragraphes types. Entre crochets, le seul paragraphe à écrire à chaque fois : ta motivation. Elle ne part pas du site : tu l’exportes en PDF par la fenêtre d’impression du navigateur. Ni téléphone, ni adresse postale, comme sur les CV. Ton choix du 22/12 : le premier jet proposé par une IA, que tu relis avant tout export (troisième planche) ; tes paragraphes types restent pour écrire sans elle. À confirmer : le fournisseur et le budget. Ajouté le 25/12 : l’éditeur sur téléphone. Le destinataire est inventé pour la maquette.",
       "w": 420,
-      "x": 4080,
+      "x": 4550,
       "y": 0
     },
     "t1": {
@@ -972,6 +1061,7 @@
     "MailMobile.dc.html",
     "Opposition.dc.html",
     "OppositionFaite.dc.html",
+    "MailCandidature.dc.html",
     "Connexion.dc.html",
     "ConnexionMobile.dc.html",
     "AdminTableau.dc.html",
@@ -987,6 +1077,13 @@
     "AdminCV.dc.html",
     "AdminSecurite.dc.html",
     "AdminRessources.dc.html",
+    "Installation.dc.html",
+    "AdminErreur.dc.html",
+    "AdminVide.dc.html",
+    "AdminCandidaturesMobile.dc.html",
+    "AdminCandidatureMobile.dc.html",
+    "AdminContactMobile.dc.html",
+    "AdminMailMobile.dc.html",
     "CvSite.dc.html",
     "CvSiteComplet1.dc.html",
     "CvSiteComplet2.dc.html",
@@ -1001,6 +1098,7 @@
     "LettreSite.dc.html",
     "LettreSobre.dc.html",
     "LettreAnglais.dc.html",
+    "AdminLettreMobile.dc.html",
     "Ascenseur.dc.html",
     "AscenseurMobile.dc.html",
     "AscenseurEtats.dc.html",

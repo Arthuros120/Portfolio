@@ -1,4 +1,4 @@
-# Site mockup V2 (2026-12-21; cover letters, applications and link previews added on 2026-12-22; finishing touches, resources screen and review of the controls of 2026-12-24)
+# Site mockup V2 (2026-12-21; cover letters, applications and link previews added on 2026-12-22; finishing touches, resources screen and review of the controls of 2026-12-24; the screens that were missing, 2026-12-25)
 
 Visual reference of the V2 (Lot 2): loading skeletons, outreach e-mails, the private area, the generated CVs, the cover letters,
 the boat scrollbar and the link previews. Live canvas: <https://claude.ai/artifact/H7hirMR3wGDJZhcPorkUjW> (private to Arthur). The behaviour is in
@@ -6,6 +6,7 @@ Specs 21 to 26 and 28 to 30. The brand kit (Spec 27) has no board of its own on 
 
 Status: **validated by Arthur on 2026-12-24** (`docs/specs/README.md`: decision 95 for the V2 as planned, decision 100 for
 the resources screen and the review of the controls; the earlier decisions are 66, 69 to 74, 78 to 80, 82 and 90 to 92).
+The nine boards of 2026-12-25 (the screens that were missing, decision 101) are drawn and **wait for his validation**.
 His open calls are in the open topics of that README. Choices marked **Recommendation (V2)** in the specs are the specs'
 own: follow them unless he says otherwise.
 
@@ -16,17 +17,17 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
 | Page of the canvas | Boards | Spec |
 |---|---|---|
 | V2 : chargement | `Chargement`, `ChargementSombre`, `ChargementMobile` | 24 |
-| V2 : e-mails | `MailPremierContact`, `MailRelance`, `MailMerci`, `MailTexte`, `MailSombre`, `MailAnglais`, `MailMobile`, `Opposition`, `OppositionFaite` | 22 |
-| V2 : espace privé | `Connexion`, `ConnexionMobile`, `AdminTableau`, `AdminSombre`, `AdminCandidatures`, `AdminCandidature`, `AdminContacts`, `AdminChargement`, `AdminContact`, `AdminMail`, `AdminEnvoi`, `AdminMobile`, `AdminCV`, `AdminSecurite`, `AdminRessources` | 21, 22, 23, 28, 30 |
+| V2 : e-mails | `MailPremierContact`, `MailRelance`, `MailMerci`, `MailTexte`, `MailSombre`, `MailAnglais`, `MailMobile`, `MailCandidature`, `Opposition`, `OppositionFaite` | 22 |
+| V2 : espace privé | `Connexion`, `ConnexionMobile`, `AdminTableau`, `AdminSombre`, `AdminCandidatures`, `AdminCandidature`, `AdminContacts`, `AdminChargement`, `AdminContact`, `AdminMail`, `AdminEnvoi`, `AdminMobile`, `AdminCV`, `AdminSecurite`, `AdminRessources`, `Installation`, `AdminErreur`, `AdminVide`, `AdminCandidaturesMobile`, `AdminCandidatureMobile`, `AdminContactMobile`, `AdminMailMobile` | 21, 22, 23, 28, 30 |
 | V2 : CV | `CvSite`, `CvSiteComplet1`, `CvSiteComplet2`, `CvAts`, `CvAtsComplet1`, `CvAtsComplet2`, `CvAtsComplet3`, `EtatCV` | 16, 23 |
-| V2 : lettres | `AdminLettres`, `AdminLettre`, `AdminLettreIA`, `LettreSite`, `LettreSobre`, `LettreAnglais` | 21, 26 |
+| V2 : lettres | `AdminLettres`, `AdminLettre`, `AdminLettreIA`, `AdminLettreMobile`, `LettreSite`, `LettreSobre`, `LettreAnglais` | 21, 26 |
 | V2 : ascenseur | `Ascenseur`, `AscenseurMobile`, `AscenseurEtats`, `AscenseurChoix` | 12, 25 |
 | V2 : partage | `PartageImages`, `PartageApercus`, `PartageProjet`, `PartageGoogle`, `PartagePrive` | 15, 27, 29 |
 | Système de design (existing page, one board added) | `Couleurs` | 12 |
 | États et fenêtres (existing page, two boards added) | `EtatProjets`, `MobileProjets` | 05 |
 
-- `boards/`: the 53 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
-  whole V2 canvas (87 boards, 11 pages, the notes). Open a board in a browser to look at it.
+- `boards/`: the 62 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
+  whole V2 canvas (96 boards, 11 pages, the notes). Open a board in a browser to look at it.
 - The 34 boards of the site are not duplicated here: `../boards/` holds them as of version 10. On the canvas they are
   those of version 11, unchanged but for four texts of the legal page, brought in line with decisions taken since (the
   language cookie is named `lang` and lasts one year; the host is Scaleway SAS, with no known phone number). The scene
@@ -81,6 +82,43 @@ on déplie les projets”, “revois si les outils sont dans les bonne catégori
 - The boards of the site are one template: the four changes are the same exact text replacements in each of them, on the
   canvas and in `../boards/` (which holds them, as before; only the two new boards are added here).
 
+## Screens the mockup did not show yet (2026-12-25, issue 221)
+
+Arthur started the development of the V2 on 2026-12-25 (“Commence le développement de la V2”). The specs described states
+that no board showed; they are drawn before the code so that no screen is invented while coding (README decision 101).
+**Drawn, waiting for Arthur’s validation.** Nothing is redrawn: each board is cut from the existing ones.
+
+A board that shows several states starts with the real screen, at its size, in its main state (`data-mockup="screen"`,
+with a fixed height); the other states follow in an annex under a dashed line (`data-mockup="annex"`), at their real
+size. The annex and the “maquette” notes are not part of the screen: leave them out when a screen is compared with its board.
+
+- **`Installation`** (screen: 1280 × 860): `/admin/setup` (Spec 21, flow 1). The layout of the sign-in screen, one field
+  for the token, one button. Annex: the refusal (one sentence, which does not say why) and the passkey created (remove
+  the token from the container, add a second passkey, go to the sign-in screen).
+- **`AdminErreur`** (screen: 1280 × 800): the session ends while a sheet is being edited. The sign-in opens over the
+  screen, the fields keep what was typed, and the save leaves again afterwards. Annex: a failed load (one block in place
+  of the content, the menu and the title stay), a failed save (said under its field), a refused send (above the send
+  buttons, the mail stays a draft) and one sentence for each reason of Spec 22.
+- **`AdminVide`** (screen: 1280 × 800): “Candidatures” on the first day. Neither search nor filters while there is
+  nothing to filter, the quick add, and the shared empty piece: the boat at the dock (the drawing at the bottom of the
+  menu), one sentence, at most one button. The menu shows no count at zero. Annex: the empty contacts and letters, a
+  search with no result (no drawing, the toolbar stays), the two lists of the dashboard on the first day.
+- **`MailCandidature`**: the template `application`. Subject and first line carry the job and the reference of the
+  offer; the body is the text of the letter (the motivation stays in brackets on the board, as on the letter boards);
+  “En bref” is switched off because the letter says the same; the CV is attached and its link stays. Under the mail, the
+  footer of each kind of application: an answer to an offer (legal notice only), a spontaneous application (source of
+  the address, objection link), a freelance mission (status and SIRET added).
+- **Phone boards (390 px):** one column, the top bar of `AdminMobile`, the actions in a grid under the title, no
+  keyboard hint.
+  - `AdminCandidaturesMobile`: the table becomes one card per application, the titles of the columns as labels, the
+    whole card a link; the filters on one scrolling line; the quick add under the list.
+  - `AdminCandidatureMobile`, `AdminContactMobile`: the blocks of the computer board, one under the other, in the same order.
+  - `AdminMailMobile`: the fields, then the rendering opened on “Téléphone”, then the checks and the send buttons: he
+    reads before he sends. The four templates sit on two rows.
+  - `AdminLettreMobile`: the fields, the facts to insert, the whole page in small, then the checks and the export.
+- On the canvas: seven boards at the bottom of “V2 : espace privé”, `MailCandidature` at the end of the first row of
+  “V2 : e-mails”, `AdminLettreMobile` on “V2 : lettres”. `canvas.json` lists 96 boards.
+
 ## Reading the boards
 
 - People, companies and addresses in the private area and in the e-mails are **made up** (`Entreprise A`,
@@ -91,7 +129,8 @@ on déplie les projets”, “revois si les outils sont dans les bonne catégori
   address, no birth date (Spec 23). The headline and the spoken languages are placeholders, to be provided in `cv.yaml`.
 - The mail footer shows `[statut]` and `[SIRET]`: both come from `legal.yaml` at send time. The mail boards were drawn on
   2026-12-21 and still show that first footer on every e-mail; since Spec 28 the footer follows the kind of the
-  application (Spec 22, “Law”), and the template `application` (answer to an offer, CV attached) is not drawn yet.
+  application (Spec 22, “Law”). The template `application` (answer to an offer, CV attached) is drawn since 2026-12-25
+  (`MailCandidature`), with the footer of each kind of application under it.
 - **The private area as a tool to apply (Spec 28, added on 2026-12-22 at Arthur's request, decision 79).** The menu gains
   “Candidatures” on every board of the area. `AdminCandidatures` is the list (filters by status, quick add in one line),
   `AdminCandidature` the sheet of one application: the offer, how it left and the documents, the trail of its steps. The
