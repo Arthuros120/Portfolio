@@ -1,6 +1,6 @@
 import en from '../../i18n/locales/mail.en.json'
 import fr from '../../i18n/locales/mail.fr.json'
-import { footerFor, objectionPath } from '../../shared/admin/mails'
+import { footerFor, MAIL_BOUNDS, objectionPath } from '../../shared/admin/mails'
 import type { MailData, MailLanguage, MailTemplate } from '../../shared/admin/mails'
 import type { Content } from '../../shared/content/schemas'
 import { isCurrent, orderedSteps } from '../../shared/content/steps'
@@ -69,6 +69,26 @@ export function briefFacts(content: MailContent, language: MailLanguage): MailFa
       : []),
     { label: words.tools, value: tools.join(', '), file: 'skills.yaml' },
   ]
+}
+
+/**
+ * Proposes the subjects that name the job; the others are his to write. One that is too long is left out, not cut.
+ * @param language The language of the e-mail.
+ * @param application The application.
+ * @param application.jobTitle Its job.
+ * @param application.offerReference The reference of the offer.
+ * @returns The subjects, by template.
+ */
+export function proposedSubjects(language: MailLanguage, { jobTitle: job, offerReference: reference }: { jobTitle: string, offerReference: string | null }): Partial<Record<MailTemplate, string>> {
+  const words = WORDS[language].subjects
+  const [withReference, plain, followUp] = [reference ? fill(words.applicationWithReference, { job, reference }) : '', fill(words.application, { job }), fill(words['follow-up'], { job })]
+  /**
+   * Keeps the first subject that fits.
+   * @param subjects The subjects, the best first.
+   * @returns The subject, or undefined.
+   */
+  const fitting = (...subjects: string[]) => subjects.find(subject => subject && subject.length <= MAIL_BOUNDS.subject)
+  return { 'application': fitting(withReference, plain), 'follow-up': fitting(followUp) }
 }
 
 /** How a source starts when it already completes “votre adresse …”: “sur l’offre publiée par…”. */

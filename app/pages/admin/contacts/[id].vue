@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { ContactExport, ContactSheet } from '#shared/admin/contactRows'
 
-// Everything about one person (Specs 21 and 22; mockup V2 boards AdminContact and AdminContactMobile). “Écrire” and
-// “Lettre” come with the e-mails (issue 250) and the letters (issue 253).
+// Everything about one person (Specs 21 and 22; mockup V2 boards AdminContact and AdminContactMobile). “Lettre” comes with
+// the letters (issue 253).
 const { id } = defineProps<{ id: string }>()
 const words = useAdminDate()
 const { t, day } = words
@@ -10,6 +10,9 @@ const { request } = useAdminArea()
 const { data: sheet, state, isUnknown, load } = useAdminData<ContactSheet>(() => `contacts/${encodeURIComponent(id)}`)
 const name = computed(() => sheet.value ? `${sheet.value.firstName} ${sheet.value.lastName}` : '')
 const latest = computed(() => sheet.value?.applications[0])
+// An e-mail belongs to an application: somebody met without one has none to write from.
+const composer = computed(() => latest.value && composerPath(latest.value.id, id))
+defineShortcuts({ e: () => void (composer.value && navigateTo(composer.value)) })
 const lines = computed(() => sheet.value ? historyLines(sheet.value, new Date(), words) : [])
 
 const isEditing = ref(false)
@@ -51,6 +54,14 @@ async function remove() {
       v-if="sheet"
       #actions
     >
+      <AdminButton
+        v-if="composer"
+        look="primary"
+        icon="mail"
+        shortcut="E"
+        :to="composer"
+        :label="t('admin.write')"
+      />
       <AdminButton
         icon="download"
         :label="t('admin.contacts.sheet.export')"
@@ -103,6 +114,14 @@ async function remove() {
         >
           <template #action="{ line }">
             <AdminButton
+              v-if="line.compose"
+              small
+              icon="send"
+              :to="line.compose"
+              :label="t('admin.applications.step.prepare')"
+            />
+            <AdminButton
+              v-else
               small
               icon="briefcase"
               :to="line.to"

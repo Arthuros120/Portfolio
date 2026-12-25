@@ -4,6 +4,7 @@ import { cvEntries } from './cv'
 import { applicationEntries } from './admin/applications'
 import { contactEntries } from './admin/contacts'
 import { letterEntries } from './admin/letters'
+import { composerEntries } from './admin/mails'
 import { mailEntries } from './mails'
 import { dashboardEntries } from './admin/dashboard'
 import type { Property } from './measure'
@@ -67,4 +68,4 @@ export interface Entry {
 }
 
 /** Every screen compared with its board. The boards without an entry are reported by `coverage.spec.ts`. */
-export const manifest: Entry[] = [...pages, ...objection, ...home, ...windows, ...adminEntries, ...cvEntries, ...applicationEntries, ...contactEntries, ...letterEntries, ...dashboardEntries, ...mailEntries]
+export const manifest: Entry[] = [...pages, ...objection, ...home, ...windows, ...adminEntries, ...cvEntries, ...applicationEntries, ...contactEntries, ...letterEntries, ...dashboardEntries, ...composerEntries, ...mailEntries]

@@ -15,6 +15,8 @@ const props = withDefaults(defineProps<{
   error?: string
   /** Shows "Réessayer" beside the error. */
   retryable?: boolean
+  /** The slot holds several controls, which name themselves: the label is a plain title. */
+  group?: boolean
 }>(), { hint: undefined, type: 'text', rows: undefined, limit: undefined, error: undefined })
 const emit = defineEmits<{ retry: [] }>()
 // A class goes to the frame; everything else to the control.
@@ -31,7 +33,10 @@ const hasCounter = computed(() => !!props.limit && model.value.length > props.li
     :class="$attrs.class"
   >
     <span class="field__head">
-      <label :for="id">{{ label }}</label>
+      <component
+        :is="group ? 'span' : 'label'"
+        :for="group ? undefined : id"
+      >{{ label }}</component>
       <span
         v-if="hasCounter"
         class="field__counter"

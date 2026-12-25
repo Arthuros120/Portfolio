@@ -60,6 +60,8 @@ export interface ApplicationStep {
   note: string | null
   /** An e-mail sent from the area made it. */
   isByMail: boolean
+  /** That e-mail. */
+  mailId?: string | null
 }
 
 /** Everything about one application. */

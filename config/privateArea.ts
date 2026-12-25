@@ -55,6 +55,8 @@ export const privateAreaRules: NonNullable<NuxtConfig['routeRules']> = {
   '/opposition/**': objectionRules,
   '/en/opposition/**': objectionRules,
   '/api/admin/**': { headers, security: limit(600) },
+  // Sending, testing, reading again: a day holds twenty e-mails.
+  '/api/admin/mails/**': { security: limit(60) },
   // Called once a day by the timer of Scaleway, with its own secret.
   '/api/internal/**': { headers, security: limit(20) },
   // Ten tries: each one takes two requests, the challenge and its answer.

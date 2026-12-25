@@ -1,4 +1,5 @@
 {
+  "subjects": { "application": "Candidature : {job}", "applicationWithReference": "Candidature : {job} (réf. {reference})", "follow-up": "Ma candidature : {job}" },
   "greeting": "Bonjour {name},",
   "thanks": "Merci, {name} !",
   "offer": "Votre offre : {job}",
