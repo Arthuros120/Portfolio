@@ -1,0 +1,15 @@
+# PostgreSQL for development, with made-up data only: `docker compose up -d`, then `pnpm db:migrate` and `pnpm db:seed`.
+# Same major version in CI (checks.yml). To compare with `select version()` once the Scaleway database exists.
+services:
+  database:
+    image: postgres:16-alpine
+    # This machine only: the password is public.
+    ports: ['127.0.0.1:5432:5432']
+    environment:
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: portfolio
+      POSTGRES_DB: portfolio
+    volumes: ['database:/var/lib/postgresql/data']
+
+volumes:
+  database:
