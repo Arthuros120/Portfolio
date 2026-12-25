@@ -12,7 +12,7 @@ export type LetterCopyRefusal = 'bracket' | 'motivation' | 'unread'
 export interface MailLetter {
   id: string
   language: Language
-  /** Its paragraphs, separated by an empty line. */
+  /** Its paragraphs, separated by an empty line; empty while they cannot be copied. */
   message: string
   refusal: LetterCopyRefusal | null
 }
@@ -44,13 +44,17 @@ export const letterMessage = (paragraphs: string[]): string => paragraphs.map(te
  */
 const onOneLine = (text: string): string => text.replace(/\s+/g, ' ').trim()
 
+/** The length from which a paragraph is not in a message by chance, in characters. */
+const TELLING_LENGTH = 40
+
 /**
- * Says whether a message holds the text of a letter. He may change it once copied: one paragraph left as it was is enough.
+ * Says whether a message holds the text of a letter. He may change it once copied: one paragraph left as it was is enough,
+ * unless it is a few words that any e-mail could hold.
  * @param message The message.
  * @param paragraphs The paragraphs of the letter.
  * @returns Whether the letter left with it.
  */
 export function carriesLetter(message: string, paragraphs: string[]): boolean {
   const sent = onOneLine(message)
-  return paragraphs.map(onOneLine).some(text => !!text && sent.includes(text))
+  return paragraphs.map(onOneLine).some(text => text.length >= TELLING_LENGTH && sent.includes(text))
 }

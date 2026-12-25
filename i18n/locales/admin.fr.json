@@ -769,6 +769,8 @@
       "editor": {
         "title": "Lettre",
         "titleFor": "Lettre pour {company}",
+        "stale": "Cette lettre a changé ailleurs. Ce que tu viens de taper n’est pas enregistré : copie-le si tu y tiens, puis recharge la lettre.",
+        "reload": "Recharger la lettre",
         "what": "la lettre",
         "company": "Entreprise",
         "job": "Poste",
@@ -829,6 +831,7 @@
         "back": "Retour à la lettre",
         "print": "Imprimer",
         "hint": "Dans la fenêtre d’impression, choisis « Enregistrer au format PDF ». Si une date ou une adresse apparaît en haut ou en bas, décoche « En-têtes et pieds de page ».",
+        "draft": "Cette lettre est encore un brouillon : imprime-la depuis l’éditeur.",
         "blocked": "Cette lettre n’est pas prête à partir : l’éditeur dit ce qui manque."
       },
       "sending": {

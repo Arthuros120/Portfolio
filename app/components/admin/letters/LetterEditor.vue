@@ -7,11 +7,12 @@ import { inLine } from '#shared/cv/words'
 // A letter and its real page, side by side (Spec 26; mockup V2 board AdminLettre). On a phone, the page then the checks
 // come after the fields and the facts (board AdminLettreMobile).
 const { letter } = defineProps<{ letter: OpenedLetter }>()
+const emit = defineEmits<{ reload: [] }>()
 const words = useAdminDate()
 const { t } = words
 const { request } = useAdminArea()
 const isPhone = useIsPhone()
-const { draft, standing, hasFailed, flush, save, discard } = useLetterEditor(letter)
+const { draft, standing, hasFailed, isStale, flush, save, discard } = useLetterEditor(letter)
 
 const sender = computed(() => letter.sender[draft.language])
 const date = computed(() => letterMoment(standing.value, new Date()))
@@ -45,6 +46,12 @@ const sentOn = ref(dayField())
 /** Notes the day he sent the letter. */
 async function markSent() {
   standing.value = await request<LetterStanding>(`letters/${letter.id}/sent`, { method: 'POST', body: { sentAt: momentOf(sentOn.value) } })
+}
+
+/** Reads the letter again, without what could not be saved. */
+function reload() {
+  discard()
+  emit('reload')
 }
 
 /** Deletes the letter, then goes back to the list. */
@@ -90,11 +97,11 @@ async function remove() {
           v-if="hasFailed"
           class="editor__failure"
         >
-          <AdminMessage :text="t('admin.letters.editor.failure')" />
+          <AdminMessage :text="t(`admin.letters.editor.${isStale ? 'stale' : 'failure'}`)" />
           <AdminButton
             small
-            :label="t('admin.retry')"
-            @click="save"
+            :label="t(isStale ? 'admin.letters.editor.reload' : 'admin.retry')"
+            @click="isStale ? reload() : save()"
           />
         </div>
         <LetterFields

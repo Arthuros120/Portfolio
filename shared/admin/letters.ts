@@ -25,8 +25,16 @@ export const letterDraft = z.strictObject({
   closing: typedText(LETTER_BOUNDS.closing),
 })
 
+/** A save: the text, and the change of the letter it was typed over. */
+export const letterSaving = letterDraft.extend({ readAt: z.iso.datetime().transform(moment => new Date(moment)) })
+
+/** No letter of this site is older: anything before is a mistake. */
+const FIRST_DAY = new Date('2026-01-01T00:00:00Z')
+
 /** The day he sent a letter himself. */
-export const letterSending = z.strictObject({ sentAt: z.coerce.date().refine(date => date <= new Date(), 'In the future') })
+export const letterSending = z.strictObject({
+  sentAt: z.iso.datetime().transform(moment => new Date(moment)).refine(date => date >= FIRST_DAY && date <= new Date(), 'Not a possible day'),
+})
 
 /** What the list is asked: a state, words of the job or of the company, and where the previous page ended. */
 export const letterFilter = z.strictObject({

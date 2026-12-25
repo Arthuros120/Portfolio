@@ -11,7 +11,9 @@ const { data: letter, state, isUnknown, load } = useAdminData<OpenedLetter>(() =
   <AdminUnknown v-if="isUnknown" />
   <LetterEditor
     v-else-if="letter"
+    :key="letter.updatedAt"
     :letter="letter"
+    @reload="load"
   />
   <AdminPage
     v-else

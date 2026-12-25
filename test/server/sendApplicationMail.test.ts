@@ -225,7 +225,7 @@ describe('a sending', () => {
 })
 
 describe('the text of the letter', () => {
-  const paragraphs = ['Je vous écris\nau sujet du poste.', '', 'Votre équipe me plaît.', '']
+  const paragraphs = ['Je vous écris\nau sujet du poste de chef de projet.', '', 'Votre équipe me plaît.', '']
   /**
    * Gives a letter to the offer.
    * @param changes What differs from a letter that is ready.
@@ -241,19 +241,19 @@ describe('the text of the letter', () => {
 
   it('is offered to the composer, once it is ready to leave', async () => {
     const id = await addLetter()
-    const offered = { id, language: 'fr', message: 'Je vous écris\nau sujet du poste.\n\nVotre équipe me plaît.', refusal: null }
+    const offered = { id, language: 'fr', message: 'Je vous écris\nau sujet du poste de chef de projet.\n\nVotre équipe me plaît.', refusal: null }
     expect((await call<Composer>('open', offer)).body.letter).toEqual(offered)
     for (const [refusal, changes] of [
       ['bracket', { paragraphs: ['Chez [entreprise].', '', 'Oui.', ''] }], ['motivation', { paragraphs: ['Oui.', '', ' ', ''] }], ['unread', { draftedByModel: true }],
     ] as const) {
       await addLetter({ ...changes, paragraphs: 'paragraphs' in changes ? [...changes.paragraphs] : paragraphs })
-      expect((await call<Composer>('open', offer)).body.letter).toMatchObject({ refusal })
+      expect((await call<Composer>('open', offer)).body.letter).toMatchObject({ refusal, message: '' })
     }
   })
 
   it.each([
-    ['sent', 'Je vous écris au sujet du poste.\n\nUne autre fin.'],
-    ['draft', 'Rien de la lettre.'],
+    ['sent', 'Je vous écris au sujet du poste de chef de projet.\n\nUne autre fin.'],
+    ['draft', 'Votre équipe me plaît.'],
   ])('leaves the letter %s with this message: %s', async (state, message) => {
     const letterId = await addLetter()
     const { id, seen } = await save({ message })

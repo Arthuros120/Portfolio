@@ -144,6 +144,32 @@ for (const style of ['site', 'plain'] as const) {
   })
 }
 
+test('a save whose answer was lost goes on, and a letter changed elsewhere is not overwritten', async ({ page }) => {
+  await enter(page, LETTER)
+  const saves = '**/api/admin/letters/*'
+  await page.route(saves, async (route) => {
+    if (route.request().method() !== 'PUT') return route.fallback()
+    // The server takes it, and the answer never comes.
+    await route.fetch()
+    await route.abort()
+  })
+  const motivation = page.getByLabel('Motivation')
+  await motivation.fill('Première version.')
+  await expect(page.getByText('Pas enregistré. Ton texte est toujours là')).toBeVisible()
+  await page.unroute(saves)
+  await motivation.fill('Deuxième version.')
+  await expect(page.getByText('Pas enregistré. Ton texte est toujours là')).toHaveCount(0)
+  expect((await readLetter()).paragraphs[2]).toBe('Deuxième version.')
+
+  await database!.update(letters).set({ paragraphs: ['', '', 'Écrit ailleurs.', ''] }).where(eq(letters.id, boards.boardLetters[0]!.id!))
+  await motivation.fill('Troisième version.')
+  await expect(page.getByText('Cette lettre a changé ailleurs.')).toBeVisible()
+  await expect(motivation).toHaveValue('Troisième version.')
+  await page.getByRole('button', { name: 'Recharger la lettre' }).click()
+  await expect(motivation).toHaveValue('Écrit ailleurs.')
+  expect((await readLetter()).paragraphs[2]).toBe('Écrit ailleurs.')
+})
+
 test('the letter opens from its application, which gets one if it has none', async ({ page }) => {
   await enter(page, `/admin/candidatures/${boards.applicationId(1)}`)
   await page.getByRole('listitem').getByRole('link', { name: 'Ouvrir la lettre' }).click()

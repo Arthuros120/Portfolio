@@ -12,6 +12,7 @@ import { proposedSubjects } from '../../../../utils/mailDocument'
 export default defineAdminHandler({ params: idParams }, async (_event, { params }) => {
   const found = await readComposer(params.id)
   if (!found) throw createError({ status: 404, message: 'Not found' })
+  const refusal = found.letter ? letterCopyRefusal(found.letter) : null
   const { application, followUps, people, unsent, letter } = found
   const { id, jobTitle, company, status } = application
   return {
@@ -21,7 +22,7 @@ export default defineAdminHandler({ params: idParams }, async (_event, { params 
       ({ id, contactId, state, attemptedAt, template, language, subject, preheader, message, brief, cvFile: cvFile as MailDraft['cvFile'], metOn })),
     template: proposedTemplate(application),
     subjects: { fr: proposedSubjects('fr', application), en: proposedSubjects('en', application) },
-    letter: letter ? { id: letter.id, language: letter.language, message: letterMessage(letter.paragraphs), refusal: letterCopyRefusal(letter) } : null,
+    letter: letter ? { id: letter.id, language: letter.language, message: refusal ? '' : letterMessage(letter.paragraphs), refusal } : null,
     from: useRuntimeConfig().mail.from,
     replyTo: siteContent.contact.email,
   }

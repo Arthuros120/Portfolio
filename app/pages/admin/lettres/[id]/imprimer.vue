@@ -11,6 +11,8 @@ const { t } = useI18n()
 const { data: letter, state, isUnknown, load } = useAdminData<OpenedLetter>(() => `letters/${encodeURIComponent(id)}`)
 const issues = shallowRef<LetterIssue[]>()
 const openedAt = new Date()
+/** Only the button of the editor exports a letter: a draft has no day yet, and its application tells nothing. */
+const isReady = computed(() => issues.value?.length === 0 && letter.value?.state !== 'draft')
 
 useHead({
   // The language and the author of the PDF are those of the page.
@@ -32,7 +34,7 @@ function print() {
 function start({ extraLines }: { extraLines: number }) {
   const isFirst = !issues.value
   issues.value = letterIssues(letter.value!, extraLines)
-  if (isFirst && !issues.value.length && letter.value!.state !== 'draft') print()
+  if (isFirst && isReady.value) print()
 }
 </script>
 
@@ -52,14 +54,14 @@ function start({ extraLines }: { extraLines: number }) {
         :label="t('admin.letters.printing.back')"
       />
       <AdminButton
-        v-if="issues && !issues.length"
+        v-if="isReady"
         look="primary"
         icon="printer"
         :label="t('admin.letters.printing.print')"
         @click="print"
       />
       <p v-if="issues">
-        {{ t(`admin.letters.printing.${issues.length ? 'blocked' : 'hint'}`) }}
+        {{ t(`admin.letters.printing.${isReady ? 'hint' : issues.length ? 'blocked' : 'draft'}`) }}
       </p>
       <AdminFailure
         v-if="state === 'failed'"

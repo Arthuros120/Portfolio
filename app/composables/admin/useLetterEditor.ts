@@ -12,7 +12,7 @@ const RETRY_DELAY = 10_000
  * Holds the letter he writes: it is saved as he types, and what could not be saved stays in the fields and leaves again
  * by itself, or when the connection is back (Spec 26).
  * @param letter What the editor opened with.
- * @returns The draft, where the letter stands, whether its last save failed, and what saves it at once or gives it up.
+ * @returns The draft, where the letter stands, whether its last save failed or it changed elsewhere, and what saves it at once or gives it up.
  */
 export function useLetterEditor(letter: OpenedLetter) {
   const { request } = useAdminArea()
@@ -20,9 +20,25 @@ export function useLetterEditor(letter: OpenedLetter) {
   const draft = reactive<LetterDraft>({ style, language, subject, greeting, paragraphs: [...letter.paragraphs], closing })
   const standing = shallowRef<LetterStanding>(letter)
   const hasFailed = ref(false)
+  /** Changed since it was read here: only a new reading can go on. */
+  const isStale = ref(false)
+  /** The text of a save that got no answer: it may be the one the server holds. */
+  let unanswered: LetterDraft | undefined
   let timer: ReturnType<typeof setTimeout> | undefined
   let saving: Promise<void> | undefined
   let isChanged = false
+
+  /**
+   * Tells a letter changed elsewhere from a save that went through while its answer was lost.
+   * @param sent The text of that save.
+   * @returns Whether the server holds that very text, now taken as the last one read.
+   */
+  async function isOwnSave(sent: LetterDraft): Promise<boolean> {
+    const held = await request<OpenedLetter>(`letters/${letter.id}`)
+    const isSame = (Object.keys(sent) as (keyof LetterDraft)[]).every(field => JSON.stringify(held[field]) === JSON.stringify(sent[field]))
+    if (isSame) standing.value = held
+    return isSame
+  }
 
   /**
    * Saves the letter as it is now; what is typed meanwhile is saved after.
@@ -30,16 +46,29 @@ export function useLetterEditor(letter: OpenedLetter) {
    */
   async function saveOnce(): Promise<void> {
     isChanged = false
+    const sent = { ...draft, paragraphs: [...draft.paragraphs] }
+    /**
+     * Sends it, over the last change read.
+     * @returns Where the letter stands then.
+     */
+    const send = () => request<LetterStanding>(`letters/${letter.id}`, { method: 'PUT', body: { ...sent, readAt: standing.value.updatedAt } })
     try {
-      standing.value = await request<LetterStanding>(`letters/${letter.id}`, { method: 'PUT', body: { ...draft, paragraphs: [...draft.paragraphs] } })
+      standing.value = await send().catch(async (error: { status?: number }) => {
+        if (error.status === 409 && unanswered && await isOwnSave(unanswered)) return send()
+        throw error
+      })
+      unanswered = undefined
       hasFailed.value = false
     }
     catch (error) {
       isChanged = true
       hasFailed.value = true
-      // Again by itself only when the site did not answer: a refusal, or a passkey dialog he closed, would come back.
       const { status = 0 } = error as { status?: number }
-      if (!(error instanceof PasskeyDismissed) && (!status || status >= 500)) schedule(RETRY_DELAY)
+      if (status === 409) isStale.value = true
+      if (!status || status >= 500) unanswered = sent
+      // Again by itself only when the site did not answer, or asked to wait: a refusal, or a passkey dialog he closed,
+      // would come back.
+      if (!(error instanceof PasskeyDismissed) && (!status || status >= 500 || status === 429)) schedule(RETRY_DELAY)
       throw error
     }
   }
@@ -50,6 +79,7 @@ export function useLetterEditor(letter: OpenedLetter) {
    */
   async function flush(): Promise<void> {
     clearTimeout(timer)
+    if (isStale.value) throw new Error('This letter has changed elsewhere')
     while (saving || isChanged) {
       saving ??= saveOnce().finally(() => (saving = undefined))
       await saving
@@ -109,5 +139,5 @@ export function useLetterEditor(letter: OpenedLetter) {
     removeEventListener('online', save)
     clearTimeout(timer)
   })
-  return { draft, standing, hasFailed, flush, save, discard }
+  return { draft, standing, hasFailed, isStale, flush, save, discard }
 }

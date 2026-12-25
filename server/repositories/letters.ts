@@ -170,13 +170,15 @@ async function holdLetter(transaction: Transaction, id: string) {
  * Saves what he typed: the letter is a draft again, whatever it was, for the main contact of its application.
  * @param id The letter.
  * @param draft Its whole text.
- * @returns Where the letter stands, or undefined without such a letter.
+ * @param readAt The last change he had seen.
+ * @returns Where the letter stands; `stale` when it has changed since, or undefined without such a letter.
  */
-export async function saveLetter(id: string, draft: LetterDraftInput) {
+export async function saveLetter(id: string, draft: LetterDraftInput, readAt: Date) {
   return useDatabase().transaction(async (transaction) => {
     const held = await holdLetter(transaction, id)
     if (!held) return undefined
-    const { application, person } = held
+    const { application, person, letter } = held
+    if (letter.updatedAt.getTime() !== readAt.getTime()) return 'stale'
     const now = new Date()
     const [saved] = await transaction.update(letters)
       .set({ ...draft, contactId: person?.id ?? null, recipient: letterRecipient(application, person), state: 'draft', placeAndDate: '', exportedAt: null, sentAt: null, updatedAt: now })
@@ -184,6 +186,19 @@ export async function saveLetter(id: string, draft: LetterDraftInput) {
     await transaction.update(applications).set({ updatedAt: now }).where(eq(applications.id, application.id))
     return saved
   })
+}
+
+/**
+ * Gives the draft of an application to its main person of now: a letter is exported and deleted with who it is for.
+ * @param transaction The transaction that changed the people.
+ * @param applicationId The application.
+ */
+export async function readdressDraft(transaction: Transaction, applicationId: string): Promise<void> {
+  const { application, person } = await readAddressee(transaction, applicationId)
+  if (!application) return
+  // Not a change of the text: an editor left open goes on.
+  await transaction.update(letters).set({ contactId: person?.id ?? null, recipient: letterRecipient(application, person), updatedAt: sql`${letters.updatedAt}` })
+    .where(and(eq(letters.applicationId, applicationId), eq(letters.state, 'draft')))
 }
 
 /**

@@ -37,13 +37,13 @@ For each application, Arthur gets from the private area (Spec 21) a one-page let
   - A copy is a draft in the same language and style, to read again. Its subject, address, opening and closing take the names of the new application, its greeting is the default one, and the name of the first person becomes `[destinataire]`. “Parcours” is left alone but for that name, since it says who he is. In “Motivation” the company changes and the job becomes `[poste]`.
   - The place and the date are written at the export.
 - **How the editor is built (#253, 2026-12-25; choices to confirm, README decision 109):**
-  - What is typed saves itself, 600 ms after the last key. When the connection is lost, the text stays on the screen, the area says so and tries again by itself; the letter cannot be left while something is unsaved.
+  - What is typed saves itself, 600 ms after the last key. When the connection is lost, the text stays on the screen, the area says so and tries again by itself; the letter cannot be left while something is unsaved. A text typed over a letter that changed elsewhere since (another tab, a person deleted) is refused: he reads the letter again.
   - The company, the job and the recipient are read from the application and changed there; a draft follows its main person until it leaves. The page shows today’s date; the export writes it.
   - Any change makes an exported or sent letter a draft again. “Marquer envoyée” appears once the letter was exported.
   - Changing the language swaps the default subject, greeting and closing formula; what he wrote is not translated.
   - The first export of a draft adds the step “Lettre de motivation exportée” to its application. The server refuses the export of a letter with a missing recipient or motivation, or a bracket left; only the browser can measure the page, so the print view refuses to print one that is too long.
   - “Lettre” on the sheet of an application, and of a person for the latest application, opens the letter, or creates it first.
-  - “Reprendre le texte de la lettre”, in the composer, adds the paragraphs under what is typed, never the subject, the greeting or the closing formula: the e-mail has its own. The letter is marked as sent when at least one of its paragraphs left unchanged in that e-mail.
+  - “Reprendre le texte de la lettre”, in the composer, adds the paragraphs under what is typed, never the subject, the greeting or the closing formula: the e-mail has its own. The letter is marked as sent when it was ready to leave and at least one of its paragraphs (40 characters or more) left unchanged in that e-mail.
 - **Should:** a panel “Faits de mon parcours” beside the editor lists facts read from the content files (current role and employer, studies, availability date, the steps of `path.yaml` and the projects of `projects.yaml`, the highlighted ones first) with the file each comes from; “Insérer” copies one at the cursor, so he picks what to put forward. It is the letter’s counterpart of the “En bref” block of the e-mails.
 
 ## Draft proposed by a language model (Should; chosen by Arthur on 2026-12-22)

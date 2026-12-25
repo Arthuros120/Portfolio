@@ -1,7 +1,7 @@
 import { and, asc, desc, eq, inArray, ne, sql } from 'drizzle-orm'
 import type { SQL } from 'drizzle-orm'
 import type { MailDraftInput, MailNext } from '../../shared/admin/mailInputs'
-import { carriesLetter } from '../../shared/admin/letterMail'
+import { carriesLetter, letterCopyRefusal } from '../../shared/admin/letterMail'
 import { nextStatus } from '../../shared/admin/statusRules'
 import { applicationContacts, applicationEvents, applications, contacts, letters, mails, passkeys, suppressions } from '../database/schema'
 import { useDatabase } from '../utils/database'
@@ -170,9 +170,9 @@ export async function recordDoubt(id: string, attemptedAt: Date, error: string):
  * @param sentAt When it left.
  */
 async function markLetterCarried(transaction: Transaction, applicationId: string, message: string, sentAt: Date): Promise<void> {
-  const [letter] = await transaction.select({ id: letters.id, paragraphs: letters.paragraphs }).from(letters)
+  const [letter] = await transaction.select().from(letters)
     .where(and(eq(letters.applicationId, applicationId), ne(letters.state, 'sent'))).for('update')
-  if (letter && carriesLetter(message, letter.paragraphs)) await transaction.update(letters).set({ state: 'sent', sentAt }).where(eq(letters.id, letter.id))
+  if (letter && !letterCopyRefusal(letter) && carriesLetter(message, letter.paragraphs)) await transaction.update(letters).set({ state: 'sent', sentAt }).where(eq(letters.id, letter.id))
 }
 
 /**

@@ -167,6 +167,14 @@ describe('the editor', () => {
   const DRAFT: LetterDraft = { style: 'plain', language: 'fr', subject: 'Candidature', greeting: 'Bonjour,', paragraphs: ['Accroche. ', 'Parcours.\n\nSuite.', 'Motivation.', ''], closing: 'Merci.' }
   const params = { id: LETTER }
 
+  /**
+   * Saves a text over the letter as it is now.
+   * @param changes What differs from the usual text.
+   * @param id The letter.
+   * @returns The answer.
+   */
+  const save = async (changes: Record<string, unknown> = {}, id = LETTER) => call('save', { params: { id }, body: { ...DRAFT, readAt: (await open(LETTER)).updatedAt, ...changes } })
+
   it('opens with who signs, and facts of both languages with their file', async () => {
     const { sender, facts, kind, offerReference } = await open(LETTER)
     expect(sender.fr.role).toBe('Chef de projet IT')
@@ -182,7 +190,7 @@ describe('the editor', () => {
   it('saves the text as it is typed, for the main contact of now', async () => {
     await area.test.database.update(contacts).set({ lastName: 'Durand' }).where(eq(contacts.id, contactId(1)))
     expect((await open(LETTER)).recipient[0]).toBe('Camille Durand')
-    const { status, body } = await call('save', { params, body: DRAFT })
+    const { status, body } = await save()
     expect(status).toBe(200)
     expect(body).toMatchObject({ state: 'draft', recipient: ['Camille Durand', 'Responsable recrutement', 'Entreprise A', 'Nantes'] })
     expect(await open(LETTER)).toMatchObject(DRAFT)
@@ -192,19 +200,19 @@ describe('the editor', () => {
     const [first, ...others] = DRAFT.paragraphs
     const changes = [
       { subject: 'x'.repeat(141) }, { greeting: 'x'.repeat(121) }, { closing: 'x'.repeat(301) }, { paragraphs: others }, { paragraphs: [...DRAFT.paragraphs, 'x'] },
-      { paragraphs: ['x'.repeat(1_501), ...others] }, { paragraphs: [`${first}\0`, ...others] }, { style: 'ats' }, { language: 'de' }, { state: 'sent' }, { reviewed: true },
+      { paragraphs: ['x'.repeat(1_501), ...others] }, { paragraphs: [`${first}\0`, ...others] }, { style: 'ats' }, { language: 'de' }, { state: 'sent' }, { reviewed: true }, { readAt: undefined }, { readAt: 0 },
     ]
-    for (const change of changes) expect((await call('save', { params, body: { ...DRAFT, ...change } })).status).toBe(400)
-    expect((await call('save', { params: { id: NOBODY }, body: DRAFT })).status).toBe(404)
+    for (const change of changes) expect((await save(change)).status).toBe(400)
+    expect((await save({}, NOBODY)).status).toBe(404)
   })
 
   it('exports a letter that is ready only, on the day, and tells it in the trail once', async () => {
     const refused = await call<{ data?: { issues: string[] } }>('export', { params })
     expect(refused.status).toBe(409)
-    await call('save', { params, body: { ...DRAFT, paragraphs: ['Chez [entreprise].', '', 'Motivation.', ''] } })
+    await save({ paragraphs: ['Chez [entreprise].', '', 'Motivation.', ''] })
     expect((await call('export', { params })).status).toBe(409)
     await area.test.database.update(letters).set({ draftedByModel: true }).where(eq(letters.id, LETTER))
-    await call('save', { params, body: DRAFT })
+    await save()
     expect((await call('export', { params })).status).toBe(409)
     await area.test.database.update(letters).set({ reviewed: true }).where(eq(letters.id, LETTER))
     const { status, body } = await call('export', { params })
@@ -218,13 +226,39 @@ describe('the editor', () => {
 
   it('makes a letter a draft again when its text changes, whatever became of it', async () => {
     expect((await call('markSent', { params, body: { sentAt: '2026-12-20T00:00:00.000Z' } })).status).toBe(409)
-    await call('save', { params, body: DRAFT })
+    await save()
     await call('export', { params })
-    expect((await call('markSent', { params, body: { sentAt: '2126-12-20T00:00:00.000Z' } })).status).toBe(400)
+    for (const sentAt of ['2126-12-20T00:00:00.000Z', '0001-01-01T00:00:00.000Z', '-200000-01-01T00:00:00Z', 'December 17, 2026', null, 0]) expect((await call('markSent', { params, body: { sentAt } })).status).toBe(400)
     expect((await call('markSent', { params, body: { sentAt: '2026-12-20T00:00:00.000Z' } })).body).toMatchObject({ state: 'sent', sentAt: '2026-12-20T00:00:00.000Z' })
     // Printed again, it stays sent.
     expect((await call('export', { params })).body.state).toBe('sent')
-    expect((await call('save', { params, body: DRAFT })).body).toMatchObject({ state: 'draft', placeAndDate: '', exportedAt: null, sentAt: null })
+    expect((await save()).body).toMatchObject({ state: 'draft', placeAndDate: '', exportedAt: null, sentAt: null })
+  })
+
+  it('refuses a text typed over an older letter', async () => {
+    const { updatedAt } = await open(LETTER)
+    expect((await save()).status).toBe(200)
+    expect((await save({ readAt: updatedAt, closing: 'Vieux.' })).status).toBe(409)
+    expect((await open(LETTER)).closing).toBe(DRAFT.closing)
+  })
+
+  it('follows the main person of its application until it leaves', async () => {
+    const { removePerson, setPerson } = await import('../../server/repositories/applicationPeople')
+    /**
+     * Reads the letter as it is stored.
+     * @returns Its row.
+     */
+    const readContact = async () => (await area.test.database.select().from(letters).where(eq(letters.id, LETTER)))[0]!
+    const { updatedAt } = await readContact()
+    await setPerson(applicationId(1), contactId(2), true)
+    expect(await readContact()).toMatchObject({ contactId: contactId(2), updatedAt })
+    await removePerson(applicationId(1), contactId(2))
+    expect(await readContact()).toMatchObject({ contactId: null, updatedAt })
+    await setPerson(applicationId(1), contactId(1), true)
+    await save()
+    await call('export', { params })
+    await setPerson(applicationId(1), contactId(2), true)
+    expect(await readContact()).toMatchObject({ contactId: contactId(1), state: 'exported' })
   })
 })
 
@@ -236,7 +270,10 @@ describe('a person who is deleted', () => {
     const { deleteContact } = await import('../../server/repositories/contacts')
     expect(await deleteContact(contactId(1))).toBe(true)
     expect((await call('open', { params: { id: LETTER } })).status).toBe(404)
-    expect(await open(other)).toEqual({ ...before, paragraphs: ['Vu avec ….', '', 'Camille Martinez', ''], closing: 'Merci à …' })
+    const after = await open(other)
+    // A change, so that an editor left open cannot save the name back.
+    expect(after.updatedAt).not.toBe(before.updatedAt)
+    expect(after).toEqual({ ...before, updatedAt: after.updatedAt, paragraphs: ['Vu avec ….', '', 'Camille Martinez', ''], closing: 'Merci à …' })
   })
 
   it('can be deleted while a letter to them is written', async () => {
