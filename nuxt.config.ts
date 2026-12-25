@@ -18,6 +18,9 @@ export default defineNuxtConfig({
       adminOrigin: 'http://localhost:3000',
     },
   },
+  // The screens of the private area are not routes of their own: app/pages/admin.vue finds them, so that the public
+  // pages, which carry the list of the routes, do not grow with each screen (Spec 21).
+  pages: { pattern: ['**/*.vue', '!admin/**'] },
   // Components are sorted in folders by domain (layout, scene, sections…); their names stay the file names.
   components: [{ path: '~/components', pathPrefix: false }],
   // Composables and utilities are sorted in folders too, and auto-imported from all of them.

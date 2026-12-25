@@ -1,0 +1,85 @@
+{
+  "admin": {
+    "area": "espace privé",
+    "title": "Espace privé",
+    "skip": "Aller au contenu",
+    "backToSite": "Retour au site",
+    "retry": "Réessayer",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "open": "Ouvrir",
+    "menu": {
+      "label": "Espace privé",
+      "open": "Menu",
+      "dashboard": "Tableau de bord",
+      "applications": "Candidatures",
+      "contacts": "Carnet de contacts",
+      "letters": "Lettres",
+      "cvs": "CV",
+      "resources": "Ressources",
+      "security": "Sécurité"
+    },
+    "session": {
+      "openOn": "Session ouverte sur ce {device}.",
+      "openHere": "Session ouverte sur cet appareil.",
+      "expires": "Expire dans {time} sans activité.",
+      "hours": "{hours} h {minutes}",
+      "minutes": "{minutes} min",
+      "signOut": "Se déconnecter",
+      "stillOpen": "Déconnexion impossible : ta session est encore ouverte. Réessaie."
+    },
+    "signIn": {
+      "title": "Bon retour à bord",
+      "text": "Cet espace est réservé à Arthur.",
+      "action": "Se connecter avec ma clé d’accès",
+      "hint": "Aucun mot de passe : ton appareil te reconnaît.",
+      "refused": "Connexion impossible. Réessaie avec ta clé d’accès."
+    },
+    "setup": {
+      "title": "Embarquement",
+      "text": "Pour créer ta clé d’accès : la première, ou une nouvelle si tu as perdu les autres.",
+      "token": "Jeton d’installation",
+      "tokenHint": "Celui que tu as posé sur le conteneur. Il sert une seule fois.",
+      "action": "Créer ma clé d’accès",
+      "hint": "Ton appareil te demandera ensuite Touch ID, Face ID ou son code.",
+      "refused": "Installation impossible. Vérifie le jeton, puis réessaie.",
+      "device": "Appareil",
+      "done": {
+        "title": "Clé d’accès créée",
+        "text": "Cet appareil est maintenant ta clé. C’est écrit au journal.",
+        "next": "Il te reste deux gestes :",
+        "removeToken": "Retire le jeton des variables du conteneur : cette page répondra de nouveau 404.",
+        "addSecond": "Ajoute une deuxième clé sur un autre appareil, depuis « Sécurité ».",
+        "action": "Aller à la connexion"
+      }
+    },
+    "again": {
+      "title": "Ta session est terminée",
+      "text": "Reconnecte-toi pour continuer là où tu en étais.",
+      "kept": "Ce que tu as tapé reste à l’écran. L’enregistrement repartira tout seul.",
+      "action": "Me reconnecter avec ma clé d’accès"
+    },
+    "confirm": {
+      "title": "C’est bien toi ?",
+      "text": "Cette action demande ta clé d’accès, vérifiée il y a moins de cinq minutes.",
+      "action": "Confirmer avec ma clé d’accès",
+      "refused": "Vérification impossible. Réessaie avec ta clé d’accès."
+    },
+    "loading": {
+      "label": "Chargement…",
+      "waking": "La base de données se réveille, quelques secondes…",
+      "awake": "La base de données est réveillée."
+    },
+    "failed": {
+      "title": "Impossible de charger {what}",
+      "text": "Le serveur n’a pas répondu. Tes données n’ont pas bougé : réessaie dans un instant.",
+      "area": "l’espace privé",
+      "save": "Pas enregistré. Ce que tu as tapé est toujours là."
+    },
+    "unknown": {
+      "title": "Rien à cette adresse",
+      "text": "Cet écran n’existe pas, ou pas encore.",
+      "action": "Tableau de bord"
+    }
+  }
+}

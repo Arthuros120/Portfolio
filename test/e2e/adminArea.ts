@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test'
 import { applyMigrations } from '../../server/database/migrate'
 import { openDatabase } from '../../server/database/client'
 import type { Database } from '../../server/database/client'
@@ -35,4 +36,20 @@ export async function prepareAdminDatabase(): Promise<Database | null> {
   await onServer(`create database ${DATABASE_NAME}`)
   await applyMigrations(address.href)
   return openDatabase(address.href)
+}
+
+/**
+ * Gives the page a device that verifies its user, as Touch ID does.
+ * @param page The page.
+ * @returns What removes it.
+ */
+export async function plugAuthenticator(page: Page): Promise<() => Promise<void>> {
+  const session = await page.context().newCDPSession(page)
+  await session.send('WebAuthn.enable')
+  const { authenticatorId } = await session.send('WebAuthn.addVirtualAuthenticator', {
+    options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true },
+  })
+  return async () => {
+    await session.send('WebAuthn.removeVirtualAuthenticator', { authenticatorId })
+  }
 }

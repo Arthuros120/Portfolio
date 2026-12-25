@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import { createError, getCookie, useRuntimeConfig } from 'nuxt/server'
 import type { RequestEvent } from 'nuxt/server'
+import { SESSION_IDLE_LENGTH } from '../../shared/admin/session'
 import { deleteOldSessions, insertSession, markRevoked, sessionById, updateSession } from '../repositories/sessions'
 import type { Session } from '../repositories/sessions'
 import { browserLabel, hashedAddress } from './clientAddress'
@@ -10,9 +11,6 @@ const MINUTE = 60_000
 
 /** How long a session lasts, whatever is done with it. */
 const SESSION_LENGTH = 12 * 60 * MINUTE
-
-/** How long a session lasts without a request. */
-const IDLE_LENGTH = 2 * 60 * MINUTE
 
 /** How long a passkey check allows the sensitive actions. */
 const FRESH_LENGTH = 5 * MINUTE
@@ -45,7 +43,7 @@ export async function findSession(event: RequestEvent): Promise<Session | null> 
   const id = (await getUserSession(event)).user?.sessionId
   const session = id ? await sessionById(id) : undefined
   const now = Date.now()
-  const isOpen = session && !session.revokedAt && session.expiresAt.getTime() > now && now - session.lastSeenAt.getTime() < IDLE_LENGTH
+  const isOpen = session && !session.revokedAt && session.expiresAt.getTime() > now && now - session.lastSeenAt.getTime() < SESSION_IDLE_LENGTH
   if (!isOpen) {
     await clearUserSession(event)
     return null
