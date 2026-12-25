@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // Phone menu (Spec 01, mockup board MobileMenu): a Nuxt UI modal that traps focus, Esc closes,
 // focus returns to the button. Hydrated on first interaction (Spec 18 blocking time budget).
+defineProps<{ current: string | null }>()
 const { t, locale, locales, setLocale } = useI18n()
 await useCvOffer()
 const cvLink = useCv()
@@ -8,15 +9,30 @@ const anchor = useHomeAnchor()
 
 const sections = useShownSections(['path', 'projects', 'skills', 'about', 'recommendations', 'posts', 'contact'] as const)
 const menuOpen = ref(false)
+const button = useTemplateRef<{ $el: HTMLElement }>('button')
+
+// The sheet and its veil hang under the header (mockup `.mn`), wherever the scroll left it: on a phone it scrolls away.
+watch(menuOpen, (open) => {
+  const header = button.value?.$el.closest('header')
+  if (open && header) document.body.style.setProperty('--menu-top', `${Math.max(0, header.getBoundingClientRect().bottom)}px`)
+})
 </script>
 
 <template>
   <UModal
     v-model:open="menuOpen"
     :title="t('nav.menu')"
-    :ui="{ content: 'top-14 max-w-none translate-y-0 rounded-none sm:max-w-none' }"
+    :description="t('nav.label')"
+    :ui="{
+      overlay: 'top-(--menu-top)',
+      content: 'top-(--menu-top) left-0 max-h-[calc(100dvh-var(--menu-top))] w-full max-w-none translate-x-0 translate-y-0 rounded-none border-b border-default shadow-none ring-0 sm:max-h-[calc(100dvh-var(--menu-top))]',
+      header: 'sr-only',
+      body: 'px-4 pt-1 pb-5 sm:px-4 sm:pt-1 sm:pb-5',
+    }"
+    :close="false"
   >
     <UButton
+      ref="button"
       class="nav-full:hidden"
       variant="ghost"
       color="neutral"
@@ -32,7 +48,9 @@ const menuOpen = ref(false)
         >
           <a
             :href="anchor(id)"
-            class="flex min-h-13 items-center border-b border-default text-[1.0625rem] font-medium text-highlighted"
+            class="flex min-h-13 items-center border-b border-default text-[1.0625rem] font-medium"
+            :class="current === id ? 'text-primary' : 'text-highlighted'"
+            :aria-current="current === id ? 'true' : undefined"
             @click="menuOpen = false"
           >{{ t(`nav.${id}`) }}</a>
         </li>
@@ -74,6 +92,14 @@ const menuOpen = ref(false)
           :label="cvLink.label"
         />
       </p>
+      <!-- The header's cross is outside the dialog: this one is for assistive technology and the keyboard. -->
+      <UButton
+        class="sr-only focus:not-sr-only"
+        variant="ghost"
+        color="neutral"
+        :label="t('nav.closeMenu')"
+        @click="menuOpen = false"
+      />
     </template>
   </UModal>
 </template>

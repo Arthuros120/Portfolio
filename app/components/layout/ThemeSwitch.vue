@@ -30,7 +30,10 @@ function pick(value: string) {
 </script>
 
 <template>
-  <UPopover v-model:open="open">
+  <UPopover
+    v-model:open="open"
+    :content="{ align: 'end' }"
+  >
     <UButton
       variant="ghost"
       color="neutral"
@@ -43,7 +46,7 @@ function pick(value: string) {
       <div
         role="group"
         :aria-label="t('theme.title')"
-        class="flex flex-col gap-1 p-1"
+        class="flex w-46 flex-col gap-0.5 p-1.5"
       >
         <UButton
           v-for="mode in modes"
@@ -51,8 +54,9 @@ function pick(value: string) {
           :icon="mode.icon"
           :label="t(`theme.${mode.value}`)"
           :aria-pressed="preference === mode.value"
-          :variant="preference === mode.value ? 'soft' : 'ghost'"
-          :color="preference === mode.value ? 'primary' : 'neutral'"
+          :variant="preference === mode.value ? 'solid' : 'ghost'"
+          color="neutral"
+          class="justify-start gap-[.6rem] rounded-lg"
           @click="pick(mode.value)"
         />
       </div>

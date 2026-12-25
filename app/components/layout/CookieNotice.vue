@@ -39,6 +39,7 @@ function close() {
           class="cookie-notice__more"
           :to="`${t('footer.legalPath')}#cookies`"
           :prefetch="false"
+          :aria-label="t('cookie.moreLabel')"
         >
           {{ t('cookie.more') }}
         </NuxtLink>

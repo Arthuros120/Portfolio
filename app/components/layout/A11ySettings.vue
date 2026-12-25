@@ -20,9 +20,9 @@ const systemReduced = computed(() => settings.value.rm === null && reduced.value
   <div
     role="dialog"
     aria-labelledby="a11y-title"
-    class="w-80 max-w-[calc(100vw-2rem)] p-4"
+    class="w-84 max-w-[calc(100vw-1.5rem)] px-4 pt-1 pb-3"
   >
-    <div class="mb-2 flex items-center justify-between gap-2">
+    <div class="flex min-h-13 items-center justify-between gap-4">
       <h2
         id="a11y-title"
         class="font-sans text-base font-semibold text-highlighted"
@@ -30,6 +30,7 @@ const systemReduced = computed(() => settings.value.rm === null && reduced.value
         {{ t('a11y.title') }}
       </h2>
       <UButton
+        class="-mr-2"
         variant="ghost"
         color="neutral"
         icon="i-lucide-x"
@@ -59,7 +60,7 @@ const systemReduced = computed(() => settings.value.rm === null && reduced.value
           :variant="settings.size === size ? 'solid' : 'outline'"
           :aria-pressed="settings.size === size"
           :aria-label="label('a11y.sizes', size)"
-          class="size-11 justify-center font-semibold"
+          class="size-11 px-0 font-semibold"
           @click="set({ size })"
         >
           <span
@@ -86,36 +87,50 @@ const systemReduced = computed(() => settings.value.rm === null && reduced.value
         @update:model-value="set({ rm: $event })"
       />
     </div>
-    <p class="mt-3">
-      <UButton
-        variant="link"
-        class="px-0"
-        :label="t('a11y.reset')"
+    <p class="border-t border-default">
+      <button
+        type="button"
+        class="a11y-reset"
         @click="reset"
-      />
+      >
+        {{ t('a11y.reset') }}
+      </button>
     </p>
   </div>
 </template>
 
 <style lang="scss" scoped>
+@use "~/assets/scss/mixins" as *;
+
 .a11y-row {
   display: flex;
-  gap: 1rem;
+  gap: 0.5rem 1rem;
   align-items: center;
   justify-content: space-between;
   min-height: 3.5rem;
-  border-bottom: 1px solid var(--ui-border);
-  color: var(--ui-text-highlighted);
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.25rem;
+  border-top: 1px solid var(--ui-border);
+
+  > span {
+    color: var(--ui-text-highlighted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
 
   small {
     display: block;
+    margin-top: 0.1rem;
     color: var(--ui-text-muted);
     font-size: 0.75rem;
     font-weight: 400;
-    line-height: 1rem;
+    line-height: 1.3;
   }
+}
+
+.a11y-reset {
+  @include action-link;
+
+  line-height: normal;
+  cursor: pointer;
 }
 </style>
