@@ -48,6 +48,7 @@ for (const entry of manifest) {
       await sides.board.addStyleTag({ content: `${board}{visibility:hidden!important}` })
       await sides.site.addStyleTag({ content: `${site}{visibility:hidden!important}` })
     }
+    if (entry.part?.boardStyle) await sides.board.addStyleTag({ content: entry.part.boardStyle })
     if (entry.part) for (const [page, selector] of [[sides.board, entry.part.board], [sides.site, entry.part.site]] as const) await moveToCorner(page, selector)
     // Both pages are still already: Playwright's own way would also end the animations paused halfway on purpose.
     const [boardPart, sitePart] = entry.part ? [sides.board.locator(entry.part.board).first(), sides.site.locator(entry.part.site).first()] : [sides.board, sides.site]

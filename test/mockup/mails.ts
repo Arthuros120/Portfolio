@@ -38,6 +38,12 @@ const brief = [
 ]
 const files = [pair('file', '.files a', '.fil', ['colour']), pair('name of the file', '.files b', '.fil a'), pair('format', '.files small', '.fil .mut', ['width'])]
 
+/**
+ * The wordmark mixes two typefaces on its line: the board gives it 27 or 28 pixels, by the fonts of the machine that draws it.
+ * An e-mail sets its lines in pixels: 27, one and a half times its size.
+ */
+const WORDMARK_LINE = '.m .wm{display:inline-block;vertical-align:top}'
+
 /** One e-mail and what its board shows. */
 interface MailBoardOptions { url?: string, theme?: Entry['theme'], pairs: Pair[], maxDifference?: number }
 
@@ -52,7 +58,7 @@ interface MailBoardOptions { url?: string, theme?: Entry['theme'], pairs: Pair[]
  * @returns The entry.
  */
 const mailEntry = (board: string, { url = board, theme = 'light', pairs, maxDifference = 0.02 }: MailBoardOptions): Entry => ({
-  board, url: `/e2e/mails/${url}`, theme, part: { board: '.m', site: '.crd' }, pairs: [...common, ...pairs], maxDifference,
+  board, url: `/e2e/mails/${url}`, theme, part: { board: '.m', site: '.crd', boardStyle: WORDMARK_LINE }, pairs: [...common, ...pairs], maxDifference,
 })
 
 export const mailEntries: Entry[] = [

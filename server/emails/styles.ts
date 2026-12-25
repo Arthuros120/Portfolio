@@ -17,7 +17,7 @@ export const styles = {
   // What every text inherits, for the mail apps that do. `border-collapse: separate`, or the rounded corners are lost.
   card: { maxWidth: '100%', margin: '0 auto', border: `1px solid ${DAY.line}`, borderRadius: '14px', borderCollapse: 'separate', overflow: 'hidden', backgroundColor: DAY.paper, fontFamily: TEXT_FACE, fontSize: '16px', lineHeight: '24px', color: DAY.text },
   top: { padding: '14px 32px' },
-  wordmark: { fontFamily: CODE_FACE, fontSize: '18px', lineHeight: '28px', fontWeight: '700', letterSpacing: '-.02em', color: DAY.strong },
+  wordmark: { fontFamily: CODE_FACE, fontSize: '18px', lineHeight: '27px', fontWeight: '700', letterSpacing: '-.02em', color: DAY.strong },
   band: { display: 'block', width: '100%', height: 'auto', border: '0' },
   body: { padding: '26px 32px 30px' },
   title: { margin: '0 0 16px', fontFamily: TITLE_FACE, fontSize: '30px', lineHeight: '33px', fontWeight: '400', letterSpacing: '.005em', color: DAY.strong },

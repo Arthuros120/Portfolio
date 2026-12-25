@@ -53,8 +53,8 @@ export interface Entry {
   masks?: { board: string, site: string }[]
   /** Parts of the board that a later issue builds, taken out of it until then: the rest is compared as if they were not drawn. */
   later?: { board: string, issue: string }[]
-  /** The part that is the screen, when the rest of the board is not the site's (the frame of a mail app). */
-  part?: { board: string, site: string }
+  /** The part that is the screen, when the rest of the board is not the site's (the frame of a mail app). `boardStyle` settles what depends on the fonts of the machine. */
+  part?: { board: string, site: string, boardStyle?: string }
   pairs: Pair[]
   known?: KnownDifference[]
   /** Highest share of pixels that may differ. It can only go down. */
