@@ -1,0 +1,56 @@
+<script setup lang="ts" generic="Value extends string">
+// A choice between a few values, side by side in one pill (mockup V2 `.seg`).
+defineProps<{
+  /** What is chosen, read aloud before the values. */
+  label: string
+  options: { value: Value, label: string }[]
+}>()
+const chosen = defineModel<Value>({ required: true })
+</script>
+
+<template>
+  <div
+    class="segment"
+    role="group"
+    :aria-label="label"
+  >
+    <button
+      v-for="option in options"
+      :key="option.value"
+      type="button"
+      class="segment__option"
+      :aria-pressed="option.value === chosen"
+      @click="chosen = option.value"
+    >
+      {{ option.label }}
+    </button>
+  </div>
+</template>
+
+<style lang="scss" scoped>
+.segment {
+  display: inline-flex;
+  gap: 0.125rem;
+  padding: 0.125rem;
+  border: 1px solid var(--ui-border-accented);
+  border-radius: 624.9375rem;
+  background: var(--ui-bg);
+}
+
+.segment__option {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border-radius: 624.9375rem;
+  color: var(--ui-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: normal;
+
+  &[aria-pressed="true"] {
+    background: var(--ui-primary);
+    color: var(--ui-bg);
+  }
+}
+</style>

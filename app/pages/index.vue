@@ -87,7 +87,7 @@ useSchemaOrg(computed(() => profile.value && contact.value && social.value && le
           {{ profile.summary[lang] }}
         </p>
         <!-- Anchors of this page: a prefetch would only fetch its own payload again, one request over budget (Spec 18). -->
-        <p class="hero-actions">
+        <div class="hero-actions">
           <UButton
             to="#projects"
             :prefetch="false"
@@ -109,10 +109,15 @@ useSchemaOrg(computed(() => profile.value && contact.value && social.value && le
             :download="cvLink.fileName"
             variant="outline"
             color="neutral"
-            :aria-label="cvLink.label"
-            :label="t('hero.cv')"
+            icon="i-lucide-download"
+          >
+            {{ t('hero.cv') }} <span class="hero-cv-details">({{ cvLink.details }})</span>
+          </UButton>
+          <LazyCvFormats
+            v-if="cvLink"
+            :links="cvLink.others"
           />
-        </p>
+        </div>
         <p
           v-if="availabilityLine"
           class="hero-availability"

@@ -11,6 +11,8 @@ export type CvLocale = typeof CV_LOCALES[number]
 
 /** Where the printed files wait for the build that packs them. */
 export const CV_FOLDER = '.cv/files'
+/** Where what the build says of them waits, for the private area and the download of the site. */
+export const CV_DATA_FOLDER = '.cv/data'
 
 /** What tells one CV from the seven others. */
 export interface CvVariant { style: CvStyle, length: CvLength, locale: CvLocale }
@@ -18,6 +20,9 @@ export interface CvVariant { style: CvStyle, length: CvLength, locale: CvLocale 
 export type CvFileId = `${CvStyle}-${CvLength}-${CvLocale}`
 /** One of the eight files. */
 export interface CvFile extends CvVariant { id: CvFileId, fileName: string }
+
+/** What the build says of the printed files. */
+export interface CvManifest { builtOn: string, files: { id: CvFileId, fileName: string, pages: number, bytes: number }[] }
 
 /** The part of the file name that says the length: the French files say it in French. */
 const LENGTH_NAMES = { 'one-page': { fr: '', en: '' }, 'full': { fr: '-complet', en: '-full' } } as const

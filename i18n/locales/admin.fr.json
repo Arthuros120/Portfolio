@@ -447,6 +447,41 @@
         "failure": "Relance non notée. Réessaie."
       }
     },
-    "modify": "Modifier"
+    "modify": "Modifier",
+    "cvs": {
+      "what": "les CV",
+      "lead": "Huit fichiers : deux styles, deux longueurs, deux langues.",
+      "language": "Langue des CV",
+      "languages": {
+        "fr": "Français",
+        "en": "English"
+      },
+      "titles": {
+        "site-one-page": "Style du site, une page",
+        "site-full": "Style du site, complet",
+        "ats-one-page": "ATS, une page",
+        "ats-full": "ATS, complet"
+      },
+      "notes": {
+        "site-one-page": "Derrière « Télécharger le CV »",
+        "ats-one-page": "Pour les logiciels de recrutement"
+      },
+      "pages": "{n} page | {n} pages",
+      "details": "{pages} · {size} Ko",
+      "download": "Télécharger",
+      "downloadNamed": "Télécharger {file}",
+      "checks": {
+        "title": "Contrôles du dernier build",
+        "onePage": "Les versions « une page » font exactement une page, en français et en anglais.",
+        "text": "Le texte de chaque PDF se sélectionne et se copie.",
+        "ats": "ATS : intitulés dans l’ordre, dates et mots-clés retrouvés dans le texte extrait.",
+        "private": "Ni téléphone, ni adresse postale, ni date de naissance.",
+        "complete": "Aucun champ à compléter dans cv.yaml."
+      },
+      "none": {
+        "title": "Aucun CV dans cette version",
+        "text": "Le site a été construit sans imprimer les CV. Ils reviennent à la prochaine mise en ligne."
+      }
+    }
   }
 }

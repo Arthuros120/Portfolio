@@ -39,6 +39,40 @@ test.describe('without JavaScript', () => {
       return
     }
     await expect(contact).toBeVisible()
+    // The scene lets the pointer through, except on what the hero names: a real click proves the list is one of them.
+    await page.locator('.hero-actions summary').click()
+    await expect(page.locator('.hero-actions details a[download]')).toHaveCount(3)
     await expect(page.getByRole('banner').getByRole('link', { name: /^Télécharger le CV \(PDF/ }).first()).toBeAttached()
+  })
+})
+
+test.describe('the other formats', () => {
+  test('are plain links in a list that works without JavaScript', async ({ browser }) => {
+    const page = await browser.newPage({ javaScriptEnabled: false, locale: 'fr-FR' })
+    await page.goto('/e2e/cv')
+    await expect(page.getByRole('link', { name: /Version ATS/ })).toHaveCount(0)
+    await page.getByText('Autres formats').click()
+    await expect(page.locator('details a[download]')).toHaveCount(3)
+    await expect(page.getByRole('link', { name: /Version ATS, une page/ })).toBeVisible()
+    await page.close()
+  })
+
+  test('close with Escape, which hands the focus back, and with a click elsewhere', async ({ page }) => {
+    await page.goto('/e2e/cv')
+    const list = page.locator('details ul')
+    const button = page.locator('summary')
+    await expect(async () => {
+      await button.focus()
+      await page.keyboard.press('Enter')
+      await expect(list).toBeVisible({ timeout: 500 })
+      await page.keyboard.press('Tab')
+      await page.keyboard.press('Escape')
+      await expect(list).toBeHidden({ timeout: 500 })
+    }).toPass()
+    await expect(button).toBeFocused()
+    await button.click()
+    await expect(list).toBeVisible()
+    await page.mouse.click(5, 400)
+    await expect(list).toBeHidden()
   })
 })
