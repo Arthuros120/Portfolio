@@ -9,6 +9,9 @@ const header: Pair[] = [
   pair('current link', '.navl.cur', '.nav-link.is-current'),
   pair('link', '.navl:not(.cur)', '.nav-link:not(.is-current)'),
   pair('contact link', '.hcta .ub.out', '.site-header a[href$="#contact"]:not(.nav-link)', { ignored: ['x'] }),
+  pair('languages', '.lgs', '.lang-switch'),
+  pair('language read', '.lgs-o.on', '.lang-switch [aria-current=true]', { within: 'languages' }),
+  pair('language link', 'button.lgs-o', '.lang-switch a', { within: 'languages' }),
   pair('accessibility button', '.tools .icb[aria-label="Accessibilité"]', '.site-header button[aria-label="Accessibilité"]'),
 ]
 
@@ -98,7 +101,7 @@ export const footer: Pair[] = [
 ]
 
 const page: Pair[] = [...header, ...hero, ...steps, ...projects, ...skills, ...about, ...contact, ...footer]
-const phoneHeader = header.filter(({ name }) => !['current link', 'link', 'contact link'].includes(name))
+const phoneHeader = header.filter(({ name }) => !['current link', 'link', 'contact link', 'languages', 'language read', 'language link'].includes(name))
 /** On a phone the availability line is hidden: the contact section says it. */
 const phoneHero = [...phoneHeader, ...hero.filter(({ name }) => name !== 'availability'), ...steps]
 

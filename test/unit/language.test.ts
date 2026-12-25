@@ -38,6 +38,14 @@ describe('preferredLanguage', () => {
     expect(preferredLanguage({ 'accept-language': 'fr;q=0, en' })).toBe('en')
   })
 
+  it('follows the "FR" link of an English page of the site, before the cookie does', () => {
+    const headers = { 'host': 'example.fr', 'cookie': 'lang=en', 'accept-language': 'en' }
+    expect(preferredLanguage({ ...headers, referer: 'https://example.fr/en?project=monorga' })).toBe('fr')
+    for (const referer of ['https://example.fr/', 'https://example.fr/enedis', 'https://other.fr/en', 'about:blank', 'not an address']) {
+      expect(preferredLanguage({ ...headers, referer })).toBe('en')
+    }
+  })
+
   it('says nothing for a request without either header, a crawler', () => {
     expect(preferredLanguage({})).toBeNull()
   })
@@ -47,13 +55,13 @@ describe('language', () => {
   it('sends an English visitor of / to /en with the query, privately', () => {
     expect(answer('/?step=isilog', { 'accept-language': 'en-US' })).toEqual({
       status: 302,
-      headers: { 'vary': 'Cookie, Accept-Language', 'location': '/en?step=isilog', 'cache-control': 'private, no-cache' },
+      headers: { 'vary': 'Cookie, Accept-Language, Referer', 'location': '/en?step=isilog', 'cache-control': 'private, no-cache' },
     })
   })
 
   it('leaves French visitors, crawlers and other pages alone', () => {
-    expect(answer('/', { 'accept-language': 'fr-FR' })).toEqual({ headers: { vary: 'Cookie, Accept-Language' } })
-    expect(answer('/', {})).toEqual({ headers: { vary: 'Cookie, Accept-Language' } })
+    expect(answer('/', { 'accept-language': 'fr-FR' })).toEqual({ headers: { vary: 'Cookie, Accept-Language, Referer' } })
+    expect(answer('/', {})).toEqual({ headers: { vary: 'Cookie, Accept-Language, Referer' } })
     expect(answer('/mentions-legales', { 'accept-language': 'en' })).toEqual({ headers: {} })
   })
 })

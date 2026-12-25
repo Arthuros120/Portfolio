@@ -56,7 +56,10 @@ watch(menuOpen, (open) => {
         </li>
       </ul>
       <div class="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-default text-sm font-medium text-highlighted">
-        <span id="menu-lang">{{ t('nav.language') }}</span>
+        <span
+          id="menu-lang"
+          class="leading-normal"
+        >{{ t('nav.language') }}</span>
         <div
           role="group"
           aria-labelledby="menu-lang"
@@ -67,6 +70,8 @@ watch(menuOpen, (open) => {
             :key="language.code"
             :lang="language.language"
             :label="language.name"
+            color="neutral"
+            class="px-[.9375rem]"
             :aria-pressed="language.code === locale"
             :variant="language.code === locale ? 'solid' : 'outline'"
             @click="setLocale(language.code)"

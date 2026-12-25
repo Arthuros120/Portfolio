@@ -35,12 +35,6 @@
     "cv": "CV",
     "contactMe": "Contact me"
   },
-  "lang": {
-    "to": {
-      "fr": "FR, passer en français",
-      "en": "EN, switch to English"
-    }
-  },
   "footer": {
     "social": "Social",
     "newTab": "new tab",
