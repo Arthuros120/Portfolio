@@ -66,7 +66,7 @@ const standing = { state: letters.state, recipient: letters.recipient, placeAndD
 export async function getLetter(id: string) {
   const [found] = await useDatabase().select({
     letter: letters,
-    application: { company: applications.company, jobTitle: applications.jobTitle, place: applications.place, kind: applications.kind, offerReference: applications.offerReference },
+    application: { company: applications.company, jobTitle: applications.jobTitle, place: applications.place, kind: applications.kind, offerReference: applications.offerReference, offerText: applications.offerText },
     person: { id: contacts.id, firstName: contacts.firstName, lastName: contacts.lastName, role: contacts.role },
   }).from(letters)
     .innerJoin(applications, eq(applications.id, letters.applicationId))
@@ -166,14 +166,17 @@ async function holdLetter(transaction: Transaction, id: string) {
   return application && letter && { letter, application, person }
 }
 
+/** What a save writes: all he typed, or what the model wrote, to read again. */
+type SavedText = LetterDraftInput | Pick<LetterDraftInput, 'subject' | 'paragraphs'> & { draftedByModel: true, reviewed: false }
+
 /**
- * Saves what he typed: the letter is a draft again, whatever it was, for the main contact of its application.
+ * Saves a text: the letter is a draft again, whatever it was, for the main contact of its application.
  * @param id The letter.
- * @param draft Its whole text.
+ * @param text The text.
  * @param readAt The last change he had seen.
  * @returns Where the letter stands; `stale` when it has changed since, or undefined without such a letter.
  */
-export async function saveLetter(id: string, draft: LetterDraftInput, readAt: Date) {
+export async function saveLetter(id: string, text: SavedText, readAt: Date) {
   return useDatabase().transaction(async (transaction) => {
     const held = await holdLetter(transaction, id)
     if (!held) return undefined
@@ -181,7 +184,7 @@ export async function saveLetter(id: string, draft: LetterDraftInput, readAt: Da
     if (letter.updatedAt.getTime() !== readAt.getTime()) return 'stale'
     const now = new Date()
     const [saved] = await transaction.update(letters)
-      .set({ ...draft, contactId: person?.id ?? null, recipient: letterRecipient(application, person), state: 'draft', placeAndDate: '', exportedAt: null, sentAt: null, updatedAt: now })
+      .set({ ...text, contactId: person?.id ?? null, recipient: letterRecipient(application, person), state: 'draft', placeAndDate: '', exportedAt: null, sentAt: null, updatedAt: now })
       .where(eq(letters.id, id)).returning(standing)
     await transaction.update(applications).set({ updatedAt: now }).where(eq(applications.id, application.id))
     return saved

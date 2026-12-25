@@ -29,7 +29,7 @@
       "retention": "Retention",
       "retentionText": "Three years after our last exchange, then everything is deleted.",
       "recipient": "Recipients",
-      "recipientText": "Me alone. Scaleway hosts this data in Paris, OVHcloud carries my e-mails.",
+      "recipientText": "Me alone. Scaleway hosts this data in Paris, OVHcloud carries my e-mails. When I ask an AI for the first draft of a letter, Anthropic (United States) receives the text of the job offer and my public background, never your data.",
       "rights": "Your rights",
       "rightsText": "Ask for a copy of this data, have it corrected, restricted or deleted, and object to its use: write to {email}. You may also complain to the CNIL, the French data protection authority.",
       "object": "The “Stop receiving my e-mails” link at the foot of my unsolicited applications deletes everything in two clicks. Only an encrypted fingerprint of your address is kept, so that I never write to you again."

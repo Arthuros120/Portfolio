@@ -61,6 +61,9 @@ export default defineNuxtConfig({
     // The mailbox the e-mails leave from (Spec 22), NUXT_MAIL_FROM. With NUXT_MAIL_FOLDER they are written in that folder
     // and never leave: development and tests. The real transport comes with issue 248; without either, nothing is sent.
     mail: { from: '', folder: '' },
+    // The provider of the first draft of a letter (Spec 26): NUXT_ANTHROPIC_API_KEY, a secret without which the feature is not
+    // there, and NUXT_ANTHROPIC_MODEL to change the model.
+    anthropic: { apiKey: '', model: 'claude-opus-5-6' },
     // The sealed cookie of the session (Spec 21); its limits are read from the database (server/utils/session.ts).
     session: { name: '__Host-session', maxAge: 12 * 60 * 60, cookie: { sameSite: 'strict', httpOnly: true, secure: true, path: '/' } },
     // Whether the sharing images exist (Spec 15): a preview build may lack them, the production guard requires them.

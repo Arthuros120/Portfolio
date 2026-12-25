@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { NO_NULL, requiredText } from './fields'
+import { OFFER_BOUND } from './letterDrafting'
 import { LETTER_BOUNDS } from './letterRows'
 import { DOCUMENT_STYLES, LANGUAGES, LETTER_PARTS, LETTER_STATES } from './vocabulary'
 
@@ -25,8 +26,17 @@ export const letterDraft = z.strictObject({
   closing: typedText(LETTER_BOUNDS.closing),
 })
 
+/** The last change of the letter he had seen, so that nothing is written over a newer one. */
+const readAt = z.iso.datetime().transform(moment => new Date(moment))
+
 /** A save: the text, and the change of the letter it was typed over. */
-export const letterSaving = letterDraft.extend({ readAt: z.iso.datetime().transform(moment => new Date(moment)) })
+export const letterSaving = letterDraft.extend({ readAt })
+
+/** A first draft asked from the model: the offer it reads. */
+export const letterDrafting = z.strictObject({ offer: requiredText(OFFER_BOUND), readAt })
+
+/** Whether he read the draft of the model. */
+export const letterReview = z.strictObject({ reviewed: z.boolean(), readAt })
 
 /** No letter of this site is older: anything before is a mistake. */
 const FIRST_DAY = new Date('2026-01-01T00:00:00Z')

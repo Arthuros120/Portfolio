@@ -12,10 +12,17 @@ const props = withDefaults(defineProps<{
   run: () => Promise<void>
   /** The sentence of a failure. */
   failure: string
-}>(), { icon: undefined })
+  /** 640 px instead of 520. */
+  wide?: boolean
+  /** Keeps it open while the request runs: its answer changes the screen under it. */
+  held?: boolean
+  /** What is said while a long request runs. */
+  waiting?: string
+}>(), { icon: undefined, waiting: '' })
 const { t } = useI18n()
 const isPending = ref(false)
 const hasFailed = ref(false)
+const isHeld = computed(() => props.held && isPending.value)
 watch(open, () => (hasFailed.value = false))
 
 /** Does it, then closes. A passkey dialog he closed is neither a success nor a failure: this one stays open. */
@@ -37,6 +44,8 @@ async function confirm() {
   <AdminDialog
     v-model:open="open"
     :title="title"
+    :wide="wide"
+    :dismissible="!isHeld"
   >
     <form @submit.prevent="confirm">
       <slot />
@@ -45,6 +54,13 @@ async function confirm() {
         class="confirm__failure"
         :text="failure"
       />
+      <p
+        v-if="waiting"
+        class="confirm__waiting"
+        role="status"
+      >
+        {{ isPending ? waiting : '' }}
+      </p>
       <div class="confirm__actions">
         <AdminButton
           type="submit"
@@ -55,7 +71,8 @@ async function confirm() {
         />
         <AdminButton
           :label="t('admin.cancel')"
-          @click="open = false"
+          :aria-disabled="isHeld"
+          @click="isHeld || (open = false)"
         />
       </div>
     </form>
@@ -65,6 +82,14 @@ async function confirm() {
 <style lang="scss" scoped>
 .admin .confirm__failure {
   margin: 0.875rem 0 0;
+}
+
+.admin .confirm__waiting {
+  margin: 0;
+
+  &:not(:empty) {
+    margin-top: 0.875rem;
+  }
 }
 
 .confirm__actions {

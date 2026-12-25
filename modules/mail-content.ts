@@ -24,7 +24,7 @@ export default defineNuxtModule({
     addTypeTemplate({
       filename: 'types/mail-content.d.ts',
       getContents: () => `declare module '#mail-content' {
-  const content: import('../../server/utils/mailDocument').MailContent & import('../../server/utils/letterContent').LetterContent
+  const content: import('../../server/utils/mailDocument').MailContent & import('../../server/utils/letterDraft').DraftContent
   export default content
 }`,
     }, { nuxt: true, nitro: true })

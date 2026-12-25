@@ -41,7 +41,7 @@ function monthName(date: string, language: Language): string {
  * @param language The language of the letter.
  * @returns “Chef de projet chez Enedis, à Nantes, depuis novembre 2026”.
  */
-function stepFact(step: Step, language: Language): string {
+export function stepFact(step: Step, language: Language): string {
   const words = letterWords(language).facts
   const title = step.title[language]
   const company = step.organization?.name

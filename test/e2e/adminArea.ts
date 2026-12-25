@@ -25,6 +25,8 @@ export const ADMIN_ENVIRONMENT = {
   // The e-mails are caught in a folder: nothing leaves.
   NUXT_MAIL_FROM: 'bonjour@site.example',
   NUXT_MAIL_FOLDER: '.mails/e2e',
+  // Shows the button of the first draft; its requests are answered by the tests, and would be refused.
+  NUXT_ANTHROPIC_API_KEY: 'a-key-of-the-browser-tests',
 }
 
 /**

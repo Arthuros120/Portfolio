@@ -11,7 +11,10 @@ const props = defineProps<{
   isPrinting: boolean
   /** Why the print view did not open. */
   failure: string
+  /** Whether the model wrote its first draft: then he says when he has read it. */
+  isDrafted: boolean
 }>()
+const reviewed = defineModel<boolean>('reviewed', { required: true })
 const emit = defineEmits<{ print: [] }>()
 const { t } = useI18n()
 
@@ -57,6 +60,16 @@ function waitKey(issue: LetterIssue): 'waits' | 'waitsField' | 'waitsReading' {
       <AdminIcon name="triangle-alert" />
       <span><b>{{ issueTitle(issue) }}</b> {{ t(`admin.letters.checks.${waitKey(issue)}`) }}</span>
     </p>
+    <label
+      v-if="isDrafted"
+      class="checks__review"
+    >
+      <input
+        v-model="reviewed"
+        type="checkbox"
+      >
+      {{ t('admin.letters.checks.reviewed') }}
+    </label>
     <p class="admin-check">
       <AdminIcon name="info" />
       <span>{{ t('admin.letters.checks.sender') }}</span>
@@ -66,6 +79,7 @@ function waitKey(issue: LetterIssue): 'waits' | 'waitsField' | 'waitsReading' {
       :text="failure"
     />
     <p class="checks__actions">
+      <slot name="before" />
       <AdminButton
         look="primary"
         icon="printer"
@@ -80,6 +94,16 @@ function waitKey(issue: LetterIssue): 'waits' | 'waitsField' | 'waitsReading' {
 </template>
 
 <style lang="scss" scoped>
+.checks__review {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 1.5rem;
+  margin: 0 0 0.375rem;
+  font-weight: 600;
+  font-size: 0.84375rem;
+}
+
 .admin .checks__actions {
   display: flex;
   flex-wrap: wrap;
