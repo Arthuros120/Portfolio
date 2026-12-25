@@ -170,6 +170,26 @@ describe('a sending', () => {
     expect(await caught()).toHaveLength(1)
   })
 
+  it('waits for whoever holds the person, without blocking them on the e-mail', async () => {
+    const { id, seen } = await save()
+    const { sendApplicationMail } = await import('../../server/utils/sendApplicationMail')
+    let other: Promise<unknown> | undefined
+    const { state } = await sendApplicationMail(id, seen, {}, async () => {
+      await new Promise<void>((resolve) => {
+        other = area.test.database.transaction(async (transaction) => {
+          await transaction.select().from(contacts).where(eq(contacts.id, person)).for('update')
+          resolve()
+          // Long enough for the e-mail to be noted as sent, or to wait for the person.
+          await new Promise(wake => setTimeout(wake, 300))
+          await transaction.select().from(mails).where(eq(mails.id, id)).for('update')
+        })
+      })
+      return { id: 'sent' }
+    })
+    await other
+    expect(state).toBe('sent')
+  })
+
   it('carries the objection link in its foot and its headers when nobody asked for it', async () => {
     await area.test.database.update(applications).set({ kind: 'spontaneous' }).where(eq(applications.id, offer))
     const preview = await save({ template: 'first-contact', cvFile: null })

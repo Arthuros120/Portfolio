@@ -100,6 +100,17 @@ export async function readMailContext(id: string, hashEmail: (email: string) => 
 }
 
 /**
+ * Locks the person of an e-mail. Always before the e-mail and the application, as a deletion does: two orders would block
+ * each other.
+ * @param transaction The transaction.
+ * @param id The e-mail.
+ */
+async function lockPerson(transaction: Transaction, id: string): Promise<void> {
+  await transaction.select({ id: contacts.id }).from(contacts)
+    .where(inArray(contacts.id, transaction.select({ id: mails.contactId }).from(mails).where(eq(mails.id, id)))).for('update')
+}
+
+/**
  * Takes an e-mail out of the drafts before the mail server is called. One sending at a time holds the passkeys,
  * which every session needs, so that the daily cap is counted with those that are leaving: the advisory locks of
  * PostgreSQL are not reliable at Scaleway (Spec 21), those on rows are; the person is locked too, so that an objection comes before or after.
@@ -113,8 +124,7 @@ export async function reserveSending<Prepared extends { stored: { html: string, 
 ): Promise<Prepared & { attemptedAt: Date } | undefined> {
   return useDatabase().transaction(async (transaction) => {
     await transaction.select({ id: passkeys.id }).from(passkeys).orderBy(passkeys.id).for('no key update')
-    await transaction.select({ id: contacts.id }).from(contacts)
-      .where(inArray(contacts.id, transaction.select({ id: mails.contactId }).from(mails).where(eq(mails.id, id)))).for('update')
+    await lockPerson(transaction, id)
     await transaction.select({ id: mails.id }).from(mails).where(eq(mails.id, id)).for('update')
     const context = await readMailContext(id, hashEmail, transaction)
     if (!context) return undefined
@@ -162,6 +172,7 @@ export async function recordDoubt(id: string, attemptedAt: Date, error: string):
  */
 export async function recordSending(id: string, attemptedAt: Date, sending: { providerMessageId: string | null, cvBuiltOn: string | null }, next: MailNext): Promise<boolean> {
   return useDatabase().transaction(async (transaction) => {
+    await lockPerson(transaction, id)
     const [mail] = await transaction.update(mails)
       .set({ state: 'sent', sentAt: sql`${mails.attemptedAt}`, providerMessageId: sending.providerMessageId, error: null })
       .where(isAttempt(id, attemptedAt)).returning()
