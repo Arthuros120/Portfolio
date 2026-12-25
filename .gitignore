@@ -28,3 +28,6 @@ test-results/
 
 # The CVs printed by the build (scripts/cv)
 .cv/
+
+# The e-mails caught in development (server/utils/sendMail.ts)
+.mails

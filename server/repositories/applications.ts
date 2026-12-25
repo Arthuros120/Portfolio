@@ -103,7 +103,7 @@ export async function getApplicationSheet(id: string) {
       .where(eq(applicationContacts.applicationId, id)).orderBy(desc(applicationContacts.isMain), asc(contacts.lastName)),
     database.select({
       id: applicationEvents.id, type: applicationEvents.type, happensAt: applicationEvents.happensAt, status: applicationEvents.status,
-      interviewFormat: applicationEvents.interviewFormat, contact: fullName, note: applicationEvents.note, isByMail: sql<boolean>`${applicationEvents.mailId} is not null`,
+      interviewFormat: applicationEvents.interviewFormat, contact: fullName, note: applicationEvents.note, isByMail: sql<boolean>`${applicationEvents.mailId} is not null`, mailId: applicationEvents.mailId,
     }).from(applicationEvents).leftJoin(contacts, eq(contacts.id, applicationEvents.contactId))
       .where(eq(applicationEvents.applicationId, id)).orderBy(desc(applicationEvents.happensAt), desc(applicationEvents.createdAt)),
     database.select({ state: letters.state, style: letters.style, updatedAt: letters.updatedAt }).from(letters).where(eq(letters.applicationId, id)),

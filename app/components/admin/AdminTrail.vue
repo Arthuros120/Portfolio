@@ -30,6 +30,11 @@ defineSlots<{ action: (props: { line: Line }) => unknown }>()
           v-if="line.note"
           class="trail__note"
         >{{ line.note }}</span>
+        <NuxtLink
+          v-if="line.link"
+          class="trail__link"
+          :to="line.link.to"
+        >{{ line.link.label }}</NuxtLink>
         <div
           v-if="line.proposal"
           class="trail__action"
@@ -108,6 +113,12 @@ defineSlots<{ action: (props: { line: Line }) => unknown }>()
   display: block;
   overflow-wrap: anywhere;
   white-space: pre-line;
+}
+
+.admin .trail__link {
+  color: var(--ui-primary);
+  font-size: 0.8125rem;
+  text-decoration: underline;
 }
 
 .trail__action {

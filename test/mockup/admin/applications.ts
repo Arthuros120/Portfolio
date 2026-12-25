@@ -52,8 +52,8 @@ const SHEET = {
   offerText: 'x'.repeat(1240),
   people: [{ id: contactId(1), name: 'Camille Martin', role: 'Responsable recrutement', isMain: true }],
   steps: [
-    { id: 'sent', type: 'sent', happensAt: '2026-12-08T09:12:00+01:00', status: null, interviewFormat: null, contact: 'Camille Martin', note: null, isByMail: true },
-    { id: 'created', type: 'created', happensAt: '2026-12-08T09:03:00+01:00', status: null, interviewFormat: null, contact: null, note: null, isByMail: false },
+    { id: 'sent', type: 'sent', happensAt: '2026-12-08T09:12:00+01:00', status: null, interviewFormat: null, contact: 'Camille Martin', note: null, isByMail: true, mailId: boardMails[0]!.id },
+    { id: 'created', type: 'created', happensAt: '2026-12-08T09:03:00+01:00', status: null, interviewFormat: null, contact: null, note: null, isByMail: false, mailId: null },
   ],
   letter: { state: 'draft', style: 'site', updatedAt: '2026-12-21T09:20:00+01:00' },
 } as unknown as ApplicationSheet
@@ -81,22 +81,22 @@ const sheetPairs: Pair[] = [
   { name: 'person', board: '.dl a >> nth=3', site: page => page.getByRole('link', { name: 'Camille Martin' }) },
   { name: 'trail', board: '.pn >> nth=2', site: panel('Étapes') },
   { name: 'proposal', board: '.tl li >> nth=0', site: page => page.getByRole('main').getByRole('listitem').first() },
-  { name: 'proposal button', board: '.tl .ub', site: page => page.getByRole('button', { name: 'Noter la relance' }),
-    // “Préparer la relance” comes with the e-mails (#250); until then he notes the one he sent.
-    ignored: ['width'] },
+  { name: 'proposal button', board: '.tl .ub', site: page => page.getByRole('link', { name: 'Préparer la relance' }) },
+  { name: 'sent mail', board: '.tl li >> nth=2 >> a', site: page => page.getByRole('link', { name: /^Revoir l’e-mail/ }) },
   { name: 'step', board: '.tl li >> nth=3 >> b', site: page => page.getByText('Offre repérée') },
   { name: 'step text', board: '.tl li >> nth=3 >> small', site: page => page.getByText(/candidature créée/) },
 ]
 
 const LETTERS = 'The letters (#253)'
-const MAILS = 'The e-mails (#250)'
 
-/** What the letters and the e-mails will add to the sheet. */
+/** “Lettre” keeps its place on a phone, where it shares the row of “Écrire”: hidden rather than taken out. */
+const LETTER_BUTTON = { board: '.acts .ub.pri + .ub', site: '.no-letter' }
+
+/** What the letters will add to the sheet. */
 const sheetLater = [
-  { board: '.mn .ub.pri', issue: MAILS },
-  { board: '.mn .ub.pri + .ub', issue: LETTERS },
+  { board: '.act .ub.pri + .ub', issue: LETTERS },
   { board: '.card + .card .dl dd:nth-of-type(3) a', issue: LETTERS },
-  { board: '.tl li > a:not(.ub)', issue: `${MAILS}, ${LETTERS}` },
+  { board: '.tl li:nth-child(2) > a', issue: LETTERS },
 ]
 
 /** The screens of the applications. */
@@ -148,7 +148,7 @@ export const applicationEntries: Entry[] = [
     pairs: [...shellPairs, ...sheetPairs], later: sheetLater, maxDifference: 0.01,
   },
   {
-    board: 'AdminCandidatureMobile', url: `/admin/candidatures/${applicationId(1)}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [SHEET_PATH]: SHEET }), masks: [NOTE],
+    board: 'AdminCandidatureMobile', url: `/admin/candidatures/${applicationId(1)}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [SHEET_PATH]: SHEET }), masks: [NOTE, LETTER_BUTTON],
     pairs: [{ name: 'title', board: 'h1', site: page => page.getByRole('heading', { level: 1 }) }, ...sheetPairs], later: sheetLater, maxDifference: 0.01,
   },
   {

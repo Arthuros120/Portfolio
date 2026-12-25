@@ -37,7 +37,7 @@ export interface ContactList {
 }
 
 /** An application of a contact. */
-export interface ContactApplication extends Pick<ApplicationSheet, 'id' | 'jobTitle' | 'company' | 'status' | 'outcome' | 'sentAt' | 'nextAction' | 'nextActionAt'> {
+export interface ContactApplication extends Pick<ApplicationSheet, 'id' | 'jobTitle' | 'company' | 'status' | 'outcome' | 'sentVia' | 'sentAt' | 'nextAction' | 'nextActionAt'> {
   followUps: number
   lastFollowUpAt: string | null
 }

@@ -16,6 +16,14 @@ const { t } = useI18n()
   >
     <template #action="{ line }">
       <AdminButton
+        v-if="line.compose"
+        small
+        icon="send"
+        :to="line.compose"
+        :label="t('admin.applications.step.prepare')"
+      />
+      <AdminButton
+        v-else
         small
         icon="check"
         :label="t(`admin.applications.step.${line.proposal === 'closing' ? 'closingAction' : 'dueAction'}`)"

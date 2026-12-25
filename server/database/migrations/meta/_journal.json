@@ -15,6 +15,13 @@
       "when": 1798195023047,
       "tag": "0001_triggers",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798209726530,
+      "tag": "0002_composer",
+      "breakpoints": true
     }
   ]
 }

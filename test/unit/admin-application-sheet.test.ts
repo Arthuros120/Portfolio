@@ -21,7 +21,7 @@ const step = (type: ApplicationStep['type'], happensAt: string, values: Partial<
  * @returns The lines.
  */
 const trail = (sheet: Partial<ApplicationSheet>) =>
-  trailLines({ status: 'sent', sentAt: null, kind: 'offer', letter: null, ...sheet } as ApplicationSheet, NOW, wordsOn('2026-12-21')).map(({ title, text }) => `${title}: ${text}`)
+  trailLines({ status: 'sent', sentAt: null, kind: 'offer', letter: null, people: [], ...sheet } as ApplicationSheet, NOW, wordsOn('2026-12-21')).map(({ title, text }) => `${title}: ${text}`)
 
 describe('trailLines', () => {
   it('writes the trail of the board', () => {
@@ -39,6 +39,21 @@ describe('trailLines', () => {
   it('proposes to close after two follow-ups, and no third', () => {
     const steps = [step('follow-up', '2026-12-10T00:00:00+01:00'), step('follow-up', '2026-12-01T00:00:00+01:00')]
     expect(trail({ sentAt: '2026-11-20T00:00:00+01:00', steps })[0]).toBe('Clôture proposée: Deux relances, et toujours pas de réponse depuis sept jours.')
+  })
+
+  it('leads to the composer when the application left from here, and to nothing when it left elsewhere', () => {
+    const steps = [step('sent', '2026-12-08T09:12:00+01:00', { isByMail: true, mailId: 'mail' })]
+    const people = [{ id: 'camille', name: 'Camille Martin', role: null, isMain: true }]
+    /**
+     * Reads the lines of an application sent thirteen days ago.
+     * @param sheet How it left.
+     * @returns The lines.
+     */
+    const lines = (sheet: Partial<ApplicationSheet>) =>
+      trailLines({ id: 'a', status: 'sent', sentAt: '2026-12-08T09:12:00+01:00', kind: 'offer', letter: null, steps, people, ...sheet } as ApplicationSheet, NOW, wordsOn('2026-12-21'))
+    expect(lines({ sentVia: 'site-mail' })).toMatchObject([{ proposal: 'follow-up', compose: '/admin/candidatures/a/ecrire' }, { link: { to: '/admin/e-mails/mail' } }])
+    expect(lines({ sentVia: 'form' })[0]).not.toHaveProperty('compose')
+    expect(lines({ sentVia: 'site-mail', people: [] })[0]).not.toHaveProperty('compose')
   })
 
   it('tells the outcome on the last closing only, and names what is spontaneous', () => {

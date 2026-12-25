@@ -17,6 +17,7 @@ export default defineNuxtConfig({
       suppressionKey: 'development',
       adminSetupToken: 'setup-token-of-the-development-server-only-0000',
       adminOrigin: 'http://localhost:3000',
+      mail: { from: 'bonjour@site.example', folder: '.mails' },
     },
   },
   // The screens of the private area are not routes of their own: app/pages/admin.vue finds them, so that the public
@@ -57,6 +58,9 @@ export default defineNuxtConfig({
     purgeSecret: '',
     // The only origin the private area answers under; the passkeys are bound to its domain.
     adminOrigin: SITE_URL,
+    // The mailbox the e-mails leave from (Spec 22), NUXT_MAIL_FROM. With NUXT_MAIL_FOLDER they are written in that folder
+    // and never leave: development and tests. The real transport comes with issue 248; without either, nothing is sent.
+    mail: { from: '', folder: '' },
     // The sealed cookie of the session (Spec 21); its limits are read from the database (server/utils/session.ts).
     session: { name: '__Host-session', maxAge: 12 * 60 * 60, cookie: { sameSite: 'strict', httpOnly: true, secure: true, path: '/' } },
     // Whether the sharing images exist (Spec 15): a preview build may lack them, the production guard requires them.

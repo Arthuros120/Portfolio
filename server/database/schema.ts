@@ -166,7 +166,7 @@ export const applicationContacts = pgTable('application_contacts', {
   uniqueIndex('application_contacts_one_main_index').on(table.applicationId).where(sql`${table.isMain}`),
 ])
 
-/** The e-mails, with the text as it was sent. */
+/** The e-mails: what Arthur types, then the text as it was sent. */
 export const mails = pgTable('mails', {
   id: uuid('id').primaryKey().defaultRandom(),
   applicationId: uuid('application_id').notNull().references(() => applications.id, { onDelete: 'cascade' }),
@@ -174,12 +174,20 @@ export const mails = pgTable('mails', {
   template: text('template', { enum: MAIL_TEMPLATES }).notNull(),
   language: text('language', { enum: LANGUAGES }).notNull(),
   subject: text('subject').notNull(),
-  html: text('html').notNull(),
-  text: text('text').notNull(),
+  preheader: text('preheader').notNull().default(''),
+  message: text('message').notNull().default(''),
+  brief: boolean('brief').notNull().default(true),
+  // The day of the conversation he gives thanks for.
+  metOn: date('met_on'),
+  // Written when it is sent, empty before.
+  html: text('html').notNull().default(''),
+  text: text('text').notNull().default(''),
   cvFile: text('cv_file'),
   state: text('state', { enum: MAIL_STATES }).notNull().default('draft'),
   providerMessageId: text('provider_message_id'),
   createdAt: createdAt(),
+  // When the last send began: a send without an answer counts in the daily cap too.
+  attemptedAt: moment('attempted_at'),
   sentAt: moment('sent_at'),
   error: text('error'),
 }, table => [
@@ -189,6 +197,8 @@ export const mails = pgTable('mails', {
   check('mails_language', oneOf(table.language, LANGUAGES)),
   check('mails_state', oneOf(table.state, MAIL_STATES)),
   check('mails_sent_at_when_sent', sql`(${table.state} = 'sent') = (${table.sentAt} is not null)`),
+  check('mails_attempted_at_when_sending', sql`${table.state} <> 'sending' or ${table.attemptedAt} is not null`),
+  check('mails_message_length', atMost(table.message, 5_000)),
 ])
 
 /** The cover letters (Spec 26): text only, one at most per application. */

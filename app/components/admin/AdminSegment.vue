@@ -3,7 +3,9 @@
 defineProps<{
   /** What is chosen, read aloud before the values. */
   label: string
-  options: { value: Value, label: string }[]
+  options: { value: Value, label: string, icon?: string }[]
+  /** On a narrow screen: `rows` puts the values two by two, `tight` brings them closer. */
+  look?: 'rows' | 'tight'
 }>()
 const chosen = defineModel<Value>({ required: true })
 </script>
@@ -11,6 +13,7 @@ const chosen = defineModel<Value>({ required: true })
 <template>
   <div
     class="segment"
+    :class="look && `segment--${look}`"
     role="group"
     :aria-label="label"
   >
@@ -22,6 +25,10 @@ const chosen = defineModel<Value>({ required: true })
       :aria-pressed="option.value === chosen"
       @click="chosen = option.value"
     >
+      <AdminIcon
+        v-if="option.icon"
+        :name="option.icon"
+      />
       {{ option.label }}
     </button>
   </div>
@@ -39,6 +46,7 @@ const chosen = defineModel<Value>({ required: true })
 
 .segment__option {
   display: inline-flex;
+  gap: 0.375rem;
   align-items: center;
   min-height: 2.75rem;
   padding: 0 0.875rem;
@@ -52,5 +60,21 @@ const chosen = defineModel<Value>({ required: true })
     background: var(--ui-primary);
     color: var(--ui-bg);
   }
+}
+
+.segment--rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 1rem;
+
+  .segment__option {
+    justify-content: center;
+    border-radius: 0.75rem;
+  }
+}
+
+.segment--tight .segment__option {
+  padding: 0 0.5625rem;
+  font-size: 0.78125rem;
 }
 </style>

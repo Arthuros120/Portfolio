@@ -50,22 +50,22 @@ const sheetPairs: Pair[] = [
   { name: 'notes', board: '#notes', site: page => page.getByRole('textbox', { name: 'Notes' }) },
   { name: 'history', board: '.pn >> nth=1', site: panel('Historique') },
   { name: 'proposal', board: '.tl li >> nth=0', site: page => page.getByRole('main').getByRole('listitem').first() },
-  { name: 'proposal button', board: '.tl .ub', site: page => page.getByRole('link', { name: 'Ouvrir la candidature' }),
-    // “Préparer la relance” comes with the e-mails (#250); until then the application is where he notes it.
-    ignored: ['width'] },
+  { name: 'proposal button', board: '.tl .ub', site: page => page.getByRole('link', { name: 'Préparer la relance' }) },
+  { name: 'sent mail', board: '.tl li >> nth=2 >> a', site: page => page.getByRole('link', { name: /^Revoir l’e-mail/ }) },
   { name: 'mail', board: '.tl li >> nth=2 >> small', site: page => page.getByText(/disponible en avril 2027/) },
   { name: 'created', board: '.tl li >> nth=3 >> b', site: page => page.getByText('Contact créé') },
   { name: 'deletion day', board: '.pn > p.mu', site: page => page.getByText(/^Supprimé automatiquement/) },
 ]
 
 const LETTERS = 'The letters (#253)'
-const MAILS = 'The e-mails (#250)'
 
-/** What the letters and the e-mails will add to the sheet. */
+/** “Lettre” keeps its place on a phone, where it shares the row of “Écrire”: hidden rather than taken out. */
+const LETTER_BUTTON = { board: '.acts .ub.pri + .ub', site: '.no-letter' }
+
+/** What the letters will add to the sheet. */
 const later = [
-  { board: '.mn .ub.pri', issue: MAILS },
-  { board: '.mn .ub.pri + .ub', issue: LETTERS },
-  { board: '.tl li > a:not(.ub)', issue: `${MAILS}, ${LETTERS}` },
+  { board: '.act .ub.pri + .ub', issue: LETTERS },
+  { board: '.tl li:nth-child(2) > a', issue: LETTERS },
 ]
 
 /** The screens of the contacts. */
@@ -98,5 +98,5 @@ export const contactEntries: Entry[] = [
     ],
   },
   { board: 'AdminContact', url: `/admin/${PATH}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [PATH]: SHEET }), masks: [NOTE], pairs: [...shellPairs, ...sheetPairs], later, maxDifference: 0.01 },
-  { board: 'AdminContactMobile', url: `/admin/${PATH}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [PATH]: SHEET }), masks: [NOTE], pairs: sheetPairs, later, maxDifference: 0.01 },
+  { board: 'AdminContactMobile', url: `/admin/${PATH}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [PATH]: SHEET }), masks: [NOTE, LETTER_BUTTON], pairs: sheetPairs, later, maxDifference: 0.01 },
 ]

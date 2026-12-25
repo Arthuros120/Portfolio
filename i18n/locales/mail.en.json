@@ -1,4 +1,5 @@
 {
+  "subjects": { "application": "Application: {job}", "applicationWithReference": "Application: {job} (ref. {reference})", "follow-up": "My application: {job}" },
   "greeting": "Hello {name},",
   "thanks": "Thank you, {name}!",
   "offer": "Your job offer: {job}",

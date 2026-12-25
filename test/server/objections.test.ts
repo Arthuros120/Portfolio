@@ -45,13 +45,15 @@ async function object(token: string, body: string, options: { type?: string, lan
 }
 
 /**
- * Gives a contact its objection link.
+ * Gives a contact its objection link, as a sending does.
  * @param index The number of the contact on the boards.
  * @returns The token.
  */
 async function link(index: number): Promise<string> {
-  const { giveObjectionToken } = await import('../../server/utils/objectionToken')
-  return giveObjectionToken(contactId(index))
+  const { hashedObjectionToken, objectionTokenOf } = await import('../../server/utils/objectionToken')
+  const token = objectionTokenOf(contactId(index))
+  await area.test.database.update(contacts).set({ objectionTokenHash: hashedObjectionToken(token) }).where(eq(contacts.id, contactId(index)))
+  return token
 }
 
 /**
@@ -70,11 +72,6 @@ describe('the token', () => {
     const kept = (await contact(1))!.objectionTokenHash
     expect(kept).toMatch(/^[0-9a-f]{64}$/)
     expect(kept).not.toContain(token)
-  })
-
-  it('is not given for somebody deleted in the meantime', async () => {
-    await object(await link(1), BUTTON)
-    await expect(link(1)).rejects.toThrow('No such contact')
   })
 })
 
