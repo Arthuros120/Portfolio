@@ -1,6 +1,7 @@
+import { join } from 'node:path'
 import { defineNuxtModule } from '@nuxt/kit'
 
-/** Keeps the private area out of the public pages (Spec 21, “Rendering and headers”). */
+/** Keeps the private area out of the public pages (Spec 21, “Rendering and headers”), and registers its error answers. */
 export default defineNuxtModule({
   meta: { name: 'private-area' },
   /**
@@ -10,6 +11,9 @@ export default defineNuxtModule({
    * @param nuxt The Nuxt instance.
    */
   setup(_options, nuxt) {
+    nuxt.hook('nitro:config', (config) => {
+      config.errorHandler = [join(nuxt.options.rootDir, 'server/area-errors.ts'), ...[config.errorHandler ?? []].flat()]
+    })
     delete (nuxt.options.runtimeConfig.public as Record<string, unknown>).auth
   },
 })

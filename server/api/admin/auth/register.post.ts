@@ -1,9 +1,10 @@
-import { createError, defineEventHandler, readValidatedBody } from 'nuxt/server'
+import { createError } from 'nuxt/server'
 import { z } from 'zod'
 import { insertPasskey, savedCredentials } from '../../../repositories/passkeys'
-import { relyingParty, requireAreaRequest } from '../../../utils/areaRequest'
+import { relyingParty } from '../../../utils/areaRequest'
 import { writeAudit } from '../../../utils/audit'
 import { storeChallenge, takeChallenge } from '../../../utils/challenge'
+import { defineAdminHandler } from '../../../utils/defineAdminHandler'
 import { requireFreshSession } from '../../../utils/session'
 import { requireSetupToken } from '../../../utils/setupToken'
 
@@ -57,9 +58,7 @@ const ceremony = defineWebAuthnRegisterEventHandler({
 
 // Registration of a passkey: the first one with the setup token (Spec 21, flow 1), the others from the security screen
 // after a fresh sign-in (flow 6). Both requests are checked: the second one is what saves the passkey.
-export default defineEventHandler(async (event) => {
-  requireAreaRequest(event)
-  const { verify, setupToken } = await readValidatedBody(event, registerBody.parse)
+export default defineAdminHandler({ body: registerBody, open: true }, async (event, { body: { verify, setupToken } }) => {
   if (setupToken === undefined) await requireFreshSession(event)
   else event.context.setupHash = await requireSetupToken(event, setupToken)
   const answer = await ceremony(event)
