@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { and, eq, ne } from 'drizzle-orm'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { applicationId, contactId } from '../../server/database/boardData'
-import { applicationContacts, applicationEvents, applications, auditLog, contacts, mails, sessions } from '../../server/database/schema'
+import { applicationContacts, applicationEvents, applications, auditLog, contacts, letters, mails, sessions } from '../../server/database/schema'
 import { seedDatabase } from '../../server/database/seed'
 import type { OutgoingMail } from '../../server/utils/sendMail'
 import { DAILY_MAIL_CAP, proposedTemplate, SENDING_LENGTH } from '../../shared/admin/mails'
@@ -221,6 +221,45 @@ describe('a sending', () => {
     expect(thanks.id).not.toBe(followUp.id)
     expect((await call('send', thanks.id, { seen: thanks.seen })).status).toBe(200)
     expect(await area.test.database.$count(applicationEvents, eq(applicationEvents.applicationId, target))).toBe(steps)
+  })
+})
+
+describe('the text of the letter', () => {
+  const paragraphs = ['Je vous écris\nau sujet du poste.', '', 'Votre équipe me plaît.', '']
+  /**
+   * Gives a letter to the offer.
+   * @param changes What differs from a letter that is ready.
+   * @returns Its id.
+   */
+  const addLetter = async (changes: Partial<typeof letters.$inferInsert> = {}) => {
+    await area.test.database.delete(letters).where(eq(letters.applicationId, offer))
+    const [letter] = await area.test.database.insert(letters).values({
+      applicationId: offer, contactId: person, recipient: [], language: 'fr', style: 'site', placeAndDate: '', subject: 'Candidature', greeting: 'Bonjour,', closing: 'Merci.', paragraphs, ...changes,
+    }).returning({ id: letters.id })
+    return letter!.id
+  }
+
+  it('is offered to the composer, once it is ready to leave', async () => {
+    const id = await addLetter()
+    const offered = { id, language: 'fr', message: 'Je vous écris\nau sujet du poste.\n\nVotre équipe me plaît.', refusal: null }
+    expect((await call<Composer>('open', offer)).body.letter).toEqual(offered)
+    for (const [refusal, changes] of [
+      ['bracket', { paragraphs: ['Chez [entreprise].', '', 'Oui.', ''] }], ['motivation', { paragraphs: ['Oui.', '', ' ', ''] }], ['unread', { draftedByModel: true }],
+    ] as const) {
+      await addLetter({ ...changes, paragraphs: 'paragraphs' in changes ? [...changes.paragraphs] : paragraphs })
+      expect((await call<Composer>('open', offer)).body.letter).toMatchObject({ refusal })
+    }
+  })
+
+  it.each([
+    ['sent', 'Je vous écris au sujet du poste.\n\nUne autre fin.'],
+    ['draft', 'Rien de la lettre.'],
+  ])('leaves the letter %s with this message: %s', async (state, message) => {
+    const letterId = await addLetter()
+    const { id, seen } = await save({ message })
+    expect((await call('send', id, { seen, ...next })).status).toBe(200)
+    const [letter] = await area.test.database.select().from(letters).where(eq(letters.id, letterId))
+    expect(letter).toMatchObject({ state, sentAt: state === 'sent' ? (await stored(id)).sentAt : null })
   })
 })
 

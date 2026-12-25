@@ -19,7 +19,7 @@ const COMPOSER: Composer = {
       'Plutôt qu’un long message : mon site raconte mon parcours comme une traversée, étape par étape.',
     ].join('\n\n'),
   }],
-  template: 'first-contact', subjects: { fr: {}, en: {} }, from: 'bonjour@arthurhamelin.fr', replyTo: 'arthur.hamelin12@icloud.com',
+  template: 'first-contact', subjects: { fr: {}, en: {} }, letter: null, from: 'bonjour@arthurhamelin.fr', replyTo: 'arthur.hamelin12@icloud.com',
 }
 
 /** What the server says of the draft; its rendering is the very e-mail of the board MailPremierContact. */

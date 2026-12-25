@@ -75,6 +75,7 @@ async function send() {
         v-model:contact-id="contactId"
         :draft="draft"
         :people="composer.people"
+        :letter="composer.letter"
         :preview="preview"
         :has-failed="hasFailed"
         @retry="save"

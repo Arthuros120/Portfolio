@@ -9,7 +9,7 @@ import type { CvFileId } from '#shared/cv/files'
 // thanks the day of the conversation: no other template needs them.
 const contactId = defineModel<string>('contactId', { required: true })
 const draft = defineModel<MailDraft>('draft', { required: true })
-const props = defineProps<{ people: Composer['people'], preview: MailPreview | null, hasFailed: boolean }>()
+const props = defineProps<{ people: Composer['people'], letter: Composer['letter'], preview: MailPreview | null, hasFailed: boolean }>()
 const emit = defineEmits<{ retry: [] }>()
 const { t } = useI18n()
 const isPhone = useIsPhone()
@@ -27,6 +27,20 @@ const person = computed(() => props.people.find(({ id }) => id === contactId.val
 const hasBrief = computed(() => draft.value.template === 'application' || draft.value.template === 'first-contact')
 const cvFile = computed({ get: () => draft.value.cvFile ?? '', set: id => (draft.value.cvFile = id as CvFileId || null) })
 const metOn = computed({ get: () => draft.value.metOn ?? '', set: day => (draft.value.metOn = day || null) })
+/** The message once the text of the letter is in it: nothing he typed is lost, and nothing is copied twice. */
+const withLetter = computed(() => {
+  const { message } = draft.value
+  const text = props.letter?.message ?? ''
+  return message.includes(text) ? message : [message.trim(), text].filter(Boolean).join('\n\n')
+})
+const refusal = computed(() => props.letter?.refusal ?? (withLetter.value.length > MAIL_BOUNDS.message ? 'tooLong' : null))
+
+/** Copies the text of the letter under the message, in its language. */
+function copyLetter() {
+  if (!props.letter || refusal.value) return
+  draft.value.message = withLetter.value
+  draft.value.language = props.letter.language
+}
 </script>
 
 <template>
@@ -93,6 +107,24 @@ const metOn = computed({ get: () => draft.value.metOn ?? '', set: day => (draft.
     retryable
     @retry="emit('retry')"
   />
+  <div
+    v-if="letter && (draft.template === 'application' || draft.template === 'first-contact')"
+    class="fields__letter"
+  >
+    <AdminButton
+      small
+      icon="pen-line"
+      :aria-disabled="!!refusal"
+      :aria-describedby="refusal ? 'letter-refusal' : undefined"
+      :label="t('admin.mails.letter.copy')"
+      @click="copyLetter"
+    />
+    <small
+      v-if="refusal"
+      id="letter-refusal"
+      class="fields__hint"
+    >{{ t(`admin.mails.letter.${refusal}`) }} <NuxtLink :to="`/admin/lettres/${letter.id}`">{{ t('admin.letters.open') }}</NuxtLink></small>
+  </div>
   <AdminSelect
     v-if="draft.template === 'application'"
     v-model="cvFile"
@@ -148,6 +180,14 @@ const metOn = computed({ get: () => draft.value.metOn ?? '', set: day => (draft.
 .fields__hint {
   color: var(--ui-text-muted);
   font-size: 0.75rem;
+}
+
+.fields__letter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.625rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
 }
 
 .fields__brief {

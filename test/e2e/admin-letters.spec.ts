@@ -144,6 +144,32 @@ for (const style of ['site', 'plain'] as const) {
   })
 }
 
+test('the letter opens from its application, which gets one if it has none', async ({ page }) => {
+  await enter(page, `/admin/candidatures/${boards.applicationId(1)}`)
+  await page.getByRole('listitem').getByRole('link', { name: 'Ouvrir la lettre' }).click()
+  await expect(page).toHaveURL(LETTER)
+  await database!.delete(letters)
+  await page.goto(`/admin/candidatures/${boards.applicationId(1)}`)
+  await expect(page.getByRole('button', { name: 'Lettre', exact: true })).toBeVisible()
+  await page.keyboard.press('l')
+  await expect(page.getByLabel('Motivation')).toBeVisible()
+  expect(await database!.$count(letters)).toBe(1)
+})
+
+test('the text of the letter goes into the e-mail of the application', async ({ page }) => {
+  await database!.update(applications).set({ sentAt: null, status: 'to-prepare' }).where(eq(applications.id, boards.applicationId(1)))
+  await enter(page, `/admin/candidatures/${boards.applicationId(1)}/ecrire`)
+  const copy = page.getByRole('button', { name: 'Reprendre le texte de la lettre' })
+  await expect(copy).toHaveAttribute('aria-disabled', 'true')
+  await expect(page.getByText('La motivation de la lettre est à écrire.')).toBeVisible()
+  await database!.update(letters).set({ paragraphs: ['Première.', '', 'Motivé.', ''] }).where(eq(letters.id, boards.boardLetters[0]!.id!))
+  await page.reload()
+  await page.getByLabel('Ton message').fill('Bonjour.')
+  await copy.click()
+  await copy.click()
+  await expect(page.getByLabel('Ton message')).toHaveValue('Bonjour.\n\nPremière.\n\nMotivé.')
+})
+
 test('a lost connection loses no text', async ({ page }) => {
   await enter(page, LETTER)
   const saves = '**/api/admin/letters/*'

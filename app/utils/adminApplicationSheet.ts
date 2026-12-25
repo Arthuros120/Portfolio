@@ -14,7 +14,7 @@ export interface TrailLine {
   note?: string | null
   /** Not a step yet: something proposed, with its button. */
   proposal?: 'follow-up' | 'closing'
-  /** What the step left: the e-mail as it was sent. */
+  /** What the step left: the e-mail as it was sent, or the letter. */
   link?: { to: string, label: string }
   /** The composer, when the proposed follow-up is written here. */
   compose?: string
@@ -48,6 +48,14 @@ export function followUpsOf(sheet: Pick<ApplicationSheet, 'steps'>) {
  * @returns The link.
  */
 export const sentMailLink = (id: string, t: AdminWords['t']) => ({ to: `/admin/e-mails/${id}`, label: t('admin.mails.sent.open') })
+
+/**
+ * Leads to a letter.
+ * @param id The letter.
+ * @param t What translates.
+ * @returns The link.
+ */
+export const letterLink = (id: string, t: AdminWords['t']) => ({ to: `/admin/lettres/${id}`, label: t('admin.letters.open') })
 
 /**
  * Says whether a follow-up is written here: only when the application left by e-mail from the area. Otherwise he follows up
@@ -110,6 +118,19 @@ function stepDetails(step: ApplicationStep, sheet: ApplicationSheet, t: AdminWor
 }
 
 /**
+ * Finds what a step left to open.
+ * @param step The step.
+ * @param sheet The application.
+ * @param sheet.letter Its letter.
+ * @param t What translates.
+ * @returns Its link, if it has one.
+ */
+function linkOf(step: ApplicationSheet['steps'][number], { letter }: ApplicationSheet, t: AdminWords['t']): Pick<TrailLine, 'link'> {
+  if (step.mailId) return { link: sentMailLink(step.mailId, t) }
+  return step.type === 'letter-exported' && letter ? { link: letterLink(letter.id, t) } : {}
+}
+
+/**
  * Writes the trail of an application, the newest first, with what it waits for at its top.
  * @param sheet The application.
  * @param now The moment it is shown.
@@ -120,12 +141,12 @@ export function trailLines(sheet: ApplicationSheet, now: Date, words: AdminWords
   const { t, full } = words
   const steps = sheet.steps.map((step) => {
     const name = step.type === 'created' && sheet.kind === 'spontaneous' ? 'createdSpontaneous' : step.type
-    return { date: step.happensAt, key: step.id, title: t(`admin.applications.step.${name}`), text: join([full(step.happensAt), stepDetails(step, sheet, t)], ' · '), note: step.note, ...(step.mailId && { link: sentMailLink(step.mailId, t) }) }
+    return { date: step.happensAt, key: step.id, title: t(`admin.applications.step.${name}`), text: join([full(step.happensAt), stepDetails(step, sheet, t)], ' · '), note: step.note, ...linkOf(step, sheet, t) }
   })
   // An exported letter has a step of its own.
   if (sheet.letter?.state === 'draft') {
-    const { updatedAt } = sheet.letter
-    steps.push({ date: updatedAt, key: 'letter', title: t('admin.applications.step.letterDraft'), text: join([full(updatedAt), t('admin.applications.step.letterDraftText')], ' · '), note: null })
+    const { id, updatedAt } = sheet.letter
+    steps.push({ date: updatedAt, key: 'letter', title: t('admin.applications.step.letterDraft'), text: join([full(updatedAt), t('admin.applications.step.letterDraftText')], ' · '), note: null, link: letterLink(id, t) })
   }
   steps.sort((first, second) => Date.parse(second.date) - Date.parse(first.date))
   const { followUps, lastFollowUpAt } = followUpsOf(sheet)

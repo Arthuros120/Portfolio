@@ -73,10 +73,11 @@ export async function getContactSheet(id: string) {
     database.select({
       id: applications.id, jobTitle: applications.jobTitle, company: applications.company, status: applications.status, outcome: applications.outcome,
       sentVia: applications.sentVia, sentAt: applications.sentAt, nextAction: applications.nextAction, nextActionAt: applications.nextActionAt,
-      followUps: count(applicationEvents.id), lastFollowUpAt: max(applicationEvents.happensAt),
+      followUps: count(applicationEvents.id), lastFollowUpAt: max(applicationEvents.happensAt), letterId: letters.id,
     }).from(applicationContacts).innerJoin(applications, eq(applications.id, applicationContacts.applicationId))
       .leftJoin(applicationEvents, and(eq(applicationEvents.applicationId, applications.id), eq(applicationEvents.type, 'follow-up')))
-      .where(eq(applicationContacts.contactId, id)).groupBy(applications.id).orderBy(desc(applications.createdAt), desc(applications.id)),
+      .leftJoin(letters, eq(letters.applicationId, applications.id))
+      .where(eq(applicationContacts.contactId, id)).groupBy(applications.id, letters.id).orderBy(desc(applications.createdAt), desc(applications.id)),
     database.select({ id: mails.id, template: mails.template, subject: mails.subject, sentAt: mails.sentAt }).from(mails)
       .where(and(eq(mails.contactId, id), isNotNull(mails.sentAt))).orderBy(desc(mails.sentAt)),
     database.select({ id: letters.id, state: letters.state, style: letters.style, jobTitle: applications.jobTitle, updatedAt: letters.updatedAt }).from(letters)

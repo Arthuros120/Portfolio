@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { ContactExport, ContactSheet } from '#shared/admin/contactRows'
 
-// Everything about one person (Specs 21 and 22; mockup V2 boards AdminContact and AdminContactMobile). “Lettre” comes with
-// the letters (issue 253).
+// Everything about one person (Specs 21 and 22; mockup V2 boards AdminContact and AdminContactMobile).
 const { id } = defineProps<{ id: string }>()
 const words = useAdminDate()
 const { t, day } = words
@@ -12,7 +11,8 @@ const name = computed(() => sheet.value ? `${sheet.value.firstName} ${sheet.valu
 const latest = computed(() => sheet.value?.applications[0])
 // An e-mail belongs to an application: somebody met without one has none to write from.
 const composer = computed(() => latest.value && composerPath(latest.value.id, id))
-defineShortcuts({ e: () => void (composer.value && navigateTo(composer.value)) })
+const { isOpening, hasOpeningFailed, openLetter } = useLetterOpening(() => latest.value)
+defineShortcuts({ e: () => void (composer.value && navigateTo(composer.value)), l: () => void openLetter() })
 const lines = computed(() => sheet.value ? historyLines(sheet.value, new Date(), words) : [])
 
 const isEditing = ref(false)
@@ -63,6 +63,14 @@ async function remove() {
         :label="t('admin.write')"
       />
       <AdminButton
+        v-if="latest"
+        icon="pen-line"
+        shortcut="L"
+        :pending="isOpening"
+        :label="t('admin.applications.sheet.letter')"
+        @click="openLetter"
+      />
+      <AdminButton
         icon="download"
         :label="t('admin.contacts.sheet.export')"
         :pending="isExporting"
@@ -97,6 +105,10 @@ async function remove() {
       </div>
     </template>
     <template v-if="sheet">
+      <AdminMessage
+        v-if="hasOpeningFailed"
+        :text="t('admin.letters.choosing.failure')"
+      />
       <AdminMessage
         v-if="hasExportFailed"
         :text="t('admin.contacts.sheet.exportFailed')"

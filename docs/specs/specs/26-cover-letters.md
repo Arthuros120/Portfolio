@@ -43,6 +43,7 @@ For each application, Arthur gets from the private area (Spec 21) a one-page let
   - Changing the language swaps the default subject, greeting and closing formula; what he wrote is not translated.
   - The first export of a draft adds the step “Lettre de motivation exportée” to its application. The server refuses the export of a letter with a missing recipient or motivation, or a bracket left; only the browser can measure the page, so the print view refuses to print one that is too long.
   - “Lettre” on the sheet of an application, and of a person for the latest application, opens the letter, or creates it first.
+  - “Reprendre le texte de la lettre”, in the composer, adds the paragraphs under what is typed, never the subject, the greeting or the closing formula: the e-mail has its own. The letter is marked as sent when at least one of its paragraphs left unchanged in that e-mail.
 - **Should:** a panel “Faits de mon parcours” beside the editor lists facts read from the content files (current role and employer, studies, availability date, the steps of `path.yaml` and the projects of `projects.yaml`, the highlighted ones first) with the file each comes from; “Insérer” copies one at the cursor, so he picks what to put forward. It is the letter’s counterpart of the “En bref” block of the e-mails.
 
 ## Draft proposed by a language model (Should; chosen by Arthur on 2026-12-22)

@@ -650,6 +650,7 @@
       }
     },
     "letters": {
+      "open": "Ouvrir la lettre",
       "what": "les lettres",
       "lead": "Une page par candidature, aux couleurs de tes CV.",
       "new": "Nouvelle lettre",
@@ -863,6 +864,13 @@
       "subject": "Objet",
       "preheader": "Ligne d’aperçu",
       "message": "Ton message",
+      "letter": {
+        "copy": "Reprendre le texte de la lettre",
+        "bracket": "La lettre a encore un champ entre crochets.",
+        "motivation": "La motivation de la lettre est à écrire.",
+        "unread": "Le premier jet de la lettre n’est pas relu.",
+        "tooLong": "Avec ton message, le texte de la lettre dépasse la limite."
+      },
       "messageHint": "Texte simple : les sauts de ligne sont gardés, aucune mise en forme.",
       "brief": "Bloc « En bref »",
       "briefHint": "Lu dans les fichiers de contenu, non modifiable ici.",
