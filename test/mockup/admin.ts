@@ -65,8 +65,8 @@ const signInPairs: Pair[] = [
 ]
 
 const mutedOnGrey: KnownDifference[] = [
-  { pair: 'area', properties: ['colour'], reason: 'Darker on the grey card, for the AA contrast (Spec 21); shown to Arthur, his answer awaited (issue 237)' },
-  { pair: 'hint', properties: ['colour'], reason: 'Darker on the grey card, for the AA contrast (Spec 21); shown to Arthur, his answer awaited (issue 237)' },
+  { pair: 'area', properties: ['colour'], reason: 'Darker on the grey card, for the AA contrast: “Oui, plus foncé” (Arthur, 2026-12-25)' },
+  { pair: 'hint', properties: ['colour'], reason: 'Darker on the grey card, for the AA contrast: “Oui, plus foncé” (Arthur, 2026-12-25)' },
 ]
 
 export const shellPairs: Pair[] = [
