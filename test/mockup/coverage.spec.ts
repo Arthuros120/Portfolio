@@ -16,7 +16,8 @@ test('boards still without a comparison', () => {
   const known = new Set(listBoards().map(board => board.name))
   for (const { board } of manifest) expect(known, `The manifest names ${board}, which is no board`).toContain(board)
 
-  const compared = new Set(manifest.map(entry => entry.board))
+  // `MailTexte` is words alone: test/server/mails.test.ts compares them.
+  const compared = new Set(['MailTexte', ...manifest.map(entry => entry.board)])
   const missing = planned.filter(({ board }) => !compared.has(board)).map(({ board, issue }) => `${board} (${issue})`)
   const report = `${missing.length} of ${planned.length} boards of the plan have no comparison yet: ${missing.join(', ')}`
   console.log(report)
