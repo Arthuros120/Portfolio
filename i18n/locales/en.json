@@ -54,9 +54,9 @@
     "dys": "Dyslexia-friendly font",
     "size": "Text size",
     "sizes": [
-      "Normal size",
-      "Large size",
-      "Extra large size"
+      "Normal",
+      "Large",
+      "Extra large"
     ],
     "sizeNotes": [
       "100%",

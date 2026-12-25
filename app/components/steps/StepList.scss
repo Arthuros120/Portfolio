@@ -101,6 +101,8 @@ $radius: 0.85rem;
   display: flex;
   align-items: center;
   gap: 0.55rem;
+  // The room kept for the dates would widen the page at 320 px with the largest text (issue 274).
+  max-width: 100%;
   min-height: 1.75rem;
   margin: 0 0 1.45rem;
   padding-right: 7.6rem;
@@ -120,6 +122,7 @@ $radius: 0.85rem;
 .step-card:not(.step-card--call) .step-card__band::before {
   counter-increment: step;
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: 1.75rem;
