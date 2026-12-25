@@ -33,15 +33,12 @@ test('a click anywhere on a card opens its step, and the boat stays at the port'
 
 // The step details (#29, Spec 02 and 04): a readable URL opens them, Back closes them.
 test('a deep link opens the step details, and Back after a card closes them', async ({ page }) => {
-  // WebKit draws few frames on CI, with the scene beside it: a closing animation of 200 ms took over 5 s there, on dev too.
-  test.setTimeout(90_000)
-  const closing = { timeout: 25_000 }
   await gotoHydrated(page, '/?step=enedis-apprentice')
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
   await expect(dialog).toContainText('Recueil et analyse des besoins')
   await page.keyboard.press('Escape')
-  await expect(dialog).toBeHidden(closing)
+  await expect(dialog).toBeHidden()
   await expect(page).not.toHaveURL(/step=/)
   await page.locator('ol[aria-labelledby="steps-title"] > li').first().locator('h3 a').click()
   await expect(dialog).toBeVisible()
@@ -49,7 +46,7 @@ test('a deep link opens the step details, and Back after a card closes them', as
   // (WebKit on CI).
   await expect(page).toHaveURL(/[?&]step=/)
   await page.goBack()
-  await expect(dialog).toBeHidden(closing)
+  await expect(dialog).toBeHidden()
   await expect(page).not.toHaveURL(/step=/)
 })
 
