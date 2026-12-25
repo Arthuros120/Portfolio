@@ -51,6 +51,7 @@ CI runs the same checks, so do not skip the hooks as a habit.
 - `pnpm test`: unit tests (Vitest, `test/unit/`).
 - `pnpm test:server`: tests of the private area (`test/server/`), each file in a new database of the PostgreSQL below; not in a hook, run in CI.
 - `pnpm test:e2e`: Playwright smoke suite (`test/e2e/`) against the Nitro server (`node .output/server/index.mjs` on port 4173, as the image runs it); build it first with `pnpm build:preview`. Chromium locally (`pnpm exec playwright install chromium` once), Chromium and WebKit in CI.
+- `pnpm mockup:render`: writes the image of every board of the mockup in `.mockup/reference/` (`docs/mockup/reference/README.md`); names of boards after it draw only those.
 - `pnpm lighthouse`: Lighthouse CI on the static landing with the Spec 18 budgets (`lighthouserc.cjs`), median of 3 mobile runs; also run in CI. Not in a hook (too slow). The budgets may only be tightened, unless Arthur agrees otherwise.
 
 ## Private area
