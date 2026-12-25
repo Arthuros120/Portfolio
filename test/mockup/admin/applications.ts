@@ -114,7 +114,9 @@ export const applicationEntries: Entry[] = [
       { name: 'interview', board: '.tb .chip.k', site: page => page.getByRole('cell', { name: 'Entretien' }).locator('span') },
       { name: 'to prepare', board: '.tb .chip.g', site: page => page.getByRole('cell', { name: 'À préparer' }).locator('span') },
       { name: 'last row', board: '.tb tr:last-child td', site: page => page.getByRole('row').last().getByRole('cell') },
-      { name: 'open', board: '.tb .ub', site: page => page.getByRole('link', { name: 'Ouvrir la candidature Chef de projet IT' }) },
+      { name: 'open', board: '.tb .ub', site: page => page.getByRole('link', { name: 'Ouvrir la candidature Chef de projet IT' }),
+        // Its column starts where the texts of the others end, so it moves with the font of the machine.
+        ignored: ['x'] },
       ...endPairs,
     ],
   },

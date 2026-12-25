@@ -90,7 +90,9 @@ export const contactEntries: Entry[] = [
       { name: 'last mail', board: '.tb td >> nth=3', site: page => page.getByRole('cell', { name: 'Premier contact · 08/12' }) },
       { name: 'next action', board: '.tb td >> nth=4', site: page => page.getByRole('cell', { name: 'Relancer · depuis le 15/12' }) },
       { name: 'last row', board: '.tb tr:last-child td', site: page => page.getByRole('row').last().getByRole('cell') },
-      { name: 'open', board: '.tb .ub', site: page => page.getByRole('link', { name: 'Ouvrir la fiche de Camille Martin' }) },
+      { name: 'open', board: '.tb .ub', site: page => page.getByRole('link', { name: 'Ouvrir la fiche de Camille Martin' }),
+        // As on the applications: the column follows the texts, hence the font of the machine.
+        ignored: ['x'] },
       { name: 'shown', board: 'text=7 contacts affichés', site: page => page.getByText('7 contacts affichés') },
       { name: 'next page', board: 'text=Suivants', site: page => page.getByRole('button', { name: 'Suivants' }) },
     ],
