@@ -236,12 +236,19 @@
   },
   "cv": {
     "label": "Download the CV ({details})",
-    "pdfIn": "PDF in {language}",
-    "language": {
-      "fr": "French",
-      "en": "English"
+    "updated": "Updated on {date}",
+    "details": "PDF, {size} KB",
+    "longDetails": "PDF, {pages} pages, {size} KB",
+    "others": "Other formats",
+    "formats": {
+      "site-full": "Full version",
+      "ats-one-page": "ATS version, one page",
+      "ats-full": "Full ATS version"
     },
-    "updated": "Updated on {date}"
+    "styles": {
+      "site": "In the style of the site",
+      "ats": "For recruitment software"
+    }
   },
   "legal": {
     "title": "Legal notice",

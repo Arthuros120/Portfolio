@@ -17,6 +17,8 @@ const cv = buildCv(content, { ...file, builtOn: builtOn.value })
 useHead({
   htmlAttrs: { lang: file.locale },
   title: fill(cvWords(file.locale).title, { role: cv.role }),
+  // Read by the print script: the previews of the private area are drawn from it.
+  script: [{ id: 'cv-document', type: 'application/json', innerHTML: JSON.stringify(cv) }],
   meta: [{ name: 'author', content: cv.name }, { name: 'robots', content: 'noindex' }],
 })
 </script>

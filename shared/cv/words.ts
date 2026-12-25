@@ -1,5 +1,5 @@
-import en from '../../i18n/locales/cv.en.json'
-import fr from '../../i18n/locales/cv.fr.json'
+import en from '../../i18n/locales/cv.en.json' with { type: 'json' }
+import fr from '../../i18n/locales/cv.fr.json' with { type: 'json' }
 import type { CvLocale } from './files'
 
 // The words of the CVs that are not content: headings, “present”, contracts. In files of their own, so that the public

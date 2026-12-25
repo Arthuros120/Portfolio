@@ -71,6 +71,8 @@ export default defineNuxtConfig({
     // withdraw; media for a day.
     '/**': { headers: { 'cache-control': 'no-cache' } },
     '/_nuxt/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+    // The CVs are for who comes to the site, not for the results of a search engine (Spec 29).
+    '/cv/**': { headers: { 'x-robots-tag': 'noindex' } },
     '/projects/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/about/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/og/**': { headers: { 'cache-control': 'public, max-age=86400' } },

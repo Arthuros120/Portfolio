@@ -183,7 +183,7 @@
   height: var(--text-zone);
   pointer-events: none;
 
-  :deep(:is(a, button)) {
+  :deep(:is(a, button, summary)) {
     pointer-events: auto;
   }
 

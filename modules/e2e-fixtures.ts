@@ -5,7 +5,7 @@ import { parse } from 'yaml'
 import { cvPath, CV_FILES } from '../shared/cv/files'
 
 /** The fixture pages, `test/fixtures/<Name>Fixture.vue` served at `/e2e/<name>`. */
-const FIXTURES = ['modal', 'anchors', 'bubbles', 'projects', 'recommendations', 'posts']
+const FIXTURES = ['modal', 'anchors', 'bubbles', 'projects', 'recommendations', 'posts', 'cv']
 
 /** Test pages and files for the e2e suite, built only when `E2E_FIXTURES=true` (CI preview build), never in production. */
 export default defineNuxtModule({

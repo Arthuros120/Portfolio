@@ -6,7 +6,7 @@ import { spawn } from 'node:child_process'
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { chromium } from '@playwright/test'
 import { CV_FILES } from '../../shared/cv/files.ts'
-import { EXPECTED, FILES, MANIFEST, PRINTED } from './folder.mjs'
+import { DATA, DOCUMENTS, EXPECTED, FILES, MANIFEST, PRINTED } from './folder.mjs'
 import { countPages, withAuthor } from './pdf.mjs'
 
 const PORT = 4180
@@ -28,7 +28,8 @@ async function waitForServer() {
  * Prints one CV.
  * @param {import('@playwright/test').Browser} browser The browser.
  * @param {import('../../shared/cv/files.ts').CvFile} file The CV.
- * @returns {Promise<{ entry: object, text: string }>} Its line of the manifest, and the text of its sheets.
+ * @returns {Promise<{ entry: object, text: string, document: object }>} Its line of the manifest, the text of its sheets, and
+ * what they are drawn from.
  */
 async function print(browser, file) {
   const page = await browser.newPage({ timezoneId: 'Europe/Paris' })
@@ -44,13 +45,14 @@ async function print(browser, file) {
   const author = await page.locator('meta[name=author]').getAttribute('content')
   const pdf = withAuthor(await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true }), author ?? '')
   const text = await cv.evaluate(element => element.innerText)
+  const document = JSON.parse(await page.locator('#cv-document').textContent() ?? '')
   await page.close()
   writeFileSync(`${FILES}/${file.fileName}`, pdf)
-  return { entry: { id: file.id, fileName: file.fileName, pages: countPages(pdf), bytes: pdf.length }, text }
+  return { entry: { id: file.id, fileName: file.fileName, pages: countPages(pdf), bytes: pdf.length }, text, document }
 }
 
 rmSync(PRINTED, { recursive: true, force: true })
-mkdirSync(FILES, { recursive: true })
+for (const folder of [FILES, DATA]) mkdirSync(folder, { recursive: true })
 const server = spawn('node', ['.output/server/index.mjs'], { env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1' }, stdio: ['ignore', 'ignore', 'inherit'] })
 try {
   await waitForServer()
@@ -63,6 +65,7 @@ try {
   const printed = results.map(result => result.value)
   const builtOn = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date())
   writeFileSync(MANIFEST, `${JSON.stringify({ builtOn, files: printed.map(({ entry }) => entry) }, null, 2)}\n`)
+  writeFileSync(DOCUMENTS, JSON.stringify(Object.fromEntries(printed.map(({ entry, document }) => [entry.id, document]))))
   writeFileSync(EXPECTED, JSON.stringify(Object.fromEntries(printed.map(({ entry, text }) => [entry.id, text]))))
   console.table(printed.map(({ entry }) => entry))
 }

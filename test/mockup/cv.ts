@@ -1,3 +1,5 @@
+import { cvsAnswer } from '../cvsAnswer'
+import { answerWith, NOTE, SESSION, shellPairs, TODAY } from './admin'
 import type { Entry, KnownDifference, Pair } from './manifest'
 import type { Property } from './measure'
 
@@ -100,8 +102,50 @@ const brief: Pair = { name: 'brief step', board: '.cols .one', site: on('.cv-col
 const tighter: KnownDifference[] = ['sheet', 'role', 'step', 'line']
   .map(pair => ({ pair, properties: ['line'], reason: 'Lines closer by 1 px than the board, so that one page holds the keywords and the interests (Spec 23); asked to Arthur' }))
 
-/** The seven sheets of the CVs (issue 245), on the pages they are printed from. */
+/** The three other files (issue 247), on a page of the tests: the site offers none for now (decision 88). */
+const formats: Entry = {
+  board: 'EtatCV', url: '/e2e/cv', theme: 'light', maxDifference: 0.05,
+  masks: [{ board: '.nt', site: '.no-note' }],
+  act: page => page.locator('summary').click(),
+  pairs: [
+    { name: 'button', board: 'button.ub', site: page => page.locator('summary'), ignored: ['x', 'y'] },
+    // Its height hangs on where the longest line wraps, which the typeface of the machine decides.
+    { name: 'list', within: 'button', board: '.pp', site: page => page.locator('details ul'), ignored: ['height'] },
+    { name: 'format', within: 'button', board: '.pp a', site: page => page.locator('details a') },
+    { name: 'format name', board: '.pp a span span', site: page => page.locator('details a span span').last(), ignored: ['x', 'y', 'width'] },
+    { name: 'format details', within: 'button', board: '.pp small', site: page => page.locator('details small'), ignored: ['width'] },
+  ],
+}
+
+/** The screen of the private area (issue 247). The previews hold the texts of today, the boards older ones. */
+const area: Entry = {
+  board: 'AdminCV', url: '/admin/cv', theme: 'light', date: TODAY, masks: [NOTE], maxDifference: 0.05,
+  prepare: answerWith({ ...SESSION, cvs: cvsAnswer() }),
+  act: page => page.locator('.cv[data-state=ready]').nth(3).waitFor(),
+  pairs: [
+    ...shellPairs,
+    { name: 'current entry', board: '.sb nav .cur', site: page => page.getByRole('navigation').locator('[aria-current]') },
+    { name: 'count', board: '.sb nav .cur .n', site: page => page.getByRole('navigation').locator('[aria-current] span').last() },
+    { name: 'languages', board: '.seg', site: page => page.getByRole('group', { name: 'Langue des CV' }) },
+    { name: 'chosen language', board: '.seg .on', site: page => page.getByRole('button', { name: 'Français' }) },
+    { name: 'other language', board: '.seg button:last-child', site: page => page.getByRole('button', { name: 'English' }) },
+    { name: 'lead', board: '.lead2', site: page => page.getByText('Huit fichiers') },
+    { name: 'card', board: '.mn .pn', site: page => page.getByRole('main').getByRole('listitem') },
+    { name: 'preview', board: '.pn > [aria-hidden]', site: page => page.locator('.cvs__preview') },
+    { name: 'card title', board: '.pn > h2', site: page => page.getByRole('heading', { name: 'Style du site, une page' }) },
+    { name: 'file', board: '.pn > .mono', site: page => page.getByText('arthur-hamelin-cv-fr.pdf', { exact: true }) },
+    { name: 'details', board: '.pn > .mono + p', site: page => page.locator('.cvs__details') },
+    { name: 'note', board: '.pn > .mono + p .mu', site: page => page.locator('.cvs__note') },
+    { name: 'download', board: '.pn > .ub', site: page => page.getByRole('link', { name: /^Télécharger/ }) },
+    { name: 'checks title', board: '.pn:last-of-type > h2 >> nth=-1', site: page => page.getByRole('heading', { name: 'Contrôles du dernier build' }) },
+    { name: 'check', board: '.ck', site: page => page.locator('.admin-check') },
+  ],
+}
+
+/** The sheets of the CVs (issue 245), on the pages they are printed from, and the list of the site. */
 export const cvEntries: Entry[] = [
+  formats,
+  area,
   { board: 'CvSite', url: '/print/cv/site-one-page-fr', theme: 'light', act: showSheet(0), pairs: [...sitePairs, pills, brief], known: typeface([...sitePairs, pills, brief]), maxDifference: 0.09 },
   { board: 'CvSiteComplet1', url: '/print/cv/site-full-fr', theme: 'light', act: showSheet(0), pairs: sitePairs, known: typeface(sitePairs), maxDifference: 0.09 },
   { board: 'CvSiteComplet2', url: '/print/cv/site-full-fr', theme: 'light', act: showSheet(1), pairs: stripPairs, known: typeface(stripPairs), maxDifference: 0.09 },
