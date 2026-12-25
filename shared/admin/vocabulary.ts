@@ -42,3 +42,16 @@ export const LETTER_PARTS = ['opening', 'path', 'motivation', 'closing'] as cons
 
 /** Result of an action of the audit log. */
 export const AUDIT_RESULTS = ['ok', 'refused'] as const
+
+/** What the audit log records (Spec 21, “Audit and alerts”). */
+export const AUDIT_ACTIONS = [
+  'setup.used', 'passkey.added', 'passkey.removed', 'passkey.counter-went-back',
+  'session.opened', 'session.confirmed', 'session.closed', 'session.revoked',
+  'mail.sent', 'contact.exported', 'contact.deleted', 'application.deleted', 'letter.drafted',
+] as const
+
+/** One action of the audit log. */
+export type AuditAction = typeof AUDIT_ACTIONS[number]
+
+/** Result of an action of the audit log. */
+export type AuditResult = typeof AUDIT_RESULTS[number]
