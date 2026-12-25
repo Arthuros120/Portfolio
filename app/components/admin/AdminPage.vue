@@ -10,6 +10,7 @@ const props = withDefaults(defineProps<{
 }>(), { state: 'ready', what: '' })
 const emit = defineEmits<{ retry: [] }>()
 const { t } = useI18n()
+const isPhone = useIsPhone()
 useHead({ title: () => `${props.title} · ${t('admin.title')}` })
 
 /** After how long a load is a database that wakes up (Spec 21, "Cold start"), in milliseconds. */
@@ -31,7 +32,7 @@ onBeforeUnmount(() => clearTimeout(timer))
         {{ title }}
       </h1>
       <div
-        v-if="$slots.actions"
+        v-if="$slots.actions && !isPhone"
         class="page__actions"
       >
         <slot name="actions" />
@@ -44,6 +45,12 @@ onBeforeUnmount(() => clearTimeout(timer))
       <slot name="lead" />
     </p>
     <AdminWave />
+    <div
+      v-if="$slots.actions && isPhone"
+      class="page__actions page__actions--phone"
+    >
+      <slot name="actions" />
+    </div>
     <div
       class="page__content"
       :aria-busy="state === 'loading'"
@@ -96,9 +103,10 @@ onBeforeUnmount(() => clearTimeout(timer))
   gap: 0.5rem;
   margin-left: auto;
 
-  @media (width <= 43.75rem) {
-    width: 100%;
-    margin-left: 0;
+  // Under the wave, across the screen (board AdminCandidaturesMobile).
+  &--phone {
+    display: grid;
+    margin: 0.625rem 0 0;
   }
 }
 

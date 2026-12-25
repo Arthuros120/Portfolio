@@ -5,10 +5,10 @@ import type { Entry, KnownDifference, Pair } from './manifest'
 // job has no database, and nobody is signed in on its server.
 
 /** The day the boards show. */
-const TODAY = '2026-12-21T09:14:00+01:00'
+export const TODAY = '2026-12-21T09:14:00+01:00'
 
 /** An open session, 1 h 48 before its end, and the counts of the menu. */
-const SESSION = { 'auth/session': { browser: 'Safari sur Mac', createdAt: '2026-12-21T09:02:00+01:00', expiresAt: '2026-12-21T11:02:00+01:00', isFresh: true }, 'menu': { applications: 14, contacts: 17, letters: 3 } }
+export const SESSION = { 'auth/session': { browser: 'Safari sur Mac', createdAt: '2026-12-21T09:02:00+01:00', expiresAt: '2026-12-21T11:02:00+01:00', isFresh: true }, 'menu': { applications: 14, contacts: 17, letters: 3 } }
 
 /** What a route answers: data, a status, or `never`, which keeps the request waiting. */
 type Answer = object | number | 'never'
@@ -18,7 +18,7 @@ type Answer = object | number | 'never'
  * @param answers The answer of each route, by its path; 401 for the others.
  * @returns What prepares the page.
  */
-const answerWith = (answers: Record<string, Answer>) => async (page: Page) => {
+export const answerWith = (answers: Record<string, Answer>) => async (page: Page) => {
   /**
    * Answers one request.
    * @param route The request.
@@ -69,7 +69,7 @@ const mutedOnGrey: KnownDifference[] = [
   { pair: 'hint', properties: ['colour'], reason: 'Darker on the grey card, for the AA contrast (Spec 21); shown to Arthur, his answer awaited (issue 237)' },
 ]
 
-const shellPairs: Pair[] = [
+export const shellPairs: Pair[] = [
   { name: 'menu', board: '.sb', site: page => page.locator('#admin-menu') },
   { name: 'wordmark', board: '.sb .wm', site: page => page.locator('#admin-menu .admin-wordmark') },
   { name: 'menu entry', board: '.sb nav a', site: page => page.getByRole('navigation').getByRole('link') },
@@ -78,14 +78,14 @@ const shellPairs: Pair[] = [
 ]
 
 /** The note of the board, which is not part of the screen. */
-const NOTE = { board: '.nt', site: '.no-note' }
+export const NOTE = { board: '.nt', site: '.no-note' }
 
 /**
  * Finds a panel of the security screen.
  * @param title Its title.
  * @returns What finds it on the site.
  */
-const panel = (title: string) => (page: Page) => page.locator('section', { has: page.getByRole('heading', { name: title }) })
+export const panel = (title: string) => (page: Page) => page.locator('section', { has: page.getByRole('heading', { name: title }) })
 
 /** The screens of the private area that are built. */
 export const adminEntries: Entry[] = [
