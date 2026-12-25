@@ -14,7 +14,7 @@ Arthur, and nobody else, signs in to a private area of the site. It is first his
 - Screens (French only, **Recommendation (V2)**: he is the only reader, so no translation to maintain): sign-in, dashboard (“Tableau de bord”), applications (“Candidatures”) and the application sheet (Spec 28, added on 2026-12-22), contacts (“Carnet de contacts”), contact sheet, e-mail composer, cover letters (“Lettres”) and their editor (Spec 26, added on 2026-12-22), CVs, resources (“Ressources”, Spec 30, asked on 2026-12-24: every file to download, the brand kit of Spec 27 included; it replaces the brand kit screen announced on 2026-12-22), security (“Sécurité”).
 - **Setup, errors, empty lists and phone, as drawn on 2026-12-25 (boards `Installation`, `AdminErreur`, `AdminVide` and the phone boards; README decision 101, validated by Arthur the same day):**
   - *Setup:* the layout of the sign-in screen, one field for the token, one button. A refused token, a cancelled ceremony and the rate limit give the same sentence, which does not say why, and the field is emptied. Once the passkey is saved, the card says so, reminds him to remove the token from the container and to add a second passkey, and leads to the sign-in screen: the setup opens no session.
-  - *Session ended:* when a request of an open screen answers 401, the sign-in opens over the screen instead of replacing it. The fields keep what was typed, and the refused request is sent again after the sign-in.
+  - *Session ended:* when a request of an open screen answers 401, the sign-in opens over the screen instead of replacing it. The fields keep what was typed, and the refused request is sent again after the sign-in when it reads or saves; a deletion or a sending, which may have waited for hours, is asked for again instead. The same sign-in opens when the two hours without activity are over.
   - *Failed request:* a failed load shows one block in place of the content, with “Réessayer”; the menu and the title stay. A failed save is said under its field, which keeps its text. The area has no error page of its own.
   - *Empty lists:* one shared piece (the boat at the dock, one sentence, at most one button). With no application yet, the list shows neither search nor filters, and the menu shows no count at zero. A search with no result keeps the toolbar and has no drawing.
   - *Phone:* one column; a table becomes one card per row, with the titles of the columns as labels; keyboard hints are not shown.
@@ -82,7 +82,8 @@ Asked by Arthur on 2026-12-21 (“rajoute système auth”). The sections “Sig
 
 ## Rendering and headers (Must)
 - The area is **client-rendered** (`routeRules`: `ssr: false` under `/admin`): the HTML shell holds no data and no secret; data comes from `/api/admin`, answered with `Cache-Control: no-store`.
-- Its code lives in route chunks of its own. A test compares the JavaScript of the public pages before and after: not one more byte (Spec 18).
+- Its code lives in chunks of its own: its texts (`i18n/locales/admin.fr.json`), its styles and its icons too. **The whole area is one route for the public pages** (`app/pages/admin.vue`), which finds its screens itself among the files of `app/pages/admin/`: the list of the routes is in the script of every page, so it must not grow with the screens. Measured on 2026-12-25 (#237): this route and the test that leaves out the public header cost 0.7 KB of JavaScript, 0.2 KB compressed, once and for all; a new screen adds nothing. A test loads the public pages with the area on and off and finds the same files, and none of the area's code in them (Spec 18).
+- **The mockup's muted grey (`#62748e`) is under 4.5:1 on the grey card of the sign-in and setup screens:** there the text takes the darker grey of the public pages (Spec 13). It is the only colour that differs from the boards.
 - Headers of the area (Spec 19, “Private area”): strict CSP with a nonce, `connect-src 'self'`, `form-action 'self'`, `frame-ancestors 'none'`, `X-Robots-Tag`, `Cache-Control: no-store`, `Referrer-Policy: no-referrer`.
 - **No link preview (Spec 29):** no screen of the area carries a sharing tag, a description or structured data, and what an anonymous request receives does not depend on the address asked: a link pasted in a chat reveals neither an application, nor a company, nor a person.
 - An e-mail preview is drawn in an `<iframe sandbox>` without `allow-scripts` nor `allow-same-origin`: the HTML of a mail can never run code or read the session.
@@ -122,7 +123,7 @@ The contacts are personal data of other people: Spec 22 gives the rules of the o
 - Logs (container output, audit log) never hold a secret, a session id, the body of a mail or a full address (`a…@domaine.fr`).
 
 ## Audit and alerts
-- **Must:** the audit log records sign-ins (kept and refused), setup route use, passkey changes, sessions revoked, mails sent, exports and deletions, and each draft asked to the language model of Spec 26 (never its content). The security screen shows the last entries, the passkeys and the open sessions. Entries are kept twelve months.
+- **Must:** the audit log records sign-ins (kept and refused), setup route use, passkey changes, sessions revoked, mails sent, exports and deletions, and each draft asked to the language model of Spec 26 (never its content). The security screen shows the last twenty entries and, apart, the last five refusals (anyone can cause a refusal, and would push the rest out), the passkeys, the open sessions and the number of objections. It names a session by a fingerprint of its id: the id itself never leaves the server. Entries are kept twelve months.
 - **Should:** an e-mail to Arthur when a passkey is added and when a sign-in comes from a browser never seen before.
 
 ## Abuse and cost (Must)
@@ -182,7 +183,7 @@ Asked by Arthur on 2026-12-21: “rajoute un gros contrôle sécurité avec fabl
 - Personal data: retention jobs, export, deletion, backups, what an objection leaves behind.
 - Infrastructure (`infra/`): who can reach the database and with which rights, the secrets, the DNS records of the mail (SPF, DKIM, DMARC), the limits of the container.
 - Supply chain and CI: the new dependencies, the lockfile, the permissions of each workflow, what a pull request from a fork can reach, who can start a release and its migrations.
-- The public site: still no cookie but `lang`, not one more byte of JavaScript, nothing of the area reachable or indexed.
+- The public site: still no cookie but `lang`, nothing of the area in its JavaScript but the one route above, nothing of the area reachable or indexed.
 
 **How it is run**
 - On a clean checkout of the release candidate, the area running locally or on a staging of its own. The reviewer reads the code and the configuration and tries what it describes against that instance; never against production, nor against anybody else’s service.

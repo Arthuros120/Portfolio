@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test'
+import { adminEntries } from './admin'
 import type { Property } from './measure'
 import { home } from './entries/home'
 import { pages } from './entries/pages'
@@ -18,6 +19,17 @@ export interface Pair {
   ignored?: Property[]
 }
 
+/**
+ * Differences of a screen of the private area that do not fail: accepted by Arthur, or waiting for their issue. One that
+ * is gone must be removed. Those of the public site are in audit.ts.
+ */
+export interface KnownDifference {
+  pair: string
+  properties: Property[]
+  /** The decision that accepts them, or the issue that will settle them. */
+  reason: string
+}
+
 /** One board and the screen that must match it. */
 export interface Entry {
   board: string
@@ -35,10 +47,13 @@ export interface Entry {
   date?: string
   /** The scene moves: its drawing and its ground are hidden on both sides, and compared by eye (docs/mockup/AUDIT-V1.md). */
   sceneHidden?: boolean
+  /** Parts whose pixels say nothing, hidden on both sides. */
+  masks?: { board: string, site: string }[]
   pairs: Pair[]
+  known?: KnownDifference[]
   /** Highest share of pixels that may differ. It can only go down. */
   maxDifference: number
 }
 
 /** Every screen compared with its board. The boards without an entry are reported by `coverage.spec.ts`. */
-export const manifest: Entry[] = [...pages, ...home, ...windows]
+export const manifest: Entry[] = [...pages, ...home, ...windows, ...adminEntries]

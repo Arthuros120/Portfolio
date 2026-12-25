@@ -1,7 +1,7 @@
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { expect, test } from '@playwright/test'
-import { describe, explain, findDifferences, openSides } from './compare'
+import { describe, explain, findDifferences, goneFrom, isKnown, openSides } from './compare'
 import { manifest } from './manifest'
 import { sideBySide } from './measure'
 
@@ -30,6 +30,10 @@ for (const entry of manifest) {
       await sides.board.addStyleTag(hide('.sea', '.scene, .band'))
       await sides.site.addStyleTag(hide('.path-scene__canvas', '.path-scene'))
     }
+    for (const { board, site } of entry.masks ?? []) {
+      await sides.board.addStyleTag({ content: `${board}{visibility:hidden!important}` })
+      await sides.site.addStyleTag({ content: `${site}{visibility:hidden!important}` })
+    }
     // Both pages are still already: Playwright's own way would also end the animations paused halfway on purpose.
     const image = await sides.board.screenshot({ animations: 'allow' })
     const snapshot = `${entry.board}.png`
@@ -38,13 +42,14 @@ for (const entry of manifest) {
     writeFileSync(reference, image)
     writeFileSync(`${REPORT}/${snapshot}`, await sideBySide(page, image, await sides.site.screenshot({ animations: 'allow' })))
 
-    const fresh = differences.filter(difference => !explain(entry.board, difference)).map(describe)
+    const fresh = differences.filter(difference => !explain(entry.board, difference) && !isKnown(entry.known ?? [], difference)).map(describe)
     // Read by audit.spec.ts, once every board is compared.
     writeFileSync(`${REPORT}/${entry.board}.json`, JSON.stringify(differences, null, 2))
     if (process.env.GITHUB_STEP_SUMMARY) {
-      appendFileSync(process.env.GITHUB_STEP_SUMMARY, `- **${entry.board}**: ${fresh.length} new difference(s), ${differences.length - fresh.length} in the audit\n${fresh.map(line => `  - ${line}\n`).join('')}`)
+      appendFileSync(process.env.GITHUB_STEP_SUMMARY, `- **${entry.board}**: ${fresh.length} new difference(s), ${differences.length - fresh.length} known\n${fresh.map(line => `  - ${line}\n`).join('')}`)
     }
     expect.soft(fresh, 'Differences with the board').toEqual([])
+    expect.soft(goneFrom(entry.known ?? [], differences), 'Known differences that are gone').toEqual([])
     await expect(sides.site).toHaveScreenshot(snapshot, { maxDiffPixelRatio: entry.maxDifference, scale: 'device', animations: 'allow' })
   })
 }

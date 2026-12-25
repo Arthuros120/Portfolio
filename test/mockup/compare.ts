@@ -2,7 +2,7 @@ import type { Browser, Locator, Page } from '@playwright/test'
 import { openBoard, findBoard, stopMotion } from '../../scripts/mockup/boards'
 import { audit } from './audit'
 import type { AuditRow } from './audit'
-import type { Entry } from './manifest'
+import type { Entry, KnownDifference } from './manifest'
 import { compareMeasures, measure } from './measure'
 import type { Property } from './measure'
 
@@ -113,6 +113,28 @@ export async function findDifferences(sides: Sides, entry: Entry): Promise<Diffe
  */
 export function explain(board: string, difference: Difference): AuditRow | undefined {
   return audit.find(row => (!row.boards || row.boards.includes(board)) && row.covers[difference.pair]?.includes(difference.property))
+}
+
+/**
+ * Finds whether an entry declares a difference itself.
+ * @param known What the entry declares.
+ * @param difference The difference found.
+ * @returns True when it holds it.
+ */
+export function isKnown(known: KnownDifference[], difference: Difference): boolean {
+  return known.some(({ pair, properties }) => pair === difference.pair && properties.includes(difference.property))
+}
+
+/**
+ * Lists what an entry declares and the comparison no longer finds.
+ * @param known What the entry declares.
+ * @param differences What the comparison found.
+ * @returns One sentence each.
+ */
+export function goneFrom(known: KnownDifference[], differences: Difference[]): string[] {
+  return known.flatMap(({ pair, properties }) => properties
+    .filter(property => !differences.some(difference => difference.pair === pair && difference.property === property))
+    .map(property => `${pair}: ${property} matches the board now, remove it from "known"`))
 }
 
 /**

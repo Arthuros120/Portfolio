@@ -21,6 +21,8 @@ export default defineNuxtModule({
         const file = `${fixture[0]!.toUpperCase()}${fixture.slice(1)}Fixture.vue`
         pages.push({ name: `e2e-${fixture}`, path: `/e2e/${fixture}`, file: join(nuxt.options.rootDir, 'test/fixtures', file) })
       }
+      // The shared pieces of the private area, in its frame; not prerendered, like the rest of the area.
+      pages.push({ name: 'admin-e2e', path: '/admin/e2e', file: join(nuxt.options.rootDir, 'test/fixtures/AdminFixture.vue') })
     })
     nuxt.hook('nitro:config', (config) => {
       config.prerender = { ...config.prerender, routes: [...config.prerender?.routes ?? [], ...FIXTURES.map(fixture => `/e2e/${fixture}`)] }

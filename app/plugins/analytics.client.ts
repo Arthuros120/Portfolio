@@ -18,7 +18,8 @@ export default defineNuxtPlugin({
    * @param nuxtApp The Nuxt app.
    */
   setup(nuxtApp) {
-    if (declined()) return
+    // The private area is never counted; no link leads from the site to it, nor back without a new load.
+    if (declined() || location.pathname.startsWith('/admin')) return
     nuxtApp.hook('page:finish', () => {
       umTrackView()
     })
