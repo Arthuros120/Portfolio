@@ -2,6 +2,7 @@ import type { Locator, Page } from '@playwright/test'
 import { adminEntries } from './admin'
 import { cvEntries } from './cv'
 import { applicationEntries } from './admin/applications'
+import { mailEntries } from './mails'
 import type { Property } from './measure'
 import { home } from './entries/home'
 import { pages } from './entries/pages'
@@ -53,6 +54,8 @@ export interface Entry {
   masks?: { board: string, site: string }[]
   /** Parts of the board that a later issue builds, taken out of it until then: the rest is compared as if they were not drawn. */
   later?: { board: string, issue: string }[]
+  /** The part that is the screen, when the rest of the board is not the site's (the frame of a mail app). `boardStyle` settles what depends on the fonts of the machine. */
+  part?: { board: string, site: string, boardStyle?: string }
   pairs: Pair[]
   known?: KnownDifference[]
   /** Highest share of pixels that may differ. It can only go down. */
@@ -60,4 +63,4 @@ export interface Entry {
 }
 
 /** Every screen compared with its board. The boards without an entry are reported by `coverage.spec.ts`. */
-export const manifest: Entry[] = [...pages, ...home, ...windows, ...adminEntries, ...cvEntries, ...applicationEntries]
+export const manifest: Entry[] = [...pages, ...home, ...windows, ...adminEntries, ...cvEntries, ...applicationEntries, ...mailEntries]
