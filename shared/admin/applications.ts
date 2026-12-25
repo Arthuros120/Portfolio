@@ -62,6 +62,8 @@ export const applicationFilter = z.strictObject({
   status: applicationStatus.optional(),
   search: z.string().trim().max(120).regex(/^[^\0]*$/).optional(),
   after: z.string().max(200).optional(),
+  /** Only those that have no letter yet, to choose where a new one goes (Spec 26). */
+  letter: z.literal('none').optional(),
 })
 
 /** A step he adds himself: an interview, which may change the status with it, or a follow-up sent from elsewhere. */

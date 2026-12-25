@@ -3,7 +3,8 @@
 defineProps<{
   /** What is chosen, read aloud before the values. */
   label: string
-  options: { value: Value, label: string }[]
+  /** The values, with how many each one holds when it counts something. */
+  options: { value: Value, label: string, count?: number }[]
 }>()
 const chosen = defineModel<Value>({ required: true })
 </script>
@@ -23,6 +24,10 @@ const chosen = defineModel<Value>({ required: true })
       @click="chosen = option.value"
     >
       {{ option.label }}
+      <span
+        v-if="option.count !== undefined"
+        class="segment__count"
+      >{{ option.count }}</span>
     </button>
   </div>
 </template>
@@ -39,6 +44,7 @@ const chosen = defineModel<Value>({ required: true })
 
 .segment__option {
   display: inline-flex;
+  gap: 0.375rem;
   align-items: center;
   min-height: 2.75rem;
   padding: 0 0.875rem;
@@ -52,5 +58,10 @@ const chosen = defineModel<Value>({ required: true })
     background: var(--ui-primary);
     color: var(--ui-bg);
   }
+}
+.segment__count {
+  opacity: 0.8;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
 }
 </style>

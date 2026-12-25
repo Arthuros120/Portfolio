@@ -30,6 +30,12 @@ For each application, Arthur gets from the private area (Spec 21) a one-page let
 1. **From the sheet of an application**, “Lettre”: the company, the job, the person and the language are filled in.
 2. **Base paragraphs** (“Paragraphes types”): paragraphs Arthur saves once per language and per part (opening, path, motivation, closing), one marked as the default of its part. A new letter takes the defaults; `[entreprise]` and `[poste]` in a base paragraph are replaced by the company and the job of the letter.
 3. **“Dupliquer”** the letter of another application, for a job close to it.
+- **How it is built (#252, 2026-12-25; choices to confirm, README decision 108):**
+  - The body has one field per part, in the order opening, path, motivation, closing; an empty one is not printed, and a blank line inside a field starts a new paragraph. The motivation has no default: it is written each time.
+  - `[poste]` is written inside a sentence as “chef de projet IT”, and “de” is cut before a vowel (“le poste d’ingénieur”). Any other field in brackets stays for him to fill.
+  - The first paragraphs, in both languages, come with a migration of the database: production has them from its first day, and he changes them on the screen.
+  - A copy is a draft in the same language and style, to read again. Its subject, address, opening and closing take the names of the new application, its greeting is the default one, and the name of the first person becomes `[destinataire]`. “Parcours” is left alone but for that name, since it says who he is. In “Motivation” the company changes and the job becomes `[poste]`.
+  - The place and the date are written at the export.
 - **Should:** a panel “Faits de mon parcours” beside the editor lists facts read from the content files (current role and employer, studies, availability date, the steps of `path.yaml` and the projects of `projects.yaml`, the highlighted ones first) with the file each comes from; “Insérer” copies one at the cursor, so he picks what to put forward. It is the letter’s counterpart of the “En bref” block of the e-mails.
 
 ## Draft proposed by a language model (Should; chosen by Arthur on 2026-12-22)
@@ -76,7 +82,7 @@ A letter is made on request, for one person: the build-time printing of the CVs 
 - **No PDF is stored** (**Recommendation (V2)**): the letter lives in the database and prints again at any time.
 
 ## Managing it (Must)
-- **Screen “Lettres”:** a table of the letters (company and job, contact, language, style, state, last change), filtered by state and searched by company, each row leading to its application; “Nouvelle lettre”, “Dupliquer”, “Supprimer”. A second tab holds the base paragraphs.
+- **Screen “Lettres”:** a table of the letters (company and job, contact, language, style, state, last change), filtered by state and searched by company, each row leading to its application; “Nouvelle lettre”, “Dupliquer”, “Supprimer” (in the editor). The first two ask for the application, among those without a letter. A second tab holds the base paragraphs, in both languages; the default ones in French also show under the letters.
 - **Editor:** the fields on the left (application, style, language, subject, greeting, paragraphs, closing), the real page on the right, the checks under the form (one page, no field in square brackets, read when it was drafted by the model). It saves as he types.
 - **States:** `draft`; `exported` once the print view has been opened from the button (editing it again makes it a draft); `sent` when Arthur says so, with the date, or when the e-mail of its application leaves with its text. The site cannot know that a PDF was saved or sent: these are his marks, like the statuses of the applications.
 - **In the sheet of the application:** the letter shows with the documents and in the trail; the contact sheet still lists the letters addressed to the person, between the mails.
