@@ -31,6 +31,14 @@ test('one click behind the boat sails exactly one step, however many clicks foll
   await expect(scene).toHaveAttribute('data-position', '1')
 })
 
+// The words of the demonstration (Spec 03): they last as long as the pointer it draws.
+test('the demonstration says where the wind rises, then its words leave', async ({ page }) => {
+  await gotoHydrated(page, '/')
+  const hint = page.locator('.path-scene__hint')
+  await expect(hint).toHaveText('The wind rises where you click.', { timeout: 20000 })
+  await expect(hint).toHaveCount(0, { timeout: 20000 })
+})
+
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' })
 
@@ -116,11 +124,13 @@ test.describe('on a 320 px phone', () => {
     await page.getByRole('button', { name: 'Naviguer' }).click()
     await expect(scene).toHaveAttribute('data-position', '1', { timeout: 20000 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
-    // The text slides in by half a rem as it arrives: measure once it has settled.
+    // The text slides in by half a rem as it arrives: measure once it has settled. The words themselves are measured:
+    // as on the board, the empty bottom of the last link's 44 px target may reach over the sky.
     await expect.poll(() => scene.evaluate((element) => {
-      const text = element.querySelector('.step-text')!.getBoundingClientRect()
+      const words = document.createRange()
+      words.selectNodeContents(element.querySelector('.step-text__more')!)
       const zone = element.querySelector('.path-scene__text-zone')!.getBoundingClientRect()
-      return Math.round(zone.bottom - text.bottom)
+      return Math.round(zone.bottom - words.getBoundingClientRect().bottom)
     })).toBeGreaterThanOrEqual(0)
   })
 })
