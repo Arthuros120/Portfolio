@@ -11,6 +11,7 @@ export const runtimeConfig = {
   adminOrigin: 'https://site.example',
   session: { name: '__Host-session', maxAge: 43_200, cookie: { sameSite: 'strict', httpOnly: true, secure: true, path: '/' } },
   mail: { from: 'bonjour@site.example', folder: '' },
+  anthropic: { apiKey: '', model: 'a-model' },
   webauthn: { register: {}, authenticate: {} },
   public: {},
 }

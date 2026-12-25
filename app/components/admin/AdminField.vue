@@ -23,9 +23,11 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits<{ retry: [] }>()
 // A class goes to the frame; everything else to the control.
 defineOptions({ inheritAttrs: false })
-const { t } = useI18n()
+const { t, n } = useI18n()
 const id = useId()
 const descriptions = computed(() => [props.hint && `${id}-hint`, props.error && `${id}-error`].filter(Boolean).join(' ') || undefined)
+// The mockup's space between the thousands, wider than the one of the language.
+const counter = computed(() => `${n(model.value.length)} / ${n(props.limit ?? 0)}`.replaceAll('\u202F', '\u00A0'))
 const hasCounter = computed(() => !!props.limit && (props.alwaysCounted || model.value.length > props.limit / 2))
 </script>
 
@@ -42,7 +44,7 @@ const hasCounter = computed(() => !!props.limit && (props.alwaysCounted || model
       <span
         v-if="hasCounter"
         class="field__counter"
-      >{{ model.length }} / {{ limit }}</span>
+      >{{ counter }}</span>
     </span>
     <small
       v-if="hint"

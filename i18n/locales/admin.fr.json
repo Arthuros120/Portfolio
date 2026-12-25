@@ -811,7 +811,9 @@
         "waitsReading": "L’export attend ta relecture.",
         "sender": "Ton nom, ton rôle et tes coordonnées sont lus dans profile.yaml et contact.yaml.",
         "print": "Imprimer ou enregistrer en PDF",
-        "failure": "La lettre n’a pas pu être ouverte pour l’impression. Réessaie."
+        "failure": "La lettre n’a pas pu être ouverte pour l’impression. Réessaie.",
+        "reviewed": "J’ai relu et corrigé",
+        "reviewFailure": "Ta relecture n’a pas été enregistrée. Réessaie."
       },
       "facts": {
         "title": "Faits de mon parcours",
@@ -848,6 +850,35 @@
         "text": "La lettre pour {company} disparaît, avec son texte. La candidature reste.",
         "action": "Supprimer la lettre",
         "failure": "Suppression impossible. La lettre est toujours là : réessaie."
+      },
+      "drafting": {
+        "title": "Proposer un premier jet",
+        "offer": "Le texte de l’offre",
+        "sent": {
+          "title": "Ce qui part vers l’IA",
+          "offer": "Le texte de l’offre, collé ci-dessus",
+          "job": "L’entreprise et le poste",
+          "path": "Ton parcours, tes diplômes, tes compétences et tes projets (fichiers de contenu)"
+        },
+        "never": {
+          "title": "Ce qui ne part jamais",
+          "person": "Le nom et l’adresse de {person}",
+          "nobody": "Le nom et l’adresse d’un contact",
+          "notes": "Les notes de sa fiche",
+          "others": "Tes mentions légales, tes autres contacts"
+        },
+        "note": "Le brouillon n’utilise que tes fichiers de contenu : aucun employeur, date ou chiffre ajouté. Il arrive marqué « à relire », et l’export attend que tu coches « J’ai relu et corrigé ».",
+        "replaces": "Il remplace l’objet et les paragraphes déjà écrits.",
+        "cost": "Environ 0,08 $ par brouillon (tarif lu le 25/12/2026)",
+        "today": "{count} brouillon sur {cap} aujourd’hui. | {count} brouillon sur {cap} aujourd’hui. | {count} brouillons sur {cap} aujourd’hui.",
+        "action": "Proposer le premier jet",
+        "waiting": "L’IA écrit : cela peut prendre une minute.",
+        "banner": "Brouillon proposé par l’IA : à relire.",
+        "refusal": {
+          "cap": "Tes 20 brouillons du jour sont utilisés. Les suivants reviennent demain.",
+          "stale": "Cette lettre a changé ailleurs. Ferme cette fenêtre et recharge la page.",
+          "failed": "Aucun brouillon reçu. Ta lettre n’a pas changé : réessaie, ou écris-la toi-même."
+        }
       }
     },
     "write": "Écrire",

@@ -8,6 +8,8 @@ withDefaults(defineProps<{
   title: string
   /** 440 px instead of 520. */
   narrow?: boolean
+  /** 640 px instead of 520. */
+  wide?: boolean
   /** Above another dialog, whichever opened first. */
   over?: boolean
   /** Whether Esc and a click outside close it. */
@@ -21,7 +23,7 @@ withDefaults(defineProps<{
     :title="title"
     :close="false"
     :dismissible="dismissible"
-    :ui="{ overlay: `admin-dim backdrop-blur-none ${over ? 'admin-over' : ''}`, content: `admin admin-dialog divide-y-0 ring-0 ${narrow ? 'admin-dialog--narrow' : ''} ${over ? 'admin-over' : ''}` }"
+    :ui="{ overlay: `admin-dim backdrop-blur-none ${over ? 'admin-over' : ''}`, content: `admin admin-dialog divide-y-0 ring-0 ${narrow ? 'admin-dialog--narrow' : ''} ${wide ? 'admin-dialog--wide' : ''} ${over ? 'admin-over' : ''}` }"
   >
     <template #content>
       <DialogSea

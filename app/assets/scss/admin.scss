@@ -81,6 +81,20 @@
 }
 
 // A sentence with its icon: a check that passed, a reminder (mockup `.ck`).
+// Something to know, over what it is about (mockup V2 `.bn`).
+.admin .admin-banner {
+  display: flex;
+  gap: 0.625rem;
+  align-items: flex-start;
+  margin: 0 0 0.875rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--site-chip);
+  color: var(--ui-primary);
+  font-size: 0.84375rem;
+  line-height: 1.45;
+}
+
 .admin .admin-check {
   display: flex;
   gap: 0.5rem;
@@ -241,6 +255,12 @@
 
   &--narrow {
     max-width: 27.5rem;
+  }
+
+  &--wide {
+    top: 6rem;
+    max-width: 40rem;
+    max-height: calc(100dvh - 7rem);
   }
 
   @media (width < 43.75rem) {

@@ -2,6 +2,7 @@
 import { letterMoment } from '#shared/admin/letterDocument'
 import { letterIssues } from '#shared/admin/letterIssues'
 import type { LetterStanding, OpenedLetter } from '#shared/admin/letterRows'
+import { LETTER_PARTS } from '#shared/admin/vocabulary'
 import { inLine } from '#shared/cv/words'
 
 // A letter and its real page, side by side (Spec 26; mockup V2 board AdminLettre). On a phone, the page then the checks
@@ -16,8 +17,9 @@ const { draft, standing, hasFailed, isStale, flush, save, discard } = useLetterE
 
 const sender = computed(() => letter.sender[draft.language])
 const date = computed(() => letterMoment(standing.value, new Date()))
+const isReviewed = ref(letter.reviewed)
 const room = shallowRef({ extraLines: 0, linesLeft: 0 })
-const issues = computed(() => letterIssues({ ...draft, recipient: standing.value.recipient, draftedByModel: letter.draftedByModel, reviewed: letter.reviewed }, room.value.extraLines))
+const issues = computed(() => letterIssues({ ...draft, recipient: standing.value.recipient, draftedByModel: letter.draftedByModel, reviewed: isReviewed.value }, room.value.extraLines))
 const length = computed(() => draft.paragraphs.join('').length)
 const fields = useTemplateRef('fields')
 
@@ -37,6 +39,34 @@ async function print() {
     if (!hasFailed.value && !(error instanceof PasskeyDismissed)) failure.value = t('admin.letters.checks.failure')
   }
   isPrinting.value = false
+}
+
+/**
+ * Notes that he read the draft of the model, or not yet. What he corrected is saved first.
+ * @param reviewed Whether he did.
+ */
+async function review(reviewed: boolean) {
+  isReviewed.value = reviewed
+  failure.value = ''
+  try {
+    await flush()
+    await request(`letters/${letter.id}/reviewed`, { method: 'PUT', body: { reviewed, readAt: standing.value.updatedAt } })
+  }
+  catch {
+    isReviewed.value = !reviewed
+    if (!hasFailed.value) failure.value = t('admin.letters.checks.reviewFailure')
+  }
+}
+
+const isDrafting = ref(false)
+/**
+ * Has the model write the subject and the paragraphs, then reads the letter again.
+ * @param offer The text of the offer.
+ */
+async function writeDraft(offer: string) {
+  await flush()
+  await request(`letters/${letter.id}/draft`, { method: 'POST', body: { offer, readAt: standing.value.updatedAt } })
+  reload()
 }
 
 const isCopying = ref(false)
@@ -104,6 +134,13 @@ async function remove() {
             @click="isStale ? reload() : save()"
           />
         </div>
+        <p
+          v-if="letter.draftedByModel && !isReviewed"
+          class="admin-banner"
+        >
+          <AdminIcon name="sparkles" />
+          <span>{{ t('admin.letters.drafting.banner') }}</span>
+        </p>
         <LetterFields
           ref="fields"
           :draft="draft"
@@ -114,9 +151,19 @@ async function remove() {
         />
         <LetterChecks
           v-if="!isPhone"
-          v-bind="{ issues, length, linesLeft: room.linesLeft, isPrinting, failure }"
+          v-bind="{ issues, length, linesLeft: room.linesLeft, isPrinting, failure, isDrafted: letter.draftedByModel }"
+          :reviewed="isReviewed"
+          @update:reviewed="review"
           @print="print"
         >
+          <template #before>
+            <AdminButton
+              v-if="letter.drafting && standing.state === 'draft'"
+              icon="sparkles"
+              :label="t('admin.letters.drafting.title')"
+              @click="isDrafting = true"
+            />
+          </template>
           <AdminButton
             v-if="standing.state === 'exported'"
             icon="check"
@@ -145,9 +192,19 @@ async function remove() {
         :aria-label="t('admin.letters.checks.title')"
       >
         <LetterChecks
-          v-bind="{ issues, length, linesLeft: room.linesLeft, isPrinting, failure }"
+          v-bind="{ issues, length, linesLeft: room.linesLeft, isPrinting, failure, isDrafted: letter.draftedByModel }"
+          :reviewed="isReviewed"
+          @update:reviewed="review"
           @print="print"
         >
+          <template #before>
+            <AdminButton
+              v-if="letter.drafting && standing.state === 'draft'"
+              icon="sparkles"
+              :label="t('admin.letters.drafting.title')"
+              @click="isDrafting = true"
+            />
+          </template>
           <AdminButton
             v-if="standing.state === 'exported'"
             icon="check"
@@ -157,6 +214,14 @@ async function remove() {
         </LetterChecks>
       </section>
     </div>
+    <LetterDrafting
+      v-if="letter.drafting"
+      v-model:open="isDrafting"
+      :drafting="letter.drafting"
+      :person="letter.contactId ? standing.recipient[0]! : ''"
+      :is-written="!!draft.paragraphs[LETTER_PARTS.indexOf('motivation')]?.trim()"
+      :run="writeDraft"
+    />
     <LetterApplication
       v-model:open="isCopying"
       :source="letter"

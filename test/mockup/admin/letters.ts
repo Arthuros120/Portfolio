@@ -73,6 +73,10 @@ const OPENED = {
     en: { name: 'Arthur Hamelin', role: 'IT project manager', city: 'Nantes', email: content.contact.email },
   },
   facts: { fr: FACTS, en: FACTS },
+  drafting: {
+    offer: 'Entreprise A recherche un chef de projet IT pour son équipe de six personnes à Nantes. Vous pilotez des projets d’applications web, du recueil des besoins à la mise en production, et vous coordonnez les développeurs et les métiers. Poste à pourvoir au printemps.',
+    today: 3,
+  },
 } as unknown as OpenedLetter
 
 /** The same letter in English, with the texts of its board. */
@@ -177,16 +181,37 @@ const pageEntry = (board: string, letter: object, pairs: Pair[]): Entry => ({
     .map(({ name }) => ({ pair: name, properties: ['font'], reason: 'The board takes the typeface of the machine, a PDF needs one of its own (Spec 23); asked to Arthur' })),
 })
 
+/** The button of the first draft. */
+const DRAFT: Pair = { name: 'draft', board: '.ub.out >> text=Proposer un premier jet', site: page => page.getByRole('button', { name: 'Proposer un premier jet' }) }
+
 letterEntries.push(
   {
     board: 'AdminLettre', url: `/admin/lettres/${OPENED.id}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [PATH]: OPENED }), masks: [NOTE], maxDifference: 0.05,
-    pairs: [...shellPairs, ...editorPairs, { name: 'print', board: '.ub.pri', site: page => page.getByRole('button', { name: 'Imprimer ou enregistrer en PDF' }), ignored: ['x', 'y'] }],
-    later: [{ board: 'form .ub.out', issue: 'The first draft (#254)' }],
+    pairs: [...shellPairs, ...editorPairs, { name: 'print', board: '.ub.pri', site: page => page.getByRole('button', { name: 'Imprimer ou enregistrer en PDF' }) }, DRAFT],
+  },
+  {
+    board: 'AdminLettreIA', url: `/admin/lettres/${OPENED.id}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [PATH]: OPENED }), masks: [NOTE], maxDifference: 0.05,
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Proposer un premier jet' }).click()
+      await page.getByRole('dialog').waitFor()
+    },
+    pairs: [
+      { name: 'dialog', board: 'dialog', site: page => page.getByRole('dialog') },
+      { name: 'title', board: 'dialog h2', site: page => page.locator('.admin-dialog .admin-title') },
+      { name: 'offer', board: '#offer', site: page => page.getByLabel('Le texte de l’offre') },
+      { name: 'count', board: 'dialog .cnt', site: page => page.locator('.admin-dialog .field__counter') },
+      { name: 'what leaves', board: 'dialog .two ul >> nth=0', site: page => page.locator('.drafting__lists ul').first() },
+      { name: 'what never leaves', board: 'dialog .two ul >> nth=1', site: page => page.locator('.drafting__lists ul').last() },
+      { name: 'list title', board: 'dialog h3 >> nth=0', site: page => page.getByRole('heading', { name: 'Ce qui part vers l’IA' }) },
+      { name: 'note', board: 'dialog .bn', site: page => page.locator('.drafting__note') },
+      { name: 'cost', board: 'dialog .mu', site: page => page.locator('.drafting__cost') },
+      { name: 'action', board: 'dialog .ub.pri', site: page => page.getByRole('button', { name: 'Proposer le premier jet' }) },
+      { name: 'cancel', board: 'dialog .ub.out', site: page => page.getByRole('dialog').getByRole('button', { name: 'Annuler' }) },
+    ],
   },
   {
     board: 'AdminLettreMobile', url: `/admin/lettres/${OPENED.id}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [PATH]: OPENED }), masks: [NOTE], maxDifference: 0.05,
-    pairs: [...editorPairs, { name: 'checks', board: 'section[aria-label=Contrôles]', site: page => page.getByRole('region', { name: 'Contrôles' }) }],
-    later: [{ board: 'section[aria-label=Contrôles] .ub.out', issue: 'The first draft (#254)' }],
+    pairs: [...editorPairs, { name: 'checks', board: 'section[aria-label=Contrôles]', site: page => page.getByRole('region', { name: 'Contrôles' }) }, DRAFT],
   },
   pageEntry('LettreSite', OPENED, sitePairs),
   pageEntry('LettreAnglais', ENGLISH, sitePairs),

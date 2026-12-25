@@ -59,6 +59,15 @@ Asked on a card on 2026-12-22: Arthur chose **“Premier jet par IA, relu par to
 - **Cost, bounded.** At the list price of the model Anthropic recommended by default on 2026-12-10 (4 $ per million tokens in, 20 $ out), a draft of about 6,000 tokens in and 2,000 out costs about 0.06 $. **20 drafts a day at most**, enforced by the server like the cap of the e-mails, and a monthly spend limit set in the provider’s console. Prices move: re-read them when implementing.
 - **Data at the provider.** It becomes a processor of this feature and is outside the European Union; it only receives public content and the offer text. The model above is not offered with zero data retention (requests kept up to 30 days, its documentation as of 2026-12-10); to re-read when implementing and to describe in the legal notice (Spec 17).
 - **Secret:** `NUXT_ANTHROPIC_API_KEY`, in Scaleway Secret Manager like the others (Spec 21): a key used by nothing else, under the spend limit above.
+- **How the draft is built (#254, 2026-12-25; choices to confirm, README decision 113):**
+  - `POST /api/admin/letters/:id/draft` takes the offer, makes one request (`claude-opus-5-6` by default, `NUXT_ANTHROPIC_MODEL` changes it; medium effort, 90 seconds at most, never sent again by itself) and asks for a form with five texts: subject, opening, path, motivation, closing. The greeting, the closing formula and the style stay his.
+  - Before the offer leaves, any e-mail address, link or phone number in it, and the full names of the whole contact book, are taken out, however they are written; of the people of the application, a first or last name alone too. A postal address, or the name of somebody he does not know, stays: the offer is a text he pastes. The company keeps its name, even when it is that of a person.
+  - Refused, cut, late, out of its form, over the bounds of the letter or holding a link: the answer is dropped whole and the letter stays as it was. If the letter changed meanwhile, the draft is dropped too. When the model declines the offer, the provider may answer with another of its models, inside the same request (its “fallbacks” option).
+  - The cap counts the entries `letter.drafted` of the audit log since midnight in Paris, one request at a time. An entry is written before the request leaves, so a draft that fails counts too, and shows as asked: it may be billed.
+  - The offer is pre-filled from the application; one pasted in the dialog is used and dropped.
+  - “J’ai relu et corrigé” is kept apart from the text and holds for the draft he saw; a new draft unticks it, a copy of the letter too.
+  - The prices, the retention (30 days) and the model were read again on the provider’s site on 2026-12-25: 4 $ and 20 $ per million tokens. The real content files make about 8,000 tokens in, so a draft costs about 0.08 $ (estimate, no request was sent).
+  - The button is there while the letter is a draft: once exported or sent, he changes it first.
 - Without a key configured, nothing else changes: he writes or pastes the text in the editor, and the rest of this spec applies.
 
 ## Two styles (Must)
