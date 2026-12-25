@@ -3,13 +3,12 @@ import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import { sessions } from '../../server/database/schema'
 import type { Database } from '../../server/database/client'
-import { ADMIN_ENVIRONMENT, plugAuthenticator, prepareAdminDatabase } from './adminArea'
+import { ADMIN_ENVIRONMENT, enter, plugAuthenticator, prepareAdminDatabase, SIGN_IN } from './adminArea'
 
 // The frame of the private area and its sign-in screens (Spec 21, #237), with real passkeys. The shared pieces are on
 // the fixture page /admin/e2e, whose data the tests give.
 
 const CONTACTS = [{ id: '1', name: 'Camille Martin', company: 'Entreprise A', status: 'Envoyée' }, { id: '2', name: 'Sacha Bernard', company: 'Entreprise B', status: 'Close' }]
-const SIGN_IN = 'Se connecter avec ma clé d’accès'
 
 let database: Database | null
 
@@ -22,20 +21,6 @@ test.beforeEach(async ({ page }) => {
 test.afterEach(async () => {
   await database?.$client.end()
 })
-
-/**
- * Registers the page's passkey on the setup screen, then signs in at an address of the area.
- * @param page The page.
- * @param path The address.
- */
-async function enter(page: Page, path: string) {
-  await page.goto('/admin/setup')
-  await page.getByLabel('Jeton d’installation').fill(ADMIN_ENVIRONMENT.NUXT_ADMIN_SETUP_TOKEN)
-  await page.getByRole('button', { name: 'Créer ma clé d’accès' }).click()
-  await expect(page.getByRole('heading', { name: 'Clé d’accès créée' })).toBeVisible()
-  await page.goto(path)
-  await page.getByRole('button', { name: SIGN_IN }).click()
-}
 
 /**
  * Answers the fixture's own routes, with the session checked by the real server.
@@ -121,6 +106,27 @@ test('a deletion refused by an ended session does not leave by itself after the 
   await confirmation.getByRole('button', { name: 'Supprimer' }).click()
   await expect(confirmation).toBeHidden()
   expect(deletions).toBe(2)
+})
+
+test('a deletion whose session ends while the passkey is asked does not leave by itself either', async ({ page }) => {
+  await answerFixture(page)
+  await enter(page, '/admin/e2e')
+  await expect(page.getByRole('table')).toBeVisible()
+  let deletions = 0
+  await page.route('**/api/admin/e2e/contacts', (route) => {
+    deletions += 1
+    return route.fulfill({ status: 403, json: { data: { reason: 'fresh-sign-in' } } })
+  })
+  await page.getByRole('button', { name: 'Nouveau contact' }).click()
+  const confirmation = page.getByRole('dialog', { name: 'Supprimer ce contact ?' })
+  await confirmation.getByRole('button', { name: 'Supprimer' }).click()
+  await expect(page.getByRole('dialog', { name: 'C’est bien toi ?' })).toBeVisible()
+  await database!.update(sessions).set({ revokedAt: new Date() })
+  await page.getByRole('button', { name: 'Confirmer avec ma clé d’accès' }).click()
+  await page.getByRole('button', { name: 'Me reconnecter avec ma clé d’accès' }).click()
+  await expect(page.getByRole('dialog', { name: 'Ta session est terminée' })).toBeHidden()
+  await expect(confirmation.getByRole('button', { name: 'Supprimer' })).toBeEnabled()
+  expect(deletions).toBe(1)
 })
 
 test('the skeleton holds the place while the database wakes up', async ({ page }) => {

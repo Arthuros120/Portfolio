@@ -1,0 +1,53 @@
+/** One minute, in milliseconds. */
+const MINUTE = 60_000
+
+/**
+ * Writes the dates of the private area as its mockup does, at the time of the device.
+ * @returns What writes them, from the ISO strings of the server.
+ */
+export function useAdminDate() {
+  const { t } = useI18n()
+  const formats = {
+    day: new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short' }),
+    shortDay: new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: '2-digit' }),
+    time: new Intl.DateTimeFormat('fr-FR', { timeStyle: 'short' }),
+  }
+
+  /**
+   * Writes a day.
+   * @param date The date.
+   * @returns “21/12/2026”.
+   */
+  const day = (date: string) => formats.day.format(new Date(date))
+
+  /**
+   * Writes a moment for a column.
+   * @param date The date.
+   * @returns “21/12 09:12”.
+   */
+  const short = (date: string) => t('admin.date.short', { day: formats.shortDay.format(new Date(date)), time: formats.time.format(new Date(date)) })
+
+  /**
+   * Writes a moment inside a sentence.
+   * @param date The date.
+   * @param isTodaySaid Whether today is named; otherwise the time stands alone.
+   * @returns “aujourd’hui à 09:02”, “à 09:02” or “le 20/12 à 18:01”.
+   */
+  function moment(date: string, isTodaySaid = true) {
+    const time = formats.time.format(new Date(date))
+    return day(date) === formats.day.format(new Date()) ? t(`admin.date.${isTodaySaid ? 'today' : 'time'}`, { time }) : t('admin.date.day', { day: formats.shortDay.format(new Date(date)), time })
+  }
+
+  /**
+   * Writes how long ago a moment was.
+   * @param date The date.
+   * @returns “à l’instant”, “il y a 12 min” or “il y a 15 h”.
+   */
+  function ago(date: string) {
+    const minutes = Math.floor((Date.now() - Date.parse(date)) / MINUTE)
+    if (minutes < 1) return t('admin.date.now')
+    return minutes < 60 ? t('admin.date.minutesAgo', { count: minutes }) : t('admin.date.hoursAgo', { count: Math.floor(minutes / 60) })
+  }
+
+  return { day, short, moment, ago }
+}

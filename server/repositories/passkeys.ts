@@ -15,6 +15,15 @@ export async function passkeyByCredential(credentialId: string): Promise<Passkey
 }
 
 /**
+ * Lists the passkeys for the security screen, oldest first: neither their keys nor their credential ids.
+ * @returns Their names and dates.
+ */
+export async function listPasskeys(): Promise<Pick<Passkey, 'id' | 'label' | 'createdAt' | 'lastUsedAt'>[]> {
+  return useDatabase().select({ id: passkeys.id, label: passkeys.label, createdAt: passkeys.createdAt, lastUsedAt: passkeys.lastUsedAt })
+    .from(passkeys).orderBy(passkeys.createdAt)
+}
+
+/**
  * Lists the credentials already saved, so that a device does not register twice.
  * @returns Their ids, as SimpleWebAuthn reads them.
  */

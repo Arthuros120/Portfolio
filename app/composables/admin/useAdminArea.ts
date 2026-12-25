@@ -14,7 +14,7 @@ const SENT_AGAIN = ['GET', 'PATCH', 'PUT']
 interface AdminRequest { method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE', body?: Record<string, unknown>, query?: Record<string, string | number | undefined> }
 
 /** A request waiting for the passkey, with what lets it leave again or gives it up. */
-interface PasskeyRequest { reason: PasskeyReason, isSentAgain: boolean, done: Promise<void>, resolve: () => void, reject: (error: Error) => void }
+interface PasskeyRequest { reason: PasskeyReason, isSentAgain: boolean, done: Promise<PasskeyReason>, resolve: (reason: PasskeyReason) => void, reject: (error: Error) => void }
 
 // One state for the whole area. It is safe outside of a component because the area is only drawn in the browser
 // (`ssr: false`, config/privateArea.ts): on a server this would be shared between visitors.
@@ -26,17 +26,20 @@ const asked = shallowRef<PasskeyRequest | null>(null)
  * Asks for the passkey over the screen. Requests refused together wait for the same dialog.
  * @param reason Why it is asked.
  * @param isSentAgain Whether the request leaves again by itself, which the dialog then says.
- * @returns A promise kept once the passkey is checked.
+ * @returns A promise kept once the passkey is checked, with what was checked in the end: the session can end while the
+ * dialog waits for a mere confirmation.
  */
-function askPasskey(reason: PasskeyReason, isSentAgain = false): Promise<void> {
+function askPasskey(reason: PasskeyReason, isSentAgain = false): Promise<PasskeyReason> {
   if (!asked.value) {
     /**
      *
      */
     let settle: Pick<PasskeyRequest, 'resolve' | 'reject'>
-    const done = new Promise<void>((resolve, reject) => (settle = { resolve, reject }))
+    const done = new Promise<PasskeyReason>((resolve, reject) => (settle = { resolve, reject }))
     asked.value = { reason, isSentAgain, done, ...settle! }
   }
+  // The dialog promises that what waits leaves again only when all of it does.
+  else if (!isSentAgain) asked.value = { ...asked.value, isSentAgain }
   return asked.value.done
 }
 
@@ -82,8 +85,8 @@ async function request<Answer>(path: string, options: AdminRequest = {}): Promis
       // Without a session on the screen, he has just signed out: nothing is asked again.
       if (!reason || !session.value) throw error
       const isSentAgain = SENT_AGAIN.includes(options.method ?? 'GET')
-      await askPasskey(reason, isSentAgain)
-      if (reason === 'again' && !isSentAgain) throw new PasskeyDismissed('To be asked for again')
+      const checked = await askPasskey(reason, isSentAgain)
+      if (checked === 'again' && !isSentAgain) throw new PasskeyDismissed('To be asked for again')
     }
   }
 }
@@ -119,6 +122,12 @@ async function signOut(): Promise<void> {
   dismissPasskey()
 }
 
+/** Ends every session, this one too, after a recent check of the passkey; throws when the site refuses. */
+async function signOutEverywhere(): Promise<void> {
+  await request('sessions', { method: 'DELETE' })
+  session.value = null
+}
+
 /** Answers the passkey dialog: checks the passkey, then lets the waiting requests leave again. */
 async function answerPasskey(): Promise<void> {
   const answered = asked.value
@@ -133,8 +142,8 @@ async function answerPasskey(): Promise<void> {
     throw error
   }
   // Closed while the device asked: these requests are already given up.
-  answered.resolve()
-  if (asked.value === answered) asked.value = null
+  answered.resolve(answered.reason)
+  if (asked.value?.done === answered.done) asked.value = null
 }
 
 /** Asks for a new sign-in once the time without activity is over, without a request: it would count as one. */
@@ -155,4 +164,4 @@ const endsAt = computed(() => session.value ? Math.min(lastAnswerAt.value + SESS
  * The private area as its screens see it: the session, and the requests (Spec 21).
  * @returns The session's state and what acts on it.
  */
-export const useAdminArea = () => ({ session, lastAnswerAt, endsAt, asked, readSession, signIn, signOut, expire, answerPasskey, dismissPasskey, send, request })
+export const useAdminArea = () => ({ session, lastAnswerAt, endsAt, asked, readSession, signIn, signOut, signOutEverywhere, expire, answerPasskey, dismissPasskey, send, request })

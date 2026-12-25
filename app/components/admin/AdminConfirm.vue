@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// Asks before what cannot be undone (mockup V2 board AdminEnvoi): the slot says what will happen. The dialog stays open
+// Asks before what cannot be undone (mockup V2 board AdminEnvoi): the slot says what will happen, or holds a field to
+// fill, which Enter sends. The dialog stays open
 // while the request runs, and says when it fails.
 const open = defineModel<boolean>('open', { required: true })
 const props = withDefaults(defineProps<{
@@ -37,25 +38,27 @@ async function confirm() {
     v-model:open="open"
     :title="title"
   >
-    <slot />
-    <AdminMessage
-      v-if="hasFailed"
-      class="confirm__failure"
-      :text="failure"
-    />
-    <div class="confirm__actions">
-      <AdminButton
-        look="primary"
-        :icon="icon"
-        :label="action"
-        :pending="isPending"
-        @click="confirm"
+    <form @submit.prevent="confirm">
+      <slot />
+      <AdminMessage
+        v-if="hasFailed"
+        class="confirm__failure"
+        :text="failure"
       />
-      <AdminButton
-        :label="t('admin.cancel')"
-        @click="open = false"
-      />
-    </div>
+      <div class="confirm__actions">
+        <AdminButton
+          type="submit"
+          look="primary"
+          :icon="icon"
+          :label="action"
+          :pending="isPending"
+        />
+        <AdminButton
+          :label="t('admin.cancel')"
+          @click="open = false"
+        />
+      </div>
+    </form>
   </AdminDialog>
 </template>
 
