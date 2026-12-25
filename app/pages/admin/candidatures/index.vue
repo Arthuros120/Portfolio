@@ -63,6 +63,8 @@ async function add() {
   await load()
 }
 
+// The dashboard leads to the line that adds, once it is drawn.
+watch(quickAdd, line => route.hash === '#ajout' && line?.focus())
 defineShortcuts({ c: () => quickAdd.value?.focus() })
 const columns = computed<AdminColumn[]>(() => [
   { key: 'job', label: t('admin.applications.column.job'), width: '27%', card: 'title' },
