@@ -8,7 +8,8 @@ const errorPairs: Pair[] = [
   pair('drawing', '.er-band', '.page-band', { ignored: ['font', 'size', 'weight', 'line', 'colour'] }),
   pair('code', '.er-code', '.error-page__code', { ignored: CENTRED }),
   pair('title', 'h1', 'h1', { ignored: CENTRED }),
-  pair('text', '.site-main .lead', '.error-page__text, h1 + p', { ignored: CENTRED }),
+  // Its number of lines depends on the fonts of the machine.
+  pair('text', '.site-main .lead', '.error-page__text, h1 + p', { ignored: [...CENTRED, 'height'] }),
   pair('home button', '.ida a:last-of-type', '.error-page__actions a:last-of-type'),
 ]
 

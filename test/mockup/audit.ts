@@ -37,7 +37,7 @@ export const audit: AuditRow[] = [
       'drawing': ['y', 'height'],
       'code': ['y', 'height'],
       'title': ['y', 'font'],
-      'text': ['y', 'height'],
+      'text': ['y'],
       'home button': ['y'],
       'retry button': ['y'],
     },
