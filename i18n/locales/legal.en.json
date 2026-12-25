@@ -1,0 +1,38 @@
+{
+  "legal": {
+    "facts": {
+      "cookieText": "It remembers your language. Your other settings stay on your device.",
+      "form": "Just one form",
+      "formText": "The one that lets you stop receiving my e-mails."
+    },
+    "privacy": {
+      "intro": "This site sets a single cookie for its visitors, to remember your language. Its only form lets you stop receiving my e-mails. “Write an e-mail” opens your own mail app: nothing is sent from the site.",
+      "private": "A second cookie exists for me alone, in the site's private area. It is never set for a visitor."
+    },
+    "privateCookie": {
+      "roleText": "Keep my session open in the private area.",
+      "lifetimeText": "Twelve hours at most.",
+      "consentText": "Not asked: it is strictly necessary to sign in.",
+      "recipientText": "This site only, no third party."
+    },
+    "contacts": {
+      "title": "The people I write to",
+      "intro": "I look for a position or an assignment by writing to professionals. If you are one of them, here is what I keep about you.",
+      "who": "Who",
+      "whoText": "The professionals I send an application or an offer of services to, and those who follow it up.",
+      "data": "Data",
+      "dataText": "Your name, work address, company and role, where I found your address, my notes, our exchanges and the applications that concern you.",
+      "purpose": "Purpose",
+      "purposeText": "Carrying out my applications, nothing else.",
+      "basis": "Legal basis",
+      "basisText": "Legitimate interest: looking for a position or an assignment.",
+      "retention": "Retention",
+      "retentionText": "Three years after our last exchange, then everything is deleted.",
+      "recipient": "Recipients",
+      "recipientText": "Me alone. Scaleway hosts this data in Paris, OVHcloud carries my e-mails.",
+      "rights": "Your rights",
+      "rightsText": "Ask for a copy of this data, have it corrected, restricted or deleted, and object to its use: write to {email}. You may also complain to the CNIL, the French data protection authority.",
+      "object": "The “Stop receiving my e-mails” link at the foot of my unsolicited applications deletes everything in two clicks. Only an encrypted fingerprint of your address is kept, so that I never write to you again."
+    }
+  }
+}

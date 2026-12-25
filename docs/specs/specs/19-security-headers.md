@@ -70,7 +70,7 @@ security: {
 Pages rendered on request, so they take the nonce policy of decision 53. Nothing here loosens the policy of the public pages.
 - `/admin/**` and `/api/admin/**`: `Cache-Control: no-store`, `X-Robots-Tag: noindex, nofollow, noarchive`, `Referrer-Policy: no-referrer`. CSP as the public pages, with `script-src 'self' 'nonce-…' 'strict-dynamic'`, `connect-src 'self'` (no Umami there: the area is not measured), `form-action 'self'`, `frame-src 'self'` and `img-src 'self' data: blob:` for the e-mail and CV previews. A preview frame is `sandbox`ed without `allow-scripts` nor `allow-same-origin`.
 - Session cookie `__Host-session`: `HttpOnly; Secure; SameSite=Strict; Path=/`.
-- `/opposition/**`: `form-action 'self'` (the one form of the public site), `X-Robots-Tag: noindex`, `Cache-Control: no-store`, `Referrer-Policy: no-referrer` so the token never leaves in a referrer.
+- `/opposition/**`: `form-action 'self'` (the one form of the public site), `X-Robots-Tag: noindex`, `Cache-Control: no-store`, `Referrer-Policy: no-referrer` so the token never leaves in a referrer. `connect-src 'self'` too: the page is not measured, since its address would reach Umami (#251). Sixty requests per ten minutes per address.
 - Rate limits through `nuxt-security` on the sign-in, setup and objection endpoints (Spec 21).
 - The CSP test of this spec runs on these pages too; HTTP Observatory stays A+.
 

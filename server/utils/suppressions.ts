@@ -7,7 +7,7 @@ import { hasSuppression, insertSuppression } from '../repositories/suppressions'
  * @param email The address, in any case.
  * @returns The keyed hash, in hexadecimal.
  */
-const hashedEmail = (email: string) => createHmac('sha256', useRuntimeConfig().suppressionKey).update(email.trim().toLowerCase()).digest('hex')
+export const hashedEmail = (email: string) => createHmac('sha256', useRuntimeConfig().suppressionKey).update(email.trim().toLowerCase()).digest('hex')
 
 /**
  * Tells whether somebody objected: never to be written to, nor added, again (Spec 21).

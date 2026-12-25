@@ -1,0 +1,14 @@
+{
+  "objection": {
+    "title": "Stop receiving my e-mails",
+    "text": "You received a message from me and would rather I did not write again: that is your right, and you need give no reason.",
+    "note": "Once you confirm, your details and our exchanges are deleted from my address book.",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "doneTitle": "Noted, fair winds!",
+    "doneText": "Your details and our exchanges are deleted. I will not write to you again.",
+    "doneNote": "Only an encrypted fingerprint of your address is kept, to be sure I never contact you again.",
+    "site": "See the site",
+    "legal": "Legal notice and personal data"
+  }
+}
