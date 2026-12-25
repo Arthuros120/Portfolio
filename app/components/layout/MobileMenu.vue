@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Phone menu (Spec 01, mockup board MobileMenu): a Nuxt UI modal that traps focus, Esc closes,
 // focus returns to the button. Hydrated on first interaction (Spec 18 blocking time budget).
-defineProps<{ current: string | null }>()
+const current = inject<Ref<string | null>>('current-section', ref(null))
 const { t, locale, locales, setLocale } = useI18n()
 await useCvOffer()
 const cvLink = useCv()

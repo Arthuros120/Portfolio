@@ -12,6 +12,8 @@ useHeaderDock(useTemplateRef<HTMLElement>('header'), useTemplateRef<HTMLElement>
 const moreOpen = ref(false)
 // The section being read: its link is marked, and "Plus" when it holds it (mockup board Main, issue 180).
 const current = useCurrentSection()
+// Not a prop of the phone menu: one that changes as the page scrolls would load its code before the first touch.
+provide('current-section', current)
 const moreCurrent = computed(() => more.value.some(id => id === current.value))
 </script>
 
@@ -106,10 +108,7 @@ const moreCurrent = computed(() => more.value.some(id => id === current.value))
         <LangSwitch class="hidden nav-full:inline-flex" />
         <ThemeSwitch />
         <LazyA11yPanel hydrate-on-interaction />
-        <LazyMobileMenu
-          hydrate-on-interaction
-          :current="current"
-        />
+        <LazyMobileMenu hydrate-on-interaction />
       </div>
     </div>
     <div
