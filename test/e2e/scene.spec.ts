@@ -31,12 +31,13 @@ test('one click behind the boat sails exactly one step, however many clicks foll
   await expect(scene).toHaveAttribute('data-position', '1')
 })
 
-// The words of the demonstration (Spec 03): they last as long as the pointer it draws.
-test('the demonstration says where the wind rises, then its words leave', async ({ page }) => {
+// The words of the demonstration (Spec 03): they leave with it, as soon as the visitor uses the scene.
+test('the demonstration says where the wind rises, until the scene is used', async ({ page }) => {
   await gotoHydrated(page, '/')
   const hint = page.locator('.path-scene__hint')
   await expect(hint).toHaveText('The wind rises where you click.', { timeout: 20000 })
-  await expect(hint).toHaveCount(0, { timeout: 20000 })
+  await page.getByRole('button', { name: 'Sail', exact: true }).click()
+  await expect(hint).toHaveCount(0)
 })
 
 test.describe('reduced motion', () => {

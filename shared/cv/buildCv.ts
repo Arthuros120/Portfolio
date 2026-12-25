@@ -35,6 +35,9 @@ export interface CvEntry {
 
 export interface CvProject { id: string, title: string, kind: string, stack: string[], summary: string }
 
+/** How to reach Arthur: public addresses only (Spec 16). */
+export interface CvContact { email: string, site: string, linkedin: string | null, github: string | null }
+
 /** Everything a CV prints, in its order: the pages only lay it out. */
 export interface CvDocument extends CvOptions {
   name: string
@@ -42,10 +45,10 @@ export interface CvDocument extends CvOptions {
   location: string
   headline: string
   availability: string
-  contact: { email: string, site: string, linkedin: string | null, github: string | null }
+  contact: CvContact
   experience: CvEntry[]
   education: CvEntry[]
-  /** The keywords of the highest studies, under the education lines of a one-page file. */
+  /** The keywords of the highest studies, under the education lines of the one-page file, in the style of the site only (rule 4). */
   educationKeywords: string[]
   projects: CvProject[]
   skillsNote: string | null
@@ -279,7 +282,7 @@ export function buildCv(content: CvContent, options: CvOptions): CvDocument {
     contact: { email: contact.email, site: SITE_URL, linkedin: social.linkedin, github: social.github },
     experience: experienceOf(steps.filter(step => step.kind !== 'education'), context, cv.onePage.bullets),
     education: studies.map(step => entryOf(step, context, cv.onePage.bullets)),
-    educationKeywords: options.length === 'one-page' ? studies.find(step => step.highlight)?.keywords?.[locale] ?? [] : [],
+    educationKeywords: options.length === 'one-page' && options.style === 'site' ? studies.find(step => step.highlight)?.keywords?.[locale] ?? [] : [],
     projects: projectsOf(content, options),
     skillsNote: cv.skillsNote?.[locale] ?? null,
     skills: skillsOf(content, context),

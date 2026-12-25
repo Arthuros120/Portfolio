@@ -19,8 +19,9 @@ export default defineNuxtConfig({
     },
   },
   // The screens of the private area are not routes of their own: app/pages/admin.vue finds them, so that the public
-  // pages, which carry the list of the routes, do not grow with each screen (Spec 21).
-  pages: { pattern: ['**/*.vue', '!admin/**'] },
+  // pages, which carry the list of the routes, do not grow with each screen (Spec 21). The pages that print the CVs
+  // exist only in the builds that ask for them (modules/print-pages.ts).
+  pages: { pattern: ['**/*.vue', '!admin/**', '!print/**'] },
   // Components are sorted in folders by domain (layout, scene, sections…); their names stay the file names.
   components: [{ path: '~/components', pathPrefix: false }],
   // Composables and utilities are sorted in folders too, and auto-imported from all of them.
@@ -140,13 +141,13 @@ export default defineNuxtConfig({
   },
   robots: {
     // The static error pages and the e2e fixtures are never indexed (Spec 15).
-    disallow: ['/errors/', '/e2e/'],
+    disallow: ['/errors/', '/e2e/', '/print/'],
   },
   // Only the nodes of shared/content/jsonLd.ts, with the identifiers of Spec 06, and on the home pages only.
   schemaOrg: { defaults: false },
   security,
   // One sitemap per locale, with hreflang alternates, listed in sitemap.xml.
-  sitemap: { exclude: [/^\/(en\/)?e2e\//] },
+  sitemap: { exclude: [/^\/(en\/)?(e2e|print)\//] },
   // The static drawings are SVG files of app/assets/svg/, inlined as components (they follow the theme's CSS variables,
   // which an <img> cannot) and optimised by SVGO at build. Their ids, classes and groups carry the bands' gradients and
   // animations (bands.css), so SVGO keeps them.
