@@ -32,6 +32,63 @@ test('"Voir tous les projets" shows the others and moves the focus to the first 
   await expect(page.getByRole('button', { name: /Voir tous les projets/ })).toHaveCount(0)
 })
 
+test('the grid opens from the height it had: the sections below never jump', async ({ page }) => {
+  await gotoHydrated(page, '/')
+  await page.evaluate(() => {
+    const counter = window as unknown as { shifts: number }
+    counter.shifts = 0
+    // Chromium only: the other engines do not know this type, and ignore it.
+    new PerformanceObserver(list => list.getEntries().forEach((entry) => {
+      const shift = entry as unknown as { hadRecentInput: boolean, value: number }
+      if (!shift.hadRecentInput) counter.shifts += shift.value
+    })).observe({ type: 'layout-shift' })
+  })
+  const button = page.getByRole('button', { name: /Voir tous les projets/ })
+  await button.scrollIntoViewIfNeeded()
+  const before = await page.evaluate(() => ({ scroll: scrollY, next: document.querySelector('#skills')!.getBoundingClientRect().y }))
+  await button.click()
+  await expect(page.locator('.project-card--new')).toHaveCount(8)
+  const grid = page.locator('.project-grid__cards')
+  await grid.evaluate(element => Promise.all(element.getAnimations().map(animation => animation.finished)))
+  const after = await page.evaluate(() => ({ scroll: scrollY, next: document.querySelector('#skills')!.getBoundingClientRect().y, shifts: (window as unknown as { shifts: number }).shifts }))
+  expect(after.scroll).toBe(before.scroll)
+  expect(after.next).toBeGreaterThan(before.next + 500)
+  expect(after.shifts).toBeLessThan(0.001)
+})
+
+test('the first frame of the opening leaves the page as it was', async ({ page }) => {
+  await gotoHydrated(page, '/')
+  const moved = await page.getByRole('button', { name: /Voir tous les projets/ }).evaluate(async (button: HTMLButtonElement) => {
+    const next = document.querySelector('#skills')!
+    const before = next.getBoundingClientRect().y
+    const grid = document.querySelector('.project-grid__cards')!
+    // The section comes to life when the browser is idle: a press made before that is lost, and made again. The button
+    // leaves the page once it has worked.
+    while (grid.getAnimations().length === 0) {
+      if (button.isConnected) button.click()
+      await new Promise(resolve => setTimeout(resolve))
+    }
+    for (const animation of grid.getAnimations()) {
+      animation.pause()
+      animation.currentTime = 0
+    }
+    return next.getBoundingClientRect().y - before
+  })
+  expect(Math.abs(moved)).toBeLessThan(2)
+})
+
+test.describe('reduced motion', () => {
+  test.use({ contextOptions: { reducedMotion: 'reduce' } })
+
+  test('every project is in place at once, with the focus on the first new one', async ({ page }) => {
+    await gotoHydrated(page, '/')
+    await page.getByRole('button', { name: /Voir tous les projets/ }).click()
+    await expect(page.getByRole('link', { name: 'Lifespanning' })).toBeFocused()
+    await expect(page.locator('.project-card--new')).toHaveCount(0)
+    expect(await page.locator('.project-grid__cards').evaluate(grid => grid.getAnimations().length)).toBe(0)
+  })
+})
+
 test('a card shows its project\'s capture, MonOrga and a project without media keep their drawing', async ({ page }) => {
   await gotoHydrated(page, '/')
   await page.getByRole('button', { name: /Voir tous les projets/ }).click()
@@ -51,6 +108,8 @@ test('a deep link to a hidden project shows them all', async ({ page }) => {
   await gotoHydrated(page, '/?project=runningmap')
   await expect(page.getByRole('dialog')).toBeVisible()
   await expect(page.locator('ul[aria-labelledby="projects-title"] > li')).toHaveCount(10)
+  // Shown without the movement.
+  await expect(page.locator('.project-card--new')).toHaveCount(0)
 })
 
 test('a click anywhere on a card asks for its project', async ({ page }) => {

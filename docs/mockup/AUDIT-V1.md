@@ -26,9 +26,7 @@ Each image shows the board on the left and the site on the right. “(eye)” ma
 
 ## Planned
 
-| Id | What | The site, against the board | Issue | Boards | Image |
-|---|---|---|---|---|---|
-| P3 | “Voir tous les projets” | No chevron and no movement | #275 | (eye) | [view](audit-v1/P3.webp) |
+Nothing any more: the language control, the text sizes and the unfolding of the projects are built (issues 273 to 275).
 
 ## Result of each board
 
@@ -53,6 +51,8 @@ Each image shows the board on the left and the site on the right. “(eye)” ma
 | EtatEtape | 0 |  | 7 % |
 | EtatProjet | 1 | W1 | 25 % |
 | MobileProjet | 0 |  | 10 % |
+| EtatProjets, folded and opened | 1 | W1 | 7 %, 21 % |
+| MobileProjets, folded and opened | 1 | W1 | 4 %, 19 % |
 | EtatVisionneuse | 0 |  | 10 % |
 | MobileVisionneuse | 0 |  | 15 % |
 | Tablette | 2 | W1 | 4 % |
