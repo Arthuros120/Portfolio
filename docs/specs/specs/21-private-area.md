@@ -82,7 +82,8 @@ Asked by Arthur on 2026-12-21 (“rajoute système auth”). The sections “Sig
 
 ## Rendering and headers (Must)
 - The area is **client-rendered** (`routeRules`: `ssr: false` under `/admin`): the HTML shell holds no data and no secret; data comes from `/api/admin`, answered with `Cache-Control: no-store`.
-- Its code lives in route chunks of its own. A test compares the JavaScript of the public pages before and after: not one more byte (Spec 18).
+- Its code lives in chunks of its own: its texts (`i18n/locales/admin.fr.json`), its styles and its icons too. **The whole area is one route for the public pages** (`app/pages/admin.vue`), which finds its screens itself among the files of `app/pages/admin/`: the list of the routes is in the script of every page, so it must not grow with the screens. Measured on 2026-12-25 (#237): this route and the test that leaves out the public header cost 0.7 KB of JavaScript, 0.2 KB compressed, once and for all; a new screen adds nothing. A test loads the public pages with the area on and off and finds the same files, and none of the area's code in them (Spec 18).
+- **The mockup's muted grey (`#62748e`) is under 4.5:1 on the grey card of the sign-in and setup screens:** there the text takes the darker grey of the public pages (Spec 13). It is the only colour that differs from the boards.
 - Headers of the area (Spec 19, “Private area”): strict CSP with a nonce, `connect-src 'self'`, `form-action 'self'`, `frame-ancestors 'none'`, `X-Robots-Tag`, `Cache-Control: no-store`, `Referrer-Policy: no-referrer`.
 - **No link preview (Spec 29):** no screen of the area carries a sharing tag, a description or structured data, and what an anonymous request receives does not depend on the address asked: a link pasted in a chat reveals neither an application, nor a company, nor a person.
 - An e-mail preview is drawn in an `<iframe sandbox>` without `allow-scripts` nor `allow-same-origin`: the HTML of a mail can never run code or read the session.
@@ -182,7 +183,7 @@ Asked by Arthur on 2026-12-21: “rajoute un gros contrôle sécurité avec fabl
 - Personal data: retention jobs, export, deletion, backups, what an objection leaves behind.
 - Infrastructure (`infra/`): who can reach the database and with which rights, the secrets, the DNS records of the mail (SPF, DKIM, DMARC), the limits of the container.
 - Supply chain and CI: the new dependencies, the lockfile, the permissions of each workflow, what a pull request from a fork can reach, who can start a release and its migrations.
-- The public site: still no cookie but `lang`, not one more byte of JavaScript, nothing of the area reachable or indexed.
+- The public site: still no cookie but `lang`, nothing of the area in its JavaScript but the one route above, nothing of the area reachable or indexed.
 
 **How it is run**
 - On a clean checkout of the release candidate, the area running locally or on a staging of its own. The reviewer reads the code and the configuration and tries what it describes against that instance; never against production, nor against anybody else’s service.
