@@ -33,11 +33,14 @@ test('one click behind the boat sails exactly one step, however many clicks foll
 
 // The words of the demonstration (Spec 03): they leave with it, as soon as the visitor uses the scene.
 test('the demonstration says where the wind rises, until the scene is used', async ({ page }) => {
+  // It starts after a few seconds of the scene's own time, which counts at most 100 ms a frame: under two frames a
+  // second, as WebKit draws in CI, that is more than twenty seconds.
+  test.slow()
   await gotoHydrated(page, '/')
   const hint = page.locator('.path-scene__hint')
-  await expect(hint).toHaveText('The wind rises where you click.', { timeout: 20000 })
+  await expect(hint).toHaveText('The wind rises where you click.', { timeout: 60000 })
   await page.getByRole('button', { name: 'Sail', exact: true }).click()
-  await expect(hint).toHaveCount(0)
+  await expect(hint).toHaveCount(0, { timeout: 20000 })
 })
 
 test.describe('reduced motion', () => {
