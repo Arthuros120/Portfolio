@@ -16,6 +16,7 @@ branch: chore/263-release-v2
 
 ## Scope
 - Order: secrets, database, migrations, image with the area off, check of the public site, then `enable_private_area = true`, setup of two passkeys, setup token removed, one real e-mail to himself.
+- With the image that opens the area: `outreach: true` and a new `updated` date in `content/legal.yaml`, once Arthur has read the texts of the legal notice (#251).
 - Way back: put the previous image tag again; migrations only add, so the previous version keeps working.
 - Each step that touches production is started or approved by Arthur.
 

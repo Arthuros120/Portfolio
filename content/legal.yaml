@@ -21,5 +21,8 @@ host:
     postcode: "75008"
     city: Paris
     country: { fr: France, en: France }
+# Shows the people Arthur writes to, the objection form and the private cookie (texts in i18n/locales/legal.*.json).
+# To set to true, with a new `updated` date, in the release that opens the private area (issue 263), not before.
+outreach: false
 # The date of the last change to the legal notice's text, shown at its top.
 updated: "2026-12-24"

@@ -15,6 +15,20 @@ const limit = (tokensPerInterval: number) => ({ rateLimiter: { tokensPerInterval
 const headers = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow, noarchive', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff' }
 
 /**
+ * The page a person objects on (Specs 19 and 22), the only form of the public site: its address holds a token, which must
+ * stay in no cache, no search engine, no measure and no referrer. Sixty requests: mail applications object for several
+ * people from one address.
+ */
+const objectionRules = {
+  headers,
+  robots: headers['x-robots-tag'],
+  security: {
+    ...limit(60),
+    headers: { referrerPolicy: 'no-referrer' as const, contentSecurityPolicy: { 'connect-src': ['\'self\''], 'form-action': ['\'self\''] } },
+  },
+}
+
+/**
  * The rules of the private area (Specs 19 and 21), apart from those of the public pages, which they do not touch. The
  * access itself is refused by server/middleware/admin.ts and by each route.
  */
@@ -38,6 +52,8 @@ export const privateAreaRules: NonNullable<NuxtConfig['routeRules']> = {
       },
     },
   },
+  '/opposition/**': objectionRules,
+  '/en/opposition/**': objectionRules,
   '/api/admin/**': { headers, security: limit(600) },
   // Called once a day by the timer of Scaleway, with its own secret.
   '/api/internal/**': { headers, security: limit(20) },

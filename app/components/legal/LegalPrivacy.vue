@@ -1,6 +1,10 @@
 <script setup lang="ts">
 // The privacy section of the legal notice (Spec 17, mockup board Legal v11, section 4): the one cookie, what stays on
 // the device, what the site counts. Its card is the #cookies anchor of the first-visit notice.
+defineProps<{
+  /** Tells about the cookie of the private area too. */
+  outreach?: boolean
+}>()
 const { t } = useI18n()
 const cookieRows = ['role', 'lifetime', 'consent', 'recipient'] as const
 const counted = ['Views', 'Cv', 'Mail', 'Project', 'Social'] as const
@@ -32,6 +36,24 @@ const counted = ['Views', 'Cv', 'Mail', 'Project', 'Social'] as const
       </dl>
     </div>
     <p>{{ t('legal.privacy.delete') }}</p>
+    <template v-if="outreach">
+      <p>{{ t('legal.privacy.private') }}</p>
+      <div class="privacy__cookie privacy__cookie--private">
+        <dl>
+          <div>
+            <dt>{{ t('legal.cookie.name') }}</dt>
+            <dd><code>__Host-session</code></dd>
+          </div>
+          <div
+            v-for="row in cookieRows"
+            :key="row"
+          >
+            <dt>{{ t(`legal.cookie.${row}`) }}</dt>
+            <dd>{{ t(`legal.privateCookie.${row}Text`) }}</dd>
+          </div>
+        </dl>
+      </div>
+    </template>
     <div class="privacy__lists">
       <div class="privacy__box">
         <h3>{{ t('legal.privacy.device') }}</h3>
@@ -103,6 +125,10 @@ const counted = ['Views', 'Cv', 'Mail', 'Project', 'Social'] as const
   code {
     font-size: 0.875em;
   }
+}
+
+.privacy__cookie--private {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .privacy__cookie-art {

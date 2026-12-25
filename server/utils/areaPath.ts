@@ -32,13 +32,19 @@ function decoded(path: string, rounds = 10): string {
 }
 
 /**
- * Tells whether an address belongs to the private area. Wide on purpose: the page router ignores the case and doubled
- * slashes, so the guard must too.
+ * Writes a path as the page router understands it: it ignores the case and doubled slashes, so a guard must too.
+ * @param pathname The path of the request.
+ * @returns The path, decoded and in lower case, without its last slash.
+ */
+export const decodedPath = (pathname: string): string => decoded(pathname).toLowerCase().replaceAll('\\', '/').replace(/\/{2,}/g, '/').replace(/(.)\/$/, '$1')
+
+/**
+ * Tells whether an address belongs to the private area. Wide on purpose, like the page router.
  * @param pathname The path of the request.
  * @returns The address, or null outside the area.
  */
 export function areaPath(pathname: string): AreaPath | null {
-  const path = decoded(pathname).toLowerCase().replaceAll('\\', '/').replace(/\/{2,}/g, '/').replace(/(.)\/$/, '$1')
+  const path = decodedPath(pathname)
   const match = /^(?:\/(?:en|fr))?(\/api)?\/admin(?:\/|$)/.exec(path)
   return match && { path, isApi: match[1] !== undefined }
 }

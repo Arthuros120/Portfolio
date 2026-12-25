@@ -11,14 +11,13 @@ const IdleHeader = hydrateWhenIdle(AppHeader)
 const { locale } = useI18n()
 // lang on <html>, hreflang fr / en / x-default and a canonical without the modal parameters (Spec 15).
 const localeHead = useLocaleHead({ seo: true })
-useHead(() => ({ htmlAttrs: localeHead.value.htmlAttrs, link: localeHead.value.link, meta: localeHead.value.meta }))
+// The private area, the CVs to print and the objection page draw their own frame, and give no address to share (Spec 29).
+const isPublic = !isStandalonePage(useRoute().path)
+useHead(() => ({ htmlAttrs: localeHead.value.htmlAttrs, ...isPublic && { link: localeHead.value.link, meta: localeHead.value.meta } }))
 // Nuxt UI's own strings (close buttons…) follow the site language.
 const uiLocale = computed(() => (locale.value === 'en' ? en : fr))
 // Language cookie notice, on a first visit only (Spec 17); loaded after mount, so it costs no first-load JS.
 const cookieNotice = ref(false)
-// The private area draws its own frame (app/pages/admin.vue); no link leads from one to the other without a load.
-// The CVs are printed alone on their page too.
-const isPublic = !/^\/(admin|print)(\/|$)/.test(useRoute().path)
 onMounted(() => {
   cookieNotice.value = isPublic && !localStorage.getItem('cookie-notice')
 })

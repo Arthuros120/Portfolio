@@ -1,6 +1,6 @@
 // Writes app/assets/svg/admin/*.svg: the seas of the private area (sign-in screens, foot of the menu, empty lists, top of
-// a dialog), taken from the V2 mockup boards (docs/mockup/v2/boards). The mockup paints them with its `.s-*` classes; the
-// files carry the site's tokens instead, so they follow the theme.
+// a dialog) and of the objection page, taken from the V2 mockup boards (docs/mockup/v2/boards). The mockup paints them
+// with its `.s-*` classes; the files carry the site's tokens instead, so they follow the theme.
 // Run `node scripts/admin-drawings.mjs` after changing a board's drawing or the list below.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 
@@ -11,6 +11,7 @@ const drawings = [
   { name: 'menu-sea', board: 'AdminChargement', index: 0 },
   { name: 'dock', board: 'AdminVide', index: 2 },
   { name: 'dialog-sea', board: 'AdminErreur', index: 2 },
+  { name: 'open-sea', board: 'Opposition', index: 0 },
 ]
 
 // The mockup's classes and what they paint.
