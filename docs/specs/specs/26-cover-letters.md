@@ -100,7 +100,7 @@ A letter is made on request, for one person: the build-time printing of the CVs 
 
 ## Security and personal data (Must)
 - Text only, escaped at display; the print view is a page of the area with the same headers (Spec 19) and no script of its own.
-- A letter names a person: it is **exported with the contact** (“Exporter”), **deleted with the contact** (deletion, objection, the three years of Spec 21), and a letter with no contact goes with its application, three years after its last change (Spec 28). The dashboard counts them with the contacts about to be deleted.
+- A letter names a person: it is **exported with the contact** (“Exporter”), **deleted with the contact** (deletion, objection, the three years of Spec 21), and a letter with no contact goes with its application, three years after its last change (Spec 28). The dashboard counts them with the contacts about to be deleted. The full name and the address of a deleted contact are also taken out of every other letter: the copy of a letter may still name them (#252).
 - Logs never hold the text of a letter or of an offer.
 - The model draft: the limits above (inputs, daily cap, key, what is never sent), a request logged in the audit log without its content, and the endpoint added to the security review of Spec 21 (input bounds, escaped output, cap under two requests at once, no recipient data in the request).
 

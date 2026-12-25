@@ -160,6 +160,26 @@ describe('a letter', () => {
   })
 })
 
+describe('a person who is deleted', () => {
+  it('takes their letter along, and leaves no name in the others', async () => {
+    const other = boardLetters[1]!.id!
+    await area.test.database.update(letters).set({ paragraphs: ['Vu avec Camille  MARTIN.', '', 'Camille Martinez', ''], closing: 'Merci à Camille Martin' }).where(eq(letters.id, other))
+    const before = await open(other)
+    const { deleteContact } = await import('../../server/repositories/contacts')
+    expect(await deleteContact(contactId(1))).toBe(true)
+    expect((await call('open', { params: { id: LETTER } })).status).toBe(404)
+    expect(await open(other)).toEqual({ ...before, paragraphs: ['Vu avec ….', '', 'Camille Martinez', ''], closing: 'Merci à …' })
+  })
+
+  it('can be deleted while a letter to them is written', async () => {
+    const { deleteContact } = await import('../../server/repositories/contacts')
+    const [answer, isDeleted] = await Promise.all([call('create', { body: { applicationId: FREE } }), deleteContact(contactId(2))])
+    expect(answer.status).toBe(200)
+    expect(isDeleted).toBe(true)
+    expect(await area.test.database.$count(letters, eq(letters.contactId, contactId(2)))).toBe(0)
+  })
+})
+
 describe('the base paragraphs', () => {
   const NEW = { language: 'fr', part: 'opening', label: 'Recommandation', text: 'On m’a parlé de [entreprise].', isDefault: true }
 

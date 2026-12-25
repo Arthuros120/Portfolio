@@ -96,7 +96,7 @@ export interface CopiedLetter extends Pick<LetterText, 'paragraphs' | 'closing'>
  * @returns The pattern.
  */
 // Only the signs of a pattern are escaped: with the `u` flag, escaping any other one, such as a hyphen, is an error.
-const wholeName = (name: string) => new RegExp(String.raw`(?<![\p{L}\p{N}])${name.replace(/[\\^$.*+?()[\]{}|/]/g, String.raw`\$&`)}(?![\p{L}\p{N}])`, 'gu')
+const wholeName = (name: string) => new RegExp(String.raw`(?<![\p{L}\p{N}])${name.replace(/[\\^$.*+?()[\]{}|/]/g, String.raw`\$&`).replace(/\s+/g, String.raw`\s+`)}(?![\p{L}\p{N}])`, 'gu')
 
 /**
  * Changes the names of a paragraph for another application. “Parcours” says who he is: his own job may have the name of
@@ -109,7 +109,8 @@ const wholeName = (name: string) => new RegExp(String.raw`(?<![\p{L}\p{N}])${nam
  */
 function renameIn(text: string, part: LetterPart, source: CopiedLetter, application: LetterApplication): string {
   const { person, company, jobTitle } = source
-  const people = person ? [`${person.firstName} ${person.lastName}`, person.lastName] : []
+  // As they are written or in capitals only: in lower case, a name alone may be a word (“petit”).
+  const people = person ? [`${person.firstName} ${person.lastName}`, person.lastName, person.firstName].flatMap(name => [name, name.toUpperCase()]) : []
   const withoutPerson = people.reduce((result, name) => result.replaceAll(wholeName(name), '[destinataire]'), text)
   if (part === 'path') return withoutPerson
   // By way of the fields, so that a name just written is not taken for the next one to change.

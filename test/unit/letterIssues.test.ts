@@ -83,8 +83,8 @@ describe('the copy of a letter', () => {
   })
 
   it('leaves no trace of the first person', () => {
-    expect(copyLetter({ ...source, paragraphs: ['Madame Martin,', 'Avec Camille Martin.', 'Martinique', ''] }, target)).toMatchObject({
-      greeting: 'Madame, Monsieur,', closing: 'Merci, [destinataire].', paragraphs: ['Madame [destinataire],', 'Avec [destinataire].', 'Martinique', ''],
+    expect(copyLetter({ ...source, paragraphs: ['Madame Martin,', 'Avec Camille MARTIN.', 'Martinique', 'Merci Camille.'] }, target)).toMatchObject({
+      greeting: 'Madame, Monsieur,', closing: 'Merci, [destinataire].', paragraphs: ['Madame [destinataire],', 'Avec [destinataire] [destinataire].', 'Martinique', 'Merci [destinataire].'],
     })
   })
 })

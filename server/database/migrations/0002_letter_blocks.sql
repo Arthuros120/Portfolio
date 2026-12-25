@@ -10,4 +10,6 @@ Formé à Polytech Nantes en informatique, spécialité IDIA (Data & IA), j’ai
   ('en', 'path', 'Project manager', 'I have been a project manager at Enedis since November 2026: following on from my work-study, I lead internal web application projects. During three years of work-study I led MonOrga, an internal web application giving access to the organisation and contacts of nearly 40,000 employees: gathering and analysing business needs, coordinating contributors, testing and acceptance, and following features through to production.
 
 I trained in computer science at Polytech Nantes, IDIA major (Data & AI), and I spent three months immersed in Miami, working in English, building a marketplace for booking wellness services.', true),
-  ('en', 'closing', 'Availability', 'I will be available from 2 April 2027 and would be glad to meet you for an interview.', true);
+  ('en', 'closing', 'Availability', 'I will be available from 2 April 2027 and would be glad to meet you for an interview.', true)
+-- A database seeded before this migration has its own.
+ON CONFLICT DO NOTHING;

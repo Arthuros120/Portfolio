@@ -73,12 +73,13 @@ export type NewLetter = { id: string } | 'unknown' | 'taken'
  * @returns Both; the person is undefined without a main contact.
  */
 async function readAddressee(transaction: Transaction, applicationId: string) {
-  const [application] = await transaction.select().from(applications).where(eq(applications.id, applicationId)).for('update')
+  // The person first, as when a contact is deleted: in the other order, the two could wait for each other.
   const [person] = await transaction.select({ id: contacts.id, firstName: contacts.firstName, lastName: contacts.lastName, role: contacts.role, language: contacts.language })
     .from(applicationContacts).innerJoin(contacts, eq(contacts.id, applicationContacts.contactId))
     .where(and(eq(applicationContacts.applicationId, applicationId), eq(applicationContacts.isMain, true)))
     // Held too: a person deleted meanwhile takes the letter along, instead of leaving it a name.
     .for('key share', { of: contacts })
+  const [application] = await transaction.select().from(applications).where(eq(applications.id, applicationId)).for('update')
   return { application, person }
 }
 
