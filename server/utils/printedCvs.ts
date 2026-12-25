@@ -18,6 +18,15 @@ export async function listCvs(): Promise<CvsAnswer> {
 }
 
 /**
+ * Says when the CVs of the running version were printed, without reading what they hold.
+ * @returns The day and how many there are; null and none when the build was made without them.
+ */
+export async function countCvs(): Promise<{ builtOn: string | null, files: number }> {
+  const manifest = await useStorage('assets:cv-data').getItem<CvManifest>('cv-manifest.json')
+  return { builtOn: manifest?.builtOn ?? null, files: manifest?.files.length ?? 0 }
+}
+
+/**
  * Reads one CV.
  * @param id Its id.
  * @returns Its name and its bytes; null when the build was made without it.

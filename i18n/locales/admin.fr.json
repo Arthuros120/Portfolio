@@ -591,6 +591,58 @@
         "title": "Aucun CV dans cette version",
         "text": "Le site a été construit sans imprimer les CV. Ils reviennent à la prochaine mise en ligne."
       }
+    },
+    "dashboard": {
+      "what": "le tableau de bord",
+      "followUps": {
+        "title": "À relancer",
+        "action": "Relancer",
+        "close": "Clore",
+        "none": "Rien à relancer aujourd’hui.",
+        "all": "Voir toutes les candidatures envoyées",
+        "sent": "Envoyée il y a {count} jour{way}, sans réponse | Envoyée il y a {count} jours{way}, sans réponse",
+        "to": "à {contact}",
+        "by": {
+          "site-mail": "par e-mail",
+          "own-mail": "par e-mail",
+          "form": "par le site carrière",
+          "linkedin": "par LinkedIn",
+          "other": "par une autre voie"
+        },
+        "followed": "Relancée il y a {count} jour : dernière relance possible | Relancée il y a {count} jours : dernière relance possible",
+        "closing": "Relancée deux fois, la dernière il y a {count} jour : à clore ? | Relancée deux fois, la dernière il y a {count} jours : à clore ?"
+      },
+      "answers": {
+        "title": "Réponses et entretiens",
+        "none": "Aucune réponse à traiter, aucun entretien prévu.",
+        "all": "Voir toutes les candidatures",
+        "note": "C’est toi qui notes une réponse ou un entretien sur la candidature. Le site ne lit pas ta messagerie.",
+        "answered": "Réponse reçue le {day}",
+        "offer": "Proposition reçue le {day}",
+        "interview": "Entretien{format} le {day}",
+        "interviewAt": "Entretien{format} le {day} à {time}",
+        "toDo": "à faire : {action}"
+      },
+      "mails": {
+        "title": "E-mails aujourd’hui",
+        "count": "{sent} / {cap}",
+        "note": "Plafond de {cap} par jour, tenu par le serveur. Chaque e-mail est relu avant de partir."
+      },
+      "cvs": {
+        "printed": "{count} fichiers du {day}, sans champ à compléter.",
+        "none": "Aucun CV dans cette version : ils reviennent à la prochaine mise en ligne.",
+        "open": "Voir les huit fichiers"
+      },
+      "data": {
+        "title": "Données",
+        "none": "Aucun contact à supprimer ce mois-ci (conservation : trois ans).",
+        "leaving": "Supprimés avant la fin du mois, trois ans après le dernier échange :",
+        "then": ", avec ",
+        "moreContacts": "{count} autre contact | {count} autres contacts",
+        "applications": "{count} candidature | {count} candidatures",
+        "letters": "{count} lettre | {count} lettres",
+        "objections": "Liste d’opposition : aucune adresse. | Liste d’opposition : {count} adresse, gardée sous forme d’empreinte. | Liste d’opposition : {count} adresses, gardées sous forme d’empreintes."
+      }
     }
   }
 }

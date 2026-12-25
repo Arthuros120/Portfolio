@@ -13,6 +13,7 @@ export function useAdminDate() {
   const formats = {
     day: new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short' }),
     shortDay: new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: '2-digit' }),
+    long: new Intl.DateTimeFormat('fr-FR', { dateStyle: 'full' }),
     time: new Intl.DateTimeFormat('fr-FR', { timeStyle: 'short' }),
   }
 
@@ -29,6 +30,16 @@ export function useAdminDate() {
    * @returns “21/12”.
    */
   const dayMonth = (date: string) => formats.shortDay.format(new Date(date))
+
+  /**
+   * Writes a day in full, as a title.
+   * @param date The date.
+   * @returns “Lundi 21 décembre 2026”.
+   */
+  function long(date: string) {
+    const text = formats.long.format(new Date(date))
+    return text.charAt(0).toUpperCase() + text.slice(1)
+  }
 
   /**
    * Writes an hour.
@@ -83,5 +94,5 @@ export function useAdminDate() {
     return minutes < 60 ? t('admin.date.minutesAgo', { count: minutes }) : t('admin.date.hoursAgo', { count: Math.floor(minutes / 60) })
   }
 
-  return { t, day, dayMonth, time, full, daysAhead, short, moment, ago }
+  return { t, day, dayMonth, long, time, full, daysAhead, short, moment, ago }
 }

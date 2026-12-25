@@ -11,6 +11,9 @@ type Contract = typeof CONTRACTS[number]
 /** The longest subject and preview line, in characters. */
 export const MAIL_BOUNDS = { subject: 60, preheader: 90 } as const
 
+/** The most e-mails sent in a day, counted by the server (Spec 22). */
+export const DAILY_MAIL_CAP = 20
+
 /** What an e-mail is made from: what Arthur typed, and what the application and its contact hold. */
 export interface MailData {
   language: MailLanguage
