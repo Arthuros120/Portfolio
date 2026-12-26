@@ -50,12 +50,15 @@ CI runs the same checks, so do not skip the hooks as a habit.
 
 - `pnpm test`: unit tests (Vitest, `test/unit/`).
 - `pnpm test:server`: tests of the private area (`test/server/`), each file in a new database of the PostgreSQL below; not in a hook, run in CI.
+- `pnpm cv:print`: prints the eight CVs of a build made with `PRINT_PAGES=true` to `.cv/` and checks them (Spec 23; needs Chromium and poppler, `brew install poppler`). A strict `pnpm build` needs these files.
 - `pnpm test:e2e`: Playwright smoke suite (`test/e2e/`) against the Nitro server (`node .output/server/index.mjs` on port 4173, as the image runs it); build it first with `pnpm build:preview`. Chromium locally (`pnpm exec playwright install chromium` once), Chromium and WebKit in CI.
+- `pnpm mockup:render`: writes the image of every board of the mockup in `.mockup/reference/` (`docs/mockup/reference/README.md`); names of boards after it draw only those.
+- `pnpm test:mockup`: compares the site with the boards of its mockup, measures then pixels (Spec 18, “Mockup fidelity”); build the site first, as for the e2e suite. The images board, site, difference are written in `.mockup/report/`. Also run in CI.
 - `pnpm lighthouse`: Lighthouse CI on the static landing with the Spec 18 budgets (`lighthouserc.cjs`), median of 3 mobile runs; also run in CI. Not in a hook (too slow). The budgets may only be tightened, unless Arthur agrees otherwise.
 
 ## Private area
 
-Sign-in by passkey (Spec 21), on `http://localhost:3000` only: a passkey is bound to its domain. `pnpm dev` switches the area on with the database below and development values; a build has it off unless it is given `NUXT_DATABASE_URL`, `NUXT_APP_SECRET` and `NUXT_IP_HASH_KEY`. The browser tests of the area are skipped when no PostgreSQL runs on the machine; CI always runs them.
+Sign-in by passkey (Spec 21), on `http://localhost:3000` only: a passkey is bound to its domain. `pnpm dev` switches the area on with the database below and development values, with a session cookie that Safari keeps over plain HTTP; a build has it off unless it is given `NUXT_DATABASE_URL`, `NUXT_APP_SECRET`, `NUXT_IP_HASH_KEY` and `NUXT_SUPPRESSION_KEY`. The e-mails of the area never leave the machine: `pnpm dev` writes them in `.mails/`. The browser tests of the area are skipped when no PostgreSQL runs on the machine; CI always runs them.
 
 ## Database
 

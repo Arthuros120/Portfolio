@@ -16,8 +16,8 @@
       "**",
       "!.git/**", "!.turbo/**", "!node_modules/**",
       "!.nuxt/**", "!.output/**", "!.data/**", "!dist/**", "!.cache/**", "!coverage/**",
-      "!test-results/**", "!playwright-report/**", "!.lighthouseci/**",
-      "!docs/**", "!infra/**", "!assets/**", "!*.md", "!Dockerfile", "!.dockerignore", "!.gitignore",
+      "!test-results/**", "!playwright-report/**", "!.lighthouseci/**", "!.mockup/**",
+      "!docs/**", "!infra/**", "!*.md", "!Dockerfile", "!.dockerignore", "!.gitignore",
       "!.github/**", "!.husky/**", "!.claude/**", "!.idea/**", "!.vscode/**", "!**/.DS_Store", "!**/*.log"
     ]
   },
@@ -28,12 +28,12 @@
     // The e2e test pages (test/fixtures) stay in: E2E_FIXTURES adds them to the build.
     "build:preview": {
       "inputs": ["**", "!test/e2e/**", "!test/unit/**"],
-      "env": ["E2E_FIXTURES", "UMAMI_WEBSITE_ID", "NUXT_*"],
+      "env": ["E2E_FIXTURES", "PRINT_PAGES", "UMAMI_WEBSITE_ID", "NUXT_*"],
       "outputs": [".output/**"]
     },
     "generate:preview": {
       "inputs": ["**", "!test/e2e/**", "!test/unit/**"],
-      "env": ["E2E_FIXTURES", "UMAMI_WEBSITE_ID", "NUXT_*"],
+      "env": ["E2E_FIXTURES", "PRINT_PAGES", "UMAMI_WEBSITE_ID", "NUXT_*"],
       "outputs": [".output/**"]
     },
     "test:e2e": {

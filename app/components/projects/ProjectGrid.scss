@@ -50,6 +50,30 @@ $radius: 0.5rem;
   }
 }
 
+// The cards behind "Voir tous les projets" rise one after the other as the area opens (Spec 05, mockup `.pj-in`). The
+// class is only there when motion is allowed: with it reduced, the delays would leave the cards unseen.
+.project-card--new {
+  animation: project-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--rank) * 70ms);
+}
+
+@keyframes project-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateY(-0.1875rem);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .project-card__thumb {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -117,7 +141,7 @@ $radius: 0.5rem;
   align-items: center;
   gap: 0.15rem 0.7rem;
   margin: 0 0 0.4rem;
-  color: var(--ui-text-highlighted);
+  color: var(--ui-text-muted);
   font-size: 0.8125rem;
   line-height: 1.35;
 }
@@ -170,7 +194,9 @@ $radius: 0.5rem;
   line-height: 1.5;
 
   .project-card--wide & {
-    font-size: 1rem;
+    @media (min-width: 64rem) {
+      font-size: 1rem;
+    }
   }
 }
 
@@ -224,7 +250,7 @@ $radius: 0.5rem;
 
 .project-grid__more {
   display: flex;
-  margin: 1.25rem auto 0;
+  margin: 1.25rem auto 1rem;
 }
 
 // The hidden projects, listed without JavaScript: the markup comes from v-html, so its rules reach in with :deep.

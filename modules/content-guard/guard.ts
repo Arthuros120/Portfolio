@@ -1,8 +1,10 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'yaml'
+import { CV_FILES, CV_FOLDER } from '../../shared/cv/files'
+import { buildCv } from '../../shared/cv/buildCv'
+import { degreeClaims } from '../../shared/cv/degree'
 import { contentSchemas, MARKERS, type Content } from '../../shared/content/schemas'
-import { OG_IMAGE } from '../../shared/seo'
 
 /**
  * Every marker left in content that would be rendered (Spec 14). Hidden steps are skipped.
@@ -59,20 +61,25 @@ export function findMissingLetters(content: Content, rootDir: string): string[] 
 }
 
 /**
- * Files a production build needs: the CV of each locale, while one is offered, and the sharing images.
+ * The texts of the CVs that name a degree Arthur has not confirmed (Spec 23): never allowed, in any build.
  * @param content The validated content.
- * @param rootDir The project root, where `public/` is.
+ * @returns One message per text, however many of the eight CVs print it.
+ */
+export function findDegreeClaims(content: Content): string[] {
+  const claims = CV_FILES.flatMap(file => degreeClaims(buildCv(content, { ...file, builtOn: '2000-01-01' })))
+  return [...new Set(claims)].map(claim => `the CVs name a degree that content/path.yaml does not mark \`awarded: true\`: "${claim}"`)
+}
+
+/**
+ * Files a production build needs: the eight CVs printed by scripts/cv.
+ * @param rootDir The project root, where `.cv/` is.
+ * @param printing Whether this build is the one the CVs are printed from: it cannot hold them yet.
  * @returns One message per missing file.
  */
-export function findMissingFiles(content: Content, rootDir: string): string[] {
-  const missing = (['fr', 'en'] as const)
-    .filter(locale => content.cv.offered !== false && !existsSync(join(rootDir, 'public', content.cv[locale].file)))
-    .map(locale => `content/cv.yaml: ${locale}.file: ${content.cv[locale].file} does not exist`)
-  // The sharing images are static files too (Spec 15), at fixed paths.
-  const images = Object.values(OG_IMAGE)
-    .filter(image => !existsSync(join(rootDir, 'public', image)))
-    .map(image => `public${image} (sharing image, 1200×630) does not exist`)
-  return [...missing, ...images]
+export function findMissingFiles(rootDir: string, printing = false): string[] {
+  return CV_FILES
+    .filter(file => !printing && !existsSync(join(rootDir, CV_FOLDER, file.fileName)))
+    .map(file => `${CV_FOLDER}/${file.fileName} does not exist: build with PRINT_PAGES=true, then \`pnpm cv:print\``)
 }
 
 /**

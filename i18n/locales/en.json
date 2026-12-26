@@ -26,6 +26,7 @@
     "contact": "Contact",
     "menu": "Menu",
     "openMenu": "Open the menu",
+    "closeMenu": "Close the menu",
     "language": "Language"
   },
   "header": {
@@ -33,12 +34,6 @@
     "home": "Arthur Hamelin, back to the scene",
     "cv": "CV",
     "contactMe": "Contact me"
-  },
-  "lang": {
-    "to": {
-      "fr": "FR, passer en français",
-      "en": "EN, switch to English"
-    }
   },
   "footer": {
     "social": "Social",
@@ -59,9 +54,9 @@
     "dys": "Dyslexia-friendly font",
     "size": "Text size",
     "sizes": [
-      "Normal size",
-      "Large size",
-      "Extra large size"
+      "Normal",
+      "Large",
+      "Extra large"
     ],
     "sizeNotes": [
       "100%",
@@ -78,9 +73,12 @@
     "title": "Just one cookie on board",
     "text": "It remembers your language, nothing else: no tracking, no ads.",
     "ok": "Got it",
-    "more": "More about this cookie"
+    "more": "About this cookie",
+    "moreLabel": "More about this cookie"
   },
   "scene": {
+    "hint": "The wind rises where you click.",
+    "hintTouch": "The wind rises where you touch.",
     "today": "today",
     "previous": "Previous step",
     "next": "Next step",
@@ -232,12 +230,19 @@
   },
   "cv": {
     "label": "Download the CV ({details})",
-    "pdfIn": "PDF in {language}",
-    "language": {
-      "fr": "French",
-      "en": "English"
+    "updated": "Updated on {date}",
+    "details": "PDF, {size} KB",
+    "longDetails": "PDF, {pages} pages, {size} KB",
+    "others": "Other formats",
+    "formats": {
+      "site-full": "Full version",
+      "ats-one-page": "ATS version, one page",
+      "ats-full": "Full ATS version"
     },
-    "updated": "Updated on {date}"
+    "styles": {
+      "site": "In the style of the site",
+      "ats": "For recruitment software"
+    }
   },
   "legal": {
     "title": "Legal notice",

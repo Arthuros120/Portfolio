@@ -28,8 +28,8 @@ export const INTERVIEW_FORMATS = ['phone', 'video', 'on-site'] as const
 /** The four e-mail templates (Spec 22). */
 export const MAIL_TEMPLATES = ['application', 'first-contact', 'follow-up', 'thank-you'] as const
 
-/** State of an e-mail. */
-export const MAIL_STATES = ['draft', 'sent', 'failed'] as const
+/** State of an e-mail. `sending` is written before the call to the mail server, and stays when its answer is lost. */
+export const MAIL_STATES = ['draft', 'sending', 'sent', 'failed'] as const
 
 /** The two styles shared by the CVs and the letters (Specs 23 and 26). */
 export const DOCUMENT_STYLES = ['site', 'plain'] as const
@@ -47,7 +47,7 @@ export const AUDIT_RESULTS = ['ok', 'refused'] as const
 export const AUDIT_ACTIONS = [
   'setup.used', 'passkey.added', 'passkey.removed', 'passkey.counter-went-back',
   'session.opened', 'session.confirmed', 'session.closed', 'session.revoked',
-  'mail.sent', 'contact.exported', 'contact.deleted', 'application.deleted', 'letter.drafted',
+  'mail.sent', 'contact.exported', 'contact.deleted', 'contact.objected', 'application.deleted', 'letter.drafted', 'data.purged',
 ] as const
 
 /** One action of the audit log. */

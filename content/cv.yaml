@@ -1,9 +1,33 @@
-# Arthur, 2026-12-24: "Retire le téléchargement en attendant" (his TOEIC): the CVs say he holds the degree, which he does
-# not yet. Set `offered: true` and put the corrected PDFs back in public/cv/ to bring the download back (Spec 16).
+# What the generated CVs say that no other file of content/ holds (Spec 23). The eight files are built from path.yaml,
+# skills.yaml, projects.yaml, interests.yaml, contact.yaml and this one.
+
+# Arthur, 2026-12-24: "Retire le téléchargement en attendant" (his TOEIC). `offered: true` brings the download back on the
+# public site (Spec 16, decision 88).
 offered: false
-fr:
-  file: /cv/arthur-hamelin-cv-fr.pdf
-  updated: "2026-12-22"
-en:
-  file: /cv/arthur-hamelin-cv-en.pdf
-  updated: "2026-12-22"
+
+# Two lines under the name. Proposed on 2026-12-25 from his December CV and contact.yaml, his to change.
+headline:
+  fr: "Je pilote des applications web internes chez Enedis, après trois ans sur MonOrga, l’outil de près de 40 000 collaborateurs. Ce que j’ai piloté, je l’ai aussi développé, du recueil du besoin à la mise en production."
+  en: "I lead internal web applications at Enedis, after three years on MonOrga, a tool for nearly 40,000 employees. I also wrote code on the projects I led, from gathering needs to going live."
+
+# One sentence under the skills heading, 110 characters at most (decision 80). Proposed wording, his to change.
+skillsNote:
+  fr: "À l’aise sur plusieurs technos : je m’appuie sur les paradigmes, pas sur un langage en particulier."
+  en: "Comfortable across several technologies: I rely on paradigms, not on one particular language."
+
+# From his December CV.
+languages:
+  - name: { fr: "Français", en: "French" }
+    level: { fr: "langue maternelle", en: "native" }
+  - name: { fr: "Anglais", en: "English" }
+    level: { fr: "B2, stage à Miami", en: "B2, internship in Miami" }
+
+# The one-page files. An empty list follows the rule of Spec 23; the build says when something must go.
+onePage:
+  bullets: 3
+  steps: []
+  projects: []
+  # 87 tools do not fit on one page: the ones to keep, all of them being on the full version.
+  skills:
+    [typescript, javascript, php, python, sql, nuxt, vue, adonisjs, symfony, docker, gitlab-ci, git, terraform, aws,
+     azure, jira, confluence, claude, codex, pytorch, rag, clean-architecture, ddd, tdd]

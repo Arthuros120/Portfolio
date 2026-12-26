@@ -41,6 +41,15 @@ Route `/admin/ressources`; entry “Ressources” in the menu of the area, betwe
 - **Phone number of the business card (Spec 27).** Arthur wants his number on the printed card; it is given when that PDF is made and never written in the repository, so the files of the build carry no number. **Recommendation (V2):** the screen serves the card of the build, without the number, and the PDF with his number stays the one made for him outside the site. Serving it here would mean giving the number to the build as a secret and keeping it in the container image: his call.
 - **To check when implementing:** how the files reach the container image without being inlined in the server’s JavaScript, and what they add to its size (kit and cards about 6 MB, twice with the ZIP; illustrations about 5.5 MB, measured on 2026-12-24).
 
+## As built (#259)
+- **The files of the kit are in the repository**, in `assets/brand/kit/`, as those of the illustrations: drawn by the three scripts of `assets/brand/`, which need Python and a browser, neither of which the build of the image has. A test fails when the role or the city of the content no longer is the one drawn, and when a kit was drawn with the phone number.
+- **The list** is made at build by `modules/resources` from the names of the files and from `assets/brand/resources.yaml`, which gives the order and the titles. A visual added to the kit takes one line there, and nothing on the screen; without it, the build stops.
+- **In the image**, the files stand beside the code of the server (`.output/server/resources`), never in it nor in its public folder. They add 26 MB, measured on 2026-12-25: 9 MB for the kit, as much for its ZIP, 6 MB for the illustrations, 1 MB for the small pictures.
+- The kit has the seven visuals of the board, then those of Spec 27 it did not draw: post image and its example, GitHub preview, photo frame, logo and boat in one colour, e-mail signature (HTML and text), usage sheet. Their look is to be validated by Arthur.
+- The PNG and SVG of the business card hold both sides; each side alone is in the ZIP.
+- The two files of an illustration have the same name in the repository: the theme is added to the name shown and saved (`scene-voilier-clair.svg`).
+- An HTML file is an attachment too, for the reason given for an SVG.
+
 ## Downloads (Must)
 - `GET /api/admin/resources` gives the list; `GET /api/admin/resources/<identifier>` gives one file. Both sit behind the session, like every route of the area (Spec 21, deny by default), and the test that lists the routes of `/api/admin` covers them.
 - **The identifier is looked up in the list, never joined to a path.** An unknown identifier answers 404. Nothing typed by the user reaches the file system.

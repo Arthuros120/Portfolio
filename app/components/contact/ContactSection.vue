@@ -105,6 +105,8 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
         <div class="contact__actions">
           <UButton
             class="contact__write"
+            size="xl"
+            :ui="{ label: 'overflow-visible' }"
             :to="mailto!"
             external
             icon="i-lucide-mail"
@@ -113,6 +115,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
             @click="write"
           />
           <UButton
+            size="xl"
             variant="outline"
             color="neutral"
             @click="copy"
@@ -141,7 +144,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
             {{ paragraph }}
           </p>
         </div>
-        <p
+        <div
           v-if="cvLink"
           class="contact__cv"
         >
@@ -157,10 +160,12 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
           <span
             v-if="cvLink.updated"
             class="contact__cv-date"
-          >
-            {{ t('cv.updated', { date: cvLink.updated }) }}
-          </span>
-        </p>
+          ><time :datetime="cvLink.updated.date">{{ cvLink.updated.text }}</time></span>
+          <LazyCvFormats
+            class="contact__cv-formats"
+            :links="cvLink.others"
+          />
+        </div>
         <ul
           v-if="links.length"
           class="contact__social"

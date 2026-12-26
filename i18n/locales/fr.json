@@ -26,6 +26,7 @@
     "contact": "Contact",
     "menu": "Menu",
     "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
     "language": "Langue"
   },
   "header": {
@@ -33,12 +34,6 @@
     "home": "Arthur Hamelin, retour à la scène",
     "cv": "CV",
     "contactMe": "Me contacter"
-  },
-  "lang": {
-    "to": {
-      "fr": "FR, passer en français",
-      "en": "EN, switch to English"
-    }
   },
   "footer": {
     "social": "Réseaux",
@@ -59,9 +54,9 @@
     "dys": "Police adaptée à la dyslexie",
     "size": "Taille du texte",
     "sizes": [
-      "Taille normale",
-      "Grande taille",
-      "Très grande taille"
+      "Normale",
+      "Grande",
+      "Très grande"
     ],
     "sizeNotes": [
       "100 %",
@@ -78,9 +73,12 @@
     "title": "Un seul cookie à bord",
     "text": "Il retient votre langue, rien d’autre : ni pistage, ni publicité.",
     "ok": "Compris",
-    "more": "En savoir plus sur ce cookie"
+    "more": "En savoir plus",
+    "moreLabel": "En savoir plus sur ce cookie"
   },
   "scene": {
+    "hint": "Le vent se lève là où vous cliquez.",
+    "hintTouch": "Le vent se lève là où vous touchez.",
     "today": "aujourd’hui",
     "previous": "Étape précédente",
     "next": "Étape suivante",
@@ -232,12 +230,19 @@
   },
   "cv": {
     "label": "Télécharger le CV ({details})",
-    "pdfIn": "PDF en {language}",
-    "language": {
-      "fr": "français",
-      "en": "anglais"
+    "updated": "Mis à jour le {date}",
+    "details": "PDF, {size} Ko",
+    "longDetails": "PDF, {pages} pages, {size} Ko",
+    "others": "Autres formats",
+    "formats": {
+      "site-full": "Version complète",
+      "ats-one-page": "Version ATS, une page",
+      "ats-full": "Version ATS complète"
     },
-    "updated": "Mis à jour le {date}"
+    "styles": {
+      "site": "Style du site",
+      "ats": "Pour les logiciels de recrutement"
+    }
   },
   "legal": {
     "title": "Mentions légales",

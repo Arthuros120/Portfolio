@@ -51,23 +51,35 @@ const uiLocale = computed(() => (locale.value === 'en' ? en : fr))
             :href="route.fullPath"
             external
             :label="t(`error.${code}.action`)"
-            size="lg"
+            size="xl"
           />
           <UButton
             :to="localePath('index')"
             :label="t('error.home')"
             :variant="canRetry(code) ? 'outline' : 'solid'"
-            size="lg"
+            size="xl"
           />
         </p>
       </div>
     </main>
     <AppFooter />
+    <!-- Here too: the wave that leaves this page is the same one that app.vue lowers on the next. -->
+    <PageWave />
   </SiteApp>
 </template>
 
 <style lang="scss" scoped>
 @use "~/assets/scss/mixins" as *;
+
+// Mockup `.er`: the footer stays at the bottom of the screen, whose rest is the header's and the footer's height.
+.error-page {
+  box-sizing: border-box;
+  min-height: calc(100vh - 21.75rem);
+
+  @media (width >= 40rem) {
+    min-height: calc(100vh - 15.1rem);
+  }
+}
 
 // Mockup `.er-*`: the words under the band, centred.
 .error-page__body {
@@ -82,10 +94,10 @@ const uiLocale = computed(() => (locale.value === 'en' ? en : fr))
 }
 
 .error-page__code {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.35rem;
   color: var(--ui-text-muted);
-  font-family: var(--font-mono);
   font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .error-page__title {
@@ -93,17 +105,17 @@ const uiLocale = computed(() => (locale.value === 'en' ? en : fr))
 }
 
 .error-page__text {
-  margin: 0;
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  @include section-lead;
+
+  margin-inline: auto;
   overflow-wrap: anywhere;
 }
 
 .error-page__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.6rem;
   justify-content: center;
-  margin: 1.5rem 0 0;
+  margin: 0;
 }
 </style>

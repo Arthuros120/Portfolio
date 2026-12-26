@@ -21,4 +21,5 @@ const keys = (locale: string) => {
 
 it('fr and en locale files have the same keys', () => {
   expect(keys('en')).toEqual(keys('fr'))
+  for (const part of ['cv', 'mail', 'objection', 'legal', 'letter']) expect(keys(`${part}.en`), part).toEqual(keys(`${part}.fr`))
 })

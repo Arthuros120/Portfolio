@@ -1,9 +1,12 @@
-import { and, eq, isNull, lt } from 'drizzle-orm'
+import { and, desc, eq, gt, isNull, lt } from 'drizzle-orm'
 import { sessions } from '../database/schema'
 import { useDatabase } from '../utils/database'
 
 /** An open session, as the database holds it. */
 export type Session = typeof sessions.$inferSelect
+
+/** What the security screen says of a session. */
+export type ListedSession = Pick<Session, 'id' | 'browser' | 'createdAt' | 'lastSeenAt' | 'expiresAt'>
 
 /**
  * Saves a new session.
@@ -20,6 +23,19 @@ export async function insertSession(session: typeof sessions.$inferInsert): Prom
  */
 export async function sessionById(id: string): Promise<Session | undefined> {
   return (await useDatabase().select().from(sessions).where(eq(sessions.id, id)))[0]
+}
+
+/**
+ * Lists the open sessions, the last opened first.
+ * @param usedAfter The moment since which an open session was used.
+ * @returns The sessions neither revoked, nor too old, nor idle for too long.
+ */
+export async function listOpenSessions(usedAfter: Date): Promise<ListedSession[]> {
+  return useDatabase()
+    .select({ id: sessions.id, browser: sessions.browser, createdAt: sessions.createdAt, lastSeenAt: sessions.lastSeenAt, expiresAt: sessions.expiresAt })
+    .from(sessions)
+    .where(and(isNull(sessions.revokedAt), gt(sessions.expiresAt, new Date()), gt(sessions.lastSeenAt, usedAfter)))
+    .orderBy(desc(sessions.createdAt))
 }
 
 /**
@@ -40,9 +56,11 @@ export async function markRevoked(id?: string): Promise<void> {
 }
 
 /**
- * Deletes the sessions that ended long ago.
+ * Deletes the sessions that expired.
  * @param before The moment they expired before.
+ * @returns How many were.
  */
-export async function deleteOldSessions(before: Date): Promise<void> {
-  await useDatabase().delete(sessions).where(lt(sessions.expiresAt, before))
+export async function deleteOldSessions(before: Date): Promise<number> {
+  const { rowCount } = await useDatabase().delete(sessions).where(lt(sessions.expiresAt, before))
+  return rowCount ?? 0
 }

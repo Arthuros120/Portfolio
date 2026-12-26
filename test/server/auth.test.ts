@@ -330,5 +330,10 @@ describe('area switched off', () => {
     expect((await new Browser().call(routes.authenticate, { body: { verify: false } })).status).toBe(404)
     expect(await sessionStatus(new Browser())).toBe(404)
     runtimeConfig.ipHashKey = 'a-key-of-the-tests'
+    // Without it, the people who objected would no longer be recognised.
+    const { suppressionKey } = runtimeConfig
+    runtimeConfig.suppressionKey = ''
+    expect(await sessionStatus(new Browser())).toBe(404)
+    Object.assign(runtimeConfig, { suppressionKey })
   })
 })

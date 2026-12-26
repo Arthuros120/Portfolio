@@ -15,6 +15,20 @@
       "when": 1798195023047,
       "tag": "0001_triggers",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798210418178,
+      "tag": "0002_letter_blocks",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798212491917,
+      "tag": "0003_composer",
+      "breakpoints": true
     }
   ]
 }

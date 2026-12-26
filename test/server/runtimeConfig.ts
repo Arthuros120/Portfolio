@@ -5,9 +5,13 @@ export const runtimeConfig = {
   databaseUrl: '',
   appSecret: 'a-secret-of-the-tests-long-enough-to-seal',
   ipHashKey: 'a-key-of-the-tests',
+  suppressionKey: 'another-key-of-the-tests',
   adminSetupToken: '',
+  purgeSecret: '',
   adminOrigin: 'https://site.example',
   session: { name: '__Host-session', maxAge: 43_200, cookie: { sameSite: 'strict', httpOnly: true, secure: true, path: '/' } },
+  mail: { from: 'bonjour@site.example', folder: '' },
+  anthropic: { apiKey: '', model: 'a-model' },
   webauthn: { register: {}, authenticate: {} },
   public: {},
 }

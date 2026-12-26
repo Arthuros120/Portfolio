@@ -11,7 +11,7 @@ Status: **validated by Arthur on 2026-12-24, Specs 21 to 29 with it** (README de
 ## Why the V1 drifted from its mockup, and what changes
 | What happened | What the V2 does |
 |---|---|
-| The boards of the site do not draw outside the canvas: `support.js` is missing from the repository, `Main` shows its variables instead of the page. Nobody could look at the reference while coding. | Reference images made by a command (V2-01). 60 of the 62 boards of `docs/mockup/v2/boards/` draw without that file (checked); the other two are exported with those of the site. |
+| The boards of the site do not draw outside the canvas: `support.js` is missing from the repository, `Main` shows its variables instead of the page. Nobody could look at the reference while coding. | Reference images made by a command (V2-01). 60 of the 62 boards of `docs/mockup/v2/boards/` draw without that file (checked); the other two are saved, once drawn, with those of the site. |
 | The issues named their specs, never their boards. | Each issue with a screen lists its boards, and the coverage table below shows that none is forgotten. |
 | The first side-by-side comparison came after four phases, when Arthur said the colours were wrong (decision 43). | The comparison runs on every pull request (V2-02). |
 | The tokens had the right values but were used in the wrong places, then the blue was written in a form that a Mac shows brighter (decision 89). | CI measures the colour, size, type and position of the elements themselves, not only the tokens. |

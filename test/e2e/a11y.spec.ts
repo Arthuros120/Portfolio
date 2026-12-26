@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { gotoHydrated } from './hydrated'
 
@@ -24,7 +25,7 @@ test('settings apply, persist before first paint, reflow the header and reset', 
   await page.getByRole('button', { name: 'Accessibilité' }).click()
   const panel = page.getByRole('dialog', { name: 'Accessibilité' })
   await panel.getByRole('switch', { name: /dyslexie/ }).click()
-  await panel.getByRole('button', { name: 'Très grande taille' }).click()
+  await panel.getByRole('button', { name: /^Très grande/ }).click()
   await panel.getByRole('switch', { name: 'Contraste renforcé' }).click()
   await panel.getByRole('switch', { name: /Animations réduites/ }).click()
   const html = page.locator('html')
@@ -60,3 +61,26 @@ test('the dyslexia face is not downloaded by default', async ({ page }) => {
   await page.waitForLoadState('networkidle')
   expect(fonts.length).toBeLessThanOrEqual(1)
 })
+
+for (const { path, open, choice } of [{ path: '/', open: 'Accessibilité', choice: 'Très grande 125 %' }, { path: '/en', open: 'Accessibility', choice: 'Extra large 125%' }]) {
+  test(`on ${path}, a stored text size is the marked choice, and the panel holds on a phone at the largest one`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 })
+    await page.addInitScript(() => localStorage.setItem('a11y', JSON.stringify({ dys: false, size: 2, hc: false, rm: null })))
+    await gotoHydrated(page, path)
+    await expect(page.locator('html')).toHaveClass(/\bfs2\b/)
+    await page.getByRole('button', { name: open }).click()
+    const boxes = page.locator('.a11y-size')
+    await expect(boxes).toHaveCount(3)
+    await expect(page.getByRole('button', { name: choice.replace(' %', '\u00A0%'), pressed: true })).toHaveCount(1)
+    // Nothing goes past its box, nor past the screen.
+    expect(await boxes.evaluateAll(all => all.every(box => box.scrollWidth <= box.clientWidth && box.clientHeight >= 44))).toBe(true)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+    const panel = (await page.getByRole('dialog').first().boundingBox())!
+    expect(panel.x).toBeGreaterThanOrEqual(0)
+    expect(panel.x + panel.width).toBeLessThanOrEqual(320)
+    // While the panel fades in, its texts are see-through and axe reads a lower contrast.
+    await page.getByRole('dialog').first().evaluate(dialog => Promise.all(dialog.getAnimations().map(animation => animation.finished)))
+    const results = await new AxeBuilder({ page }).include('[role=dialog]').analyze()
+    expect(results.violations.map(violation => violation.id)).toEqual([])
+  })
+}

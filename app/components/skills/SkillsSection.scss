@@ -1,7 +1,7 @@
 @use "~/assets/scss/mixins" as *;
 
 // Mockup v8 `.sk-gs`, `.sk-g`, `.sk`: compartments in one, two then three columns; a last group alone on its row
-// takes the full width. On a phone the tiles become rows with their sentence below.
+// takes the full width. On a phone the groups lose their box and the tiles become rows with their sentence below.
 .skills {
   @include section-frame;
 }
@@ -22,11 +22,13 @@
 }
 
 .skills__group {
-  padding: 0.8rem 0.55rem 0.55rem;
-  border: 1px solid var(--ui-border);
-  border-radius: 0.75rem;
-  background: var(--ui-bg);
-  box-shadow: 0 10px 20px -18px var(--site-shadow);
+  @media (min-width: 40rem) {
+    padding: 0.8rem 0.55rem 0.55rem;
+    border: 1px solid var(--ui-border);
+    border-radius: 0.75rem;
+    background: var(--ui-bg);
+    box-shadow: 0 10px 20px -18px var(--site-shadow);
+  }
 
   &:last-child {
     @media (min-width: 40rem) and (max-width: 63.99rem) {
@@ -49,12 +51,16 @@
 
 .skills__group-title {
   margin: 0;
-  padding: 0 0.45rem 0.45rem;
+  padding: 0 0 0.5rem;
   color: var(--ui-text-highlighted);
   font-family: var(--font-sans);
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.3;
+
+  @media (min-width: 40rem) {
+    padding: 0 0.45rem 0.45rem;
+  }
 }
 
 .skills__tiles {
@@ -97,7 +103,7 @@
     flex-direction: column;
     justify-content: center;
     gap: 0.5rem;
-    height: 5.5rem;
+    height: 5.25rem;
     padding: 0.5rem 0.25rem;
     border: 1px solid transparent;
     border-radius: 0.5rem;
@@ -120,12 +126,17 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: 1.75rem;
+  height: 1.75rem;
   color: var(--ui-primary);
   font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+
+  @media (min-width: 40rem) {
+    width: 2rem;
+    height: 2rem;
+  }
 }
 
 .skill__learning {
@@ -144,7 +155,7 @@
 
 .skill__blurb {
   margin: 0;
-  padding: 0 0.7rem 0.6rem 3.4rem;
+  padding: 0 0.7rem 0.6rem 3.65rem;
   border: 1px solid var(--ui-border);
   border-top: 0;
   border-radius: 0 0 0.5rem 0.5rem;
@@ -161,15 +172,14 @@
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  max-width: 16rem;
-  padding: 0.6rem 0.75rem;
+  max-width: 15rem;
+  padding: 0.5rem 0.7rem;
   font-size: 0.8125rem;
   line-height: 1.4;
 }
 
 .skill__panel-blurb {
   margin: 0;
-  color: var(--ui-text-highlighted);
 }
 
 .skill__panel-row {
@@ -181,10 +191,11 @@
     flex: none;
     width: 3.6rem;
     font-weight: 600;
+    opacity: 0.72;
   }
 
   a {
-    color: var(--ui-primary);
+    color: inherit;
     text-decoration: underline;
     text-underline-offset: 0.18em;
   }

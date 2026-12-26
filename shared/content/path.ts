@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { httpsUrl, isoDate, localized, marker, text } from './base'
+import { httpsUrl, isoDate, localized, marker, slug, text } from './base'
 import { toMonth } from './steps'
 
 // The helpers on steps live in steps.ts, free of zod, so the browser can use them without the schemas.
@@ -31,7 +31,7 @@ export const recommendationSchema = z.strictObject({
 })
 
 export const stepSchema = z.strictObject({
-  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'expected a lowercase slug'),
+  id: slug,
   kind: z.enum(KINDS),
   title: localized,
   short: localized.optional(),

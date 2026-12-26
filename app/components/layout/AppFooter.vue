@@ -24,7 +24,7 @@ const annex = useAnnexPage()
         </p>
         <p
           v-if="profile"
-          class="mt-0.5 text-sm text-on-deep-muted"
+          class="mt-0.5 text-sm/normal text-on-deep-muted"
         >
           {{ t('hero.roleIn', { role: profile.role[lang], city: profile.location[lang] }) }}
         </p>
@@ -53,13 +53,13 @@ const annex = useAnnexPage()
       <ul class="flex flex-wrap gap-x-5">
         <li>
           <a
-            class="footer-link"
+            class="footer-link footer-link--page"
             :href="t('footer.legalPath')"
           >{{ t('footer.legal') }}</a>
         </li>
         <li>
           <a
-            class="footer-link"
+            class="footer-link footer-link--page"
             :href="repository"
             target="_blank"
             rel="noopener noreferrer"
@@ -68,12 +68,12 @@ const annex = useAnnexPage()
         </li>
         <li v-if="!annex">
           <a
-            class="footer-link"
+            class="footer-link footer-link--page"
             href="#top"
           >{{ t('footer.backToScene') }}</a>
         </li>
       </ul>
-      <p class="mt-2 basis-full border-t border-on-deep-line pt-3.5 text-sm text-on-deep-muted">
+      <p class="mt-2 basis-full border-t border-on-deep-line pt-3.5 text-base/normal text-on-deep-muted">
         {{ t('footer.copyright', { year }) }}
       </p>
     </div>
@@ -106,7 +106,12 @@ const annex = useAnnexPage()
   color: var(--site-on-deep-strong);
   font-size: 0.875rem;
   font-weight: 500;
-  line-height: 1.25rem;
+  line-height: 1.5;
+
+  // The pages of the site weigh more than the networks (mockup `.more` beside `.soc`).
+  &--page {
+    font-weight: 600;
+  }
 
   &:hover {
     text-decoration: underline;

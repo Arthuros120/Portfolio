@@ -107,6 +107,10 @@ export default defineNuxtPlugin(() => {
   }
   addEventListener('wheel', handBack, { passive: true })
   addEventListener('touchstart', handBack, { passive: true })
+  // A mouse on the docked line pulls the page itself (Spec 25): the travel would fight it.
+  addEventListener('pointerdown', (event) => {
+    if ((event.target as Element | null)?.closest?.('.boat-scrollbar')) handBack()
+  }, { passive: true })
   addEventListener('keydown', (event: KeyboardEvent) => {
     if (event.key === 'Escape' && frame) stop(true)
   })

@@ -2,21 +2,30 @@ import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { contentLastChange } from './config/contentLastChange'
 import { inlineScripts } from './config/inlineScripts'
+import { privateAreaRules } from './config/privateArea'
 import { security } from './config/security'
 import { OG_IMAGE, SITE_URL } from './shared/seo'
 
 export default defineNuxtConfig({
   // The site's own modules, in modules/, are added by Nuxt after these.
-  modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org', 'nuxt-umami', 'nuxt-security', 'nuxt-svgo', 'nuxt-auth-utils'],
+  modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org', 'nuxt-umami', 'nuxt-security', 'nuxt-svgo', 'nuxt-auth-utils', 'nuxt-email-renderer'],
   $development: {
     // The private area on this machine, with the database of compose.yaml: nothing here is a secret.
     runtimeConfig: {
       databaseUrl: 'postgres://portfolio:portfolio@localhost:5432/portfolio',
       ipHashKey: 'development',
+      suppressionKey: 'development',
       adminSetupToken: 'setup-token-of-the-development-server-only-0000',
       adminOrigin: 'http://localhost:3000',
+      // Safari keeps no Secure cookie from http://localhost, and the prefix `__Host-` asks for one (WebKit bug 232088).
+      session: { name: 'development-session', cookie: { secure: false } },
+      mail: { from: 'bonjour@site.example', folder: '.mails' },
     },
   },
+  // The screens of the private area are not routes of their own: app/pages/admin.vue finds them, so that the public
+  // pages, which carry the list of the routes, do not grow with each screen (Spec 21). The pages that print the CVs
+  // exist only in the builds that ask for them (modules/print-pages.ts).
+  pages: { pattern: ['**/*.vue', '!admin/**', '!print/**'] },
   // Components are sorted in folders by domain (layout, scene, sections…); their names stay the file names.
   components: [{ path: '~/components', pathPrefix: false }],
   // Composables and utilities are sorted in folders too, and auto-imported from all of them.
@@ -42,9 +51,21 @@ export default defineNuxtConfig({
     // Key of the hashed visitor addresses, and the token that registers the first passkey: NUXT_IP_HASH_KEY and
     // NUXT_ADMIN_SETUP_TOKEN, secrets too. Without the database and its keys, the private area does not exist.
     ipHashKey: '',
+    // Key of the hashed addresses of the people who objected (Spec 21), NUXT_SUPPRESSION_KEY: never changed, or they are
+    // forgotten.
+    suppressionKey: '',
     adminSetupToken: '',
+    // What the daily run of the retention sends (server/api/internal/purge.post.ts), NUXT_PURGE_SECRET. Without it the
+    // route does not exist.
+    purgeSecret: '',
     // The only origin the private area answers under; the passkeys are bound to its domain.
     adminOrigin: SITE_URL,
+    // The mailbox the e-mails leave from (Spec 22), NUXT_MAIL_FROM. With NUXT_MAIL_FOLDER they are written in that folder
+    // and never leave: development and tests. The real transport comes with issue 248; without either, nothing is sent.
+    mail: { from: '', folder: '' },
+    // The provider of the first draft of a letter (Spec 26): NUXT_ANTHROPIC_API_KEY, a secret without which the feature is not
+    // there, and NUXT_ANTHROPIC_MODEL to change the model.
+    anthropic: { apiKey: '', model: 'claude-opus-5-6' },
     // The sealed cookie of the session (Spec 21); its limits are read from the database (server/utils/session.ts).
     session: { name: '__Host-session', maxAge: 12 * 60 * 60, cookie: { sameSite: 'strict', httpOnly: true, secure: true, path: '/' } },
     // Whether the sharing images exist (Spec 15): a preview build may lack them, the production guard requires them.
@@ -57,14 +78,21 @@ export default defineNuxtConfig({
     '/en': { sitemap: { lastmod: contentLastChange() } },
     '/mentions-legales': { robots: false },
     '/en/legal-notice': { robots: false },
+    // The files behind the link previews (Spec 29): the pages are served at the address of the link, not there.
+    '/_previews/**': { robots: false },
     // Cache rules of the node server (Spec 15, decision 53): hashed build files never change; pages, robots and
-    // sitemaps change with each release, so they are checked again on every visit; media for a day.
+    // sitemaps change with each release, so they are checked again on every visit, and so are the CVs, which Arthur may
+    // withdraw; media for a day.
     '/**': { headers: { 'cache-control': 'no-cache' } },
     '/_nuxt/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
-    '/cv/**': { headers: { 'cache-control': 'public, max-age=86400' } },
+    // The CVs are for who comes to the site, not for the results of a search engine (Spec 29).
+    '/cv/**': { headers: { 'x-robots-tag': 'noindex' } },
     '/projects/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/about/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/og/**': { headers: { 'cache-control': 'public, max-age=86400' } },
+    // The images and the typeface of the e-mails are read from the reader's mail app, so from another origin (Spec 22).
+    '/mail/**': { headers: { 'cache-control': 'public, max-age=86400', 'access-control-allow-origin': '*' } },
+    ...privateAreaRules,
   },
   // No app manifest: the site has no client-side route rules and checks for no new deployment, and the manifest
   // costs a request and its code on every visit (Spec 18 budgets, decision 64).
@@ -133,15 +161,17 @@ export default defineNuxtConfig({
     // Drawings of the mockup that Lucide lacks (the accessibility button).
     customCollections: [{ prefix: 'site', dir: './app/assets/icons' }],
   },
+  // The e-mails of the private area (Spec 22). The code highlighter of the module would weigh on the server for nothing.
+  nuxtEmailRenderer: { emailsDir: 'server/emails', codeHighlighting: false },
   robots: {
     // The static error pages and the e2e fixtures are never indexed (Spec 15).
-    disallow: ['/errors/', '/e2e/'],
+    disallow: ['/errors/', '/e2e/', '/print/'],
   },
   // Only the nodes of shared/content/jsonLd.ts, with the identifiers of Spec 06, and on the home pages only.
   schemaOrg: { defaults: false },
   security,
   // One sitemap per locale, with hreflang alternates, listed in sitemap.xml.
-  sitemap: { exclude: [/^\/(en\/)?e2e\//] },
+  sitemap: { exclude: [/^\/(en\/)?(e2e|print)\//] },
   // The static drawings are SVG files of app/assets/svg/, inlined as components (they follow the theme's CSS variables,
   // which an <img> cannot) and optimised by SVGO at build. Their ids, classes and groups carry the bands' gradients and
   // animations (bands.css), so SVGO keeps them.

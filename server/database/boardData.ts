@@ -189,24 +189,25 @@ export const boardMails: (typeof mails.$inferInsert)[] = MESSAGES.map(([applicat
 
 const CLOSING = 'Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.'
 const AVAILABILITY = 'Je serai disponible à partir du 2 avril 2027 et me tiens à votre disposition pour un entretien.'
+const PATH = 'Je suis chef de projet chez Enedis depuis novembre 2026 : dans la continuité de mon alternance, je pilote des projets d’applications web internes. Pendant trois ans d’alternance, j’ai piloté MonOrga, une application web interne d’accès à l’organisation et aux contacts de près de 40 000 collaborateurs : recueil et analyse des besoins métier, coordination des contributeurs, tests et recette, suivi jusqu’au déploiement en production.\n\nFormé à Polytech Nantes en informatique, spécialité IDIA (Data & IA), j’ai aussi passé trois mois en immersion à Miami, en anglais, à développer une marketplace de réservation de prestations bien-être.'
 
-/** The three letters. */
+/** The three letters: four paragraphs each, one per part, an empty one when it is not written. */
 export const boardLetters: (typeof letters.$inferInsert)[] = [
   {
     id: fixedId(4, 1), applicationId: applicationId(1), contactId: contactId(1), recipient: ['Camille Martin', 'Responsable recrutement', 'Entreprise A', 'Nantes'],
-    language: 'fr', style: 'site', placeAndDate: 'Nantes, le 21 décembre 2026', subject: 'candidature au poste de chef de projet IT', greeting: 'Madame, Monsieur,',
-    paragraphs: ['Je vous écris au sujet du poste de chef de projet IT que propose Entreprise A à Nantes : il ressemble de près à ce que je fais aujourd’hui.', AVAILABILITY],
+    language: 'fr', style: 'site', placeAndDate: '', subject: 'Candidature au poste de chef de projet IT', greeting: 'Madame, Monsieur,',
+    paragraphs: ['Je vous écris au sujet du poste de chef de projet IT que propose Entreprise A à Nantes : il ressemble de près à ce que je fais aujourd’hui.', PATH, '', AVAILABILITY],
     closing: CLOSING, state: 'draft', createdAt: at('2026-12-21', '09:15'), updatedAt: at('2026-12-21', '09:20'),
   },
   {
     id: fixedId(4, 2), applicationId: applicationId(4), contactId: contactId(4), recipient: ['Charlie Petit', 'Responsable d’équipe', 'Entreprise D'],
-    language: 'fr', style: 'plain', placeAndDate: 'Nantes, le 19 décembre 2026', subject: 'candidature au poste de chef de projet digital', greeting: 'Madame, Monsieur,',
-    paragraphs: [AVAILABILITY], closing: CLOSING, state: 'exported', createdAt: at('2026-12-19'), updatedAt: at('2026-12-19'), exportedAt: at('2026-12-19'),
+    language: 'fr', style: 'plain', placeAndDate: 'Nantes, le 19 décembre 2026', subject: 'Candidature au poste de chef de projet digital', greeting: 'Madame, Monsieur,',
+    paragraphs: ['Je vous écris au sujet du poste de chef de projet digital que propose Entreprise D.', PATH, 'Motivation inventée pour la maquette.', AVAILABILITY], closing: CLOSING, state: 'exported', createdAt: at('2026-12-19'), updatedAt: at('2026-12-19'), exportedAt: at('2026-12-19'),
   },
   {
     id: fixedId(4, 3), applicationId: applicationId(5), contactId: contactId(5), recipient: ['Dominique Leroy', 'Agence E', 'Nantes'],
-    language: 'en', style: 'site', placeAndDate: 'Nantes, 17 December 2026', subject: 'application for the position of IT project manager', greeting: 'Dear Hiring Manager,',
-    paragraphs: ['I will be available from 2 April 2027 and would be glad to meet you for an interview.'], closing: 'Yours sincerely,', state: 'sent',
+    language: 'en', style: 'site', placeAndDate: 'Nantes, 17 December 2026', subject: 'Application for the position of IT project manager', greeting: 'Dear Hiring Manager,',
+    paragraphs: ['I am writing about the IT project manager position that Agence E offers.', 'I have been a project manager at Enedis since November 2026.', 'A motivation made up for the mockup.', 'I will be available from 2 April 2027 and would be glad to meet you for an interview.'], closing: 'Yours sincerely,', state: 'sent',
     createdAt: at('2026-12-17'), updatedAt: at('2026-12-17'), exportedAt: at('2026-12-17'), sentAt: at('2026-12-17'),
   },
 ]
@@ -214,7 +215,7 @@ export const boardLetters: (typeof letters.$inferInsert)[] = [
 /** The eight base paragraphs: three defaults in French, as on the board (the motivation has none). */
 export const boardLetterBlocks: (typeof letterBlocks.$inferInsert)[] = [
   { language: 'fr', part: 'opening', label: 'Réponse à une offre', text: 'Je vous écris au sujet du poste de [poste] que propose [entreprise].', isDefault: true },
-  { language: 'fr', part: 'path', label: 'Chef de projet', text: 'Je suis chef de projet chez Enedis depuis novembre 2026.', isDefault: true },
+  { language: 'fr', part: 'path', label: 'Chef de projet', text: PATH, isDefault: true },
   { language: 'fr', part: 'closing', label: 'Disponibilité', text: AVAILABILITY, isDefault: true },
   { language: 'fr', part: 'opening', label: 'Candidature spontanée', text: 'Je vous écris pour vous proposer ma candidature au poste de [poste] chez [entreprise].' },
   { language: 'fr', part: 'path', label: 'Études', text: 'Formé à Polytech Nantes en informatique, spécialité IDIA (Data & IA).' },
@@ -236,9 +237,12 @@ export const boardEvents: (typeof applicationEvents.$inferInsert)[] = [
   { applicationId: applicationId(5), contactId: contactId(5), type: 'interview', interviewFormat: 'video', happensAt: at('2027-01-06', '10:00'), note: 'Avec Dominique Leroy.' },
 ]
 
-/** The two passkeys. Their public keys are not real: nobody signs in with them. */
+/**
+ * The two passkeys. Their public keys are not real: nobody signs in with them. Their ids must still read as base64url: the
+ * browser decodes those already saved before it creates a new one.
+ */
 export const boardPasskeys: (typeof passkeys.$inferInsert)[] = [
-  { id: fixedId(5, 1), credentialId: 'board-macbook', publicKey: 'board', backedUp: true, deviceType: 'multiDevice', transports: ['internal'], label: 'MacBook d’Arthur', createdAt: at('2026-12-21', '08:00'), lastUsedAt: at('2026-12-21', '09:02') },
+  { id: fixedId(5, 1), credentialId: 'board-mac-book', publicKey: 'board', backedUp: true, deviceType: 'multiDevice', transports: ['internal'], label: 'MacBook d’Arthur', createdAt: at('2026-12-21', '08:00'), lastUsedAt: at('2026-12-21', '09:02') },
   { id: fixedId(5, 2), credentialId: 'board-iphone', publicKey: 'board', backedUp: true, deviceType: 'multiDevice', transports: ['internal'], label: 'iPhone d’Arthur', createdAt: at('2026-12-21', '08:05'), lastUsedAt: at('2026-12-20', '18:01') },
 ]
 

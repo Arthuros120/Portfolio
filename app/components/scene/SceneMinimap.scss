@@ -45,10 +45,8 @@
   }
 
   &--done {
-    clip-path: inset(-3px calc((1 - var(--boat, 0)) * 100%) -3px 0);
-
     path {
-      stroke: var(--ui-primary);
+      stroke: var(--site-sail);
       stroke-dasharray: none;
       stroke-width: 2;
       opacity: 1;
@@ -69,7 +67,7 @@
   --lane: var(--lane-muted);
 
   &--live {
-    --lane: var(--ui-primary);
+    --lane: var(--site-sail);
   }
 
   &--on {
@@ -181,8 +179,13 @@ svg.scene-map__lane {
   }
 }
 
-.scene-map__glyph {
-  color: var(--ui-primary);
+// Only the current stop, the periods still running and the one pointed at take the blue.
+.scene-map__stop:hover,
+.scene-map__stop--on,
+.scene-map__stop--live {
+  .scene-map__glyph {
+    color: var(--ui-primary);
+  }
 }
 
 .scene-map__year {
@@ -210,8 +213,8 @@ svg.scene-map__lane {
 
   .scene-map__stop--past &,
   .scene-map__stop--on & {
-    border-color: var(--ui-primary);
-    background: var(--ui-primary);
+    border-color: var(--site-sail);
+    background: var(--site-sail);
   }
 
   .scene-map__stop--call & {
@@ -222,7 +225,7 @@ svg.scene-map__lane {
     width: 0.75rem;
     height: 0.75rem;
     margin: -0.375rem 0 0 -0.375rem;
-    border: 2px solid var(--ui-primary);
+    border: 2px solid var(--site-sail);
     background: var(--site-chip);
   }
 }
@@ -238,7 +241,8 @@ svg.scene-map__lane {
   position: absolute;
   z-index: 2;
   top: calc(var(--wave-line) - 1.5rem);
-  left: calc(var(--boat, 0) * 100% - 2.05rem);
+  // From the map's left edge: moveBoat, in the component, slides it from there.
+  left: -2.05rem;
   width: 1.1rem;
   height: 1.55rem;
   pointer-events: none;

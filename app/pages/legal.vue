@@ -7,17 +7,24 @@ import harbourOffice from '~/assets/svg/bands/harbour-office.svg'
 // `annex`: the header and footer link back to the home page's sections (useHomeAnchor).
 definePageMeta({ annex: true, i18n: { paths: { fr: '/mentions-legales', en: '/legal-notice' } } })
 
-const { t } = useI18n()
+const { t, locale, mergeLocaleMessage } = useI18n()
 const localePath = useLocalePath()
 const lang = useLang()
 const { data: legal } = await useContentData('legal')
 const { data: profile } = await useContentData('profile')
+// These texts add to the notice or replace a few of its sentences; nobody downloads them while they do not show.
+const outreach = legal.value?.outreach ?? false
+if (outreach) mergeLocaleMessage(locale.value, (locale.value === 'en' ? await import('~~/i18n/locales/legal.en.json') : await import('~~/i18n/locales/legal.fr.json')).default)
 
-useSeoMeta({
-  title: () => `${t('legal.title')} · ${profile.value?.name ?? ''}`,
-  description: () => t('legal.lead'),
-  robots: 'noindex',
+const image = useSiteImage()
+usePageSeo(() => profile.value && {
+  title: t('legal.title'),
+  description: t('legal.lead'),
+  name: profile.value.name,
+  path: localePath('legal'),
+  image: image.value,
 })
+useSeoMeta({ robots: 'noindex' })
 
 const updated = computed(() => {
   const date = legal.value?.updated
@@ -36,9 +43,10 @@ const contents = [
   { id: 'host', label: 'legal.host.title' },
   { id: 'rights', label: 'legal.rights.title' },
   { id: 'cookies', label: 'legal.privacy.title' },
+  ...outreach ? [{ id: 'contacts', label: 'legal.contacts.title' }] : [],
   { id: 'recommendations', label: 'legal.recommendations.title' },
   { id: 'question', label: 'legal.question.title' },
-] as const
+]
 const rights = ['code', 'works', 'logos'] as const
 </script>
 
@@ -134,7 +142,16 @@ const rights = ['code', 'works', 'logos'] as const
             </dl>
           </section>
 
-          <LegalPrivacy class="legal__section" />
+          <LegalPrivacy
+            class="legal__section"
+            :outreach="outreach"
+          />
+
+          <LazyLegalContacts
+            v-if="outreach"
+            class="legal__section"
+            :email="legal.publisher.email"
+          />
 
           <section
             class="legal__section"

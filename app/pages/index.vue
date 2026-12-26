@@ -24,7 +24,7 @@ const { t } = useI18n()
 const lang = useLang()
 const { data: profile } = await useContentData('profile')
 const { data: path } = await useContentData('path')
-await useContentData('cv')
+await useCvOffer()
 const cvLink = useCv()
 const { data: projects } = await useContentData('projects')
 const { data: skills } = await useContentData('skills')
@@ -50,7 +50,9 @@ watchEffect(() => {
 })
 const awayFromScene = useAwayFromScene()
 const entries = computed(() => toMapEntries(path.value?.path ?? [], { locale: lang.value, start: t('scene.start'), call: t('scene.call') }))
-useHomeSeo(profile, social)
+usePageSeo(useHomeView({ profile, projects: () => projects.value?.projects, steps: visibleSteps }))
+const profiles = computed(() => [social.value?.github, social.value?.linkedin, social.value?.instagram].filter(href => href != null))
+useHead(() => ({ link: profiles.value.map(href => ({ rel: 'me', href })) }))
 const { data: contact } = await useContentData('contact')
 const { data: legal } = await useContentData('legal')
 // The page's JSON-LD, read from the content files (Specs 06, 15); rendered once at build, no client code.
@@ -87,7 +89,7 @@ useSchemaOrg(computed(() => profile.value && contact.value && social.value && le
           {{ profile.summary[lang] }}
         </p>
         <!-- Anchors of this page: a prefetch would only fetch its own payload again, one request over budget (Spec 18). -->
-        <p class="hero-actions">
+        <div class="hero-actions">
           <UButton
             to="#projects"
             :prefetch="false"
@@ -109,10 +111,15 @@ useSchemaOrg(computed(() => profile.value && contact.value && social.value && le
             :download="cvLink.fileName"
             variant="outline"
             color="neutral"
-            :aria-label="cvLink.label"
-            :label="t('hero.cv')"
+            icon="i-lucide-download"
+          >
+            {{ t('hero.cv') }} <span class="hero-cv-details">({{ cvLink.details }})</span>
+          </UButton>
+          <LazyCvFormats
+            v-if="cvLink"
+            :links="cvLink.others"
           />
-        </p>
+        </div>
         <p
           v-if="availabilityLine"
           class="hero-availability"

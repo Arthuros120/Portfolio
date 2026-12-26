@@ -22,6 +22,8 @@ export interface CallOptions {
   host?: string
   /** The parameters of the route. */
   params?: Record<string, string>
+  /** The query of the address. */
+  query?: Record<string, string>
 }
 
 /** The result of a call: its status, its body and the cookies it sets. */
@@ -39,14 +41,14 @@ export class Browser {
    * @returns Its answer, refusals included.
    */
   async call(route: Route, options: CallOptions = {}): Promise<CallResult> {
-    const { body, method = 'POST', headers = {}, host = runtimeConfig.adminOrigin, params = {} } = options
+    const { body, method = 'POST', headers = {}, host = runtimeConfig.adminOrigin, params = {}, query = {} } = options
     const sent = new Headers({
       'origin': runtimeConfig.adminOrigin, 'sec-fetch-site': 'same-origin', 'content-type': 'application/json', 'x-real-ip': '192.0.2.1',
       'user-agent': 'Mozilla/5.0 (Macintosh) AppleWebKit/605.1.15 Version/26.0 Safari/605.1.15', 'cookie': this.cookie, ...headers,
     })
     const text = body === undefined ? '' : JSON.stringify(body)
     // The body can be read several times, as Nuxt's own server allows.
-    const event = { req: { method, headers: sent, url: `${host}/api/admin`, text: async () => text }, res: { status: 200, headers: new Headers() }, context: { params } }
+    const event = { req: { method, headers: sent, url: `${host}/api/admin?${new URLSearchParams(query)}`, text: async () => text }, res: { status: 200, headers: new Headers() }, context: { params } }
     let result: Pick<CallResult, 'status' | 'body' | 'data'>
     try {
       result = { status: 200, body: await route(event as unknown as RequestEvent) as Record<string, unknown> }

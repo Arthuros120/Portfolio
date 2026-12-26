@@ -23,8 +23,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.2rem 0.45rem;
-  margin: 0 0 0.25rem;
-  color: var(--ui-text-highlighted);
+  margin: 0 0 0.35rem;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   text-transform: lowercase;
@@ -63,7 +62,8 @@
 }
 
 .step-text__meta {
-  margin: 0 0 0.2rem;
+  margin: 0 0 0.3rem;
+  font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.35;
 }
@@ -161,4 +161,6 @@
 
 .step-text__more {
   @include action-link;
+
+  line-height: normal;
 }

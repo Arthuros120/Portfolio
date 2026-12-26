@@ -30,10 +30,24 @@ For each application, Arthur gets from the private area (Spec 21) a one-page let
 1. **From the sheet of an application**, “Lettre”: the company, the job, the person and the language are filled in.
 2. **Base paragraphs** (“Paragraphes types”): paragraphs Arthur saves once per language and per part (opening, path, motivation, closing), one marked as the default of its part. A new letter takes the defaults; `[entreprise]` and `[poste]` in a base paragraph are replaced by the company and the job of the letter.
 3. **“Dupliquer”** the letter of another application, for a job close to it.
+- **How it is built (#252, 2026-12-25; choices to confirm, README decision 108):**
+  - The body has one field per part, in the order opening, path, motivation, closing; an empty one is not printed, and a blank line inside a field starts a new paragraph. The motivation has no default: it is written each time.
+  - `[poste]` is written inside a sentence as “chef de projet IT”, and “de” is cut before a vowel (“le poste d’ingénieur”). Any other field in brackets stays for him to fill.
+  - The first paragraphs, in both languages, come with a migration of the database: production has them from its first day, and he changes them on the screen.
+  - A copy is a draft in the same language and style, to read again. Its subject, address, opening and closing take the names of the new application, its greeting is the default one, and the name of the first person becomes `[destinataire]`. “Parcours” is left alone but for that name, since it says who he is. In “Motivation” the company changes and the job becomes `[poste]`.
+  - The place and the date are written at the export.
+- **How the editor is built (#253, 2026-12-25; choices to confirm, README decision 112):**
+  - What is typed saves itself, 600 ms after the last key. When the connection is lost, the text stays on the screen, the area says so and tries again by itself; the letter cannot be left while something is unsaved. A text typed over a letter that changed elsewhere since (another tab, a person deleted) is refused: he reads the letter again.
+  - The company, the job and the recipient are read from the application and changed there; a draft follows its main person until it leaves. The page shows today’s date; the export writes it.
+  - Any change makes an exported or sent letter a draft again. “Marquer envoyée” appears once the letter was exported.
+  - Changing the language swaps the default subject, greeting and closing formula; what he wrote is not translated.
+  - The first export of a draft adds the step “Lettre de motivation exportée” to its application. The server refuses the export of a letter with a missing recipient or motivation, or a bracket left; only the browser can measure the page, so the print view refuses to print one that is too long.
+  - “Lettre” on the sheet of an application, and of a person for the latest application, opens the letter, or creates it first.
+  - “Reprendre le texte de la lettre”, in the composer, adds the paragraphs under what is typed, never the subject, the greeting or the closing formula: the e-mail has its own. The letter is marked as sent when it was ready to leave and at least one of its paragraphs (40 characters or more) left unchanged in that e-mail.
 - **Should:** a panel “Faits de mon parcours” beside the editor lists facts read from the content files (current role and employer, studies, availability date, the steps of `path.yaml` and the projects of `projects.yaml`, the highlighted ones first) with the file each comes from; “Insérer” copies one at the cursor, so he picks what to put forward. It is the letter’s counterpart of the “En bref” block of the e-mails.
 
 ## Draft proposed by a language model (Should; chosen by Arthur on 2026-12-22)
-Asked on a card on 2026-12-22: Arthur chose **“Premier jet par IA, relu par toi”** over base paragraphs alone. What he chose is the principle, a first draft that he re-reads; the provider, the model, the cap and the budget below stay **Recommendation (V2)**, to confirm. The base paragraphs remain, to start a letter without the model; everything above and below works without the draft, and the button is absent when no key is configured.
+Asked on a card on 2026-12-22: Arthur chose **“Premier jet par IA, relu par toi”** over base paragraphs alone. What he chose is the principle, a first draft that he re-reads; on 2026-12-26, on a second card, he chose **Claude Opus 5.6 and 10 $ a month at most**. The daily cap below stays **Recommendation (V2)**, to confirm. The base paragraphs remain, to start a letter without the model; everything above and below works without the draft, and the button is absent when no key is configured.
 
 - **What it does.** In the editor, “Proposer un premier jet”: the text of the job offer is the one kept on the application (Spec 28), or Arthur pastes it then; the server sends one request to a language model and fills the subject and the body with its answer, as a draft. Nothing else changes: he edits it like any letter.
 - **What is sent:** the offer text (20,000 characters at most), the company and the job title, the language, and the facts of the content files (role, steps of `path.yaml` with their summaries and details, studies, skills, projects, availability). An education step is given as a degree only when it is marked `awarded: true`, and the prompt forbids the draft to state any other degree as obtained (Spec 23; Arthur, 2026-12-24). All of it is already public or pasted by him.
@@ -41,10 +55,19 @@ Asked on a card on 2026-12-22: Arthur chose **“Premier jet par IA, relu par to
 - **Rules given to the model** (a fixed system prompt kept in the code): write only from the facts provided; add no employer, date, figure, skill or title that is not in them; when the offer asks for something the facts do not hold, do not claim it; three or four paragraphs that fit the page; no formatting.
 - **The offer text is untrusted input.** It is passed as data, in a delimited block the prompt says to treat as a document and not as instructions. The model is given **no tool and no web access**, and its answer is handled as plain text (escaped like anything typed): a hostile offer can at worst spoil a draft that Arthur reads.
 - **He reads before it counts (Must).** A drafted letter carries a banner “Brouillon proposé par l’IA : à relire” and cannot be exported until he ticks “J’ai relu et corrigé”. The facts panel stays beside it for checking.
-- **Provider (Recommendation (V2)):** the Claude API of Anthropic, called from the server with its official SDK (`@anthropic-ai/sdk`); the browser never talks to it, so the `connect-src 'self'` of the area does not change. The model is a setting. A refusal, a cut answer or a timeout shows an error and leaves the letter as it was.
-- **Cost, bounded.** At the list price of the model Anthropic recommended by default on 2026-12-10 (4 $ per million tokens in, 20 $ out), a draft of about 6,000 tokens in and 2,000 out costs about 0.06 $. **20 drafts a day at most**, enforced by the server like the cap of the e-mails, and a monthly spend limit set in the provider’s console. Prices move: re-read them when implementing.
+- **Provider (chosen with the model on 2026-12-26):** the Claude API of Anthropic, called from the server with its official SDK (`@anthropic-ai/sdk`); the browser never talks to it, so the `connect-src 'self'` of the area does not change. The model is a setting. A refusal, a cut answer or a timeout shows an error and leaves the letter as it was.
+- **Cost, bounded.** At the list price of the model Anthropic recommended by default on 2026-12-10 (4 $ per million tokens in, 20 $ out), a draft of about 6,000 tokens in and 2,000 out costs about 0.06 $. **20 drafts a day at most**, enforced by the server like the cap of the e-mails, and a monthly spend limit of 10 $ set in the provider’s console. Prices move: re-read them when implementing.
 - **Data at the provider.** It becomes a processor of this feature and is outside the European Union; it only receives public content and the offer text. The model above is not offered with zero data retention (requests kept up to 30 days, its documentation as of 2026-12-10); to re-read when implementing and to describe in the legal notice (Spec 17).
 - **Secret:** `NUXT_ANTHROPIC_API_KEY`, in Scaleway Secret Manager like the others (Spec 21): a key used by nothing else, under the spend limit above.
+- **How the draft is built (#254, 2026-12-25; choices to confirm, README decision 113):**
+  - `POST /api/admin/letters/:id/draft` takes the offer, makes one request (`claude-opus-5-6` by default, `NUXT_ANTHROPIC_MODEL` changes it; medium effort, 90 seconds at most, never sent again by itself) and asks for a form with five texts: subject, opening, path, motivation, closing. The greeting, the closing formula and the style stay his.
+  - Before the offer leaves, any e-mail address, link or phone number in it, and the full names of the whole contact book, are taken out, however they are written; of the people of the application, a first or last name alone too. A postal address, or the name of somebody he does not know, stays: the offer is a text he pastes. The company keeps its name, even when it is that of a person.
+  - Refused, cut, late, out of its form, over the bounds of the letter or holding a link: the answer is dropped whole and the letter stays as it was. If the letter changed meanwhile, the draft is dropped too. When the model declines the offer, the provider may answer with another of its models, inside the same request (its “fallbacks” option).
+  - The cap counts the entries `letter.drafted` of the audit log since midnight in Paris, one request at a time. An entry is written before the request leaves, so a draft that fails counts too, and shows as asked: it may be billed.
+  - The offer is pre-filled from the application; one pasted in the dialog is used and dropped.
+  - “J’ai relu et corrigé” is kept apart from the text and holds for the draft he saw; a new draft unticks it, a copy of the letter too.
+  - The prices, the retention (30 days) and the model were read again on the provider’s site on 2026-12-25: 4 $ and 20 $ per million tokens. The real content files make about 8,000 tokens in, so a draft costs about 0.08 $ (estimate, no request was sent).
+  - The button is there while the letter is a draft: once exported or sent, he changes it first.
 - Without a key configured, nothing else changes: he writes or pastes the text in the editor, and the rest of this spec applies.
 
 ## Two styles (Must)
@@ -76,7 +99,7 @@ A letter is made on request, for one person: the build-time printing of the CVs 
 - **No PDF is stored** (**Recommendation (V2)**): the letter lives in the database and prints again at any time.
 
 ## Managing it (Must)
-- **Screen “Lettres”:** a table of the letters (company and job, contact, language, style, state, last change), filtered by state and searched by company, each row leading to its application; “Nouvelle lettre”, “Dupliquer”, “Supprimer”. A second tab holds the base paragraphs.
+- **Screen “Lettres”:** a table of the letters (company and job, contact, language, style, state, last change), filtered by state and searched by company, each row leading to the letter, whose own title leads to its application (#253); “Nouvelle lettre”, “Dupliquer”, “Supprimer” (in the editor). The first two ask for the application, among those without a letter. A second tab holds the base paragraphs, in both languages; the default ones in French also show under the letters.
 - **Editor:** the fields on the left (application, style, language, subject, greeting, paragraphs, closing), the real page on the right, the checks under the form (one page, no field in square brackets, read when it was drafted by the model). It saves as he types.
 - **States:** `draft`; `exported` once the print view has been opened from the button (editing it again makes it a draft); `sent` when Arthur says so, with the date, or when the e-mail of its application leaves with its text. The site cannot know that a PDF was saved or sent: these are his marks, like the statuses of the applications.
 - **In the sheet of the application:** the letter shows with the documents and in the trail; the contact sheet still lists the letters addressed to the person, between the mails.
@@ -94,7 +117,7 @@ A letter is made on request, for one person: the build-time printing of the CVs 
 
 ## Security and personal data (Must)
 - Text only, escaped at display; the print view is a page of the area with the same headers (Spec 19) and no script of its own.
-- A letter names a person: it is **exported with the contact** (“Exporter”), **deleted with the contact** (deletion, objection, the three years of Spec 21), and a letter with no contact goes with its application, three years after its last change (Spec 28). The dashboard counts them with the contacts about to be deleted.
+- A letter names a person: it is **exported with the contact** (“Exporter”), **deleted with the contact** (deletion, objection, the three years of Spec 21), and a letter with no contact goes with its application, three years after its last change (Spec 28). The dashboard counts them with the contacts about to be deleted. The full name and the address of a deleted contact are also taken out of every other letter: the copy of a letter may still name them (#252).
 - Logs never hold the text of a letter or of an offer.
 - The model draft: the limits above (inputs, daily cap, key, what is never sent), a request logged in the audit log without its content, and the endpoint added to the security review of Spec 21 (input bounds, escaped output, cap under two requests at once, no recipient data in the request).
 
@@ -103,7 +126,7 @@ A letter is made on request, for one person: the build-time printing of the CVs 
 - A Word version (`.docx`); a CV tailored to the offer (Spec 23).
 
 ## Open questions (ask Arthur)
-- The provider and the budget of the model draft: the Claude API, 20 drafts a day, a monthly spend limit (the draft itself is chosen, card of 2026-12-22).
+- The daily cap of the model draft: 20 (the draft, its model and its budget are chosen, cards of 2026-12-22 and 2026-12-26).
 - The print view and “Enregistrer en PDF”, or a download button that needs a headless browser on the server.
 - The default greeting and closing formulas of each language, and the wording of the first base paragraphs: his to validate.
 - A postal address or a phone number in a letter: never, as written here (privacy as on the CVs), or typed by him into one letter and kept in the database only, never in the repository (what the first short draft of this spec allowed).

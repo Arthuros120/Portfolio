@@ -1,0 +1,38 @@
+{
+  "legal": {
+    "facts": {
+      "cookieText": "Il retient votre langue. Le reste de vos réglages ne quitte pas votre appareil.",
+      "form": "Un seul formulaire",
+      "formText": "Celui qui vous permet de ne plus recevoir mes e-mails."
+    },
+    "privacy": {
+      "intro": "Ce site dépose un seul cookie chez ses visiteurs, pour retenir votre langue. Son seul formulaire vous permet de ne plus recevoir mes e-mails. « Écrire un e-mail » ouvre votre propre messagerie : rien n’est envoyé depuis le site.",
+      "private": "Un second cookie n’existe que pour moi, dans l’espace privé du site. Il n’est jamais déposé chez un visiteur."
+    },
+    "privateCookie": {
+      "roleText": "Garder ma session ouverte dans l’espace privé.",
+      "lifetimeText": "Douze heures au plus.",
+      "consentText": "Non demandé : il est strictement nécessaire à la connexion.",
+      "recipientText": "Ce site seulement, aucun tiers."
+    },
+    "contacts": {
+      "title": "Les personnes à qui j’écris",
+      "intro": "Je cherche un emploi ou une mission en écrivant à des professionnels. Si vous en faites partie, voici ce que je garde sur vous.",
+      "who": "Qui",
+      "whoText": "Les professionnels à qui j’envoie une candidature ou une proposition de mission, et ceux qui la suivent.",
+      "data": "Données",
+      "dataText": "Votre nom, votre adresse professionnelle, votre entreprise, votre fonction, l’endroit où j’ai trouvé votre adresse, mes notes, nos échanges et les candidatures qui vous concernent.",
+      "purpose": "Finalité",
+      "purposeText": "Mener mes candidatures, rien d’autre.",
+      "basis": "Base légale",
+      "basisText": "L’intérêt légitime : chercher un emploi ou une mission.",
+      "retention": "Durée",
+      "retentionText": "Trois ans après notre dernier échange, puis tout est supprimé.",
+      "recipient": "Destinataires",
+      "recipientText": "Moi seul. Scaleway héberge ces données à Paris, OVHcloud achemine mes e-mails. Quand je demande un premier jet de lettre à une IA, Anthropic (États-Unis) reçoit le texte de l’offre et mon parcours public, jamais vos données.",
+      "rights": "Vos droits",
+      "rightsText": "Demander une copie de ces données, les faire corriger, limiter ou supprimer, et vous opposer à leur usage : écrivez à {email}. Vous pouvez aussi adresser une réclamation à la CNIL.",
+      "object": "Le lien « Ne plus recevoir mes e-mails », au pied de mes candidatures spontanées, supprime tout en deux clics. Seule une empreinte chiffrée de votre adresse est gardée, pour ne jamais vous réécrire."
+    }
+  }
+}

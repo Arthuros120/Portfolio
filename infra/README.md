@@ -34,7 +34,7 @@ Security headers are set by the Nitro server inside the image, not here.
 
 ```
 bootstrap/                 one-off: state bucket
-modules/site/              namespace + container
+modules/site/              namespace + container, nightly purge of the private area
 modules/dns/               web records (ALIAS @, CNAME www)
 modules/database/          Serverless SQL Database + one IAM key for the site, one for the migrations
 modules/secrets/           secrets drawn or given, kept in Secret Manager
@@ -81,7 +81,7 @@ source infra/scripts/scw-env.sh
 cd infra/environments/mail && terraform init && terraform apply
 ```
 
-Mails of the private area leave from a mailbox at OVHcloud, not from Scaleway Transactional Email, whose rules exclude them (Spec 22). The module that set it up is gone: its SPF, DMARC and blackhole MX at the apex would have clashed with the records above.
+Mails of the private area leave from a mailbox at OVHcloud (its SPF include and DKIM records are in the same configuration), not from Scaleway Transactional Email, whose rules exclude them (Spec 22). The Transactional Email module is gone: its SPF, DMARC and blackhole MX at the apex would have clashed with the records above.
 
 ## Private area (lot 2)
 
@@ -97,9 +97,9 @@ Off until the repository variable `ENABLE_PRIVATE_AREA` is `true`, which only Ar
 
 **First sign-in, or every passkey lost:**
 
-1. `openssl rand -hex 32` gives a setup token. Keep it at hand, and put `{"NUXT_ADMIN_SETUP_TOKEN":"<token>"}` in the secret `PRIVATE_AREA_SECRETS` of the GitHub environment `production`, which no pull request can read.
+1. `openssl rand -hex 32` gives a setup token. Keep it at hand, and put `{"NUXT_ADMIN_SETUP_TOKEN":"<token>"}`, beside `NUXT_ANTHROPIC_API_KEY` if it is used, in the secret `PRIVATE_AREA_SECRETS` of the GitHub environment `production`, which no pull request can read.
 2. Run the workflow on `main` and approve it, then open `/admin/setup`, paste the token and register the passkey.
-3. Delete the secret and run the workflow again: the page answers 404 from then on.
+3. Take the token out of the secret and run the workflow again: the page answers 404 from then on. The secret is one JSON object, which GitHub never shows again: when it also holds `NUXT_ANTHROPIC_API_KEY`, write it again with that key alone; delete it only when the token was all it held.
 
 **Secrets**, all in Secret Manager under `/portfolio-production`, and in the Terraform state, whose bucket is private:
 
@@ -107,10 +107,33 @@ Off until the repository variable `ENABLE_PRIVATE_AREA` is `true`, which only Ar
 | --- | --- | --- |
 | `NUXT_APP_SECRET` | drawn by Terraform | raise its number in `environments/production/main.tf`; every session ends |
 | `NUXT_IP_HASH_KEY` | drawn by Terraform | same; the hashes of the audit log no longer match the new ones |
+| `NUXT_PURGE_SECRET` | drawn by Terraform | same; the nightly purge receives the new one in the same run |
 | `NUXT_SUPPRESSION_KEY` | drawn by Terraform | **never**: without it the addresses that objected are no longer recognised. Keep a copy outside Scaleway |
 | `NUXT_DATABASE_URL` | IAM key of the site | `terraform apply -replace='module.database[0].scaleway_iam_api_key.this["site"]'` |
 | key of the migrations | IAM key, in the state only | the same with `"migrations"` |
 | `NUXT_ADMIN_SETUP_TOKEN` | Arthur, for one passkey | see above; absent the rest of the time |
+| `NUXT_ANTHROPIC_API_KEY` | Arthur, optional: the first draft of a letter (Spec 26) | a new key in the Claude Console, in the same `PRIVATE_AREA_SECRETS`, then delete the old one |
+
+**First draft of a letter.** Without `NUXT_ANTHROPIC_API_KEY` its button is absent. In the Claude Console, make a workspace for it alone, with a monthly spend limit of 10 $ (Arthur's choice), then a key in that workspace. Removing the key from `PRIVATE_AREA_SECRETS` turns the feature off.
+
+**Nightly purge.** A timer of the container calls `POST /api/internal/purge` at 04:17, Paris time: it deletes the contacts three years after their last exchange, the applications three years after their last change, the entries of the audit log after twelve months, and the expired sessions (Spec 21). A run that deletes someone shows on the security screen, by numbers only; every run is in `audit_log` (`action = 'data.purged'`) and in the logs of the container (`[purge]`). A run that fails is made up for by the next one. The dashboard warns when no run succeeded for two days. By hand, without leaving the secret in the history: `read -rs SECRET; printf 'Authorization: Bearer %s' "$SECRET" | curl -X POST -H @- https://arthurhamelin.fr/api/internal/purge`.
+
+**Restoring a backup.** Scaleway backs the database up every day and keeps seven days ([its documentation](https://www.scaleway.com/en/docs/serverless-sql-databases/how-to/manage-backups/)). A backup brings back what was deleted after it: people who objected, a passkey taken away, a setup token already used. All of it must go again **before the site reaches the restored database**. Work in an empty folder on an encrypted disk (the files hold ids, hashes and the audit log, no e-mail address), with the address of the migrations: `URL=$(terraform output -raw migration_url)`.
+
+1. Cut the site off: in the console, IAM, Policies, delete `portfolio-site-database`. Check that signing in on `/admin` now fails; if it still works, stop here.
+2. `psql "$URL" -v ON_ERROR_STOP=1 -f <repository>/infra/scripts/before-restore.sql` writes what still exists.
+3. In the console: Serverless SQL Databases, the database, Backups, “Restore database”.
+4. `psql "$URL" -v ON_ERROR_STOP=1 -f <repository>/infra/scripts/after-restore.sql` changes nothing: it counts the rows of the backup that did not exist any more at step 2. Read the numbers, then run it again with one of these:
+   - `-v apply=all` when these rows had been deleted on purpose: they are deleted again;
+   - `-v apply=objections` when the restore is there to bring them back, after an accident: they stay. What had been deleted on purpose since the backup comes back with them, so Arthur deletes it again by hand; the audit log says how many contacts and when.
+
+   Both put the objections, the used tokens and the audit log back, take away the passkeys removed since, and end every session.
+5. Run the workflow on `main`: it creates the policy again, and the site reaches the database.
+6. Call the purge by hand (above), delete the folder.
+
+If the database can no longer be read at step 2, nothing says what was deleted since the backup: skip step 4, delete the rows of `sessions` and any passkey removed lately with `psql`, and Arthur deletes the rest again from memory, starting with the objections, whose e-mails are in his mailbox.
+
+Every path above was rehearsed on 2026-12-25 on PostgreSQL 16 with `pg_dump` and `pg_restore` (the format Scaleway exports) and made-up contacts. To do once on Scaleway itself before the area is switched on, since its database does not exist yet.
 
 ## Continuous integration
 

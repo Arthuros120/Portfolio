@@ -11,14 +11,15 @@ const props = defineProps<{
   entries: MapEntry[]
   timeline: Timeline
   position: number
-  /** How far the camera has gone, from 0 at the departure to 1 at the port to come. */
-  progress: number
 }>()
 const emit = defineEmits<{ pick: [index: number] }>()
 
 const { t } = useI18n()
 const { reduced } = useA11y()
 const scroller = useTemplateRef<HTMLElement>('scroller')
+const inner = useTemplateRef<HTMLElement>('inner')
+const wake = useTemplateRef<SVGElement>('wake')
+const boat = useTemplateRef<HTMLElement>('boat')
 
 // The waves are drawn long enough for the map's widest layout and stretched to it.
 const SEA = `M0 5 q12.5 -5 25 0${' t25 0'.repeat(51)}`
@@ -26,8 +27,33 @@ const LANE = `M0 3 q12.5 -2.6 25 0${' t25 0'.repeat(47)}`
 
 const lanes = computed(() => mapLanes(props.stops, props.timeline))
 const side = computed(() => sideStops(props.position, props.stops, props.timeline))
-// The stops sit in the middle of equal columns; the boat follows the camera between them.
-const boatShare = computed(() => (props.progress * (props.stops.length - 1) + 0.5) / props.stops.length)
+
+// The map's width, read when it changes: the boat moves at each frame of a crossing, and must not measure the page then.
+let width = 0
+let progress = 0
+let sizeWatch: ResizeObserver | undefined
+onMounted(() => {
+  sizeWatch = new ResizeObserver(([entry]) => {
+    width = entry!.contentRect.width
+    moveBoat(progress)
+  })
+  sizeWatch.observe(inner.value!)
+})
+onBeforeUnmount(() => sizeWatch?.disconnect())
+
+/**
+ * Puts the boat and its wake where the camera is. The stops sit in the middle of equal columns, the boat goes from one
+ * to the next. Called up to sixty times a second, outside Vue (issue 228).
+ * @param next How far the camera has gone, from 0 at the departure to 1 at the port to come.
+ */
+function moveBoat(next: number) {
+  progress = next
+  if (!boat.value || !wake.value) return
+  const share = (next * (props.stops.length - 1) + 0.5) / props.stops.length
+  boat.value.style.transform = `translateX(${(share * width).toFixed(1)}px)`
+  wake.value.style.clipPath = `inset(-3px ${((1 - share) * 100).toFixed(2)}% -3px 0)`
+}
+defineExpose({ moveBoat })
 
 /**
  * The tone of a stop or of its lane: the one shown, those that run beside it, the others.
@@ -80,8 +106,9 @@ watch(() => props.position, (position) => {
       class="scene-map__scroll"
     >
       <div
+        ref="inner"
         class="scene-map__inner"
-        :style="{ '--boat': boatShare, '--columns': stops.length }"
+        :style="{ '--columns': stops.length }"
       >
         <svg
           class="scene-map__sea"
@@ -93,6 +120,7 @@ watch(() => props.position, (position) => {
           vector-effect="non-scaling-stroke"
         /></svg>
         <svg
+          ref="wake"
           class="scene-map__sea scene-map__sea--done"
           aria-hidden="true"
           viewBox="0 0 1300 10"
@@ -157,6 +185,7 @@ watch(() => props.position, (position) => {
           </li>
         </ol>
         <div
+          ref="boat"
           class="scene-map__boat"
           aria-hidden="true"
         >

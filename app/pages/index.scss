@@ -19,7 +19,8 @@
 
 // The last section is the port: the near sea under the text, and its crest the colour of the port's sky.
 .contact-section {
-  background: var(--scene-sea3);
+  // Deeper under the text, as the sea away from the shore.
+  background: linear-gradient(180deg, transparent clamp(13rem, 23vw, 30rem), var(--site-sea-depth)) var(--scene-sea3);
 
   &::before {
     background: var(--port-sky);
@@ -65,16 +66,18 @@
 .hero-role {
   margin: 0 0 0.4rem;
   color: var(--ui-primary);
+  font-size: 1.0625rem;
+  font-weight: 500;
 }
 
 .hero-name {
   margin: 0 0 0.65rem;
   color: var(--ui-text-highlighted);
-  font-size: clamp(2.125rem, 11vw, 3.25rem);
-  line-height: 1.05;
+  font-size: clamp(2.4rem, 11.5vw, 3.5rem);
+  line-height: 1;
 
   @media (min-width: 75rem) {
-    font-size: clamp(3rem, 4.6vw, 4rem);
+    font-size: clamp(3rem, 5vw, 4.25rem);
   }
 }
 
@@ -124,6 +127,11 @@
   :deep(a) {
     min-height: 2.75rem;
   }
+}
+
+.hero-cv-details {
+  color: var(--ui-text-muted);
+  font-weight: 400;
 }
 
 // The floating return to the scene (mockup board Main `.totop`): bottom right, under the dialogs and the sea crossing,

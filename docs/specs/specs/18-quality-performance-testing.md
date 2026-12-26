@@ -64,6 +64,19 @@ The first hydration is kept short: the header, the step list and the footer are 
 - Tests are short, readable, and avoid brittle selectors (use roles and labels, which also validates accessibility).
 - **As built (#46):** 1 `landing.spec.ts`, 2 `anchors.spec.ts`, 3 `projects.spec.ts`, 4 `scene.spec.ts`, 5 `theme.spec.ts`, 6 `i18n.spec.ts`, 7 `contact.spec.ts`, 8 `cv.spec.ts`, 9 `privacy.spec.ts` (Umami is off in the preview build CI tests, so no third-party request at all), 10 `axe.spec.ts` (WCAG 2.2 AA tags, both themes, both languages). The other specs cover the sections, the legal notice, the errors, SEO and the CSP.
 
+### Mockup fidelity (Lot 2)
+Asked by Arthur on 2026-12-24 (README decision 95): the V2 looks like its mockup, and the public site is brought back to its own. A screen that drifts from its board cannot be merged without someone seeing it.
+
+- **The board is drawn beside the site**, by the same browser, on the same machine and with the same fonts (`scripts/mockup/boards.ts`; the boards that need the design canvas are saved in `docs/mockup/reference/`). `pnpm mockup:render` writes their images.
+- **`test/mockup/manifest.ts` holds one entry per board**: the address, the theme, what opens the state shown, the elements compared, the share of pixels allowed to differ. A pull request that builds or changes a screen adds or updates its entries.
+- **Two checks** (`pnpm test:mockup`, job `mockup` of the CI):
+  1. **Measures**, element by element: position and size within 2 px; typeface, size, weight, line height, radius, border, text colour and ground exactly equal. On a board that shows other states under its screen, only `data-mockup="screen"` counts. Colours are read as painted, in sRGB hex; one that a wide-gamut screen would show more vivid than its hex is refused (decision 89).
+  2. **Pixels**, of the whole screen: at most 2 % may differ. A screen that starts above states its own ceiling, which can only go down.
+- **A difference is fixed, or accepted by Arthur in writing**, quoted with its date. The author of the pull request never accepts one alone. `docs/mockup/AUDIT-V1.md` lists the differences he accepted and those waiting for their issue, one row each with its kind (wanted, content, planned, defect) and its reason; `test/mockup/audit.ts` says which measures each row explains. A difference without a row fails, and a row that explains nothing any more must go, so that what is fixed cannot come back.
+- The images “board, site, difference” are in the artifact `mockup` of the run, and in the pull request.
+- Every board of the coverage table of `docs/plan/PLAN-V2.md` ends up compared. Until its issue is done a missing one is listed in the run; `MOCKUP_COVERAGE=strict` makes it fail, for the release of the V2 (issue 263).
+- Out of these checks: motion, and the drawing of the boat scene, seen by eye.
+
 ### Husky git hooks
 - **pre-commit:** `lint-staged` (ESLint + formatter on staged files only). Must stay fast (a few seconds).
 - **pre-push:** typecheck, placeholder guard (report mode), static build, Playwright smoke suite. Target under ~2 minutes; if it grows beyond that, trim tests rather than skip the hook.
@@ -75,7 +88,7 @@ The first hydration is kept short: the header, the step list and the footer are 
 - **Recommendation:** also a local script (`pnpm lighthouse`) for checking before pushing; not in a git hook (too slow).
 
 ## Definition of done (every feature)
-Lint, typecheck, placeholder guard, build, Playwright, and Lighthouse budgets pass; works in fr/en, light/dark, keyboard only, reduced motion, 320 px width; the code follows the code standards above (doctrine); the PR title is in Conventional Commits. **Lot 2:** a pull request that touches the private area, the database, the sending of mails, the CI or `infra/` also carries its security review, and the area is switched on only after the big one (Spec 21, “Security review with Fable”).
+Lint, typecheck, placeholder guard, build, Playwright, and Lighthouse budgets pass; works in fr/en, light/dark, keyboard only, reduced motion, 320 px width; the code follows the code standards above (doctrine); the PR title is in Conventional Commits. **Lot 2:** the `mockup` job passes on the boards of the issue (“Mockup fidelity” above); a pull request that touches the private area, the database, the sending of mails, the CI or `infra/` also carries its security review, and the area is switched on only after the big one (Spec 21, “Security review with Fable”).
 
 ## Dependencies
 GLOBAL; applies to all specs; Specs 13, 14, 15, 17.
