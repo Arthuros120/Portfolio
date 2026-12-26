@@ -19,7 +19,8 @@ export default defineNuxtConfig({
       adminOrigin: 'http://localhost:3000',
       // Safari keeps no Secure cookie from http://localhost, and the prefix `__Host-` asks for one (WebKit bug 232088).
       session: { name: 'development-session', cookie: { secure: false } },
-      mail: { from: 'bonjour@site.example', folder: '.mails' },
+      // Mailpit, of compose.yaml: the e-mails are read on http://localhost:8025 and never leave.
+      mail: { from: 'bonjour@site.example', host: 'localhost', port: 1025, password: 'development' },
     },
   },
   // The screens of the private area are not routes of their own: app/pages/admin.vue finds them, so that the public
@@ -61,8 +62,8 @@ export default defineNuxtConfig({
     // The only origin the private area answers under; the passkeys are bound to its domain.
     adminOrigin: SITE_URL,
     // The mailbox the e-mails leave from (Spec 22): NUXT_MAIL_FROM, its address and its user name, NUXT_MAIL_HOST and
-    // NUXT_MAIL_PASSWORD, a secret. With NUXT_MAIL_FOLDER they are written in that folder and never leave: development and
-    // tests. Without either, nothing is sent.
+    // NUXT_MAIL_PASSWORD, a secret. With NUXT_MAIL_FOLDER they are written in that folder and never leave: tests.
+    // Without either, nothing is sent.
     mail: { from: '', folder: '', host: '', port: 465, password: '' },
     // The provider of the first draft of a letter (Spec 26): NUXT_ANTHROPIC_API_KEY, a secret without which the feature is not
     // there, and NUXT_ANTHROPIC_MODEL to change the model.

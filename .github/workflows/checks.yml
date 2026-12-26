@@ -50,12 +50,12 @@ jobs:
           include-hidden-files: true
           retention-days: 7
 
-  # The private area against a real PostgreSQL, of the same major version as compose.yaml (Spec 21).
+  # The private area against a real PostgreSQL and a Mailpit, of the same versions as compose.yaml (Spec 21).
   server:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    services: &database
-      database:
+    services:
+      database: &database
         image: postgres:16-alpine
         env:
           POSTGRES_USER: portfolio
@@ -63,6 +63,13 @@ jobs:
           POSTGRES_DB: portfolio
         ports: ['5432:5432']
         options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
+      # The mail server of the tests: it checks what the e-mails use against what the mail apps know (Spec 22).
+      mailpit:
+        image: axllent/mailpit:v1.35.1
+        env:
+          MP_SMTP_AUTH_ACCEPT_ANY: 'true'
+          MP_SMTP_AUTH_ALLOW_INSECURE: 'true'
+        ports: ['1025:1025', '8025:8025']
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
@@ -79,7 +86,8 @@ jobs:
     needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    services: *database
+    services:
+      database: *database
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
