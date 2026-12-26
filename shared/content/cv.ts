@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { localized, slug, text } from './base'
+import { localized, publicFile, slug, text } from './base'
 
 /** One line of the ATS style, four of the side column in the site style (Spec 23, “Skills note”). */
 const SKILLS_NOTE_LENGTH = 110
@@ -8,6 +8,8 @@ const SKILLS_NOTE_LENGTH = 110
 export const cvSchema = z.strictObject({
   /** False while no CV is offered on the public site: it shows no download (Spec 16, decision 88). */
   offered: z.boolean().default(true),
+  /** His photo in the style of the site; none when null. The plain style never has one (Spec 23). */
+  photo: publicFile('about', 'avif|webp|png|jpg').nullable().default(null),
   /** The two lines under the name. */
   headline: localized,
   /** The sentence under the skills heading; left out, nothing is printed. */

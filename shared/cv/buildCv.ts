@@ -43,6 +43,8 @@ export interface CvDocument extends CvOptions {
   name: string
   role: string
   location: string
+  /** His photo and its text alternative, in the style of the site only. */
+  photo: { image: string, alt: string } | null
   headline: string
   availability: string
   contact: CvContact
@@ -277,6 +279,7 @@ export function buildCv(content: CvContent, options: CvOptions): CvDocument {
     name: profile.name,
     role: profile.role[locale],
     location: profile.location[locale],
+    photo: cv.photo && options.style === 'site' ? { image: cv.photo, alt: fill(context.words.photo, { name: profile.name }) } : null,
     headline: cv.headline[locale],
     availability: availabilityOf(content, context),
     contact: { email: contact.email, site: SITE_URL, linkedin: social.linkedin, github: social.github },

@@ -56,10 +56,20 @@ export function useDetailModal(key: ModalKey) {
 }
 
 /**
- * Whether any detail modal is open: the boat scene pauses its animation (hook for #23).
- * @returns True while a modal key is in the URL.
+ * Whether a detail modal is still closing: its address is gone, its animation is not over yet.
+ * @returns The flag, set by the modal itself.
+ */
+export function useModalClosing() {
+  return useState('modal-closing', () => false)
+}
+
+/**
+ * Whether any detail modal is on the screen: the boat scene pauses behind it (Spec 04). It counts until its closing
+ * animation is over: the scene starting again in the middle of it took the frames it needed (issue 229).
+ * @returns True while a modal key is in the URL or a modal is closing.
  */
 export function useAnyModalOpen() {
   const route = useRoute()
-  return computed(() => MODAL_KEYS.some(modalKey => typeof route.query[modalKey] === 'string'))
+  const closing = useModalClosing()
+  return computed(() => closing.value || MODAL_KEYS.some(modalKey => typeof route.query[modalKey] === 'string'))
 }

@@ -98,6 +98,7 @@ onMounted(() => watch(() => props.document, fillSheets, { immediate: true }))
         <CvSiteHeader
           :name="document.name"
           :role="document.role"
+          :photo="document.photo"
           :strip="index > 0"
         />
         <p

@@ -36,6 +36,15 @@ const cv = (length: CvLength, content = real, locale: CvLocale = 'fr'): CvDocume
  */
 const both = (text: string) => ({ fr: text, en: text })
 
+describe('the photo (Spec 23)', () => {
+  it('is on the style of the site only, once cv.yaml names it', () => {
+    const content = { ...real, cv: { ...real.cv, photo: '/about/portrait.webp' } }
+    expect(cv('full', content).photo).toEqual({ image: '/about/portrait.webp', alt: 'Portrait : Arthur Hamelin' })
+    expect(buildCv(content, { style: 'ats', length: 'full', locale: 'fr', builtOn: '2026-12-25' }).photo).toBeNull()
+    expect(cv('full', { ...real, cv: { ...real.cv, photo: null } }).photo).toBeNull()
+  })
+})
+
 describe('the eight files (Spec 23)', () => {
   it('have the names of the table', () => {
     expect(CV_FILES.map(file => file.fileName)).toEqual([
