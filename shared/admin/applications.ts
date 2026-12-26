@@ -57,6 +57,14 @@ export const statusChange = z.strictObject({
   ...nextActionFields.partial().shape,
 }).refine(({ status, outcome }) => (status === 'closed') === (outcome !== undefined))
 
+/** What takes a change of status back: the event it wrote and what the application held, as the change answered them. */
+export const statusUndo = z.strictObject({
+  eventId: z.uuid(),
+  status: applicationStatus,
+  outcome: applicationOutcome.nullable(),
+  ...nextActionFields.shape,
+}).refine(({ status, outcome }) => (status === 'closed') === (outcome !== null))
+
 /** What the list is asked: a status, words of the job or of the company, and where the previous page ended. */
 export const applicationFilter = z.strictObject({
   status: applicationStatus.optional(),
@@ -80,5 +88,6 @@ export const applicationEvent = z.strictObject({
 export type ApplicationInput = z.output<typeof applicationInput>
 export type ApplicationPatch = z.output<typeof applicationPatch>
 export type StatusChange = z.output<typeof statusChange>
+export type StatusUndoInput = z.output<typeof statusUndo>
 export type ApplicationFilter = z.output<typeof applicationFilter>
 export type ApplicationEventInput = z.output<typeof applicationEvent>

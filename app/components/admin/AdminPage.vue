@@ -85,6 +85,7 @@ onBeforeUnmount(() => clearTimeout(timer))
       </template>
       <slot v-else />
     </div>
+    <AdminToast />
   </div>
 </template>
 
