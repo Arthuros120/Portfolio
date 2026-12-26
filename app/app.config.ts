@@ -19,13 +19,21 @@ export default defineAppConfig({
       compoundVariants: [{ color: 'neutral', variant: 'outline', class: 'bg-default' }],
     },
     // Openings of the mockup (board Main `.ovl`, `.dlg`, `.pp`): the backdrop fades in, a dialog or a menu rises a
-    // little (issue 180). `site-motion` stops them under reduced motion (main.css).
+    // little (issue 180). `site-motion` stops them under reduced motion (main.css). A window closes faster than Nuxt
+    // UI's 200 ms: from the key to its end, closing has to fit in 200 ms (issue 229).
     modal: {
       slots: {
-        overlay: 'site-motion data-[state=open]:animate-[site-overlay-in_160ms_ease]',
-        content: 'site-motion data-[state=open]:animate-[site-dialog-in_160ms_ease]',
+        overlay: 'site-motion',
+        content: 'site-motion',
       },
+      // On the variant, not on the slots: Nuxt UI's own animations are there, and they came after ours.
       variants: {
+        transition: {
+          true: {
+            overlay: 'data-[state=open]:animate-[site-overlay-in_160ms_ease] data-[state=closed]:animate-[fade-out_110ms_ease-out]',
+            content: 'data-[state=open]:animate-[site-dialog-in_160ms_ease] data-[state=closed]:animate-[scale-out_110ms_ease-out]',
+          },
+        },
         // The theme sets its own ground in this variant, which wins over the slot.
         overlay: { true: { overlay: 'bg-(--site-veil) backdrop-blur-[3px]' } },
       },
