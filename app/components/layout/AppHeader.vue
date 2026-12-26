@@ -30,27 +30,29 @@ const moreCurrent = computed(() => more.value.some(id => id === current.value))
     class="site-header relative z-20 border-b border-default bg-(--site-header) sm:sticky sm:backdrop-blur-sm sm:top-0"
   >
     <div class="mx-auto flex min-h-14 w-full max-w-7xl flex-wrap items-center gap-x-2 gap-y-1 px-3 py-0.5 sm:min-h-16 sm:gap-x-6 sm:px-4">
-      <a
-        :href="anchor('top')"
+      <NuxtLink
+        :to="anchor('top')"
+        :prefetch="false"
         class="inline-flex min-h-11 items-center font-mono text-[1.0625rem] font-semibold tracking-tight whitespace-nowrap text-highlighted"
         :aria-label="t('header.home')"
       ><span
         class="text-primary"
         aria-hidden="true"
-      >~/</span>arthur-hamelin</a>
+      >~/</span>arthur-hamelin</NuxtLink>
 
       <nav
         class="hidden gap-1 nav-full:flex"
         :aria-label="t('nav.label')"
       >
-        <a
+        <NuxtLink
           v-for="id in direct"
           :key="id"
-          :href="anchor(id)"
+          :to="anchor(id)"
+          :prefetch="false"
           class="nav-link"
           :class="{ 'is-current': current === id }"
           :aria-current="current === id ? 'true' : undefined"
-        >{{ t(`nav.${id}`) }}</a>
+        >{{ t(`nav.${id}`) }}</NuxtLink>
         <UPopover
           v-model:open="moreOpen"
           :content="{ align: 'start' }"
@@ -73,15 +75,16 @@ const moreCurrent = computed(() => more.value.some(id => id === current.value))
               :aria-label="t('nav.moreLabel')"
               class="flex w-52 flex-col gap-0.5 p-1.5"
             >
-              <a
+              <NuxtLink
                 v-for="id in more"
                 :key="id"
-                :href="anchor(id)"
+                :to="anchor(id)"
+                :prefetch="false"
                 class="flex min-h-11 items-center rounded-lg px-3 text-sm/normal font-medium hover:bg-elevated hover:text-highlighted"
                 :class="{ 'bg-elevated text-highlighted': current === id }"
                 :aria-current="current === id ? 'true' : undefined"
                 @click="moreOpen = false"
-              >{{ t(`nav.${id}`) }}</a>
+              >{{ t(`nav.${id}`) }}</NuxtLink>
             </div>
           </template>
         </UPopover>
@@ -90,7 +93,8 @@ const moreCurrent = computed(() => more.value.some(id => id === current.value))
       <div class="flex flex-1 flex-wrap items-center justify-end gap-1 lg:gap-x-3">
         <div class="hidden items-center gap-1 nav-full:flex">
           <UButton
-            to="#contact"
+            :to="anchor('contact')"
+            :prefetch="false"
             variant="outline"
             color="neutral"
             :label="t('nav.contact')"

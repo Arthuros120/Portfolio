@@ -52,10 +52,12 @@ const annex = useAnnexPage()
       </ul>
       <ul class="flex flex-wrap gap-x-5">
         <li>
-          <a
+          <!-- No prefetch: every visit would load a page that few open (Spec 18). -->
+          <NuxtLink
             class="footer-link footer-link--page"
-            :href="t('footer.legalPath')"
-          >{{ t('footer.legal') }}</a>
+            :to="t('footer.legalPath')"
+            :prefetch="false"
+          >{{ t('footer.legal') }}</NuxtLink>
         </li>
         <li>
           <a

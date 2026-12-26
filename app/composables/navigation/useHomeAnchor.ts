@@ -11,11 +11,15 @@ export function useAnnexPage() {
 
 /**
  * Links to a section of the home page from any page: a bare anchor on the home page itself, so the page scrolls
- * without a navigation, and the localized home path followed by the anchor on the annex pages.
- * @returns A function that gives the link to a section from its id.
+ * without a navigation, and the localized home path followed by the anchor on the annex pages. The link belongs in a
+ * NuxtLink: a plain one loads the whole site again, without the wave between two pages (Spec 02).
+ * @returns A function that gives the link to a section from its id, or to the top of the page from `top`.
  */
 export function useHomeAnchor() {
   const annex = useAnnexPage()
   const localePath = useLocalePath()
-  return (id: string) => (annex.value ? `${localePath('index')}#${id}` : `#${id}`)
+  return (id: string) => {
+    if (!annex.value) return `#${id}`
+    return id === 'top' ? localePath('index') : `${localePath('index')}#${id}`
+  }
 }

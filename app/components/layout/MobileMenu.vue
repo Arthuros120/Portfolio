@@ -46,13 +46,14 @@ watch(menuOpen, (open) => {
           v-for="id in sections"
           :key="id"
         >
-          <a
-            :href="anchor(id)"
+          <NuxtLink
+            :to="anchor(id)"
+            :prefetch="false"
             class="flex min-h-13 items-center border-b border-default text-[1.0625rem] font-medium"
             :class="current === id ? 'text-primary' : 'text-highlighted'"
             :aria-current="current === id ? 'true' : undefined"
             @click="menuOpen = false"
-          >{{ t(`nav.${id}`) }}</a>
+          >{{ t(`nav.${id}`) }}</NuxtLink>
         </li>
       </ul>
       <div class="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-default text-sm font-medium text-highlighted">
@@ -80,7 +81,8 @@ watch(menuOpen, (open) => {
       </div>
       <p class="mt-4 flex flex-wrap gap-2">
         <UButton
-          to="#contact"
+          :to="anchor('contact')"
+          :prefetch="false"
           class="flex-[1_1_9rem] justify-center"
           :label="t('header.contactMe')"
           @click="menuOpen = false"
