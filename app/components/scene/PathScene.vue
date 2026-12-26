@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { MapEntry } from '~/scene/model/stops'
 import { computeTimeline } from '~/scene/model/timeline'
-import type { SceneStatus } from '~/scene/core/types/view'
+import type { SceneMotion, SceneStatus } from '~/scene/core/types/view'
 import type { SceneStop } from '~/scene/core/types/stops'
 import type { Step } from '#shared/content/path'
 
@@ -25,7 +25,9 @@ const sail = useTemplateRef<{ $el: HTMLElement }>('sail')
 const nextArrow = useTemplateRef<{ $el: HTMLElement }>('nextArrow')
 const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
 const textZone = useTemplateRef<HTMLElement>('textZone')
-const minimap = useTemplateRef<{ $el: HTMLElement }>('minimap')
+const chrome = useTemplateRef<HTMLElement>('chrome')
+const minimap = useTemplateRef<{ $el: HTMLElement, moveBoat: (progress: number) => void }>('minimap')
+let motion: SceneMotion = { portShift: 0, portPresence: 1, progress: 0 }
 const timeline = computed(() => computeTimeline(props.stops))
 const { reduced } = useA11y()
 const { status, drawn, sailTo, wind, windAt } = useSceneEngine(canvas, {
@@ -33,24 +35,23 @@ const { status, drawn, sailTo, wind, windAt } = useSceneEngine(canvas, {
   reduced,
   measure: () => ({ textZone: textZone.value?.offsetHeight ?? 0, minimapBottom: mapBottom() }),
   onStatus: next => emit('status', next),
+  onMotion: followMotion,
 })
 // The departure port's layer slides with the pier and is gone by mid-crossing (Spec 03): gone, it leaves the tab order.
-const portGone = computed(() => status.value.portPresence <= 0.01)
-const portStyle = computed(() => ({
-  '--port-shift': `${status.value.portShift}px`,
-  '--port-presence': status.value.portPresence,
-  // Until the scene has measured its boat, the style sheet's place stands.
-  ...(status.value.boatBottom
-    ? { '--boat-bottom': `${status.value.boatBottom}px`, '--demo-x': `${status.value.demoX}px`, '--demo-y': `${status.value.demoY}px` }
-    : {}),
-}))
+const portGone = computed(() => status.value.portGone)
+// Until the scene has measured its boat, the style sheet's place stands.
+const portStyle = computed(() => (status.value.boatBottom
+  ? { '--boat-bottom': `${status.value.boatBottom}px`, '--demo-x': `${status.value.demoX}px`, '--demo-y': `${status.value.demoY}px` }
+  : {}))
 
 // Moored at the departure port, the arrows are hidden; they fade in as the port's layer leaves (Spec 04).
-const moored = computed(() => status.value.portPresence >= 0.99)
+const moored = computed(() => status.value.position === 0 && status.value.target === 0 && !status.value.busy)
 // Arrows, mini-map, bubbles and legend are created when the boat starts to leave, still faded by `moored`: hidden at
 // the port, they were a seventh of the first HTML and of its hydration (issue 146).
 const leftPort = ref(false)
-watch(() => status.value.portPresence < 1, leaving => leftPort.value ||= leaving, { immediate: true })
+watch(moored, isMoored => leftPort.value ||= !isMoored, { immediate: true })
+// Created under way, they take their place at once rather than at the next frame.
+watch(chrome, () => followMotion(motion), { flush: 'post' })
 const last = computed(() => props.stops.length - 1)
 // Focus is never lost when the port's layer leaves or returns (Specs 04, 13): it passes from the sail control to the
 // next arrow, and back on return.
@@ -90,6 +91,21 @@ const hint = computed(() => status.value.demo && !reduced.value
 
 /** Height kept for the mini-map while it does not exist yet, in rem: the picture must not move when it appears. */
 const MAP_ROOM = 6.5
+
+/**
+ * Moves the layers that follow the picture: the port's slides with the pier as it fades, the arrows and the mini-map
+ * take its place. Written on the elements, up to sixty times a second: Vue has nothing to render for it (issue 228).
+ * @param next Where they are now.
+ */
+function followMotion(next: SceneMotion) {
+  motion = next
+  if (port.value) {
+    port.value.style.transform = `translateX(${next.portShift}px)`
+    port.value.style.opacity = String(next.portPresence)
+  }
+  if (chrome.value) chrome.value.style.opacity = String(1 - next.portPresence)
+  minimap.value?.moveBoat(next.progress)
+}
 
 /**
  * Where the mini-map ends, from the top of the scene: on wide screens the picture starts under it.
@@ -173,6 +189,7 @@ function raiseWind(event: MouseEvent) {
       </Transition>
       <div
         v-if="leftPort"
+        ref="chrome"
         class="path-scene__chrome"
         :class="{ 'path-scene__chrome--moored': moored }"
         :inert="moored"
@@ -205,7 +222,6 @@ function raiseWind(event: MouseEvent) {
             :entries="entries"
             :timeline="timeline"
             :position="status.position"
-            :progress="status.progress"
             @pick="sailTo"
           />
           <SceneStepText

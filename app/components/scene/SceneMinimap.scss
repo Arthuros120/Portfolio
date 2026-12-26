@@ -45,8 +45,6 @@
   }
 
   &--done {
-    clip-path: inset(-3px calc((1 - var(--boat, 0)) * 100%) -3px 0);
-
     path {
       stroke: var(--site-sail);
       stroke-dasharray: none;
@@ -243,7 +241,8 @@ svg.scene-map__lane {
   position: absolute;
   z-index: 2;
   top: calc(var(--wave-line) - 1.5rem);
-  left: calc(var(--boat, 0) * 100% - 2.05rem);
+  // From the map's left edge: moveBoat, in the component, slides it from there.
+  left: -2.05rem;
   width: 1.1rem;
   height: 1.55rem;
   pointer-events: none;

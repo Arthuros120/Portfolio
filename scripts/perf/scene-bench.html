@@ -42,7 +42,7 @@ function prepare({ moment, stop = 3, night = false, width, height, ratio }) {
   pending = null
   const engine = new SceneEngine(canvas, {
     stops: toSceneStops(data.path, { locale: 'fr', today: 'aujourd’hui' }),
-    position: moment === 'port' ? 0 : stop, night, reduced: false, coarse: false, tokens: data.tokens, onStatus: () => {},
+    position: moment === 'port' ? 0 : stop, night, reduced: false, coarse: false, tokens: data.tokens, onStatus: () => {}, onMotion: () => {},
   })
   engine.resize({ width, height, pixelRatio: ratio, textZone: width < 700 ? 300 : 0, minimapBottom: 0 })
   for (let index = 0; index < 60; index++) step()

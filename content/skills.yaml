@@ -306,6 +306,19 @@ skills:
     label: "Linux"
     blurb: { fr: "Sur mes serveurs et dans mes conteneurs, réseau compris.", en: "On my servers and in my containers, networking included." }
     icon: linux
+  # Arthur, 2026-12-26: "Tu peux ajouter Raspberry et Arduino, WebSocket" (decision 118), then for Arduino:
+  # "au lycée et dans des projets perso chez moi", and for Raspberry Pi: "aussi en perso".
+  - id: raspberry-pi
+    category: devops
+    label: "Raspberry Pi"
+    blurb: { fr: "Dans mes projets perso : piloter la CNC de mon père, allumer un PC à distance.", en: "In my personal projects: running my father’s CNC, powering on a PC remotely." }
+    icon: raspberry-pi
+    projects: [ecran-cnc, personal]
+  - id: arduino
+    category: devops
+    label: "Arduino"
+    blurb: { fr: "Au lycée, puis chez moi dans des projets perso.", en: "In high school, then at home in personal projects." }
+    icon: arduino
   # Arthur, 2026-12-24: Caddy and Nginx, Prometheus and Grafana, each on its own tile.
   - id: caddy
     category: devops
@@ -473,6 +486,12 @@ skills:
     label: "REST"
     blurb: { fr: "Des API construites sur les ressources et les verbes HTTP.", en: "APIs built on resources and HTTP verbs." }
     icon: rest
+  - id: websocket
+    category: architecture
+    label: "WebSocket"
+    blurb: { fr: "Pour échanger en direct avec la CNC de mon père, et commander à distance une borne de visio.", en: "For talking live with my father’s CNC, and controlling a video-conferencing kiosk remotely." }
+    icon: websocket
+    projects: [ecran-cnc, meet-kiosk]
   - id: graphql
     category: architecture
     label: "GraphQL"

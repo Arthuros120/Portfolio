@@ -6,8 +6,9 @@ import { spawn } from 'node:child_process'
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { chromium } from '@playwright/test'
 import { CV_FILES } from '../../shared/cv/files.ts'
+import { SITE_URL } from '../../shared/seo.ts'
 import { DATA, DOCUMENTS, EXPECTED, FILES, MANIFEST, PRINTED } from './folder.mjs'
-import { countPages, withAuthor } from './pdf.mjs'
+import { countPages, withInformation } from './pdf.mjs'
 
 const PORT = 4180
 const ORIGIN = `http://127.0.0.1:${PORT}`
@@ -22,6 +23,43 @@ async function waitForServer() {
     await new Promise(resolve => setTimeout(resolve, 100))
   }
   throw new Error('The server of .output did not start')
+}
+
+/**
+ * Draws the photo again at the size it is printed, as a light JPEG: Chromium keeps such a file as it is, and would swell
+ * any other kind. What the camera wrote in the photo (place, date, device) is left behind.
+ * @param {import('@playwright/test').Page} page The page of the CV.
+ * @returns {Promise<void>} Once it is replaced; an error when the photo cannot be read.
+ */
+async function lightenPhoto(page) {
+  for (const photo of await page.locator('.cv img').all()) {
+    await photo.evaluate(async (image) => {
+      await image.decode()
+      // Three times the size on the page: 288 dots per inch.
+      const side = image.clientWidth * 3
+      const canvas = Object.assign(document.createElement('canvas'), { width: side, height: side })
+      const crop = Math.min(image.naturalWidth, image.naturalHeight)
+      canvas.getContext('2d').drawImage(image, (image.naturalWidth - crop) / 2, (image.naturalHeight - crop) / 2, crop, crop, 0, 0, side, side)
+      image.src = canvas.toDataURL('image/jpeg', 0.88)
+      await image.decode()
+    })
+  }
+}
+
+/**
+ * Reads what the page says of the CV, for the information of the PDF.
+ * @param {import('@playwright/test').Page} page The page of the CV.
+ * @returns {Promise<Record<string, string>>} The information.
+ */
+async function readInformation(page) {
+  /**
+   * Reads a `meta` of the page.
+   * @param {string} name Its name.
+   * @returns {Promise<string>} Its content.
+   */
+  const meta = async name => await page.locator(`meta[name=${name}]`).getAttribute('content') ?? ''
+  const site = new URL(SITE_URL).host
+  return { Title: await page.title(), Author: await meta('author'), Subject: await meta('description'), Keywords: await meta('keywords'), Creator: site, Producer: site }
 }
 
 /**
@@ -42,8 +80,8 @@ async function print(browser, file) {
     // 96 CSS pixels are 25.4 mm on paper.
     throw new Error(`${file.fileName} is ${overflow} px (${Math.ceil(overflow * 25.4 / 96)} mm) too tall for its page: take something out in \`onePage\` of content/cv.yaml`)
   }
-  const author = await page.locator('meta[name=author]').getAttribute('content')
-  const pdf = withAuthor(await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true }), author ?? '')
+  await lightenPhoto(page)
+  const pdf = withInformation(await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true }), await readInformation(page))
   const text = await cv.evaluate(element => element.innerText)
   const document = JSON.parse(await page.locator('#cv-document').textContent() ?? '')
   await page.close()

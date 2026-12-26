@@ -43,6 +43,7 @@ The site is one landing experience. Richer views open as modals. URLs are **repr
 - **Arthur's words: “add a wave animation when the page changes”.** The sea of the travels rises over the whole window, the page changes behind it, then the sea falls on the new page.
 - **Built (decision 117), to confirm by Arthur:** it plays for every change of address on the public site: home page, legal notice, the way out of an error page, and the change of language. Anchors and dialogs stay on the page and have none; the private area and the pages to print have none.
 - The page never changes in plain sight: the navigation waits for the wave (about 0.6 s), while the next page loads. The wave falls (0.6 s) once the new page is painted, or after 5 s on a slow network.
+- Every link between two public pages goes through the router (`NuxtLink`): the footer, the header, the phone menu and the wordmark too. A plain link loads the whole site again and shows no wave. The focus then lands on the title the link led to, or on the page's content.
 - Back and Forward play it too, except when the browser has drawn its own animation (the swipe of Safari).
 - Decorative: hidden from assistive technology, no pointer. Reduced motion (system setting or the panel's toggle, Spec 13): no wave, no wait.
 - Transform only, no added library (Spec 18).

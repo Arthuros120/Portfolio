@@ -81,7 +81,7 @@ source infra/scripts/scw-env.sh
 cd infra/environments/mail && terraform init && terraform apply
 ```
 
-Mails of the private area leave from a mailbox at OVHcloud, not from Scaleway Transactional Email, whose rules exclude them (Spec 22). The module that set it up is gone: its SPF, DMARC and blackhole MX at the apex would have clashed with the records above.
+Mails of the private area leave from a mailbox at OVHcloud (its SPF include and DKIM records are in the same configuration), not from Scaleway Transactional Email, whose rules exclude them (Spec 22). The Transactional Email module is gone: its SPF, DMARC and blackhole MX at the apex would have clashed with the records above.
 
 ## Private area (lot 2)
 

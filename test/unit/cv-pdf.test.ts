@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { countPages, withAuthor } from '../../scripts/cv/pdf.mjs'
+import { countPages, withInformation } from '../../scripts/cv/pdf.mjs'
 import { findProblems, firstLoss } from '../../scripts/cv/rules.mjs'
 import { CV_FILES, type CvFile } from '../../shared/cv/files'
 
@@ -16,7 +16,7 @@ const printed = 'Arthur Hamelin\nPROFIL\nChef de projet\nFORMATION\nDUT | 09/202
 function check(changes: Partial<Parameters<typeof findProblems>[1]> = {}, file: CvFile = plain) {
   return findProblems(file, {
     text: printed, printed, headings, entry: { pages: 1, bytes: 10 }, source: '/Lang (fr)',
-    information: 'Title:  CV d’Arthur Hamelin\nAuthor:  Arthur Hamelin\nTagged:  yes\nPages:   1\nPage size:  594 x 841 pts (A4)\n', ...changes,
+    information: 'Title:  CV d’Arthur Hamelin\nAuthor:  Arthur Hamelin\nSubject:  Chef de projet IT\nKeywords:  PHP\nCreator:  arthurhamelin.fr\nTagged:  yes\nPages:   1\nPage size:  594 x 841 pts (A4)\n', ...changes,
   })
 }
 
@@ -28,8 +28,14 @@ describe('the checks of the printed CVs (Spec 23)', () => {
 
   it('refuses a second page, a heavy file and a file without its title, author, tags or language', () => {
     expect(check({ information: 'Pages:  2\nPage size:  (A4)', source: 'x'.repeat(301 * 1024) })).toEqual([
-      '2 page(s)', 'the manifest does not say how many pages it has', '301 KB, 300 at most', 'not tagged', 'no title', 'no author', 'its language is not given',
+      '2 page(s)', 'the manifest does not say how many pages it has', '301 KB, 300 at most', 'not tagged', 'no title', 'no author',
+      'no subject or no keywords', 'it names the tool that printed it', 'its language is not given',
     ])
+  })
+
+  it('refuses what the build leaves in a file', () => {
+    expect(check({ source: '/Lang (fr) /Producer (Skia/PDF m1)' })).toEqual(['it names the tool that printed it'])
+    expect(check({ source: '/Lang (fr) /URI (http://127.0.0.1:4180/)' })).toEqual(['it holds an address of the build'])
   })
 
   it.each([
@@ -52,21 +58,36 @@ describe('the checks of the printed CVs (Spec 23)', () => {
   })
 })
 
-describe('the author of a PDF', () => {
-  const body = '%PDF-1.4\n1 0 obj\n<</Title (CV)>>\nendobj\n2 0 obj\n<</Type /Page\n>>\nendobj\n'
-  const pdf = Buffer.from(`${body}xref\n0 1\ntrailer\n<</Size 3\n/Root 2 0 R\n/Info 1 0 R>>\nstartxref\n${body.length}\n%%EOF\n`, 'latin1')
+describe('the information of a PDF', () => {
+  const first = '%PDF-1.4\n'
+  const old = '1 0 obj\n<</Title (CV)\n/Creator (Chromium)\n/Producer (Skia/PDF m1)\n/CreationDate (D:20261226)>>\nendobj\n'
+  const page = '2 0 obj\n<</Type /Page\n>>\nendobj\n'
+  const table = first.length + old.length + page.length
+  /**
+   * Writes the place of an object.
+   * @param offset Where it starts.
+   * @returns Its line of the table.
+   */
+  const line = (offset: number) => `${String(offset).padStart(10, '0')} 00000 n \n`
+  const pdf = Buffer.from(`${first}${old}${page}xref\n0 3\n0000000000 65535 f \n${line(first.length)}${line(first.length + old.length)}trailer\n<</Size 3\n/Root 2 0 R\n/Info 1 0 R>>\nstartxref\n${table}\n%%EOF\n`, 'latin1')
 
-  it('is added after the file, which stays as it was', () => {
-    const named = withAuthor(pdf, 'Zoé')
-    expect(named.subarray(0, pdf.length).equals(pdf)).toBe(true)
-    const update = named.toString('latin1', pdf.length)
-    expect(update).toContain('/Title (CV)\n/Author <FEFF005A006F00E9>')
-    expect(update).toContain(`/Prev ${body.length}`)
-    expect(update).toContain(String(pdf.length).padStart(10, '0'))
-    expect(countPages(named)).toBe(1)
+  it('is replaced, its dates kept, with nothing left of the tool that printed it', () => {
+    const text = withInformation(pdf, { Title: 'CV', Author: 'Zoé' }).toString('latin1')
+    expect(text).toContain('/Author <FEFF005A006F00E9>\n/CreationDate (D:20261226)>>')
+    expect(text).not.toMatch(/Chromium|Skia/)
+    expect(countPages(Buffer.from(text, 'latin1'))).toBe(1)
   })
 
-  it('is refused on a file that does not end as Chromium writes it', () => {
-    expect(() => withAuthor(Buffer.from('%PDF-1.7'), 'Zoé')).toThrow('Chromium changed')
+  it('leaves every object where the table says it is', () => {
+    const text = withInformation(pdf, { Title: 'A longer title', Author: 'Zoé' }).toString('latin1')
+    const start = Number(text.match(/startxref\n(\d+)/)?.[1])
+    const lines = text.slice(start).split('\n')
+    expect(lines[0]).toBe('xref')
+    expect(lines[2]).toBe('0000000000 65535 f ')
+    for (const id of [1, 2]) expect(text.slice(Number.parseInt(lines[2 + id]!, 10))).toMatch(new RegExp(`^${id} 0 obj`))
+  })
+
+  it('is refused on a file that is not written as Chromium does', () => {
+    expect(() => withInformation(Buffer.from('%PDF-1.7'), {})).toThrow('Chromium changed')
   })
 })
