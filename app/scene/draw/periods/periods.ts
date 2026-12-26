@@ -82,6 +82,24 @@ function endRoom(mode: Mode, sizes: Sizes): number {
   return mode === 'rope' ? sizes.endSize * 2.5 : mode === 'chain' ? sizes.endSize * 1.55 : sizes.medalRadius
 }
 
+/** The width of each text already measured, by font and text: the labels are few and never change. */
+const textWidths = new Map<string, number>()
+
+/**
+ * The width of a text, measured once per font.
+ * @param context The canvas, its font set.
+ * @param text The text.
+ * @returns Its width.
+ */
+function textWidth(context: Context, text: string): number {
+  const key = `${context.font} ${text}`
+  const known = textWidths.get(key)
+  if (known !== undefined) return known
+  const { width } = context.measureText(text)
+  textWidths.set(key, width)
+  return width
+}
+
 /**
  * The words of a line: the end date on the current step's, the name on the lines that ran alongside it. A line that
  * comes from beyond the edge of the screen keeps its words at the edge; they fade when the line runs out of room.
@@ -100,7 +118,7 @@ function labelOf(context: Context, view: SceneView, line: Line, sizes: Sizes, fr
   const arrow = line.current
   const first = line.start + (front ? sizes.floatStep * 0.8 : 3)
   const x = Math.max(first, 14)
-  const width = context.measureText(text).width + (arrow ? sizes.arrowWidth : 0)
+  const width = textWidth(context, text) + (arrow ? sizes.arrowWidth : 0)
   const room = line.stop - x - width - sizes.floatStep * 0.6
   const alpha = x + width > view.geometry.width - 8 || room < 0 ? 0 : x > first ? Math.min(1, room / 30) : 1
   return { text, x, width, alpha, arrow }

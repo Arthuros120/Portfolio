@@ -58,7 +58,7 @@ CI runs the same checks, so do not skip the hooks as a habit.
 
 ## Private area
 
-Sign-in by passkey (Spec 21), on `http://localhost:3000` only: a passkey is bound to its domain. `pnpm dev` switches the area on with the database below and development values; a build has it off unless it is given `NUXT_DATABASE_URL`, `NUXT_APP_SECRET`, `NUXT_IP_HASH_KEY` and `NUXT_SUPPRESSION_KEY`. The e-mails of the area never leave the machine: `pnpm dev` writes them in `.mails/`. The browser tests of the area are skipped when no PostgreSQL runs on the machine; CI always runs them.
+Sign-in by passkey (Spec 21), on `http://localhost:3000` only: a passkey is bound to its domain. `pnpm dev` switches the area on with the database below and development values, with a session cookie that Safari keeps over plain HTTP; a build has it off unless it is given `NUXT_DATABASE_URL`, `NUXT_APP_SECRET`, `NUXT_IP_HASH_KEY` and `NUXT_SUPPRESSION_KEY`. The e-mails of the area never leave the machine: `pnpm dev` writes them in `.mails/`. The browser tests of the area are skipped when no PostgreSQL runs on the machine; CI always runs them.
 
 ## Database
 
