@@ -1,6 +1,6 @@
 import { applicationId, boardApplicationContacts, boardApplications, boardContacts, boardLetters, boardMails, contactId } from '../../../server/database/boardData'
 import type { ApplicationList, ApplicationSheet } from '../../../shared/admin/applicationRows'
-import { answerWith, NOTE, panel, SESSION, shellPairs, TODAY } from '../admin'
+import { answerWith, NOTE, panel, SESSION, shellPairs, tabPairs, TODAY } from '../admin'
 import type { Entry, Pair } from '../manifest'
 
 // The applications (Spec 28, issue 239), with the rows of the seed.
@@ -118,7 +118,7 @@ export const applicationEntries: Entry[] = [
   {
     board: 'AdminCandidaturesMobile', url: '/admin/candidatures', theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, applications: LIST }), masks: [NOTE], maxDifference: 0.01,
     pairs: [
-      newPair, ...toolPairs,
+      ...tabPairs, newPair, ...toolPairs,
       { name: 'card', board: '.it', site: page => page.getByRole('main').getByRole('listitem').getByRole('link') },
       { name: 'job', board: '.it b', site: page => page.getByText('Chef de projet IT', { exact: true }), ignored: ['width'] },
       { name: 'company', board: '.it small', site: page => page.getByText('Entreprise A · Nantes · CDI'), ignored: ['width'] },
@@ -144,7 +144,7 @@ export const applicationEntries: Entry[] = [
   },
   {
     board: 'AdminCandidatureMobile', url: `/admin/candidatures/${applicationId(1)}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [SHEET_PATH]: SHEET }), masks: [NOTE],
-    pairs: [{ name: 'title', board: 'h1', site: page => page.getByRole('heading', { level: 1 }) }, { name: 'status name', board: '.cross .now', site: page => page.locator('.crossing__now') }, ...sheetPairs], maxDifference: 0.01,
+    pairs: [...tabPairs, { name: 'title', board: 'h1', site: page => page.getByRole('heading', { level: 1 }) }, { name: 'status name', board: '.cross .now', site: page => page.locator('.crossing__now') }, ...sheetPairs], maxDifference: 0.01,
   },
   {
     // The session ends while he types: the notes keep their text under the dialog.

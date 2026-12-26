@@ -29,7 +29,7 @@ const card = (title: string): Pair['site'] => page => page.getByRole('listitem')
 
 const pairs: Pair[] = [
   ...shellPairs,
-  { name: 'current entry', board: '.sb nav .cur', site: page => page.getByRole('navigation').locator('[aria-current]') },
+  { name: 'current entry', board: '.sb nav .cur', site: page => page.locator('#admin-menu [aria-current]') },
   { name: 'languages', board: '.seg', site: page => page.getByRole('group', { name: 'Langue des fichiers' }) },
   { name: 'themes', board: '.seg >> nth=1', site: page => page.getByRole('group', { name: 'Thème des fichiers' }) },
   { name: 'chosen theme', board: '.seg >> nth=1 >> .on', site: page => page.getByRole('button', { name: 'Clair', exact: true }) },

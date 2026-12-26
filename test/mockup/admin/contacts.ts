@@ -1,6 +1,6 @@
 import { boardApplicationContacts, boardApplications, boardContacts, boardLetters, boardMails, contactId } from '../../../server/database/boardData'
 import type { ContactList, ContactSheet } from '../../../shared/admin/contactRows'
-import { answerWith, NOTE, panel, SESSION, shellPairs, TODAY } from '../admin'
+import { answerWith, NOTE, panel, SESSION, shellPairs, tabPairs, TODAY } from '../admin'
 import type { Entry, Pair } from '../manifest'
 
 // The contacts (Spec 22, issue 241), with the rows of the seed.
@@ -89,5 +89,5 @@ export const contactEntries: Entry[] = [
     ],
   },
   { board: 'AdminContact', url: `/admin/${PATH}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [PATH]: SHEET }), masks: [NOTE], pairs: [...shellPairs, ...sheetPairs], maxDifference: 0.01 },
-  { board: 'AdminContactMobile', url: `/admin/${PATH}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [PATH]: SHEET }), masks: [NOTE], pairs: sheetPairs, maxDifference: 0.01 },
+  { board: 'AdminContactMobile', url: `/admin/${PATH}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [PATH]: SHEET }), masks: [NOTE], pairs: [...tabPairs, ...sheetPairs], maxDifference: 0.01 },
 ]

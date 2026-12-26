@@ -177,6 +177,9 @@ boards with the code, one part at a time:
 - **The sheet of an application** (`AdminCandidature`, `AdminCandidatureMobile`, and under the dialog of `AdminErreur`):
   the wave line is the status, with the boat above the step reached; one card says what to do next; “Historique”
   comes first, then the documents and “L’annonce”; three buttons at the top, the third opens the other actions.
+- **The frame** (every board of the private area): the side menu names its three groups, “Suivi”, “Documents” and
+  “Réglages” (`.mg`); the six phone boards lose the menu button and gain the bar of tabs at their foot (`.tbar`), 64 px
+  taller for it. “Plus” opened is not on a board.
 - **Not on a board:** the line that follows a change of status (“Marquée : Proposition.” with “Annuler”) and the red
   of “Supprimer la candidature” in “Autres actions” are drawn in the prototype only; they show after a click, which
   no board holds.

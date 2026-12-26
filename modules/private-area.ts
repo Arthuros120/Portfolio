@@ -9,8 +9,11 @@ const AREA_FILES = ['app/pages/admin.vue', 'app/pages/admin/**/*.vue', 'app/comp
 /** The fixtures of the browser tests, which name icons too. */
 const FIXTURE_FILES = process.env.E2E_FIXTURES === 'true' ? ['test/fixtures/Admin*.vue'] : []
 
-/** How it names them: `<AdminIcon name="key">`, `icon="key"`, `:icon="isOpen ? 'x' : 'menu'"` or `icon: 'key'`. */
-const ICON_ATTRIBUTE = /(?:<AdminIcon\s+name=|[\s-]icon=)("[^"]*")|:icon="([^"]*)"|\bicon: ('[^']*')/g
+/**
+ * How it names them: `<AdminIcon name="key">`, `icon="key"`, `:icon="isOpen ? 'x' : 'menu'"`, the same on
+ * `<AdminIcon :name>`, or `icon: 'key'`.
+ */
+const ICON_ATTRIBUTE = /(?:<AdminIcon\s+name=|[\s-]icon=)("[^"]*")|(?:<AdminIcon\s+:name|:icon)="([^"]*)"|\bicon: ('[^']*')/g
 
 /**
  * Writes the Lucide drawings the area uses in a file of its own. Nuxt Icon would put them in the bundle of the first
