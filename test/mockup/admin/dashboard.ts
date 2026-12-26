@@ -1,6 +1,6 @@
 import { boardApplications } from '../../../server/database/boardData'
 import type { Dashboard } from '../../../shared/admin/dashboard'
-import { answerWith, NOTE, panel, SESSION, shellPairs, TODAY } from '../admin'
+import { answerWith, NOTE, SESSION, shellPairs, TODAY } from '../admin'
 import type { Entry, Pair } from '../manifest'
 
 // The dashboard (Spec 28, issue 242), with the rows of the seed.
@@ -31,34 +31,38 @@ const DASHBOARD = {
 
 const pairs: Pair[] = [
   { name: 'title', board: 'h1', site: page => page.getByRole('heading', { level: 1 }) },
-  { name: 'follow-ups', board: '.pn >> nth=0', site: panel('À relancer') },
-  { name: 'follow-ups count', board: '.pn h2 .n', site: page => panel('À relancer')(page).locator('h2 span') },
-  { name: 'row', board: '.rw', site: page => page.getByRole('main').getByRole('listitem') },
-  { name: 'job', board: '.rw b', site: page => page.getByText('Chef de projet IT · Entreprise A') },
-  { name: 'since', board: '.rw .who > span', site: page => page.getByText(/^Envoyée il y a 13 jours/) },
-  { name: 'follow up', board: '.rw .ub', site: page => page.getByRole('link', { name: 'Relancer' }) },
-  { name: 'answers', board: '.pn >> nth=1', site: panel('Réponses et entretiens') },
-  { name: 'open', board: '.pn >> nth=1 >> .ub', site: page => page.getByRole('link', { name: 'Ouvrir' }) },
-  { name: 'note', board: '.pn >> nth=1 >> p', site: page => page.getByText(/^C’est toi qui notes/) },
-  { name: 'tile', board: '.tile', site: page => page.getByRole('main').getByRole('navigation').getByRole('link') },
-  { name: 'count', board: '.tile b', site: page => page.getByRole('main').getByRole('navigation').locator('b') },
-  { name: 'status', board: '.tile span', site: page => page.getByRole('main').getByRole('navigation').locator('span') },
-  { name: 'mails', board: '.pn >> nth=2', site: panel('E-mails aujourd’hui') },
-  { name: 'cap', board: '.bar', site: page => page.locator('.dashboard__bar') },
-  { name: 'sent', board: '.bar i', site: page => page.locator('.dashboard__bar i') },
-  { name: 'CVs', board: '.pn >> nth=3', site: panel('CV') },
-  { name: 'files', board: '.pn >> nth=3 >> .ub', site: page => page.getByRole('link', { name: 'Voir les huit fichiers' }) },
-  { name: 'data', board: '.pn >> nth=4', site: panel('Données') },
-  { name: 'retention', board: '.pn >> nth=4 >> .ck', site: page => page.getByText(/^Aucun contact à supprimer/).locator('..') },
+  { name: 'day', board: '.lead2', site: page => page.getByText(/^Lundi 21 décembre 2026/) },
+  { name: 'waiting', board: '.lead2 b', site: page => page.getByText('4 candidatures ont besoin de toi.') },
+  { name: 'new application', board: '.ub:text("Nouvelle candidature")', site: page => page.getByRole('button', { name: 'Nouvelle candidature' }) },
+  { name: 'first', board: '.first', site: page => page.getByRole('region', { name: 'À faire en premier' }) },
+  { name: 'first title', board: '.first h2', site: page => page.getByRole('heading', { name: 'Proposer un créneau' }) },
+  { name: 'first why', board: '.first p', site: page => page.getByRole('region', { name: 'À faire en premier' }).locator('p') },
+  { name: 'first application', board: '.first p a', site: page => page.getByRole('link', { name: 'Chef de projet digital, Entreprise D' }) },
+  { name: 'open', board: '.first .ub.out', site: page => page.getByRole('link', { name: 'Ouvrir la candidature' }) },
+  { name: 'write', board: '.first .ub.pri', site: page => page.getByRole('link', { name: 'Écrire' }) },
+  { name: 'next', board: '.h >> nth=0', site: page => page.getByRole('heading', { name: /^Ensuite/ }) },
+  { name: 'next count', board: '.h span', site: page => page.getByRole('heading', { name: /^Ensuite/ }).locator('span') },
+  { name: 'tasks', board: '.todo >> nth=0', site: page => page.getByRole('main').getByRole('list').first() },
+  { name: 'task', board: '.todo >> nth=0 >> li', site: page => page.getByRole('main').getByRole('list').first().getByRole('listitem') },
+  { name: 'task title', board: '.todo .who a', site: page => page.getByRole('link', { name: 'Relancer Camille Martin' }) },
+  { name: 'task why', board: '.todo small', site: page => page.getByText(/^Chef de projet IT, Entreprise A\. Envoyée il y a 13 jours/) },
+  { name: 'follow up', board: '.todo .ub', site: page => page.getByRole('link', { name: 'Relancer : Chef de projet IT, Entreprise A' }) },
+  { name: 'coming', board: '.h >> nth=1', site: page => page.getByRole('heading', { name: 'À venir' }) },
+  { name: 'interview', board: '.todo >> nth=1 >> li', site: page => page.getByRole('main').getByRole('list').nth(1).getByRole('listitem') },
+  { name: 'counts', board: '.pipe', site: page => page.getByRole('main').getByRole('navigation').getByRole('list') },
+  { name: 'status', board: '.pipe a', site: page => page.getByRole('main').getByRole('navigation').getByRole('link') },
+  { name: 'bar', board: '.pipe i', site: page => page.getByRole('main').getByRole('navigation').locator('i') },
+  { name: 'count', board: '.pipe b', site: page => page.getByRole('main').getByRole('navigation').locator('b') },
+  { name: 'in short', board: '.quiet', site: page => page.getByRole('list', { name: 'En bref' }) },
+  { name: 'fact', board: '.quiet li', site: page => page.getByRole('list', { name: 'En bref' }).getByRole('listitem') },
+  { name: 'CVs', board: '.quiet a', site: page => page.getByRole('link', { name: 'Tes CV sont à jour (21/12)' }) },
 ]
 
-const lead: Pair = { name: 'day', board: '.lead2', site: page => page.getByText('Lundi 21 décembre 2026') }
-const create: Pair = { name: 'new application', board: '.ub.pri', site: page => page.getByRole('button', { name: 'Nouvelle candidature' }) }
 const common = { url: '/admin', date: TODAY, prepare: answerWith({ ...SESSION, dashboard: DASHBOARD }), masks: [NOTE], maxDifference: 0.01 }
 
 /** The dashboard, by day, at night and on a phone. */
 export const dashboardEntries: Entry[] = [
-  { ...common, board: 'AdminTableau', theme: 'light', pairs: [...shellPairs, lead, create, ...pairs] },
-  { ...common, board: 'AdminSombre', theme: 'dark', pairs: [...shellPairs, lead, create, ...pairs] },
+  { ...common, board: 'AdminTableau', theme: 'light', pairs: [...shellPairs, ...pairs] },
+  { ...common, board: 'AdminSombre', theme: 'dark', pairs: [...shellPairs, ...pairs] },
   { ...common, board: 'AdminMobile', theme: 'light', pairs },
 ]

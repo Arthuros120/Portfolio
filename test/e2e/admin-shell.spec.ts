@@ -50,7 +50,7 @@ test('setup, sign-in, menu and sign-out on the screens', async ({ page }) => {
 
   await page.getByRole('button', { name: SIGN_IN }).click()
   await expect(page).toHaveURL('/admin')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tableau de bord')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bonjour Arthur')
   await expect(page).toHaveTitle('Tableau de bord · Espace privé')
   const menu = page.getByRole('navigation', { name: 'Espace privé' })
   await expect(menu.getByRole('link')).toHaveText(['Tableau de bord', 'Candidatures', 'Carnet de contacts', 'Lettres', 'CV 8', 'Ressources', 'Sécurité'])

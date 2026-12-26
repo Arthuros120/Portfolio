@@ -1,15 +1,26 @@
 <script setup lang="ts">
 import type { ApplicationSheet, ApplicationStatus } from '#shared/admin/applicationRows'
-import type { TrailLine } from '~/utils/adminApplicationSheet'
+import type { SheetAct } from '~/utils/adminApplicationNext'
 
-// Everything about one application (Spec 28; mockup V2 boards AdminCandidature and AdminCandidatureMobile).
+// Everything about one application (Spec 28; mockup V2 boards AdminCandidature and AdminCandidatureMobile), in the order
+// he needs it: where it stands (the crossing), the one thing to do next with the only primary button of the screen, then
+// what happened and what it holds. What is done seldom stands behind “Autres actions”.
 const { id } = defineProps<{ id: string }>()
 const words = useAdminDate()
 const { t } = words
 const { request } = useAdminArea()
-const isPhone = useIsPhone()
 const { data: sheet, state, isUnknown, load } = useAdminData<ApplicationSheet>(() => `applications/${encodeURIComponent(id)}`)
-const lines = computed(() => sheet.value ? trailLines(sheet.value, new Date(), words) : [])
+const lines = computed(() => sheet.value ? trailLines(sheet.value, words) : [])
+const next = computed(() => sheet.value && nextStep(sheet.value, new Date(), words))
+const position = computed(() => sheet.value ? [sheet.value.company, sheet.value.place, sheet.value.contract && t(`admin.applications.contract.${sheet.value.contract}`)].filter(Boolean).join(', ') : '')
+/** What is done seldom: behind “Autres actions”, the deletion last. */
+type Other = 'edit' | 'people' | 'interview' | 'remove'
+const others = computed<{ name: Other, label: string, icon: string, isDanger?: boolean }[]>(() => [
+  { name: 'edit', label: t('admin.applications.sheet.edit'), icon: 'pen-line' },
+  { name: 'people', label: t('admin.applications.sheet.choosePeople'), icon: 'users' },
+  { name: 'interview', label: t('admin.applications.sheet.addInterview'), icon: 'clock' },
+  { name: 'remove', label: t('admin.applications.sheet.remove'), icon: 'trash-2', isDanger: true },
+])
 
 const composer = composerPath(id)
 const { isOpening, hasOpeningFailed, openLetter } = useLetterOpening(() => sheet.value && { id, letterId: sheet.value.letter?.id })
@@ -34,16 +45,26 @@ function mark(status: ApplicationStatus) {
 }
 
 /**
- * Opens what the top of the trail proposes.
- * @param proposal The proposal.
+ * Starts what a button of the card of the next thing to do stands for; the composer is a link, not started here.
+ * @param act What it starts.
  */
-function answer(proposal: NonNullable<TrailLine['proposal']>) {
-  if (proposal === 'closing') {
-    mark('closed')
-    return
+function start(act: SheetAct) {
+  if (act === 'letter') void openLetter()
+  else if (act === 'interview') isInterviewing.value = true
+  else if (act === 'note') {
+    noted.value = dayField()
+    isNoting.value = true
   }
-  noted.value = dayField()
-  isNoting.value = true
+  else if (act !== 'compose') mark(act.slice('mark:'.length) as ApplicationStatus)
+}
+
+/**
+ * Opens what was chosen among the other actions.
+ * @param name The action.
+ */
+function open(name: Other) {
+  const dialogs = { edit: isEditing, people: isPeopling, interview: isInterviewing, remove: isRemoving }
+  dialogs[name].value = true
 }
 
 /** Notes a follow-up he sent himself, with the next one a week later, or none after the last. */
@@ -83,7 +104,6 @@ async function remove() {
       #actions
     >
       <AdminButton
-        look="primary"
         icon="mail"
         shortcut="E"
         :to="composer"
@@ -96,34 +116,26 @@ async function remove() {
         :label="t('admin.applications.sheet.letter')"
         @click="openLetter"
       />
-      <AdminButton
-        icon="check"
-        :small="isPhone"
-        :label="t('admin.applications.sheet.mark')"
-        @click="mark(sheet.status)"
-      />
-      <AdminButton
-        icon="plus"
-        :small="isPhone"
-        :label="t('admin.applications.sheet.interview')"
-        @click="isInterviewing = true"
-      />
-      <AdminButton
-        icon="trash-2"
-        :small="isPhone"
-        :label="t('admin.applications.sheet.remove')"
-        @click="isRemoving = true"
+      <AdminMore
+        :label="t('admin.applications.sheet.more')"
+        :items="others"
+        @choose="open"
       />
     </template>
     <template #lead>
       <NuxtLink to="/admin/candidatures">{{ t('admin.menu.applications') }}</NuxtLink>
       <template v-if="sheet">
-        / {{ t('admin.applications.sheet.crumb', { job: sheet.jobTitle, company: sheet.company }) }}
-        &nbsp;<AdminChip
-          :look="STATUS_LOOKS[sheet.status]"
-          :label="t(`admin.applications.status.${sheet.status}`)"
-        />
+        / <b>{{ position }}</b>
       </template>
+    </template>
+    <template
+      v-if="sheet"
+      #wave
+    >
+      <ApplicationCrossing
+        :status="sheet.status"
+        @mark="mark"
+      />
     </template>
     <template #skeleton>
       <div class="admin-columns">
@@ -140,21 +152,49 @@ async function remove() {
         v-if="hasOpeningFailed"
         :text="t('admin.letters.choosing.failure')"
       />
-      <div class="admin-columns">
-        <div class="sheet__column">
-          <ApplicationOffer
-            :sheet="sheet"
-            @edit="isEditing = true"
+      <AdminFirst
+        v-if="next"
+        class="sheet__next"
+        :title="next.title"
+        :label="t('admin.applications.todo.label')"
+        :calm="next.isCalm"
+      >
+        <span :class="{ first__late: next.isLate }">{{ next.why }}</span>
+        <template #actions>
+          <AdminButton
+            v-if="next.other"
+            :label="next.other.label"
+            @click="start(next.other.act)"
           />
+          <!-- What leads to the composer is a link, so that it opens in a tab as any other. -->
+          <AdminButton
+            v-if="next.primary.act === 'compose'"
+            look="primary"
+            :icon="next.primary.icon"
+            :to="composer"
+            :label="next.primary.label"
+          />
+          <AdminButton
+            v-else
+            :look="next.isCalm ? 'outline' : 'primary'"
+            :icon="next.primary.icon"
+            :label="next.primary.label"
+            @click="start(next.primary.act)"
+          />
+        </template>
+      </AdminFirst>
+      <div class="admin-columns">
+        <ApplicationTrail :lines="lines" />
+        <div class="sheet__column">
           <ApplicationSending
             :sheet="sheet"
             @people="isPeopling = true"
           />
+          <ApplicationOffer
+            :sheet="sheet"
+            @edit="isEditing = true"
+          />
         </div>
-        <ApplicationTrail
-          :lines="lines"
-          @propose="answer"
-        />
       </div>
       <ApplicationMark
         v-model:open="isMarking"
@@ -215,6 +255,10 @@ async function remove() {
   display: grid;
   gap: 0.75rem;
   align-content: start;
+}
+
+.sheet__next {
+  margin-bottom: 1rem;
 }
 
 .admin .sheet__text {

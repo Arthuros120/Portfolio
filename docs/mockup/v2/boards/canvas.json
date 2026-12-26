@@ -13,7 +13,7 @@
     },
     "AdminCandidature.dc.html": {
       "expand": "fill",
-      "h": 870,
+      "h": 963,
       "page": "prive",
       "title": "Fiche d’une candidature",
       "w": 1280,
@@ -31,7 +31,7 @@
     },
     "AdminCandidatures.dc.html": {
       "expand": "fill",
-      "h": 925,
+      "h": 968,
       "page": "prive",
       "title": "Candidatures : la liste",
       "w": 1280,
@@ -40,7 +40,7 @@
     },
     "AdminCandidaturesMobile.dc.html": {
       "expand": "fill",
-      "h": 1942,
+      "h": 1386,
       "page": "prive",
       "title": "Candidatures, téléphone",
       "w": 390,
@@ -94,7 +94,7 @@
     },
     "AdminErreur.dc.html": {
       "expand": "fill",
-      "h": 1838,
+      "h": 1931,
       "page": "prive",
       "title": "Erreurs : session terminée, requête échouée, envoi refusé",
       "w": 1280,

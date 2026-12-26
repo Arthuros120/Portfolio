@@ -32,39 +32,57 @@ test.afterEach(async () => {
  * @param page The page.
  * @returns The steps, the newest first.
  */
-const steps = (page: Page) => page.locator('section', { has: page.getByRole('heading', { name: 'Étapes' }) }).getByRole('listitem')
+const steps = (page: Page) => page.locator('section', { has: page.getByRole('heading', { name: 'Historique' }) }).getByRole('listitem')
 
 test('from the sending to the deletion', async ({ page }) => {
   await enter(page, `/admin/candidatures/${ID}`)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Product owner')
 
-  await page.getByRole('button', { name: 'Marquer…' }).click()
+  // Nothing is sent yet: the card asks for the letter, and lets him say it already left.
+  const next = page.getByRole('region', { name: 'À faire maintenant' })
+  await expect(next.getByRole('heading')).toHaveText('Écrire ta lettre')
+  await next.getByRole('button', { name: 'Je l’ai déjà envoyée' }).click()
   const dialog = page.getByRole('dialog')
-  await dialog.getByRole('radio', { name: 'Envoyée' }).check()
+  await expect(dialog.getByRole('radio', { name: 'Envoyée' })).toBeChecked()
   await dialog.getByLabel('Envoyée par').selectOption('Site carrière')
   await dialog.getByLabel('CV envoyé').selectOption('Style sobre (ATS), complet, en français')
-  await expect(dialog.getByLabel('Prochaine action')).toHaveValue('Relancer')
+  await expect(dialog.getByLabel('À faire')).toHaveValue('Relancer')
   // Eight days ago, so that the follow-up is due.
   const day = new Date(Date.now() - 8 * 86_400_000).toISOString().slice(0, 10)
   await dialog.getByLabel('Le', { exact: true }).first().fill(day)
   await dialog.getByRole('button', { name: 'Enregistrer' }).click()
   await expect(dialog).toHaveCount(0)
   await expect(page.getByText('Style sobre (ATS), complet, en français')).toBeVisible()
-  await expect(steps(page).first()).toContainText('Relance proposée')
+  await expect(page.getByRole('button', { name: 'Statut actuel : Envoyée' })).toBeVisible()
+  await expect(next.getByRole('heading')).toHaveText('Relancer Morgan Roux')
+  await expect(next).toContainText('Envoyée il y a 8 jours, toujours sans réponse.')
 
-  await page.getByRole('button', { name: 'Noter la relance' }).click()
+  // It left by the career site: the follow-up is sent there, and noted here.
+  await next.getByRole('button', { name: 'J’ai relancé' }).click()
   await dialog.getByRole('button', { name: 'Noter la relance' }).click()
   await expect(steps(page).first()).toContainText('Relance envoyée')
+  await expect(next.getByRole('heading')).toHaveText('En attente de leur réponse')
   await expect(page.getByRole('definition').filter({ hasText: 'Dernière relance, le' })).toBeVisible()
 
-  await page.getByRole('button', { name: 'Entretien' }).click()
+  // What is done seldom stands behind “Autres actions”; a step of the crossing marks a status.
+  const others = page.getByRole('button', { name: 'Autres actions' })
+  await others.click()
+  await page.keyboard.press('Escape')
+  await expect(others).toBeFocused()
+  await expect(others).toHaveAttribute('aria-expanded', 'false')
+  await others.click()
+  await page.getByRole('menuitem', { name: 'Ajouter un entretien' }).click()
   await dialog.getByLabel('Le', { exact: true }).fill('2099-01-06')
   await dialog.getByLabel('À', { exact: true }).fill('10:00')
   await dialog.getByRole('button', { name: 'Ajouter' }).click()
   await expect(steps(page).first()).toContainText('Entretien06/01/2099 à 10:00 · en visio, avec Morgan Roux')
   await expect(page.getByRole('definition').filter({ hasText: 'Visio, le 06/01/2099 à 10:00' })).toBeVisible()
+  await page.getByRole('button', { name: 'Marquer : Proposition' }).click()
+  await expect(dialog.getByRole('radio', { name: 'Proposition' })).toBeChecked()
+  await page.keyboard.press('Escape')
 
-  await page.getByRole('button', { name: 'Supprimer' }).click()
+  await others.click()
+  await page.getByRole('menuitem', { name: 'Supprimer la candidature' }).click()
   await dialog.getByRole('button', { name: 'Supprimer la candidature' }).click()
   await expect(page).toHaveURL('/admin/candidatures')
   expect(await database!.$count(applications, eq(applications.id, ID))).toBe(0)
@@ -72,11 +90,11 @@ test('from the sending to the deletion', async ({ page }) => {
 
 test('the text of an offer is text, and the notes save themselves', async ({ page }) => {
   await enter(page, `/admin/candidatures/${ID}`)
-  await page.getByRole('button', { name: 'Modifier' }).click()
+  await page.getByRole('button', { name: 'Modifier', exact: true }).click()
   const dialog = page.getByRole('dialog')
   const html = '<img src=x onerror="document.title=\'pwned\'"><b>Poste</b>'
-  await dialog.getByLabel('Texte de l’offre').fill(html)
-  await dialog.getByLabel('Adresse de l’offre').fill('https://entreprise-f.example/offre')
+  await dialog.getByLabel('Texte de l’annonce').fill(html)
+  await dialog.getByLabel('Lien de l’annonce').fill('https://entreprise-f.example/offre')
   await dialog.getByRole('button', { name: 'Enregistrer' }).click()
   await expect(page.getByRole('link', { name: 'entreprise-f.example/offre' })).toHaveAttribute('rel', 'noopener noreferrer')
   await page.getByRole('button', { name: 'Relire' }).click()
@@ -105,16 +123,22 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await enter(page, `/admin/candidatures/${ID}`)
     for (const width of [1280, 320]) {
       await page.setViewportSize({ width, height: 800 })
-      for (const name of [null, 'Marquer…', 'Entretien', 'Modifier', 'Supprimer']) {
-        if (name) await page.getByRole('button', { name }).click()
-        else await expect(page.getByRole('heading', { name: 'L’offre' })).toBeVisible()
-        if (name === 'Marquer…') await page.getByRole('radio', { name: 'Envoyée' }).check()
-        const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
+      for (const name of [null, 'Autres actions', 'Marquer : Envoyée', 'Ajouter un entretien', 'Modifier la candidature', 'Supprimer la candidature']) {
+        // The last three stand behind “Autres actions”, which the first of them leaves open.
+        const isBehind = name && !/^(?:Autres|Marquer)/.test(name)
+        if (isBehind) await page.getByRole('button', { name: 'Autres actions' }).click()
+        if (name) await page.getByRole(isBehind ? 'menuitem' : 'button', { name }).click()
+        else await expect(page.getByRole('heading', { name: 'L’annonce' })).toBeVisible()
+        // An open menu holds the focus and hides the page from assistive technology, as a dialog does; axe knows that
+        // of a dialog only, and takes the hidden page for one that can still be focused.
+        const skipped = name === 'Autres actions' ? ['aria-hidden-focus'] : []
+        const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).disableRules(skipped).analyze()
         expect(violations.map(({ id, nodes }) => `${name} ${id}: ${nodes.map(node => node.target.join(' ')).join(', ')}`)).toEqual([])
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
         if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${colorScheme}-${width}-${name ?? 'sheet'}.png`, fullPage: false })
         if (name) await page.keyboard.press('Escape')
         await expect(page.getByRole('dialog')).toHaveCount(0)
+        await expect(page.getByRole('menu')).toHaveCount(0)
       }
     }
   })

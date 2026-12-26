@@ -68,7 +68,7 @@ export const contactEntries: Entry[] = [
       { name: 'new contact', board: '.ub.pri', site: page => page.getByRole('button', { name: 'Nouveau contact' }) },
       { name: 'search', board: '#search', site: page => page.getByRole('searchbox') },
       { name: 'filter in use', board: '.flt.on', site: page => page.getByRole('button', { name: /^Tous/ }) },
-      { name: 'last filter', board: '.flt >> nth=5', site: page => page.getByRole('button', { name: /^Closes/ }) },
+      { name: 'last filter', board: '.flt >> nth=5', site: page => page.getByRole('button', { name: /^Terminées/ }) },
       { name: 'quick add', board: 'form.card', site: page => page.getByRole('form', { name: 'Ajout rapide' }) },
       { name: 'name field', board: 'form .in', site: page => page.getByRole('textbox', { name: 'Prénom et nom' }) },
       { name: 'source field', board: 'form .in >> nth=3', site: page => page.getByRole('textbox', { name: /^Source/ }) },

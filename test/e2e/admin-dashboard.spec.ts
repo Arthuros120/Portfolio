@@ -27,27 +27,33 @@ async function fill() {
   await database!.insert(applicationEvents).values({ applicationId: boards.applicationId(5), contactId: boards.contactId(5), type: 'interview', interviewFormat: 'video', happensAt: new Date('2099-01-06T10:00:00+01:00') })
 }
 
-test('leads to what waits, to each status and to a new application', async ({ page }) => {
+test('says what to do first, then the rest, and leads to each status and to a new application', async ({ page }) => {
   await fill()
   await enter(page, '/admin')
-  await page.getByRole('link', { name: 'Ouvrir : Ingénieur logiciel, Agence E' }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ingénieur logiciel')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bonjour Arthur')
+  const first = page.getByRole('region', { name: 'À faire en premier' })
+  await expect(first.getByRole('heading', { level: 2 })).toHaveText('Proposer un créneau')
+  await first.getByRole('link', { name: 'Chef de projet digital, Entreprise D' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chef de projet digital')
   await page.goBack()
-  await page.getByRole('link', { name: '4 Closes' }).click()
+  await expect(page.getByRole('heading', { name: /^Ensuite\s*3$/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Relancer : Chef de projet IT, Entreprise A' })).toBeVisible()
+  await page.getByRole('link', { name: 'Terminées 4' }).click()
   await expect(page).toHaveURL('/admin/candidatures?statut=closed')
-  await expect(page.getByRole('row')).toHaveCount(5)
+  await expect(page.getByRole('row')).toHaveCount(6)
   await page.goBack()
-  await expect(page.getByText(/^Entretien en visio le 06\/01 à \d\d:00, avec Dominique Leroy$/)).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Voir les huit fichiers' })).toHaveAttribute('href', '/admin/cv')
+  await expect(page.getByText(/^Entretien en visio le 06\/01 à \d\d:00$/)).toBeVisible()
+  await expect(page.getByRole('list', { name: 'En bref' }).getByRole('link', { name: /CV/ })).toHaveAttribute('href', '/admin/cv')
   await page.keyboard.press('c')
-  await expect(page).toHaveURL('/admin/candidatures#ajout')
-  await expect(page.getByRole('textbox', { name: 'Poste', exact: true })).toBeFocused()
+  await expect(page.getByRole('dialog', { name: 'Nouvelle candidature' }).getByRole('textbox', { name: 'Poste', exact: true })).toBeFocused()
 })
 
-test('says on the first day that nothing waits', async ({ page }) => {
+test('says on the first day that nothing waits, and offers to add an application', async ({ page }) => {
   await enter(page, '/admin')
-  await expect(page.getByText('Rien à relancer aujourd’hui.')).toBeVisible()
-  await expect(page.getByText(/^Aucune réponse à traiter/)).toBeVisible()
+  await expect(page.getByText('Tu es à jour.')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Rien ne t’attend aujourd’hui' })).toBeVisible()
+  await page.getByRole('main').getByRole('button', { name: 'Nouvelle candidature' }).last().click()
+  await expect(page.getByRole('dialog', { name: 'Nouvelle candidature' })).toBeVisible()
 })
 
 for (const colorScheme of ['light', 'dark'] as const) {
@@ -55,7 +61,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await fill()
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
     await enter(page, '/admin')
-    await expect(page.getByRole('heading', { name: 'À relancer' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Où en sont tes candidatures' })).toBeVisible()
     for (const width of [1280, 768, 320]) {
       await page.setViewportSize({ width, height: 800 })
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)

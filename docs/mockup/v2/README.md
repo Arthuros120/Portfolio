@@ -162,3 +162,18 @@ Arthur’s ask: a second, strong way to sign in (README decision 122). **`Connex
   nothing. The frames of the applications are simplified drawings, without logos: the real rendering is checked with
   the live link. No text was written for these boards: the home title and description are those of V1
   (issue #189, README decision 77, wording his to confirm), the others come from the content files.
+
+## Ergonomics of 2026-12-26
+
+Arthur’s asks of that day (README decision 121), drawn first as a clickable prototype he validated, then brought to the
+boards with the code, one part at a time:
+
+- **The list of the applications** (`AdminCandidatures`, `AdminCandidaturesMobile`, `AdminVide`): the quick-add line is
+  gone, “Nouvelle candidature” opens a dialog; the rows stand in groups by urgency, what is left to do comes right
+  after the job, the status is a button. “Closes” reads “Terminées”.
+- **The dashboard** (`AdminTableau`, `AdminSombre`, `AdminMobile`): “Bonjour Arthur” and one sentence that counts what
+  needs him; one thing to do first, framed, with the only primary button; then “Ensuite”, “À venir”, the statuses as
+  bars, and the quiet facts in one small line. The four panels are gone.
+- **The sheet of an application** (`AdminCandidature`, `AdminCandidatureMobile`, and under the dialog of `AdminErreur`):
+  the wave line is the status, with the boat above the step reached; one card says what to do next; “Historique”
+  comes first, then the documents and “L’annonce”; three buttons at the top, the third opens the other actions.

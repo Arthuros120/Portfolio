@@ -1,13 +1,28 @@
 <script setup lang="ts">
-// A word on a coloured ground, a status most of the time (mockup V2 `.chip`).
+// A word on a coloured ground, a status most of the time (mockup V2 `.chip`). As a button, it opens what changes it.
 withDefaults(defineProps<{
   label: string
   look?: 'blue' | 'yellow' | 'dark' | 'grey'
-}>(), { look: 'grey' })
+  /** What a click on it does, read aloud: it is then a button, with a small arrow. */
+  action?: string
+}>(), { look: 'grey', action: undefined })
+const emit = defineEmits<{ act: [] }>()
 </script>
 
 <template>
+  <button
+    v-if="action"
+    type="button"
+    class="chip chip--button"
+    :class="`chip--${look}`"
+    :aria-label="action"
+    @click="emit('act')"
+  >
+    {{ label }}
+    <AdminIcon name="chevron-down" />
+  </button>
   <span
+    v-else
     class="chip"
     :class="`chip--${look}`"
   >{{ label }}</span>
@@ -24,6 +39,20 @@ withDefaults(defineProps<{
   font-weight: 500;
   line-height: 1.25rem;
   white-space: nowrap;
+
+  &--button {
+    gap: 0.1875rem;
+    min-height: 1.75rem;
+
+    svg {
+      width: 0.8125rem;
+      height: 0.8125rem;
+    }
+
+    &:hover {
+      box-shadow: 0 0 0 2px var(--ui-border-accented);
+    }
+  }
 
   &--blue {
     background: var(--site-chip);

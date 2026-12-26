@@ -5,7 +5,7 @@ import type { Entry, Pair } from '../manifest'
 
 // The applications (Spec 28, issue 239), with the rows of the seed.
 
-/** The first page as the board draws it: seven applications, in the order of the seed. */
+/** The first page as the board draws it: seven applications, sorted as the list sorts them, the most pressing first. */
 const LIST = {
   next: 'next',
   counts: { 'to-prepare': 3, 'sent': 5, 'answered': 1, 'interview': 1, 'offer': 0, 'closed': 4 },
@@ -14,8 +14,8 @@ const LIST = {
     const person = boardContacts.find(({ id }) => id === main?.contactId)
     return {
       ...application,
-      // The board writes one late action without “depuis le”, which would take a second line on a phone.
-      nextAction: application.nextAction === 'Dernière relance' ? 'Relancer' : application.nextAction,
+      // An answer is to be given the day it is noted: the board shows it among what presses.
+      nextActionAt: application.status === 'answered' ? '2026-12-21T00:00:00+01:00' : application.nextActionAt,
       contact: person ? `${person.firstName} ${person.lastName}` : null,
       followUps: boardMails.filter(({ applicationId, template }) => applicationId === application.id && template === 'follow-up').length,
     }
@@ -24,13 +24,6 @@ const LIST = {
 
 /** The same with nothing in it. */
 const EMPTY: ApplicationList = { rows: [], next: null, counts: { 'to-prepare': 0, 'sent': 0, 'answered': 0, 'interview': 0, 'offer': 0, 'closed': 0 } }
-
-const quickAddPairs: Pair[] = [
-  { name: 'quick add', board: 'form.card', site: page => page.getByRole('form', { name: 'Ajout rapide' }) },
-  { name: 'job field', board: 'form .in', site: page => page.getByRole('textbox', { name: 'Poste', exact: true }) },
-  { name: 'address field', board: 'form .in[type=url]', site: page => page.getByRole('textbox', { name: 'Adresse de l’offre' }) },
-  { name: 'add', board: 'form .ub', site: page => page.getByRole('button', { name: 'Ajouter' }) },
-]
 
 const newPair: Pair = { name: 'new application', board: '.ub.pri', site: page => page.getByRole('button', { name: 'Nouvelle candidature' }) }
 
@@ -62,31 +55,38 @@ const SHEET_PATH = `applications/${applicationId(1)}`
 
 const sheetPairs: Pair[] = [
   { name: 'way back', board: '.lead2 a', site: page => page.getByRole('main').getByRole('link', { name: 'Candidatures' }) },
-  { name: 'status', board: '.lead2 .chip', site: page => page.getByRole('main').getByText('Envoyée', { exact: true }) },
-  { name: 'mark', board: '.ub:text("Marquer")', site: page => page.getByRole('button', { name: 'Marquer…' }) },
-  { name: 'interview', board: '.ub:text("Entretien")', site: page => page.getByRole('button', { name: 'Entretien' }) },
-  { name: 'remove', board: '.ub:text("Supprimer")', site: page => page.getByRole('button', { name: 'Supprimer' }) },
-  { name: 'offer', board: '.pn >> nth=0', site: panel('L’offre') },
-  { name: 'panel title', board: '.pn h2', site: page => page.getByRole('heading', { name: 'L’offre' }) },
-  { name: 'label', board: '.dl dt', site: page => page.getByRole('term') },
-  { name: 'value', board: '.dl dd', site: page => page.getByRole('definition') },
-  { name: 'address', board: '.dl a >> nth=0', site: page => page.getByRole('link', { name: /carrieres/ }) },
-  { name: 'reread', board: '.dl a >> nth=1', site: page => page.getByRole('button', { name: 'Relire' }),
-    // A button on the site, a link on the board: the same text at the same place.
-    ignored: ['height', 'y'] },
-  { name: 'next action', board: '.dl dd >> nth=6', site: page => page.getByRole('definition').nth(6) },
-  { name: 'notes', board: '#notes', site: page => page.getByRole('textbox', { name: 'Notes' }) },
+  { name: 'position', board: '.lead2 b', site: page => page.getByText('Entreprise A, Nantes, CDI') },
+  { name: 'write', board: '.ub:text("Écrire")', site: page => page.getByRole('main').getByRole('link', { name: /^Écrire/ }) },
+  { name: 'letter button', board: '.ub:text("Lettre")', site: page => page.getByRole('main').getByRole('button', { name: /^Lettre/ }) },
+  { name: 'other actions', board: '.ub.dots', site: page => page.getByRole('button', { name: 'Autres actions' }) },
+  { name: 'crossing', board: '.cross', site: page => page.locator('.crossing') },
+  { name: 'boat', board: '.cross .bt', site: page => page.locator('.crossing__boat') },
+  { name: 'statuses', board: '.cross ol', site: page => page.getByRole('list', { name: 'Statut de la candidature' }) },
+  { name: 'status', board: '.cross button', site: page => page.getByRole('list', { name: 'Statut de la candidature' }).getByRole('button') },
+  { name: 'status reached', board: '.cross [aria-current] button', site: page => page.getByRole('button', { name: 'Statut actuel : Envoyée' }) },
+  { name: 'next', board: '.first', site: page => page.getByRole('region', { name: 'À faire maintenant' }) },
+  { name: 'next title', board: '.first h2', site: page => page.getByRole('heading', { name: 'Relancer Camille Martin' }) },
+  { name: 'next why', board: '.first .late', site: page => page.getByText('Envoyée il y a 13 jours, toujours sans réponse.') },
+  { name: 'answered', board: '.first .ub.out', site: page => page.getByRole('button', { name: 'J’ai eu une réponse' }) },
+  { name: 'follow up', board: '.first .ub.pri', site: page => page.getByRole('link', { name: 'Préparer la relance' }) },
+  { name: 'trail', board: '.pn >> nth=0', site: panel('Historique') },
+  { name: 'panel title', board: '.pn h2', site: page => page.getByRole('heading', { name: 'Historique' }) },
+  { name: 'letter link', board: '.tl li >> nth=0 >> a', site: page => page.getByRole('listitem').getByRole('link', { name: 'Ouvrir la lettre' }) },
+  { name: 'sent mail', board: '.tl li >> nth=1 >> a', site: page => page.getByRole('link', { name: /^Revoir l’e-mail/ }) },
+  { name: 'step', board: '.tl li >> nth=2 >> b', site: page => page.getByText('Annonce repérée') },
+  { name: 'step text', board: '.tl li >> nth=2 >> small', site: page => page.getByText(/candidature créée/) },
   { name: 'sending', board: '.pn >> nth=1', site: panel('Envoi et documents') },
   { name: 'CV', board: '.pn >> nth=1 >> dd >> nth=1', site: page => panel('Envoi et documents')(page).getByRole('definition').nth(1) },
-  { name: 'person', board: '.dl a >> nth=3', site: page => page.getByRole('link', { name: 'Camille Martin' }) },
-  { name: 'trail', board: '.pn >> nth=2', site: panel('Étapes') },
-  { name: 'proposal', board: '.tl li >> nth=0', site: page => page.getByRole('main').getByRole('listitem').first() },
-  { name: 'proposal button', board: '.tl .ub', site: page => page.getByRole('link', { name: 'Préparer la relance' }) },
-  { name: 'letter button', board: '.ub.pri + .ub', site: page => page.getByRole('main').getByRole('button', { name: 'Lettre', exact: true }) },
-  { name: 'letter link', board: '.tl li >> nth=1 >> a', site: page => page.getByRole('listitem').getByRole('link', { name: 'Ouvrir la lettre' }) },
-  { name: 'sent mail', board: '.tl li >> nth=2 >> a', site: page => page.getByRole('link', { name: /^Revoir l’e-mail/ }) },
-  { name: 'step', board: '.tl li >> nth=3 >> b', site: page => page.getByText('Offre repérée') },
-  { name: 'step text', board: '.tl li >> nth=3 >> small', site: page => page.getByText(/candidature créée/) },
+  { name: 'person', board: '.pn >> nth=1 >> .dl a >> nth=1', site: page => page.getByRole('link', { name: 'Camille Martin' }) },
+  { name: 'offer', board: '.pn >> nth=2', site: panel('L’annonce') },
+  { name: 'label', board: '.dl dt', site: page => page.getByRole('term') },
+  { name: 'value', board: '.dl dd', site: page => page.getByRole('definition') },
+  { name: 'address', board: '.pn >> nth=2 >> .dl a >> nth=0', site: page => page.getByRole('link', { name: /carrieres/ }) },
+  { name: 'reread', board: '.pn >> nth=2 >> .dl a >> nth=1', site: page => page.getByRole('button', { name: 'Relire' }),
+    // A button on the site, a link on the board: the same text at the same place.
+    ignored: ['height', 'y'] },
+  { name: 'next action', board: '.pn >> nth=2 >> dd >> nth=6', site: page => panel('L’annonce')(page).getByRole('definition').nth(6) },
+  { name: 'notes', board: '#notes', site: page => page.getByRole('textbox', { name: 'Notes' }) },
 ]
 
 /** The screens of the applications. */
@@ -94,16 +94,21 @@ export const applicationEntries: Entry[] = [
   {
     board: 'AdminCandidatures', url: '/admin/candidatures', theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, applications: LIST }), masks: [NOTE], maxDifference: 0.01,
     pairs: [
-      ...shellPairs, newPair, ...toolPairs, ...quickAddPairs,
+      ...shellPairs, newPair, ...toolPairs,
       { name: 'list', board: '.tb', site: page => page.getByRole('table') },
-      { name: 'column title', board: '.tb th', site: page => page.getByRole('columnheader') },
+      { name: 'column title', board: '.tb thead th', site: page => page.getByRole('columnheader') },
+      { name: 'group', board: '.tb .gh th', site: page => page.getByRole('rowheader', { name: /^À faire maintenant/ }) },
+      { name: 'last group', board: '.tb tbody:last-child .gh th', site: page => page.getByRole('rowheader', { name: /^Terminées/ }) },
       { name: 'job', board: '.tb td b', site: page => page.getByText('Chef de projet IT', { exact: true }) },
       { name: 'company', board: '.tb td small', site: page => page.getByText('Entreprise A · Nantes · CDI') },
-      { name: 'sent', board: '.tb .chip.b', site: page => page.getByRole('cell', { name: 'Envoyée' }).locator('span') },
-      { name: 'answered', board: '.tb .chip.y', site: page => page.getByRole('cell', { name: 'Réponse reçue' }).locator('span') },
-      { name: 'interview', board: '.tb .chip.k', site: page => page.getByRole('cell', { name: 'Entretien' }).locator('span') },
-      { name: 'to prepare', board: '.tb .chip.g', site: page => page.getByRole('cell', { name: 'À préparer' }).locator('span') },
-      { name: 'last row', board: '.tb tr:last-child td', site: page => page.getByRole('row').last().getByRole('cell') },
+      { name: 'late action', board: '.tb .late', site: page => page.getByText('Relancer', { exact: true }).first() },
+      { name: 'since', board: '.tb td:nth-child(2) small', site: page => page.getByText('depuis le 15/12') },
+      { name: 'sent', board: '.tb .chip.b', site: page => page.getByRole('button', { name: /^Statut de Chef de projet IT/ }) },
+      { name: 'answered', board: '.tb .chip.y', site: page => page.getByRole('button', { name: /Réponse reçue\. Changer$/ }) },
+      { name: 'interview', board: '.tb .chip.k', site: page => page.getByRole('button', { name: /Entretien\. Changer$/ }) },
+      { name: 'to prepare', board: '.tb .chip.g', site: page => page.getByRole('button', { name: /À préparer\. Changer$/ }) },
+      { name: 'sent on', board: '.tb td:nth-child(4)', site: page => page.getByRole('cell', { name: /^08\/12/ }) },
+      { name: 'last row', board: '.tb tbody:last-child tr:last-child td', site: page => page.getByRole('row').last().getByRole('cell') },
       { name: 'open', board: '.tb .ub', site: page => page.getByRole('link', { name: 'Ouvrir la candidature Chef de projet IT' }),
         // Its column starts where the texts of the others end, so it moves with the font of the machine.
         ignored: ['x'] },
@@ -113,24 +118,24 @@ export const applicationEntries: Entry[] = [
   {
     board: 'AdminCandidaturesMobile', url: '/admin/candidatures', theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, applications: LIST }), masks: [NOTE], maxDifference: 0.01,
     pairs: [
-      newPair, ...toolPairs, ...quickAddPairs,
+      newPair, ...toolPairs,
       { name: 'card', board: '.it', site: page => page.getByRole('main').getByRole('listitem').getByRole('link') },
       { name: 'job', board: '.it b', site: page => page.getByText('Chef de projet IT', { exact: true }), ignored: ['width'] },
       { name: 'company', board: '.it small', site: page => page.getByText('Entreprise A · Nantes · CDI'), ignored: ['width'] },
-      { name: 'label', board: '.it dt', site: page => page.getByRole('term') },
-      { name: 'value', board: '.it dd', site: page => page.getByRole('definition') },
-      { name: 'last card', board: '.lst li:last-child .it', site: page => page.getByRole('main').getByRole('listitem').getByRole('link').last() },
-      { name: 'quick add title', board: '.qa h2', site: page => page.getByRole('heading', { name: 'Ajout rapide' }) },
+      { name: 'group', board: '.gp', site: page => page.getByRole('heading', { name: /^À faire maintenant/ }) },
+      { name: 'action', board: '.it .ln', site: page => page.locator('.card__line').first() },
+      { name: 'last card', board: '.gps ul:last-child .it', site: page => page.getByRole('main').getByRole('listitem').getByRole('link').last() },
       ...endPairs,
     ],
   },
   {
     board: 'AdminVide', url: '/admin/candidatures', theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, menu: { applications: 0, contacts: 0, letters: 0 }, applications: EMPTY }), masks: [NOTE], maxDifference: 0.01,
     pairs: [
-      ...shellPairs, newPair, ...quickAddPairs,
+      ...shellPairs, newPair,
       { name: 'empty list', board: '.emp', site: page => page.getByRole('main').locator('section') },
       { name: 'empty title', board: '.emp h2', site: page => page.getByRole('heading', { name: 'Aucune candidature pour l’instant' }) },
       { name: 'empty text', board: '.emp p', site: page => page.getByText('Ajoute la première') },
+      { name: 'first one', board: '.emp .ub', site: page => page.getByRole('button', { name: 'Ajouter une candidature' }) },
     ],
   },
   {
@@ -139,7 +144,7 @@ export const applicationEntries: Entry[] = [
   },
   {
     board: 'AdminCandidatureMobile', url: `/admin/candidatures/${applicationId(1)}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [SHEET_PATH]: SHEET }), masks: [NOTE],
-    pairs: [{ name: 'title', board: 'h1', site: page => page.getByRole('heading', { level: 1 }) }, ...sheetPairs], maxDifference: 0.01,
+    pairs: [{ name: 'title', board: 'h1', site: page => page.getByRole('heading', { level: 1 }) }, { name: 'status name', board: '.cross .now', site: page => page.locator('.crossing__now') }, ...sheetPairs], maxDifference: 0.01,
   },
   {
     // The session ends while he types: the notes keep their text under the dialog.
