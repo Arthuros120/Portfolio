@@ -76,14 +76,19 @@ const shapes = computed(() => INTEREST_ART[props.name])
 }
 
 // Nothing moves by itself: the card's hover or focus lifts the object and rocks the boat (Spec 08).
-:global(.interest-card:hover) .interest-art__object,
-:global(.interest-card:focus-within) .interest-art__object {
+.interest-card:hover .interest-art__object,
+.interest-card:focus-within .interest-art__object {
   transform: translateY(-4px);
 }
 
-:global(.interest-card:hover) .interest-art__rock,
-:global(.interest-card:focus-within) .interest-art__rock {
+.interest-card:hover .interest-art__rock,
+.interest-card:focus-within .interest-art__rock {
   animation: interest-rock 2.2s ease-in-out infinite;
+}
+
+// A card keeps the focus when it is scrolled away: the boat then waits (issue 230).
+.about__cards[data-away="true"] .interest-art__rock {
+  animation-play-state: paused;
 }
 
 // Reduced motion (the system's or the accessibility panel's): the object stays still.
@@ -95,8 +100,8 @@ const shapes = computed(() => INTEREST_ART[props.name])
   }
 }
 
-:global(html.reduce-motion) .interest-art__object,
-:global(html.reduce-motion) .interest-art__rock {
+html.reduce-motion .interest-art__object,
+html.reduce-motion .interest-art__rock {
   transform: none !important;
   animation: none !important;
 }

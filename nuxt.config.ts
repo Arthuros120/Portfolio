@@ -5,6 +5,7 @@ import { inlineScripts } from './config/inlineScripts'
 import { privateAreaRules } from './config/privateArea'
 import { security } from './config/security'
 import { OG_IMAGE, SITE_URL } from './shared/seo'
+import { CARD_PATH, siteLinkFrom } from './shared/visitOrigins'
 
 export default defineNuxtConfig({
   // The site's own modules, in modules/, are added by Nuxt after these.
@@ -19,7 +20,8 @@ export default defineNuxtConfig({
       adminOrigin: 'http://localhost:3000',
       // Safari keeps no Secure cookie from http://localhost, and the prefix `__Host-` asks for one (WebKit bug 232088).
       session: { name: 'development-session', cookie: { secure: false } },
-      mail: { from: 'bonjour@site.example', folder: '.mails' },
+      // Mailpit, of compose.yaml: the e-mails are read on http://localhost:8025 and never leave.
+      mail: { from: 'bonjour@site.example', host: 'localhost', port: 1025, password: 'development' },
     },
   },
   // The screens of the private area are not routes of their own: app/pages/admin.vue finds them, so that the public
@@ -61,8 +63,8 @@ export default defineNuxtConfig({
     // The only origin the private area answers under; the passkeys are bound to its domain.
     adminOrigin: SITE_URL,
     // The mailbox the e-mails leave from (Spec 22): NUXT_MAIL_FROM, its address and its user name, NUXT_MAIL_HOST and
-    // NUXT_MAIL_PASSWORD, a secret. With NUXT_MAIL_FOLDER they are written in that folder and never leave: development and
-    // tests. Without either, nothing is sent.
+    // NUXT_MAIL_PASSWORD, a secret. With NUXT_MAIL_FOLDER they are written in that folder and never leave: tests.
+    // Without either, nothing is sent.
     mail: { from: '', folder: '', host: '', port: 465, password: '' },
     // The provider of the first draft of a letter (Spec 26): NUXT_ANTHROPIC_API_KEY, a secret without which the feature is not
     // there, and NUXT_ANTHROPIC_MODEL to change the model.
@@ -79,6 +81,9 @@ export default defineNuxtConfig({
     '/en': { sitemap: { lastmod: contentLastChange() } },
     '/mentions-legales': { robots: false },
     '/en/legal-notice': { robots: false },
+    // The QR code of the printed business card (Spec 17); a temporary redirect, so that its tag may change one day. The
+    // address has no host: staging stays on staging.
+    [CARD_PATH]: { redirect: { to: siteLinkFrom('card').replace(SITE_URL, ''), statusCode: 302 } },
     // The files behind the link previews (Spec 29): the pages are served at the address of the link, not there.
     '/_previews/**': { robots: false },
     // Cache rules of the node server (Spec 15, decision 53): hashed build files never change; pages, robots and
@@ -196,6 +201,7 @@ export default defineNuxtConfig({
     host: 'https://gateway.umami.is',
     // Views and events are sent by app/plugins/analytics.client.ts, which honours Do Not Track.
     autoTrack: false,
+    // Only the origin of a visit is kept, by the same plugin.
     excludeQueryParams: true,
   },
 })

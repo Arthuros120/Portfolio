@@ -166,6 +166,7 @@ WORDS = {
     'en': dict(line=('From gathering needs', 'to going live'), job=ROLE['en'], place=f"{ROLE['en']} in {PROFILE['location']['en']}"),
 }
 SITE = 'arthurhamelin.fr'
+CARD_PATH = '/c'  # CARD_PATH of shared/visitOrigins.ts: redirects to the home page and tells Umami the visit comes from the card
 EMAIL = 'arthur.hamelin12@icloud.com'
 LINKEDIN = 'linkedin.com/in/arthur-hamelin'
 
@@ -284,7 +285,7 @@ def card_back(theme, phone=''):
     contacts = ''.join(text(line, 31.7, 79.8 + 18 * index, 11.64, theme['ink'], font=FIGTREE) for index, line in enumerate(lines))
     tower = re.sub('<linearGradient.*?</linearGradient><path.*?/>', '', lighthouse(theme, 224, 167, .7))  # its usual beam gives way to the cone
     sky = (dots((24, 28, 1), (172, 24, 1.4), (206, 40, .8), (196, 76, 1), (20, 150, .8), (338, 150, 1), (262, 150, .8), (150, 150, .8))
-           + isle(theme, 156, 175, 170, 22, 'i1', True) + spotlight(224, 109.25, 288, 75, 51) + tower + qr_code(f'https://{SITE}', 256, 43, 64)
+           + isle(theme, 156, 175, 170, 22, 'i1', True) + spotlight(224, 109.25, 288, 75, 51) + tower + qr_code(f'https://{SITE}{CARD_PATH}', 256, 43, 64)
            + text(SITE, 31.7, 51.7, 20.1, theme['ink']) + contacts + text('Nantes, France', 31.7, 79.8 + 18 * len(lines), 11.64, theme['soft'], font=FIGTREE))
     return scene(theme, sky=sky, afloat={1: boat(theme, 140, 198, .4, tilt=-2)}, **CARD)
 
@@ -333,7 +334,9 @@ save('carte/carte-de-visite', both_sides(front, back))
 def signature(lang):
     """The signature of an e-mail, for a table layout that every mail app reads; no picture, which many of them block."""
     words = WORDS[lang]
-    links = f'<a href="https://{SITE}" style="color:#0069a8;text-decoration:none">{SITE}</a> &nbsp;·&nbsp; <a href="https://www.{LINKEDIN}" style="color:#0069a8;text-decoration:none">LinkedIn</a>'
+    # The tag Umami counts (Spec 17), the same in every e-mail; the text version keeps the bare address.
+    tag = '?utm_source=signature&amp;utm_medium=email&amp;utm_campaign=profile'
+    links = f'<a href="https://{SITE}/{tag}" style="color:#0069a8;text-decoration:none">{SITE}</a> &nbsp;·&nbsp; <a href="https://www.{LINKEDIN}" style="color:#0069a8;text-decoration:none">LinkedIn</a>'
     return (f'<table cellpadding="0" cellspacing="0" border="0" style="max-width:600px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;color:#314158"><tr>'
             f'<td style="padding:2px 0 2px 14px;border-left:3px solid #00a6f4"><strong style="font-size:16px;color:#0f172b">Arthur Hamelin</strong><br>{words["place"]}<br>{links}</td></tr></table>\n')
 

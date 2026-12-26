@@ -3,6 +3,7 @@ import { bracketPieces, letterDay, letterPlaceAndDate, letterWords, printedParag
 import type { LetterDraft, LetterSender } from '#shared/admin/letterRows'
 import { LETTER_PARTS } from '#shared/admin/vocabulary'
 import { SITE_URL } from '#shared/seo'
+import { siteLinkFrom } from '#shared/visitOrigins'
 import Band from '~/assets/svg/cv/letter-band.svg'
 
 // The page of a cover letter (Spec 26; mockup V2 boards LettreSite, LettreSobre and LettreAnglais), on the sheet of the
@@ -79,13 +80,13 @@ onMounted(() => watch(props, measure, { immediate: true, deep: true }))
           v-if="isSite"
           class="letter__sender"
         >
-          {{ sender.city }} · <a :href="`mailto:${sender.email}`">{{ sender.email }}</a> · <a :href="SITE_URL">{{ SITE_URL.replace('https://', '') }}</a>
+          {{ sender.city }} · <a :href="`mailto:${sender.email}`">{{ sender.email }}</a> · <a :href="siteLinkFrom('letter')">{{ SITE_URL.replace('https://', '') }}</a>
         </p>
         <template v-else>
           <h1>{{ sender.name }}</h1>
           <p><b>{{ sender.role }}</b></p>
           <p>{{ sender.city }}, {{ words.country }} · <a :href="`mailto:${sender.email}`">{{ sender.email }}</a></p>
-          <p><a :href="SITE_URL">{{ SITE_URL }}</a></p>
+          <p><a :href="siteLinkFrom('letter')">{{ SITE_URL }}</a></p>
         </template>
         <p class="letter__recipient">
           <span
@@ -131,7 +132,7 @@ onMounted(() => watch(props, measure, { immediate: true, deep: true }))
       v-if="isSite"
       class="letter__foot"
     >
-      <a :href="SITE_URL">{{ SITE_URL.replace('https://', '') }}</a>
+      <a :href="siteLinkFrom('letter')">{{ SITE_URL.replace('https://', '') }}</a>
       <span>{{ words.foot.replace('{date}', letterDay(date, letter.language)) }}</span>
     </p>
   </CvSheet>

@@ -3,6 +3,7 @@ import { blocksOf, CV_SECTIONS, groupBlocks, headingOf, type CvBlock } from '#sh
 import { longDate, type CvDocument } from '#shared/cv/buildCv'
 import { cvWords, fill } from '#shared/cv/words'
 import { SITE_URL } from '#shared/seo'
+import { siteLinkFrom } from '#shared/visitOrigins'
 
 // A whole CV, sheet by sheet (Spec 23). Only the browser knows how tall a text is, so the sheets are filled there, block
 // by block: what does not fit goes to the next one, except on a one-page file, which says by how much it overflows.
@@ -146,7 +147,7 @@ onMounted(() => watch(() => props.document, fillSheets, { immediate: true }))
         v-if="look === 'site'"
         class="cv-foot"
       >
-        <a :href="SITE_URL">{{ SITE_URL.replace('https://', '') }}</a>
+        <a :href="siteLinkFrom('cv')">{{ SITE_URL.replace('https://', '') }}</a>
         <span v-if="onePage">{{ fill(words.updated, { date: longDate(document.builtOn, document.locale) }) }}</span>
         <span v-else>{{ document.name }} · {{ index + 1 }} / {{ drawn.length }}</span>
       </p>

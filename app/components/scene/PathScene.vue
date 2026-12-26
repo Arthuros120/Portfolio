@@ -30,6 +30,7 @@ const minimap = useTemplateRef<{ $el: HTMLElement, moveBoat: (progress: number) 
 let motion: SceneMotion = { portShift: 0, portPresence: 1, progress: 0 }
 const timeline = computed(() => computeTimeline(props.stops))
 const { reduced } = useA11y()
+const away = useOutOfView(root)
 const { status, drawn, sailTo, wind, windAt } = useSceneEngine(canvas, {
   stops: () => props.stops,
   reduced,
@@ -76,6 +77,7 @@ const ceiling = computed(() => (status.value.speakers ? Math.max(textZone.value?
 
 // Step changes are announced once the boat has arrived (Spec 04): a polite live region, never the canvas.
 const announcement = computed(() => {
+  if (!drawn.value) return t('scene.loading')
   if (status.value.busy) return ''
   const stop = props.stops[status.value.position]
   if (!stop || stop.kind === 'start') return t('scene.atPort')
@@ -136,6 +138,7 @@ function raiseWind(event: MouseEvent) {
       :data-position="status.position"
       :data-busy="status.busy"
       :data-drawn="drawn"
+      :data-away="away"
       tabindex="-1"
     >
       <canvas
@@ -143,6 +146,9 @@ function raiseWind(event: MouseEvent) {
         class="path-scene__canvas"
         aria-hidden="true"
       />
+      <Transition name="path-scene-still">
+        <SceneStill v-if="!drawn" />
+      </Transition>
       <div
         ref="textZone"
         class="path-scene__text-zone"
@@ -166,14 +172,19 @@ function raiseWind(event: MouseEvent) {
         <div class="path-scene__identity">
           <slot />
         </div>
-        <p class="path-scene__sail">
+        <!-- A pale pill until the engine can sail (Spec 24). -->
+        <p
+          class="path-scene__sail"
+          :class="{ 'path-scene__sail--waiting': !drawn }"
+          :inert="!drawn"
+        >
           <UButton
             ref="sail"
             size="xl"
             icon="i-lucide-sailboat"
             :label="t('hero.sail')"
             class="path-scene__sail-button"
-            :class="{ 'path-scene__sail-button--invite': !status.used && !reduced }"
+            :class="{ 'path-scene__sail-button--invite': drawn && !status.used && !reduced }"
             @click="wind(1)"
           />
         </p>

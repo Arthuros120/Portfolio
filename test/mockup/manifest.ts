@@ -9,7 +9,7 @@ import { mailEntries } from './mails'
 import { dashboardEntries } from './admin/dashboard'
 import { resourceEntries } from './admin/resources'
 import type { Property } from './measure'
-import { home } from './entries/home'
+import { home, loading } from './entries/home'
 import { objection } from './entries/objection'
 import { pages } from './entries/pages'
 import { scrollbar } from './entries/scrollbar'
@@ -70,4 +70,4 @@ export interface Entry {
 }
 
 /** Every screen compared with its board. The boards without an entry are reported by `coverage.spec.ts`. */
-export const manifest: Entry[] = [...pages, ...objection, ...home, ...windows, ...scrollbar, ...adminEntries, ...cvEntries, ...applicationEntries, ...contactEntries, ...letterEntries, ...dashboardEntries, ...resourceEntries, ...composerEntries, ...mailEntries]
+export const manifest: Entry[] = [...pages, ...objection, ...home, ...loading, ...windows, ...scrollbar, ...adminEntries, ...cvEntries, ...applicationEntries, ...contactEntries, ...letterEntries, ...dashboardEntries, ...resourceEntries, ...composerEntries, ...mailEntries]

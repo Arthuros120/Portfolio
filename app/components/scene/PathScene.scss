@@ -86,58 +86,18 @@
   // Sky and sea before the first frame.
   background: linear-gradient(var(--scene-day-sky-1), var(--scene-day-sky-3) 60%, var(--scene-day-sea-1) 60%, var(--scene-day-sea-5));
 
-  :global(.dark) & {
+  .dark & {
     background: linear-gradient(var(--scene-night-sky-1), var(--scene-night-sky-3) 60%, var(--scene-night-sea-1) 60%, var(--scene-night-sea-5));
   }
-
-  // Skeleton of the sea while the scene's code loads (Arthur, 2026-12-21): two rolling crests at the waterline that
-  // breathe, drawn by a pseudo-element so the first HTML gains no node (EcoIndex, issue 146). Gone with the first frame.
-  &::before {
-    --crest: var(--scene-day-sea-3);
-
-    position: absolute;
-    inset: calc(60% + 0.75rem) 0 0;
-    background: var(--crest);
-    content: "";
-    pointer-events: none;
-    animation: scene-skeleton 1.2s ease-in-out infinite alternate, scene-roll 2.4s linear infinite;
-    // One crest line every 2.5rem, as the rows of waves of the drawn sea.
-    mask: var(--site-wave-mask) 0 0 / 50px 2.5rem repeat;
-
-    :global(.dark) & {
-      --crest: var(--scene-night-sea-3);
-    }
-  }
-
-  &[data-drawn="true"]::before {
-    display: none;
-  }
 }
 
-@keyframes scene-skeleton {
-  from {
-    opacity: 0.9;
-  }
-
-  to {
-    opacity: 0.4;
-  }
+// The still scene leaves in a short fade (Spec 24): the canvas is already behind it, its boat at the same place.
+.path-scene-still-leave-active {
+  transition: opacity 0.15s ease-in;
 }
 
-@keyframes scene-roll {
-  to {
-    mask-position: 50px 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .path-scene::before {
-    animation: none;
-  }
-}
-
-:global(html.reduce-motion) .path-scene::before {
-  animation: none;
+.path-scene-still-leave-to {
+  opacity: 0;
 }
 
 .path-scene__canvas,
@@ -198,10 +158,23 @@
 // Spec 04: centred between the bottom of the moored boat and the bottom of the hero, at every size.
 .path-scene__sail {
   position: absolute;
-  top: calc((var(--boat-bottom, 70%) + 100%) / 2);
+  // Until the engine has measured the boat, its hull ends a little under the waterline of layout.ts.
+  top: calc((var(--boat-bottom, calc(var(--picture-top) + (100% - var(--picture-top)) * 0.62 + 0.75rem)) + 100%) / 2);
   left: 50%;
   margin: 0;
   transform: translate(-50%, -50%);
+
+  // The place of the button, in its final size, without its words.
+  &--waiting :deep(.path-scene__sail-button) {
+    background: var(--ui-bg);
+    color: transparent;
+    opacity: 0.75;
+  }
+
+  // Without JavaScript it would never work.
+  @media (scripting: none) {
+    display: none;
+  }
 }
 
 .path-scene__sail-button {
@@ -214,6 +187,11 @@
   &--invite {
     animation: path-scene-invite 3s ease-in-out 1s infinite;
   }
+}
+
+// Out of view, the endless loops of the scene's controls wait (issue 230); the canvas does the same in the engine.
+.path-scene[data-away="true"] .path-scene__sail-button {
+  animation-play-state: paused;
 }
 
 @keyframes path-scene-invite {
