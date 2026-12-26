@@ -1,7 +1,7 @@
 import { applicationId, boardMails, contactId } from '../../../server/database/boardData'
 import type { Page } from '@playwright/test'
 import type { Composer, MailPreview } from '../../../shared/admin/mails'
-import { answerWith, NOTE, SESSION, shellPairs, TODAY } from '../admin'
+import { answerWith, NOTE, SESSION, shellPairs, tabPairs, TODAY } from '../admin'
 import type { Entry, Pair } from '../manifest'
 
 // Writing an e-mail (Spec 22, issue 250), with the first contact of the seed.
@@ -101,5 +101,5 @@ export const composerEntries: Entry[] = [
       { name: 'cancel', board: 'dialog .ub.out', site: page => page.getByRole('button', { name: 'Annuler' }) },
     ],
   },
-  { ...common, board: 'AdminMailMobile', pairs: phonePairs },
+  { ...common, board: 'AdminMailMobile', pairs: [...tabPairs, ...phonePairs] },
 ]

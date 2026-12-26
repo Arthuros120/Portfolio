@@ -124,8 +124,8 @@ const area: Entry = {
   act: page => page.locator('.cv[data-state=ready]').nth(3).waitFor(),
   pairs: [
     ...shellPairs,
-    { name: 'current entry', board: '.sb nav .cur', site: page => page.getByRole('navigation').locator('[aria-current]') },
-    { name: 'count', board: '.sb nav .cur .n', site: page => page.getByRole('navigation').locator('[aria-current] span').last() },
+    { name: 'current entry', board: '.sb nav .cur', site: page => page.locator('#admin-menu [aria-current]') },
+    { name: 'count', board: '.sb nav .cur .n', site: page => page.locator('#admin-menu [aria-current] span').last() },
     { name: 'languages', board: '.seg', site: page => page.getByRole('group', { name: 'Langue des CV' }) },
     { name: 'chosen language', board: '.seg .on', site: page => page.getByRole('button', { name: 'Français' }) },
     { name: 'other language', board: '.seg button:last-child', site: page => page.getByRole('button', { name: 'English' }) },

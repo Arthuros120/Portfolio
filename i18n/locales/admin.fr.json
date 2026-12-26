@@ -19,7 +19,20 @@
       "letters": "Lettres",
       "cvs": "CV",
       "resources": "Ressources",
-      "security": "Sécurité"
+      "security": "Sécurité",
+      "more": "Plus",
+      "tabsLabel": "Navigation",
+      "groups": {
+        "tracking": "Suivi",
+        "documents": "Documents",
+        "settings": "Réglages"
+      },
+      "tabs": {
+        "dashboard": "Accueil",
+        "applications": "Candidatures",
+        "contacts": "Contacts",
+        "letters": "Lettres"
+      }
     },
     "session": {
       "openOn": "Session ouverte sur ce {device}.",

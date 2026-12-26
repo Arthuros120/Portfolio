@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 import { boardApplications, boardContacts, boardLetterBlocks, boardLetters } from '../../../server/database/boardData'
 import type { LetterBlock, LetterList, OpenedLetter } from '../../../shared/admin/letterRows'
-import { answerWith, NOTE, panel, SESSION, shellPairs, TODAY } from '../admin'
+import { answerWith, NOTE, panel, SESSION, shellPairs, tabPairs, TODAY } from '../admin'
 import content from '../../server/mailContent'
 import type { Entry, Pair } from '../manifest'
 
@@ -211,7 +211,7 @@ letterEntries.push(
   },
   {
     board: 'AdminLettreMobile', url: `/admin/lettres/${OPENED.id}`, theme: 'light', date: TODAY, prepare: answerWith({ ...SESSION, [PATH]: OPENED }), masks: [NOTE], maxDifference: 0.05,
-    pairs: [...editorPairs, { name: 'checks', board: 'section[aria-label=Contrôles]', site: page => page.getByRole('region', { name: 'Contrôles' }) }, DRAFT],
+    pairs: [...tabPairs, ...editorPairs, { name: 'checks', board: 'section[aria-label=Contrôles]', site: page => page.getByRole('region', { name: 'Contrôles' }) }, DRAFT],
   },
   pageEntry('LettreSite', OPENED, sitePairs),
   pageEntry('LettreAnglais', ENGLISH, sitePairs),

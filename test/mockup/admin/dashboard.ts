@@ -1,6 +1,6 @@
 import { boardApplications } from '../../../server/database/boardData'
 import type { Dashboard } from '../../../shared/admin/dashboard'
-import { answerWith, NOTE, SESSION, shellPairs, TODAY } from '../admin'
+import { answerWith, NOTE, SESSION, shellPairs, tabPairs, TODAY } from '../admin'
 import type { Entry, Pair } from '../manifest'
 
 // The dashboard (Spec 28, issue 242), with the rows of the seed.
@@ -64,5 +64,5 @@ const common = { url: '/admin', date: TODAY, prepare: answerWith({ ...SESSION, d
 export const dashboardEntries: Entry[] = [
   { ...common, board: 'AdminTableau', theme: 'light', pairs: [...shellPairs, ...pairs] },
   { ...common, board: 'AdminSombre', theme: 'dark', pairs: [...shellPairs, ...pairs] },
-  { ...common, board: 'AdminMobile', theme: 'light', pairs },
+  { ...common, board: 'AdminMobile', theme: 'light', pairs: [...tabPairs, ...pairs] },
 ]

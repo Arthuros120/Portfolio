@@ -73,6 +73,11 @@ async function undo() {
   justify-content: center;
   padding-inline: 1rem;
   pointer-events: none;
+
+  // Above the bar of tabs of a phone.
+  @media (width <= 43.75rem) {
+    bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
 }
 
 .toast__line {

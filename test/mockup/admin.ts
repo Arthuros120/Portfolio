@@ -72,9 +72,17 @@ const mutedOnGrey: KnownDifference[] = [
 export const shellPairs: Pair[] = [
   { name: 'menu', board: '.sb', site: page => page.locator('#admin-menu') },
   { name: 'wordmark', board: '.sb .wm', site: page => page.locator('#admin-menu .admin-wordmark') },
-  { name: 'menu entry', board: '.sb nav a', site: page => page.getByRole('navigation').getByRole('link') },
+  { name: 'menu group', board: '.sb .mg', site: page => page.locator('#admin-menu [role=group] > p') },
+  { name: 'menu entry', board: '.sb nav a', site: page => page.locator('#admin-menu nav').getByRole('link') },
   { name: 'sign-out', board: '.ses .ub', site: page => page.locator('#admin-menu').getByRole('button', { name: 'Se déconnecter' }) },
   { name: 'title', board: 'h1', site: page => page.getByRole('heading', { level: 1 }) },
+]
+
+/** The bar of tabs at the bottom of a phone (ergonomics of 2026-12-26); “Plus” is a button on the site. */
+export const tabPairs: Pair[] = [
+  { name: 'tabs', board: '.tbar', site: page => page.getByRole('navigation', { name: 'Navigation' }) },
+  { name: 'tab', board: '.tbar a', site: page => page.getByRole('navigation', { name: 'Navigation' }).locator('a, button') },
+  { name: 'current tab', board: '.tbar .cur', site: page => page.getByRole('navigation', { name: 'Navigation' }).locator('[aria-current]') },
 ]
 
 /** The note of the board, which is not part of the screen. */
@@ -148,7 +156,7 @@ export const adminEntries: Entry[] = [
     }),
     pairs: [
       ...shellPairs,
-      { name: 'current entry', board: '.sb nav .cur', site: page => page.getByRole('navigation').locator('[aria-current]') },
+      { name: 'current entry', board: '.sb nav .cur', site: page => page.locator('#admin-menu [aria-current]') },
       { name: 'passkeys', board: '.pn >> nth=0', site: panel('Clés d’accès') },
       { name: 'passkeys title', board: '.pn h2', site: page => page.getByRole('heading', { name: 'Clés d’accès' }) },
       { name: 'passkey', board: '.rw', site: page => page.getByRole('main').getByRole('listitem') },
