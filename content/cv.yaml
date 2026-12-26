@@ -6,8 +6,8 @@
 offered: false
 
 # His photo at the top of the CVs in the style of the site, or null for none (Arthur, 2026-12-26). A file of public/about/,
-# square or cropped to a square, for example /about/portrait.webp. The plain ATS files never have one.
-photo: null
+# square or cropped to a square. The plain ATS files never have one.
+photo: /about/portrait.webp
 
 # Two lines under the name. Proposed on 2026-12-25 from his December CV and contact.yaml, his to change.
 headline:

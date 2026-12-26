@@ -146,8 +146,8 @@ const area: Entry = {
 export const cvEntries: Entry[] = [
   formats,
   area,
-  { board: 'CvSite', url: '/print/cv/site-one-page-fr', theme: 'light', act: showSheet(0), pairs: [...sitePairs, pills, brief], known: typeface([...sitePairs, pills, brief]), maxDifference: 0.09 },
-  { board: 'CvSiteComplet1', url: '/print/cv/site-full-fr', theme: 'light', act: showSheet(0), pairs: sitePairs, known: typeface(sitePairs), maxDifference: 0.09 },
+  { board: 'CvSite', url: '/print/cv/site-one-page-fr', theme: 'light', act: showSheet(0), pairs: [...sitePairs, pills, brief], known: [...typeface([...sitePairs, pills, brief]), ...beside], maxDifference: 0.09 },
+  { board: 'CvSiteComplet1', url: '/print/cv/site-full-fr', theme: 'light', act: showSheet(0), pairs: sitePairs, known: [...typeface(sitePairs), ...beside], maxDifference: 0.09 },
   { board: 'CvSiteComplet2', url: '/print/cv/site-full-fr', theme: 'light', act: showSheet(1), pairs: stripPairs, known: typeface(stripPairs), maxDifference: 0.09 },
   { board: 'CvAts', url: '/print/cv/ats-one-page-fr', theme: 'light', act: showSheet(0), pairs: [...plainTop, ...plainPairs], known: tighter, maxDifference: 0.09 },
   { board: 'CvAtsComplet1', url: '/print/cv/ats-full-fr', theme: 'light', act: showSheet(0), pairs: [...plainTop, ...plainPairs], maxDifference: 0.09 },
