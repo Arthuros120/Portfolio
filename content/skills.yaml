@@ -306,8 +306,8 @@ skills:
     label: "Linux"
     blurb: { fr: "Sur mes serveurs et dans mes conteneurs, réseau compris.", en: "On my servers and in my containers, networking included." }
     icon: linux
-  # Arthur, 2026-12-26: "Tu peux ajouter Raspberry et Arduino, WebSocket" (decision 118). Neutral sentence for Arduino until
-  # he says where he used it.
+  # Arthur, 2026-12-26: "Tu peux ajouter Raspberry et Arduino, WebSocket" (decision 118), then for Arduino:
+  # "au lycée et dans des projets perso chez moi".
   - id: raspberry-pi
     category: devops
     label: "Raspberry Pi"
@@ -317,7 +317,7 @@ skills:
   - id: arduino
     category: devops
     label: "Arduino"
-    blurb: { fr: "Des cartes à microcontrôleur pour lire des capteurs et commander des moteurs.", en: "Microcontroller boards for reading sensors and driving motors." }
+    blurb: { fr: "Au lycée, puis chez moi dans des projets perso.", en: "In high school, then at home in personal projects." }
     icon: arduino
   # Arthur, 2026-12-24: Caddy and Nginx, Prometheus and Grafana, each on its own tile.
   - id: caddy
