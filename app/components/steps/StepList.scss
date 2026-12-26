@@ -44,18 +44,20 @@ $radius: 0.85rem;
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
+  // Cuts the band of sea, wider than the card, to its rounded corners.
+  overflow: hidden;
   padding: 0.7rem 1rem 0.95rem;
   border: 1px solid var(--ui-border);
   border-radius: $radius;
   background: var(--ui-bg);
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 
-  // The band of sea: a mask cuts its bottom edge into the wave.
+  // The band of sea: a mask cuts its bottom edge into the wave. One wave wider on the left, so that rolling by one wave
+  // shows no edge: a moved layer is not painted again, a moved mask is (issue 230).
   &::before {
     position: absolute;
-    inset: 0 0 auto;
+    inset: 0 0 auto -50px;
     height: 3.7rem;
-    border-radius: calc($radius - 1px) calc($radius - 1px) 0 0;
     background: var(--band);
     content: "";
     pointer-events: none;
@@ -243,7 +245,7 @@ $radius: 0.85rem;
 
 @keyframes step-roll {
   to {
-    mask-position: 50px 100%, 0 0;
+    transform: translateX(50px);
   }
 }
 
@@ -278,6 +280,6 @@ $radius: 0.85rem;
   }
 }
 
-:global(html.reduce-motion) .step-card:is(:hover, :has(:focus-visible)) {
+html.reduce-motion .step-card:is(:hover, :has(:focus-visible)) {
   transform: none;
 }

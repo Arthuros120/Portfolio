@@ -45,7 +45,8 @@ The first hydration is kept short: the header, the step list and the footer are 
 - Fonts: system stack or ≤ 2 self-hosted subsetted `woff2` families, `font-display: swap`; dyslexia font loaded only on demand (Spec 13).
 - Icons bundled, only those used.
 - Hashed assets cacheable long-term (headers settled in Spec 15’s open topic).
-- Animations pause when off-screen; `backdrop-filter` used sparingly.
+- Animations pause when off-screen (`useOutOfView`); `backdrop-filter` used sparingly.
+- **Nothing decorative repaints the page (#230):** an endless animation moves `transform`, `translate`, `rotate`, `scale` or `opacity` only, never a shadow, a mask or a size. `test/perf/animations.spec.ts` reads the built style sheets, and at rest at the bottom of the page nothing is painted for 3 s (`test/perf/restyle.spec.ts`).
 
 ## Testing (Must)
 ### Playwright (simple)
