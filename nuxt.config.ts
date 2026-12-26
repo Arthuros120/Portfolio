@@ -5,6 +5,7 @@ import { inlineScripts } from './config/inlineScripts'
 import { privateAreaRules } from './config/privateArea'
 import { security } from './config/security'
 import { OG_IMAGE, SITE_URL } from './shared/seo'
+import { CARD_PATH, siteLinkFrom } from './shared/visitOrigins'
 
 export default defineNuxtConfig({
   // The site's own modules, in modules/, are added by Nuxt after these.
@@ -78,6 +79,9 @@ export default defineNuxtConfig({
     '/en': { sitemap: { lastmod: contentLastChange() } },
     '/mentions-legales': { robots: false },
     '/en/legal-notice': { robots: false },
+    // The QR code of the printed business card (Spec 17); a temporary redirect, so that its tag may change one day. The
+    // address has no host: staging stays on staging.
+    [CARD_PATH]: { redirect: { to: siteLinkFrom('card').replace(SITE_URL, ''), statusCode: 302 } },
     // The files behind the link previews (Spec 29): the pages are served at the address of the link, not there.
     '/_previews/**': { robots: false },
     // Cache rules of the node server (Spec 15, decision 53): hashed build files never change; pages, robots and

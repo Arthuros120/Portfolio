@@ -46,6 +46,7 @@ Because Arthur offers services as a micro-entrepreneur, the site is treated as a
   | The cover letters (PDF) | `letter` | `pdf` | `application` |
   | The application e-mails: button and signature (Spec 22) | `email` | `email` | `application` |
   | His e-mail signature (brand kit) | `signature` | `email` | `profile` |
+  | The QR code of his business card, through `/c` | `card` | `print` | `profile` |
   | His LinkedIn profile | `linkedin` | `social` | `profile` |
   | His GitHub profile | `github` | `social` | `profile` |
   | A LinkedIn post | `linkedin` | `social` | `post` |
@@ -53,7 +54,8 @@ Because Arthur offers services as a micro-entrepreneur, the site is treated as a
   - Lower case, no other tag. **A tag names a kind of document, never a person, a company, an application or a sending**: every copy holds the same address.
   - The words of a link keep the bare address. Canonical, `hreflang`, sitemap, Open Graph, structured data, links inside the site and links to a file, the legal notice or the objection page never carry a tag.
   - The site sends the five `utm_*` parameters of the first view and no other parameter (a network's `fbclid` stays out), then takes them out of the address bar, so a copied link is clean. Under Do Not Track, nothing is sent and the address is cleaned all the same.
-  - The QR code of the business card keeps the bare address. So does the text version of an e-mail.
+  - **The QR code of the business card holds `https://arthurhamelin.fr/c`** (Arthur, 2026-12-26: the card was not printed yet), which redirects to the tagged home page: the code stays as light to scan as the bare address, and the tag can change after the printing. **`/c` is printed: it must never stop working.** The address written on the card stays bare.
+  - The bare address is also kept by the text version of an e-mail.
   - **As built:** `shared/visitOrigins.ts` (tags of the documents and e-mails the site makes), `app/plugins/analytics.client.ts`, `assets/brand/build.py` (signature).
 
 ## Acceptance criteria

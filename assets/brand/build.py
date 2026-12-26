@@ -166,6 +166,7 @@ WORDS = {
     'en': dict(line=('From gathering needs', 'to going live'), job=ROLE['en'], place=f"{ROLE['en']} in {PROFILE['location']['en']}"),
 }
 SITE = 'arthurhamelin.fr'
+CARD_PATH = '/c'  # CARD_PATH of shared/visitOrigins.ts: redirects to the home page and tells Umami the visit comes from the card
 EMAIL = 'arthur.hamelin12@icloud.com'
 LINKEDIN = 'linkedin.com/in/arthur-hamelin'
 
@@ -284,7 +285,7 @@ def card_back(theme, phone=''):
     contacts = ''.join(text(line, 31.7, 79.8 + 18 * index, 11.64, theme['ink'], font=FIGTREE) for index, line in enumerate(lines))
     tower = re.sub('<linearGradient.*?</linearGradient><path.*?/>', '', lighthouse(theme, 224, 167, .7))  # its usual beam gives way to the cone
     sky = (dots((24, 28, 1), (172, 24, 1.4), (206, 40, .8), (196, 76, 1), (20, 150, .8), (338, 150, 1), (262, 150, .8), (150, 150, .8))
-           + isle(theme, 156, 175, 170, 22, 'i1', True) + spotlight(224, 109.25, 288, 75, 51) + tower + qr_code(f'https://{SITE}', 256, 43, 64)
+           + isle(theme, 156, 175, 170, 22, 'i1', True) + spotlight(224, 109.25, 288, 75, 51) + tower + qr_code(f'https://{SITE}{CARD_PATH}', 256, 43, 64)
            + text(SITE, 31.7, 51.7, 20.1, theme['ink']) + contacts + text('Nantes, France', 31.7, 79.8 + 18 * len(lines), 11.64, theme['soft'], font=FIGTREE))
     return scene(theme, sky=sky, afloat={1: boat(theme, 140, 198, .4, tilt=-2)}, **CARD)
 

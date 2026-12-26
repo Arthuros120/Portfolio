@@ -8,10 +8,17 @@ const ORIGINS = {
   cv: { source: 'cv', medium: 'pdf', campaign: 'application' },
   letter: { source: 'letter', medium: 'pdf', campaign: 'application' },
   email: { source: 'email', medium: 'email', campaign: 'application' },
+  card: { source: 'card', medium: 'print', campaign: 'profile' },
 } as const
 
 /** The query parameters Umami reads as the origin of a visit. */
 export const ORIGIN_PARAMETERS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
+
+/**
+ * The address in the QR code of the business card, which redirects to the tagged home page. **Never remove it: it is
+ * printed.** Two letters keep the QR code as light as the bare address does.
+ */
+export const CARD_PATH = '/c'
 
 /**
  * The address of the site for a link in a document. The words of the link keep the bare address.
