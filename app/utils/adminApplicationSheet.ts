@@ -1,5 +1,4 @@
 import type { ApplicationSheet, ApplicationStatus, ApplicationStep } from '#shared/admin/applicationRows'
-import { followUpState } from '#shared/admin/followUps'
 import { CV_FILES } from '#shared/cv/files'
 import type { CvFileId } from '#shared/cv/files'
 
@@ -131,13 +130,12 @@ function linkOf(step: ApplicationSheet['steps'][number], { letter }: Application
 }
 
 /**
- * Writes the trail of an application, the newest first, with what it waits for at its top.
+ * Writes the trail of an application, the newest first. What it waits for is said above it, by `nextStep`.
  * @param sheet The application.
- * @param now The moment it is shown.
  * @param words What translates and writes the dates.
  * @returns Its lines.
  */
-export function trailLines(sheet: ApplicationSheet, now: Date, words: AdminWords): TrailLine[] {
+export function trailLines(sheet: ApplicationSheet, words: AdminWords): TrailLine[] {
   const { t, full } = words
   const steps = sheet.steps.map((step) => {
     const name = step.type === 'created' && sheet.kind === 'spontaneous' ? 'createdSpontaneous' : step.type
@@ -149,13 +147,7 @@ export function trailLines(sheet: ApplicationSheet, now: Date, words: AdminWords
     steps.push({ date: updatedAt, key: 'letter', title: t('admin.applications.step.letterDraft'), text: join([full(updatedAt), t('admin.applications.step.letterDraftText')], ' · '), note: null, link: letterLink(id, t) })
   }
   steps.sort((first, second) => Date.parse(second.date) - Date.parse(first.date))
-  const { followUps, lastFollowUpAt } = followUpsOf(sheet)
-  const state = followUpState({ status: sheet.status, sentAt: sheet.sentAt, followUps, lastFollowUpAt }, now)
-  if (state === 'none') return steps
-  const proposal: TrailLine = state === 'due'
-    ? { key: 'due', title: t('admin.applications.step.due'), text: t(`admin.applications.step.${followUps ? 'dueLastText' : 'dueText'}`), proposal: 'follow-up', ...(isFollowedUpHere(sheet) && sheet.people.length > 0 && { compose: composerPath(sheet.id) }) }
-    : { key: 'closing', title: t('admin.applications.step.closing'), text: t('admin.applications.step.closingText'), proposal: 'closing' }
-  return [proposal, ...steps]
+  return steps
 }
 
 /**

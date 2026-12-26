@@ -1,6 +1,7 @@
 <script setup lang="ts">
-// The frame of a screen (mockup V2): its title and its buttons, the wave line, then its content, the skeleton that holds
-// its place while it loads, or the block that says the load failed. The title is there in every state (Spec 21).
+// The frame of a screen (mockup V2): its title and its buttons, the wave line (or what a sheet draws in its place), then
+// its content, the skeleton that holds its place while it loads, or the block that says the load failed. The title is
+// there in every state (Spec 21).
 const props = withDefaults(defineProps<{
   title: string
   /** Its name in the tab of the browser, when the title greets instead of naming the screen. */
@@ -48,7 +49,9 @@ onBeforeUnmount(() => clearTimeout(timer))
     >
       <slot name="lead" />
     </p>
-    <AdminWave />
+    <slot name="wave">
+      <AdminWave />
+    </slot>
     <div
       v-if="$slots.actions && isPhone"
       class="page__actions page__actions--phone"

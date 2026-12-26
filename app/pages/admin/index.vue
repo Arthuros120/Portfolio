@@ -58,18 +58,13 @@ defineShortcuts({ c: create })
       </div>
     </template>
     <template v-if="dashboard">
-      <section
+      <AdminFirst
         v-if="first"
-        class="dashboard__first"
-        :aria-label="t('admin.dashboard.next.first')"
+        :title="first.title"
+        :label="t('admin.dashboard.next.first')"
       >
-        <h2 class="admin-title">
-          {{ first.title }}
-        </h2>
-        <p>
-          <NuxtLink :to="`/admin/candidatures/${first.id}`">{{ first.about }}</NuxtLink>. {{ first.why }}.
-        </p>
-        <div class="dashboard__acts">
+        <NuxtLink :to="`/admin/candidatures/${first.id}`">{{ first.about }}</NuxtLink>. {{ first.why }}.
+        <template #actions>
           <AdminButton
             v-if="first.action.to !== `/admin/candidatures/${first.id}`"
             :to="`/admin/candidatures/${first.id}`"
@@ -81,25 +76,24 @@ defineShortcuts({ c: create })
             :to="first.action.to"
             :label="first.action.label"
           />
-        </div>
-      </section>
-      <section
+        </template>
+      </AdminFirst>
+      <AdminFirst
         v-else
-        class="dashboard__first dashboard__first--calm"
+        calm
+        :title="t('admin.dashboard.calm.title')"
+        :label="t('admin.dashboard.next.first')"
       >
-        <h2 class="admin-title">
-          {{ t('admin.dashboard.calm.title') }}
-        </h2>
-        <p>{{ t('admin.dashboard.calm.text') }}</p>
-        <div class="dashboard__acts">
+        {{ t('admin.dashboard.calm.text') }}
+        <template #actions>
           <AdminButton
             look="primary"
             icon="plus"
             :label="t('admin.applications.new')"
             @click="create"
           />
-        </div>
-      </section>
+        </template>
+      </AdminFirst>
       <div class="dashboard__columns">
         <section>
           <h2 class="dashboard__title">

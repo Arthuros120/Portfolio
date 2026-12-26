@@ -266,7 +266,6 @@
         "dayAt": "{action} le {day} à {time}"
       },
       "shown": "{shown} candidature affichée sur {total} | {shown} candidatures affichées sur {total}",
-      "next": "Suivantes",
       "empty": {
         "title": "Aucune candidature pour l’instant",
         "text": "Ajoute la première : le poste et l’entreprise suffisent. Tu la retrouveras ici, avec ce qu’il te reste à faire.",
@@ -283,21 +282,18 @@
         "what": "la candidature",
         "crumb": "{job} · {company}",
         "title": "Candidature",
-        "offer": "L’offre",
+        "offer": "L’annonce",
         "sending": "Envoi et documents",
-        "trail": "Étapes",
-        "mark": "Marquer…",
-        "interview": "Entretien",
-        "remove": "Supprimer",
+        "trail": "Historique",
         "company": "Entreprise",
         "kind": "Type",
         "reference": "Référence",
-        "url": "Adresse de l’offre",
+        "url": "Lien",
         "found": "Trouvée",
-        "text": "Texte de l’offre",
-        "next": "Prochaine action",
+        "text": "Texte de l’annonce",
+        "next": "À faire",
         "kinds": {
-          "offer": "Réponse à une offre",
+          "offer": "Réponse à une annonce",
           "spontaneous": "Candidature spontanée"
         },
         "foundOn": "{source}, le {day}",
@@ -341,17 +337,20 @@
           "site": "style du site",
           "plain": "style sobre"
         },
-        "retention": "Supprimée automatiquement trois ans après son dernier changement."
+        "retention": "Supprimée automatiquement trois ans après son dernier changement.",
+        "more": "Autres actions",
+        "edit": "Modifier la candidature",
+        "choosePeople": "Choisir le contact",
+        "addInterview": "Ajouter un entretien",
+        "remove": "Supprimer la candidature"
       },
       "step": {
         "due": "Relance proposée",
         "dueText": "Sept jours sans réponse : tu peux relancer (1 relance sur 2).",
         "dueLastText": "Sept jours sans réponse après la première : tu peux relancer une dernière fois (2 relances sur 2).",
-        "dueAction": "Noter la relance",
         "closing": "Clôture proposée",
         "closingText": "Deux relances, et toujours pas de réponse depuis sept jours.",
-        "closingAction": "Marquer « Sans réponse »",
-        "created": "Offre repérée",
+        "created": "Annonce repérée",
         "createdSpontaneous": "Candidature créée",
         "createdText": "candidature créée, « À préparer »",
         "createdSpontaneousText": "« À préparer »",
@@ -361,7 +360,7 @@
         "interview": "Entretien",
         "offer": "Proposition reçue",
         "letter-exported": "Lettre de motivation exportée",
-        "closed": "Candidature close",
+        "closed": "Candidature terminée",
         "status-changed": "Statut changé",
         "statusText": "de nouveau « {status} »",
         "letterDraft": "Lettre de motivation en brouillon",
@@ -418,8 +417,8 @@
         "placeHint": "Une ville, ou « télétravail »",
         "contract": "Contrat",
         "none": "Non précisé",
-        "reference": "Référence de l’offre",
-        "next": "Prochaine action",
+        "reference": "Référence de l’annonce",
+        "next": "À faire",
         "nextDay": "Le",
         "nextTime": "À (si elle a une heure)",
         "contracts": {
@@ -444,7 +443,7 @@
       },
       "noting": {
         "title": "Noter une relance",
-        "text": "Pour une relance que tu as envoyée toi-même. La suivante, ou la clôture, te sera proposée sept jours plus tard.",
+        "text": "Pour une relance que tu as envoyée toi-même. La suivante, ou la fin, te sera proposée sept jours plus tard.",
         "day": "Envoyée le",
         "action": "Noter la relance",
         "failure": "Relance non notée. Réessaie."
@@ -496,7 +495,52 @@
           "word": "Bouche-à-oreille"
         },
         "again": "En saisir une autre juste après"
-      }
+      },
+      "crossing": {
+        "label": "Statut de la candidature",
+        "current": "Statut actuel : {status}",
+        "mark": "Marquer : {status}"
+      },
+      "todo": {
+        "label": "À faire maintenant",
+        "letter": {
+          "title": "Écrire ta lettre",
+          "why": "Tu n’as encore rien envoyé à {company}.",
+          "action": "Commencer la lettre"
+        },
+        "send": {
+          "title": "Envoyer ta candidature",
+          "why": "Ta lettre est prête.",
+          "action": "Écrire l’e-mail"
+        },
+        "alreadySent": "Je l’ai déjà envoyée",
+        "followUp": {
+          "title": "Relancer {who}",
+          "last": "Relancer une dernière fois",
+          "why": "Envoyée il y a {count} jour, toujours sans réponse. | Envoyée il y a {count} jours, toujours sans réponse.",
+          "whyAgain": "Relancée il y a {count} jour, toujours sans réponse. | Relancée il y a {count} jours, toujours sans réponse.",
+          "done": "J’ai relancé"
+        },
+        "answered": "J’ai eu une réponse",
+        "waiting": {
+          "title": "En attente de leur réponse",
+          "why": "Tu pourras relancer le {day}."
+        },
+        "reply": {
+          "why": "{who} t’a répondu. À toi de jouer.",
+          "interview": "Un entretien est fixé"
+        },
+        "interview": {
+          "with": "Avec {contact}.",
+          "past": "L’entretien a eu lieu le {day}."
+        },
+        "offer": {
+          "why": "{company} t’a fait une proposition.",
+          "received": "J’ai reçu une proposition"
+        },
+        "reopen": "Changer le statut"
+      },
+      "next": "Suivantes"
     },
     "modify": "Modifier",
     "notes": {

@@ -169,3 +169,6 @@ boards with the code, one part at a time:
 - **The dashboard** (`AdminTableau`, `AdminSombre`, `AdminMobile`): “Bonjour Arthur” and one sentence that counts what
   needs him; one thing to do first, framed, with the only primary button; then “Ensuite”, “À venir”, the statuses as
   bars, and the quiet facts in one small line. The four panels are gone.
+- **The sheet of an application** (`AdminCandidature`, `AdminCandidatureMobile`, and under the dialog of `AdminErreur`):
+  the wave line is the status, with the boat above the step reached; one card says what to do next; “Historique”
+  comes first, then the documents and “L’annonce”; three buttons at the top, the third opens the other actions.

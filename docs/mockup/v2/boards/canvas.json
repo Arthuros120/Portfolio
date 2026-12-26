@@ -13,7 +13,7 @@
     },
     "AdminCandidature.dc.html": {
       "expand": "fill",
-      "h": 870,
+      "h": 963,
       "page": "prive",
       "title": "Fiche d’une candidature",
       "w": 1280,
@@ -94,7 +94,7 @@
     },
     "AdminErreur.dc.html": {
       "expand": "fill",
-      "h": 1838,
+      "h": 1931,
       "page": "prive",
       "title": "Erreurs : session terminée, requête échouée, envoi refusé",
       "w": 1280,

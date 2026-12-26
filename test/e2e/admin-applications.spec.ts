@@ -90,7 +90,7 @@ test('search, filters and next pages', async ({ page }) => {
   await page.getByRole('button', { name: /^Statut de Chef de projet applicatif/ }).click()
   const dialog = page.getByRole('dialog', { name: 'Où en est cette candidature ?' })
   await dialog.getByRole('radio', { name: 'Réponse reçue' }).check()
-  await expect(dialog.getByLabel('Prochaine action')).toHaveValue('Répondre')
+  await expect(dialog.getByLabel('À faire')).toHaveValue('Répondre')
   await dialog.getByRole('button', { name: 'Enregistrer' }).click()
   await expect(page.getByRole('button', { name: 'Statut de Chef de projet applicatif : Réponse reçue. Changer' })).toBeVisible()
   await expect(page.getByRole('rowheader', { name: /^À faire maintenant\s*1$/ })).toBeVisible()
