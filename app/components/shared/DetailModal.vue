@@ -7,6 +7,11 @@ import type { ModalKey } from '~/composables/navigation/useDetailModal'
 const props = defineProps<{ name: ModalKey, title: string, kicker?: string, wide?: boolean }>()
 const { t } = useI18n()
 const { isOpen } = useDetailModal(props.name)
+// The scene waits for the end of the closing animation. Before the render that starts it, or the scene would start in
+// between; a modal that leaves with its page never ends its animation.
+const closing = useModalClosing()
+watch(isOpen, open => closing.value = !open, { flush: 'sync' })
+onBeforeUnmount(() => closing.value = false)
 </script>
 
 <template>
@@ -22,6 +27,7 @@ const { isOpen } = useDetailModal(props.name)
       description: `order-first mt-0 text-[.8125rem] text-highlighted ${name === 'step' ? 'mb-[.35rem] font-mono' : 'mb-[.4rem] leading-[1.35]'}`,
       body: 'px-[1.6rem] pt-[.95rem] pb-[1.6rem] sm:px-[1.6rem] sm:pt-[.95rem] sm:pb-[1.6rem]',
     }"
+    @after:leave="closing = false"
   >
     <template
       v-if="kicker"

@@ -55,6 +55,51 @@ test('a wave hides the change from the legal notice to the home page, and Back',
   await expect(page.locator('h1')).toHaveText('Mentions légales')
 })
 
+// The links people use first: a plain one loads the whole site again, and then no wave can show.
+test('the footer, the menu and the wordmark change the page behind the wave', async ({ page }) => {
+  let documents = 0
+  page.on('request', request => (documents += request.isNavigationRequest() ? 1 : 0))
+  await gotoHydrated(page, '/')
+  await record(page)
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Mentions légales' }).click()
+  await expect(page).toHaveURL(/mentions-legales$/)
+  await expectHiddenChange(page)
+  await expect(page.locator('#content')).toBeFocused()
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+
+  for (const [label, id] of [['Projets', 'projects'], ['Contact', 'contact']] as const) {
+    await page.getByRole('banner').getByRole('link', { name: label, exact: true }).click()
+    await expect(page.locator('.page-wave')).toBeAttached()
+    await expect(page).toHaveURL(new RegExp(`/#${id}$`))
+    await expect(page.locator('.page-wave')).not.toBeAttached({ timeout: 10000 })
+    const title = page.locator(`#${id} h2`).first()
+    await expect(title).toBeFocused()
+    await expect(title).toBeInViewport()
+    await page.getByRole('contentinfo').getByRole('link', { name: 'Mentions légales' }).click()
+    await expect(page).toHaveURL(/mentions-legales$/)
+    await expect(page.locator('.page-wave')).not.toBeAttached({ timeout: 10000 })
+  }
+
+  await page.getByRole('banner').getByRole('link', { name: 'Arthur Hamelin, retour à la scène' }).click()
+  await expect(page.locator('.page-wave')).toBeAttached()
+  await expect(page).toHaveURL(/\/$/)
+  expect(documents).toBe(1)
+})
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  test('the phone menu changes the page behind the wave', async ({ page }) => {
+    await gotoHydrated(page, '/mentions-legales')
+    await record(page)
+    await page.getByRole('button', { name: /menu/i }).click()
+    await page.getByRole('dialog').getByRole('link', { name: 'Projets' }).click()
+    await expect(page).toHaveURL(/\/#projects$/)
+    await expectHiddenChange(page)
+    await expect(page.locator('#projects h2')).toBeInViewport()
+  })
+})
+
 test('the wave hides the change of language', async ({ page }) => {
   await gotoHydrated(page, '/')
   await record(page)
