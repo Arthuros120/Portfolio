@@ -7,7 +7,7 @@ import type { Geometry } from '../core/types/geometry'
 import type { Simulation } from '../core/types/simulation'
 import type { SceneStop } from '../core/types/stops'
 import type { Timeline } from '../core/types/timeline'
-import type { SceneStatus, SceneView } from '../core/types/view'
+import type { SceneMotion, SceneStatus, SceneView } from '../core/types/view'
 import type { Voyage } from '../core/types/voyage'
 import { drawScene } from '../draw/scene'
 import { computeTimeline } from '../model/timeline'
@@ -35,6 +35,11 @@ export interface EngineOptions {
    * @param status The new status.
    */
   onStatus: (status: SceneStatus) => void
+  /**
+   * Called when what follows the picture on the page has moved, up to once per frame.
+   * @param motion Where it is now.
+   */
+  onMotion: (motion: SceneMotion) => void
 }
 
 /** The size of the canvas's box and what the page puts on top of it, measured by the page. */
@@ -57,6 +62,9 @@ export class SceneEngine {
   private geometry: Geometry | null = null
   private simulation: Simulation | null = null
   private status: SceneStatus
+  private motion: SceneMotion
+  /** Where the people of the current stop speak, worked out once the boat is there. */
+  private speakers = ''
   private goal: number
   private reduced: boolean
   private paused = false
@@ -85,7 +93,8 @@ export class SceneEngine {
     this.abroadStops = options.stops.flatMap((stop, index) => (stop.abroad ? [index] : []))
     this.goal = options.position
     this.reduced = options.reduced
-    this.status = { position: options.position, target: options.position, busy: false, portShift: 0, portPresence: options.position === 0 ? 1 : 0, boatBottom: 0, demo: false, demoX: 0, demoY: 0, used: false, progress: 0, speakers: '' }
+    this.status = { position: options.position, target: options.position, busy: false, portGone: options.position !== 0, boatBottom: 0, demo: false, demoX: 0, demoY: 0, used: false, speakers: '' }
+    this.motion = { portShift: 0, portPresence: options.position === 0 ? 1 : 0, progress: 0 }
   }
 
   /**
@@ -113,7 +122,7 @@ export class SceneEngine {
     }
     this.goal = target
     simulation.queue.push({ to: target, at: simulation.time + GUST_DELAY, duration: CROSSING_SECONDS, chained: false })
-    this.report({ target, busy: true })
+    this.report({ target, busy: true, used: true })
     this.kick()
   }
 
@@ -157,7 +166,7 @@ export class SceneEngine {
     this.goal = index
     simulation.move = null
     simulation.queue = [{ to: index, at: simulation.time + GUST_DELAY, duration: chained ? Math.min(4.6, 1.2 + steps * 0.42) : CROSSING_SECONDS, chained }]
-    this.report({ target: index, busy: true })
+    this.report({ target: index, busy: true, used: true })
     this.kick()
   }
 
@@ -210,6 +219,7 @@ export class SceneEngine {
     const pixelRatio = Math.min(size.pixelRatio, this.sharpest)
     const pixels = [Math.round(width * pixelRatio), Math.round(height * pixelRatio)] as const
     if (this.canvas.width !== pixels[0] || this.canvas.height !== pixels[1]) [this.canvas.width, this.canvas.height] = pixels
+    this.speakers = ''
     const old = this.geometry
     this.geometry = computeGeometry({ ...size, pixelRatio }, this.options.stops.length)
     if (!this.simulation) this.simulation = createSimulation(this.geometry, this.goal, this.options.night ? 1 : 0)
@@ -249,6 +259,7 @@ export class SceneEngine {
    */
   private place(index: number): void {
     const simulation = this.simulation!
+    this.speakers = ''
     simulation.move = null
     simulation.queue = []
     simulation.boatX = simulation.camera = this.geometry!.stopX[index]!
@@ -345,28 +356,45 @@ export class SceneEngine {
     }
     updateSimulation(view, seconds, voyage)
     if (this.status.busy && isResting(view.simulation)) this.report({ busy: false })
-    this.reportPort(view)
+    this.reportPage(view)
   }
 
   /**
-   * Tells the page where the departure port's layer is, rounded so a resting scene sends nothing.
+   * Tells the page what its own layers need, rounded so a resting scene sends nothing.
    * @param view The scene.
    */
-  private reportPort(view: SceneView): void {
+  private reportPage(view: SceneView): void {
     const { geometry, simulation } = view
     const left = clamp((simulation.camera - geometry.stopX[0]!) / geometry.spacing, 0, 1)
-    this.report({
+    const portPresence = Math.round(simulation.portPresence * 1000) / 1000
+    this.reportMotion({
       portShift: this.reduced ? 0 : Math.round(-left * geometry.spacing * 10) / 10,
-      portPresence: Math.round(simulation.portPresence * 1000) / 1000,
+      portPresence,
+      progress: Math.round(simulation.progress * 10000) / 10000,
+    })
+    if (this.status.busy) this.speakers = ''
+    else this.speakers ||= speakersOf(view)
+    this.report({
+      portGone: portPresence <= 0.01,
       // The hull reaches 12 units under the waterline (draw/shared/shapes.ts).
       boatBottom: Math.round(geometry.rowBase[ROWS.boat]! + 12 * geometry.scale),
       demo: simulation.demo !== null,
       demoX: Math.round(geometry.demoX),
       demoY: Math.round(geometry.demoY),
       used: simulation.used,
-      progress: Math.round(simulation.progress * 10000) / 10000,
-      speakers: speakersOf(view, this.status.busy),
+      speakers: this.speakers,
     })
+  }
+
+  /**
+   * Sends the motion of the page's layers, only when they have moved.
+   * @param motion Where they are now.
+   */
+  private reportMotion(motion: SceneMotion): void {
+    const { portShift, portPresence, progress } = this.motion
+    if (motion.portShift === portShift && motion.portPresence === portPresence && motion.progress === progress) return
+    this.motion = motion
+    this.options.onMotion(motion)
   }
 
   /** Draws the scene, from the farthest plane to the nearest. */

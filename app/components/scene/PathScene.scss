@@ -119,14 +119,13 @@
   pointer-events: none;
 }
 
-// The departure port's layer: it slides with the pier (the engine's shift) and fades out by mid-crossing.
+// The departure port's layer: it slides with the pier (the engine's shift) and fades out by mid-crossing, moved by
+// followMotion in the component.
 .path-scene__port {
   position: absolute;
   z-index: 1;
   inset: 0;
   pointer-events: none;
-  opacity: var(--port-presence, 1);
-  transform: translateX(var(--port-shift, 0));
 
   &--gone {
     visibility: hidden;
@@ -248,7 +247,8 @@
   z-index: 1;
   inset: 0;
   pointer-events: none;
-  opacity: calc(1 - var(--port-presence, 1));
+  // Fades in as the port's layer leaves: followMotion in the component.
+  opacity: 0;
 
   &--moored {
     visibility: hidden;
