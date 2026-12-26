@@ -33,12 +33,14 @@ const groups = computed(() => {
 })
 
 /**
- * Opens the screen of a row clicked anywhere but on what already does something.
+ * Opens the screen of a row clicked anywhere but on what already does something. A click with a key held, or one that
+ * ends a selection of its text, is not a wish to open it.
  * @param event The click.
  * @param row The row.
  */
 function openRow(event: MouseEvent, row: Row) {
-  if (!props.to || (event.target as Element).closest('a, button, input, label')) return
+  const isPlainClick = !event.ctrlKey && !event.metaKey && !event.shiftKey && !getSelection()?.toString()
+  if (!props.to || !isPlainClick || (event.target as Element).closest('a, button, input, label')) return
   void navigateTo(props.to(row))
 }
 </script>

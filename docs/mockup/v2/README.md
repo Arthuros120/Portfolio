@@ -166,3 +166,6 @@ boards with the code, one part at a time:
 - **The list of the applications** (`AdminCandidatures`, `AdminCandidaturesMobile`, `AdminVide`): the quick-add line is
   gone, “Nouvelle candidature” opens a dialog; the rows stand in groups by urgency, what is left to do comes right
   after the job, the status is a button. “Closes” reads “Terminées”.
+- **The dashboard** (`AdminTableau`, `AdminSombre`, `AdminMobile`): “Bonjour Arthur” and one sentence that counts what
+  needs him; one thing to do first, framed, with the only primary button; then “Ensuite”, “À venir”, the statuses as
+  bars, and the quiet facts in one small line. The four panels are gone.

@@ -3,14 +3,20 @@ import type { Dashboard } from '#shared/admin/dashboard'
 import { DAILY_MAIL_CAP } from '#shared/admin/mails'
 import { APPLICATION_STATUSES } from '#shared/admin/vocabulary'
 
-// What the applications ask for today (Spec 28; mockup V2 boards AdminTableau, AdminSombre and AdminMobile). “Relancer”
-// opens the composer when the application left from here, and otherwise the application, where he notes the follow-up he sent.
+// What the applications ask for today (Spec 28; mockup V2 boards AdminTableau, AdminSombre and AdminMobile), in the order
+// he needs it: the one thing to do first, then the others, then what comes and the counts; what only informs is one
+// quiet line at the bottom. “Relancer” opens the composer when the application left from here, and otherwise the
+// application, where he notes the follow-up he sent.
 const words = useAdminDate()
 const { t, long } = words
-const isPhone = useIsPhone()
 const { data: dashboard, state, load } = useAdminData<Dashboard>('dashboard')
 const now = new Date()
+const sorted = computed(() => dashboard.value ? dashboardTasks(dashboard.value, now, words) : { tasks: [], coming: [] })
+const first = computed(() => sorted.value.tasks[0])
+/** Everything that waits, shown or not: the lists stop at ten lines each. */
+const waiting = computed(() => dashboard.value ? dashboard.value.followUps.total + dashboard.value.answers.total - sorted.value.coming.length : 0)
 const leaving = computed(() => dashboard.value ? leavingText(dashboard.value.leaving, t) : '')
+const highest = computed(() => Math.max(1, ...Object.values(dashboard.value?.counts ?? {})))
 
 const isAdding = ref(false)
 
@@ -23,28 +29,23 @@ defineShortcuts({ c: create })
 
 <template>
   <AdminPage
-    :title="t('admin.menu.dashboard')"
+    :title="t('admin.dashboard.hello')"
+    :tab="t('admin.menu.dashboard')"
     :what="t('admin.dashboard.what')"
     :state="state"
     @retry="load"
   >
-    <template
-      v-if="!isPhone"
-      #actions
-    >
+    <template #actions>
       <AdminButton
-        look="primary"
         icon="plus"
         :label="t('admin.applications.new')"
         shortcut="C"
         @click="create"
       />
     </template>
-    <template
-      v-if="!isPhone"
-      #lead
-    >
-      {{ long(now.toISOString()) }}
+    <template #lead>
+      {{ long(now.toISOString()) }}.
+      <b v-if="dashboard">{{ waiting ? t('admin.dashboard.lead.waiting', { count: waiting }, waiting) : t('admin.dashboard.lead.none') }}</b>
     </template>
     <template #skeleton>
       <div class="admin-columns">
@@ -57,152 +58,158 @@ defineShortcuts({ c: create })
       </div>
     </template>
     <template v-if="dashboard">
-      <div class="admin-columns">
-        <AdminPanel
-          icon="clock"
-          :title="t('admin.dashboard.followUps.title')"
-          :count="dashboard.followUps.total"
-        >
-          <ul class="dashboard__rows">
-            <AdminRow
-              v-for="row in dashboard.followUps.rows"
-              :key="row.id"
-              :title="`${row.jobTitle} · ${row.company}`"
-              :text="waitingText(row, words)"
+      <section
+        v-if="first"
+        class="dashboard__first"
+        :aria-label="t('admin.dashboard.next.first')"
+      >
+        <h2 class="admin-title">
+          {{ first.title }}
+        </h2>
+        <p>
+          <NuxtLink :to="`/admin/candidatures/${first.id}`">{{ first.about }}</NuxtLink>. {{ first.why }}.
+        </p>
+        <div class="dashboard__acts">
+          <AdminButton
+            v-if="first.action.to !== `/admin/candidatures/${first.id}`"
+            :to="`/admin/candidatures/${first.id}`"
+            :label="t('admin.dashboard.task.open')"
+          />
+          <AdminButton
+            look="primary"
+            :icon="first.action.icon"
+            :to="first.action.to"
+            :label="first.action.label"
+          />
+        </div>
+      </section>
+      <section
+        v-else
+        class="dashboard__first dashboard__first--calm"
+      >
+        <h2 class="admin-title">
+          {{ t('admin.dashboard.calm.title') }}
+        </h2>
+        <p>{{ t('admin.dashboard.calm.text') }}</p>
+        <div class="dashboard__acts">
+          <AdminButton
+            look="primary"
+            icon="plus"
+            :label="t('admin.applications.new')"
+            @click="create"
+          />
+        </div>
+      </section>
+      <div class="dashboard__columns">
+        <section>
+          <h2 class="dashboard__title">
+            {{ t('admin.dashboard.next.title') }} <span>{{ Math.max(0, waiting - 1) }}</span>
+          </h2>
+          <ul
+            v-if="sorted.tasks.length > 1"
+            class="dashboard__tasks"
+          >
+            <li
+              v-for="task in sorted.tasks.slice(1)"
+              :key="task.id"
             >
+              <span class="dashboard__what">
+                <NuxtLink :to="`/admin/candidatures/${task.id}`">{{ task.title }}</NuxtLink>
+                <small>{{ task.about }}. {{ task.why }}.</small>
+              </span>
               <AdminButton
                 small
-                icon="send"
-                :to="!row.isClosing && row.contact && isFollowedUpHere(row) ? composerPath(row.id) : `/admin/candidatures/${row.id}`"
-                :label="t(`admin.dashboard.followUps.${row.isClosing ? 'close' : 'action'}`)"
-                :aria-label="`${t(`admin.dashboard.followUps.${row.isClosing ? 'close' : 'action'}`)} : ${row.jobTitle}, ${row.company}`"
+                :icon="task.action.icon"
+                :to="task.action.to"
+                :label="task.action.label"
+                :aria-label="`${task.action.label} : ${task.about}`"
               />
-            </AdminRow>
+            </li>
           </ul>
           <p
-            v-if="!dashboard.followUps.total"
-            class="dashboard__note"
+            v-else
+            class="dashboard__none"
           >
-            {{ t('admin.dashboard.followUps.none') }}
+            {{ t('admin.dashboard.next.none') }}
           </p>
           <NuxtLink
-            v-else-if="dashboard.followUps.total > dashboard.followUps.rows.length"
-            class="dashboard__more"
-            to="/admin/candidatures?statut=sent"
-          >
-            {{ t('admin.dashboard.followUps.all') }}
-          </NuxtLink>
-        </AdminPanel>
-        <AdminPanel
-          icon="mail"
-          :title="t('admin.dashboard.answers.title')"
-          :count="dashboard.answers.total"
-        >
-          <ul class="dashboard__rows">
-            <AdminRow
-              v-for="row in dashboard.answers.rows"
-              :key="row.id"
-              :title="`${row.jobTitle} · ${row.company}`"
-              :text="answerText(row, now, words)"
-            >
-              <AdminButton
-                small
-                icon="chevron-right"
-                :to="`/admin/candidatures/${row.id}`"
-                :label="t('admin.open')"
-                :aria-label="`${t('admin.open')} : ${row.jobTitle}, ${row.company}`"
-              />
-            </AdminRow>
-          </ul>
-          <NuxtLink
-            v-if="dashboard.answers.total > dashboard.answers.rows.length"
+            v-if="waiting > sorted.tasks.length"
             class="dashboard__more"
             to="/admin/candidatures"
           >
-            {{ t('admin.dashboard.answers.all') }}
+            {{ t('admin.dashboard.next.all') }}
           </NuxtLink>
-          <p class="dashboard__note">
-            {{ dashboard.answers.total ? t('admin.dashboard.answers.note') : `${t('admin.dashboard.answers.none')} ${t('admin.dashboard.answers.note')}` }}
-          </p>
-        </AdminPanel>
+        </section>
+        <div class="dashboard__side">
+          <section v-if="sorted.coming.length">
+            <h2 class="dashboard__title">
+              {{ t('admin.dashboard.coming') }}
+            </h2>
+            <ul class="dashboard__tasks">
+              <li
+                v-for="task in sorted.coming"
+                :key="task.id"
+              >
+                <span class="dashboard__what">
+                  <NuxtLink :to="`/admin/candidatures/${task.id}`">{{ task.title }}</NuxtLink>
+                  <small>{{ task.about }}{{ task.why && `, ${task.why}` }}</small>
+                </span>
+              </li>
+            </ul>
+          </section>
+          <nav :aria-label="t('admin.applications.filters')">
+            <h2 class="dashboard__title">
+              {{ t('admin.dashboard.counts') }}
+            </h2>
+            <ul class="dashboard__counts">
+              <li
+                v-for="status in APPLICATION_STATUSES"
+                :key="status"
+              >
+                <NuxtLink :to="`/admin/candidatures?statut=${status}`">
+                  <span>{{ t(`admin.applications.filter.${status}`) }}</span>
+                  <i
+                    :class="{ 'dashboard__bar--none': !dashboard.counts[status] }"
+                    :style="{ width: dashboard.counts[status] ? `${Math.max(8, dashboard.counts[status] / highest * 100)}%` : '2%' }"
+                  />
+                  <b>{{ dashboard.counts[status] }}</b>
+                </NuxtLink>
+              </li>
+            </ul>
+          </nav>
+        </div>
       </div>
-      <nav
-        class="dashboard__tiles"
-        :aria-label="t('admin.applications.filters')"
+      <ul
+        class="dashboard__quiet"
+        :aria-label="t('admin.dashboard.quiet')"
       >
-        <NuxtLink
-          v-for="status in APPLICATION_STATUSES"
-          :key="status"
-          class="dashboard__tile"
-          :to="`/admin/candidatures?statut=${status}`"
-        >
-          <b>{{ dashboard.counts[status] }}</b>
-          <span>{{ t(`admin.applications.filter.${status}`) }}</span>
-        </NuxtLink>
-      </nav>
-      <div class="dashboard__states">
-        <AdminPanel
-          icon="send"
-          :title="t('admin.dashboard.mails.title')"
-          :count="t('admin.dashboard.mails.count', { sent: dashboard.mailsToday, cap: DAILY_MAIL_CAP })"
-        >
-          <span class="dashboard__bar"><i :style="{ width: `${Math.min(100, dashboard.mailsToday / DAILY_MAIL_CAP * 100)}%` }" /></span>
-          <p class="dashboard__note">
-            {{ t('admin.dashboard.mails.note', { cap: DAILY_MAIL_CAP }) }}
-          </p>
-        </AdminPanel>
-        <AdminPanel
-          icon="file-text"
-          :title="t('admin.menu.cvs')"
-        >
-          <!-- A field left to complete blocks the build (Spec 23): the running version cannot have any. -->
-          <p class="admin-check">
-            <AdminIcon :name="dashboard.cvs.builtOn ? 'check' : 'info'" />
-            <span>{{ dashboard.cvs.builtOn ? t('admin.dashboard.cvs.printed', { count: dashboard.cvs.files, day: words.day(dashboard.cvs.builtOn) }) : t('admin.dashboard.cvs.none') }}</span>
-          </p>
-          <AdminButton
-            small
-            to="/admin/cv"
-            :label="t('admin.dashboard.cvs.open')"
-          />
-        </AdminPanel>
-        <AdminPanel
-          icon="shield"
-          :title="t('admin.dashboard.data.title')"
-        >
-          <p
-            v-if="!dashboard.leaving.contacts.length && !leaving"
-            class="admin-check"
+        <li>{{ t('admin.dashboard.mails.today', { count: dashboard.mailsToday, cap: DAILY_MAIL_CAP }, dashboard.mailsToday) }}</li>
+        <!-- A field left to complete blocks the build (Spec 23): the running version cannot have any. -->
+        <li>
+          <NuxtLink to="/admin/cv">{{ dashboard.cvs.builtOn ? t('admin.dashboard.cvs.fresh', { day: words.dayMonth(dashboard.cvs.builtOn) }) : t('admin.dashboard.cvs.none') }}</NuxtLink>
+        </li>
+        <li v-if="!dashboard.leaving.contacts.length && !leaving">
+          {{ t('admin.dashboard.data.none') }}
+        </li>
+        <li v-else>
+          {{ t('admin.dashboard.data.leaving') }}
+          <template
+            v-for="(contact, index) in dashboard.leaving.contacts"
+            :key="contact.id"
           >
-            <AdminIcon name="check" />
-            <span>{{ t('admin.dashboard.data.none') }}</span>
-          </p>
-          <p
-            v-else
-            class="admin-check"
-          >
-            <AdminIcon name="trash-2" />
-            <span>
-              {{ t('admin.dashboard.data.leaving') }}
-              <template
-                v-for="(contact, index) in dashboard.leaving.contacts"
-                :key="contact.id"
-              >{{ index ? ', ' : '' }}<NuxtLink :to="`/admin/contacts/${contact.id}`">{{ contact.name }}</NuxtLink></template>{{ dashboard.leaving.contacts.length && leaving ? t('admin.dashboard.data.then') : '' }}{{ leaving }}.
-            </span>
-          </p>
-          <p
-            v-if="dashboard.isPurgeLate"
-            class="admin-check admin-check--warning"
-          >
-            <AdminIcon name="triangle-alert" />
-            <span>{{ t('admin.dashboard.data.late') }}</span>
-          </p>
-          <p class="admin-check">
-            <AdminIcon name="info" />
-            <span>{{ t('admin.dashboard.data.objections', { count: dashboard.objections }, dashboard.objections) }}</span>
-          </p>
-        </AdminPanel>
-      </div>
+            <span v-if="index">{{ ', ' }}</span>
+            <NuxtLink :to="`/admin/contacts/${contact.id}`">{{ contact.name }}</NuxtLink>
+          </template>{{ dashboard.leaving.contacts.length && leaving ? t('admin.dashboard.data.then') : '' }}{{ leaving }}
+        </li>
+        <li
+          v-if="dashboard.isPurgeLate"
+          class="dashboard__late"
+        >
+          <AdminIcon name="triangle-alert" />
+          {{ t('admin.dashboard.data.late') }}
+        </li>
+        <li>{{ t('admin.dashboard.data.objections', { count: dashboard.objections }, dashboard.objections) }}</li>
+      </ul>
     </template>
     <ApplicationNew
       v-model:open="isAdding"
@@ -211,94 +218,4 @@ defineShortcuts({ c: create })
   </AdminPage>
 </template>
 
-<style lang="scss" scoped>
-.dashboard__rows {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.admin .dashboard__note {
-  margin: 0.625rem 0 0;
-  color: var(--ui-text-muted);
-  font-size: 0.78125rem;
-}
-
-.dashboard__more {
-  display: inline-block;
-  margin-top: 0.625rem;
-  font-size: 0.8125rem;
-}
-
-.dashboard__tiles {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-
-  @media (width <= 62rem) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  @media (width <= 43.75rem) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.admin .dashboard__tile {
-  padding: 0.625rem 0.75rem;
-  border: 1px solid var(--ui-border);
-  border-radius: 0.625rem;
-  background: var(--ui-bg);
-  color: var(--ui-primary);
-  text-decoration: none;
-
-  b {
-    display: block;
-    color: var(--ui-text-highlighted);
-    font-family: var(--font-title);
-    font-size: 1.625rem;
-    font-weight: 400;
-    line-height: 1.1;
-  }
-
-  span {
-    color: var(--ui-text-muted);
-    font-size: 0.78125rem;
-  }
-}
-
-.dashboard__states {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-top: 0.75rem;
-
-  @media (width <= 62rem) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @media (width <= 43.75rem) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.dashboard__bar {
-  display: block;
-  height: 0.5rem;
-  overflow: hidden;
-  border-radius: 9999px;
-  background: var(--ui-bg-elevated);
-
-  i {
-    display: block;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--site-sail);
-  }
-}
-
-.dashboard__states .admin-check:last-child {
-  margin: 0;
-}
-</style>
+<style lang="scss" scoped src="./index.scss" />

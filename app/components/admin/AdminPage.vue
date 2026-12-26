@@ -3,17 +3,19 @@
 // its place while it loads, or the block that says the load failed. The title is there in every state (Spec 21).
 const props = withDefaults(defineProps<{
   title: string
+  /** Its name in the tab of the browser, when the title greets instead of naming the screen. */
+  tab?: string
   /** Where the content stands (`useAdminData`). */
   state?: 'loading' | 'ready' | 'failed'
   /** What loads, with its article, for the sentence of a failed load. */
   what?: string
   /** One thing and not a list: on a phone, its buttons stand on rows of three (board AdminCandidatureMobile). */
   isSheet?: boolean
-}>(), { state: 'ready', what: '' })
+}>(), { tab: undefined, state: 'ready', what: '' })
 const emit = defineEmits<{ retry: [] }>()
 const { t } = useI18n()
 const isPhone = useIsPhone()
-useHead({ title: () => `${props.title} · ${t('admin.title')}` })
+useHead({ title: () => `${props.tab ?? props.title} · ${t('admin.title')}` })
 
 /** After how long a load is a database that wakes up (Spec 21, "Cold start"), in milliseconds. */
 const SLOW_AFTER = 1000
@@ -146,6 +148,10 @@ onBeforeUnmount(() => clearTimeout(timer))
   @media (width <= 43.75rem) {
     margin-bottom: 0.5rem;
   }
+}
+
+.page__lead :slotted(b) {
+  color: var(--ui-text-highlighted);
 }
 
 .page__content {

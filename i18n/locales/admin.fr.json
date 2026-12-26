@@ -634,7 +634,7 @@
       "followUps": {
         "title": "À relancer",
         "action": "Relancer",
-        "close": "Clore",
+        "close": "Terminer",
         "none": "Rien à relancer aujourd’hui.",
         "all": "Voir toutes les candidatures envoyées",
         "sent": "Envoyée il y a {count} jour{way}, sans réponse | Envoyée il y a {count} jours{way}, sans réponse",
@@ -647,7 +647,7 @@
           "other": "par une autre voie"
         },
         "followed": "Relancée il y a {count} jour : dernière relance possible | Relancée il y a {count} jours : dernière relance possible",
-        "closing": "Relancée deux fois, la dernière il y a {count} jour : à clore ? | Relancée deux fois, la dernière il y a {count} jours : à clore ?"
+        "closing": "Relancée deux fois, la dernière il y a {count} jour : à terminer ? | Relancée deux fois, la dernière il y a {count} jours : à terminer ?"
       },
       "answers": {
         "title": "Réponses et entretiens",
@@ -663,24 +663,53 @@
       "mails": {
         "title": "E-mails aujourd’hui",
         "count": "{sent} / {cap}",
-        "note": "Plafond de {cap} par jour, tenu par le serveur. Chaque e-mail est relu avant de partir."
+        "note": "Plafond de {cap} par jour, tenu par le serveur. Chaque e-mail est relu avant de partir.",
+        "today": "Aucun e-mail envoyé aujourd’hui, sur {cap} possibles | {count} e-mail envoyé aujourd’hui, sur {cap} possibles | {count} e-mails envoyés aujourd’hui, sur {cap} possibles"
       },
       "cvs": {
         "printed": "{count} fichiers du {day}, sans champ à compléter.",
         "none": "Aucun CV dans cette version : ils reviennent à la prochaine mise en ligne.",
-        "open": "Voir les huit fichiers"
+        "open": "Voir les huit fichiers",
+        "fresh": "Tes CV sont à jour ({day})"
       },
       "data": {
         "title": "Données",
-        "none": "Aucun contact à supprimer ce mois-ci (conservation : trois ans).",
+        "none": "Aucune donnée à supprimer ce mois-ci",
         "late": "La suppression automatique ne s’est pas faite depuis plus de deux jours : regarde le minuteur du conteneur.",
         "leaving": "Supprimés avant la fin du mois, trois ans après le dernier échange :",
         "then": ", avec ",
         "moreContacts": "{count} autre contact | {count} autres contacts",
         "applications": "{count} candidature | {count} candidatures",
         "letters": "{count} lettre | {count} lettres",
-        "objections": "Liste d’opposition : aucune adresse. | Liste d’opposition : {count} adresse, gardée sous forme d’empreinte. | Liste d’opposition : {count} adresses, gardées sous forme d’empreintes."
-      }
+        "objections": "Liste d’opposition : aucune adresse | Liste d’opposition : {count} adresse | Liste d’opposition : {count} adresses"
+      },
+      "hello": "Bonjour Arthur",
+      "lead": {
+        "waiting": "{count} candidature a besoin de toi. | {count} candidatures ont besoin de toi.",
+        "none": "Tu es à jour."
+      },
+      "task": {
+        "about": "{job}, {company}",
+        "followUp": "Relancer {who}",
+        "closing": "Toujours sans nouvelles de {who}",
+        "answered": "Répondre",
+        "offer": "Donner ta réponse",
+        "interview": "Faire le point après l’entretien",
+        "open": "Ouvrir la candidature"
+      },
+      "calm": {
+        "title": "Rien ne t’attend aujourd’hui",
+        "text": "Tu as repéré une annonce ? Ajoute-la, même sans rien d’autre que le poste et l’entreprise."
+      },
+      "next": {
+        "title": "Ensuite",
+        "none": "Rien d’autre pour aujourd’hui.",
+        "all": "Voir toutes les candidatures",
+        "first": "À faire en premier"
+      },
+      "coming": "À venir",
+      "counts": "Où en sont tes candidatures",
+      "quiet": "En bref"
     },
     "letters": {
       "open": "Ouvrir la lettre",
