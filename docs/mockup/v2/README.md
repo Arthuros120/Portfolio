@@ -18,7 +18,7 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
 |---|---|---|
 | V2 : chargement | `Chargement`, `ChargementSombre`, `ChargementMobile` | 24 |
 | V2 : e-mails | `MailPremierContact`, `MailRelance`, `MailMerci`, `MailTexte`, `MailSombre`, `MailAnglais`, `MailMobile`, `MailCandidature`, `Opposition`, `OppositionFaite` | 22 |
-| V2 : espace privé | `Connexion`, `ConnexionMobile`, `AdminTableau`, `AdminSombre`, `AdminCandidatures`, `AdminCandidature`, `AdminContacts`, `AdminChargement`, `AdminContact`, `AdminMail`, `AdminEnvoi`, `AdminMobile`, `AdminCV`, `AdminSecurite`, `AdminRessources`, `Installation`, `AdminErreur`, `AdminVide`, `AdminCandidaturesMobile`, `AdminCandidatureMobile`, `AdminContactMobile`, `AdminMailMobile` | 21, 22, 23, 28, 30 |
+| V2 : espace privé | `Connexion`, `ConnexionMobile`, `ConnexionMotDePasse`, `AdminTableau`, `AdminSombre`, `AdminCandidatures`, `AdminCandidature`, `AdminContacts`, `AdminChargement`, `AdminContact`, `AdminMail`, `AdminEnvoi`, `AdminMobile`, `AdminCV`, `AdminSecurite`, `AdminRessources`, `Installation`, `AdminErreur`, `AdminVide`, `AdminCandidaturesMobile`, `AdminCandidatureMobile`, `AdminContactMobile`, `AdminMailMobile` | 21, 22, 23, 28, 30 |
 | V2 : CV | `CvSite`, `CvSiteComplet1`, `CvSiteComplet2`, `CvAts`, `CvAtsComplet1`, `CvAtsComplet2`, `CvAtsComplet3`, `EtatCV` | 16, 23 |
 | V2 : lettres | `AdminLettres`, `AdminLettre`, `AdminLettreIA`, `AdminLettreMobile`, `LettreSite`, `LettreSobre`, `LettreAnglais` | 21, 26 |
 | V2 : ascenseur | `Ascenseur`, `AscenseurMobile`, `AscenseurEtats`, `AscenseurChoix` | 12, 25 |
@@ -26,8 +26,8 @@ The V2 canvas is a **new file**: the mockup of the site (version 11) copied boar
 | Système de design (existing page, one board added) | `Couleurs` | 12 |
 | États et fenêtres (existing page, two boards added) | `EtatProjets`, `MobileProjets` | 05 |
 
-- `boards/`: the 62 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
-  whole V2 canvas (96 boards, 11 pages, the notes). Open a board in a browser to look at it.
+- `boards/`: the 63 new boards, one self-contained HTML file each (`*.dc.html`), and `canvas.json`, the index of the
+  whole V2 canvas (97 boards, 11 pages, the notes). Open a board in a browser to look at it.
 - The 34 boards of the site are not duplicated here: `../boards/` holds them as of version 10. On the canvas they are
   those of version 11, unchanged but for four texts of the legal page, brought in line with decisions taken since (the
   language cookie is named `lang` and lasts one year; the host is Scaleway SAS, with no known phone number). The scene
@@ -118,6 +118,11 @@ size. The annex and the “maquette” notes are not part of the screen: leave t
   - `AdminLettreMobile`: the fields, the facts to insert, the whole page in small, then the checks and the export.
 - On the canvas: seven boards at the bottom of “V2 : espace privé”, `MailCandidature` at the end of the first row of
   “V2 : e-mails”, `AdminLettreMobile` on “V2 : lettres”. `canvas.json` lists 96 boards.
+
+## Password and code (2026-12-26)
+
+Arthur’s ask: a second, strong way to sign in (README decision 119). **`ConnexionMotDePasse`** is new, cut from `Connexion`. The way to it, “Utiliser un mot de passe et un code”, is added to `Connexion`, `ConnexionMobile`,
+`Installation` and `AdminErreur`, and a part “Mot de passe et code” to `AdminSecurite`. These boards are in this folder only: the live canvas does not have them yet. **To be confirmed by Arthur.**
 
 ## Reading the boards
 

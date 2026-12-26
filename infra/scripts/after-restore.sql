@@ -22,9 +22,9 @@ create temp table old_audit_log (like audit_log) on commit drop;
 
 do $$
 begin
-  -- The area always has a passkey: without one, the files come from an empty database or from a failed export.
-  if not exists (select from kept where kind = 'passkeys') then
-    raise exception 'kept.csv holds no passkey: it does not come from a working database, nothing is changed';
+  -- The area always has a way to sign in: without one, the files come from an empty database or from a failed export.
+  if not exists (select from kept where kind in ('passkeys', 'password_sign_ins')) then
+    raise exception 'kept.csv holds no way to sign in: it does not come from a working database, nothing is changed';
   end if;
   -- Something wrote to the restored database already: its entries would hide the real ones.
   if exists (select from old_audit_log as old join audit_log as entry using (id) where (old.created_at, old.action, old.result) is distinct from (entry.created_at, entry.action, entry.result)) then
@@ -34,7 +34,7 @@ end $$;
 
 create temp view gone as
   select present.kind, present.id from (
-    select 'passkeys' as kind, id::text from passkeys union all select 'contacts', id::text from contacts
+    select 'passkeys' as kind, id::text from passkeys union all select 'password_sign_ins', id::text from password_sign_ins union all select 'contacts', id::text from contacts
     union all select 'applications', id::text from applications union all select 'application_events', id::text from application_events
     union all select 'mails', id::text from mails union all select 'letters', id::text from letters union all select 'letter_blocks', id::text from letter_blocks
   ) as present where not exists (select from kept where kept.kind = present.kind and kept.id = present.id);
@@ -68,7 +68,8 @@ delete from letters where id::text in (select id from gone where kind = 'letters
 delete from letter_blocks where id::text in (select id from gone where kind = 'letter_blocks');
 \endif
 
--- In every case: a passkey taken away was perhaps stolen.
+-- In every case: a passkey taken away, or a password changed, was perhaps stolen.
+delete from password_sign_ins where id::text in (select id from gone where kind = 'password_sign_ins');
 delete from passkeys where id::text in (select id from gone where kind = 'passkeys');
 delete from sessions;
 delete from auth_challenges;

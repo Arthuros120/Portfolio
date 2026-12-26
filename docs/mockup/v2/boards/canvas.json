@@ -175,7 +175,7 @@
     },
     "AdminSecurite.dc.html": {
       "expand": "fill",
-      "h": 800,
+      "h": 940,
       "page": "prive",
       "title": "Sécurité : clés d’accès, sessions, journal",
       "w": 1280,
@@ -278,6 +278,15 @@
       "w": 1280,
       "x": 0,
       "y": 0
+    },
+    "ConnexionMotDePasse.dc.html": {
+      "expand": "fill",
+      "h": 800,
+      "page": "prive",
+      "title": "Espace privé : connexion par mot de passe et code",
+      "w": 1280,
+      "x": 4080,
+      "y": 6828
     },
     "ConnexionMobile.dc.html": {
       "expand": "fill",
@@ -1078,6 +1087,7 @@
     "AdminSecurite.dc.html",
     "AdminRessources.dc.html",
     "Installation.dc.html",
+    "ConnexionMotDePasse.dc.html",
     "AdminErreur.dc.html",
     "AdminVide.dc.html",
     "AdminCandidaturesMobile.dc.html",

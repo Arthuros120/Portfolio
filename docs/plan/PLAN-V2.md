@@ -289,6 +289,7 @@ Every board of the V2 and the issue that must match it. “New” boards are dra
 | V2 : espace privé | `AdminTableau` | V2-24 |
 | V2 : espace privé | `Connexion` | V2-19 |
 | V2 : espace privé | `ConnexionMobile` | V2-19 |
+| V2 : espace privé | `ConnexionMotDePasse` | V2-19 |
 | V2 : lettres | `AdminLettre` | V2-35 |
 | V2 : lettres | `AdminLettreIA` | V2-36 |
 | V2 : lettres | `AdminLettres` | V2-34 |

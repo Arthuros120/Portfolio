@@ -91,9 +91,14 @@ export const panel = (title: string) => (page: Page) => page.locator('section', 
 export const adminEntries: Entry[] = [
   { board: 'Connexion', url: '/admin', theme: 'light', prepare: answerWith({}), masks: [NOTE], pairs: signInPairs, known: mutedOnGrey, maxDifference: 0.01 },
   {
+    board: 'ConnexionMotDePasse', url: '/admin', theme: 'light', prepare: answerWith({}), masks: [NOTE], known: mutedOnGrey, maxDifference: 0.01,
+    act: page => page.getByRole('button', { name: 'Utiliser un mot de passe et un code' }).click(),
+    pairs: [...signInPairs, { name: 'field', board: '.in', site: page => page.locator('main .admin-input') }],
+  },
+  {
     board: 'ConnexionMobile', url: '/admin', theme: 'light', prepare: answerWith({}), masks: [NOTE], known: mutedOnGrey, maxDifference: 0.01,
     act: async (page) => {
-      await page.getByRole('main').getByRole('button').click()
+      await page.getByRole('main').getByRole('button', { name: 'Se connecter avec ma clé d’accès' }).click()
       await page.getByRole('alert').waitFor()
     },
     pairs: [...signInPairs, { name: 'refusal', board: '.msg', site: page => page.getByRole('alert') }],
@@ -120,6 +125,7 @@ export const adminEntries: Entry[] = [
     board: 'AdminSecurite', url: '/admin/securite', theme: 'light', date: TODAY, masks: [NOTE], maxDifference: 0.01,
     prepare: answerWith({
       ...SESSION,
+      password: { saved: { createdAt: '2026-12-21T08:10:00+01:00', lastUsedAt: null, isClosed: false } },
       passkeys: [
         { id: '1', label: 'MacBook d’Arthur', createdAt: '2026-12-21T08:00:00+01:00', lastUsedAt: '2026-12-21T09:02:00+01:00' },
         { id: '2', label: 'iPhone d’Arthur', createdAt: '2026-12-21T08:05:00+01:00', lastUsedAt: '2026-12-20T18:01:00+01:00' },

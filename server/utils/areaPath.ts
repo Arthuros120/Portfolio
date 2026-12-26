@@ -4,6 +4,10 @@ const OPEN_ROUTES = [
   '/api/admin/auth/authenticate',
   // First passkey, with the setup token; the next ones ask for a fresh session.
   '/api/admin/auth/register',
+  // Sign-in by password and code.
+  '/api/admin/auth/password',
+  // Password and codes set up with the setup token, or changed after a fresh sign-in.
+  '/api/admin/auth/register-password',
 ]
 
 /** An address of the private area. */

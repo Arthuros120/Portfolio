@@ -30,6 +30,7 @@ Asked by Arthur on 2026-12-21 (“rajoute système auth”). The sections “Sig
 | Passkey ceremonies | `server/api/admin/auth/register.post.ts` and `authenticate.post.ts` (`defineWebAuthnRegisterEventHandler`, `defineWebAuthnAuthenticateEventHandler`) | create a passkey, check a passkey |
 | Challenge store | table `auth_challenges` | one random challenge per attempt, read once |
 | Session | sealed cookie and table `sessions` | who is signed in; can be listed and revoked |
+| Password and code | `server/api/admin/auth/password.post.ts`, `confirm-password.post.ts`, `register-password.post.ts`, table `password_sign_ins` | the second way to sign in (flow 8) |
 | Fresh sign-in | `server/api/admin/auth/confirm.post.ts` | check a passkey again inside an open session |
 | Guard | one server middleware, and `requireSession` in each handler | deny by default |
 | Security screen | `/admin/securite` | passkeys, open sessions, audit log |
@@ -48,10 +49,11 @@ Asked by Arthur on 2026-12-21 (“rajoute système auth”). The sections “Sig
 1. **Setup (first passkey, or recovery).** `/admin/setup` shows one field, for the setup token. The token travels in the body of a `POST`, never in the address of the page, where it would stay in logs and in the history. The server compares it in constant time, runs the registration ceremony, saves the passkey and writes the audit log. A token registers one passkey: its hash is kept as used.
 2. **Sign-in.** “Se connecter” asks the server for a challenge; the browser signs it with the passkey after Touch ID, Face ID or the device PIN; the server verifies the challenge, the origin, the `rpID`, the signature, the user verification and the counter. It then creates a row in `sessions` with a new random id (256 bits), never one that existed before the sign-in, and sets the sealed cookie. A failure gives one neutral message, an audit entry, and counts for the rate limit.
 3. **Each request to the area.** The middleware unseals the cookie and loads the session row. It refuses a session that is missing, revoked, older than 12 hours or idle for 2 hours: both limits are read from the row, because the module’s own `maxAge` starts again at each write. Otherwise it updates “last seen” (once a minute at most). A refusal clears the cookie and answers 401 to the API, the sign-in screen to a page.
-4. **Fresh sign-in.** A sensitive action (list in “Session”) asks for a new passkey check; the server writes its time on the session row, and the handler of the action itself requires it to be less than 5 minutes old. Nothing of this is decided in the browser.
+4. **Fresh sign-in.** A sensitive action (list in “Session”) asks for a new check, of the passkey or of the password and its code; the server writes its time on the session row, and the handler of the action itself requires it to be less than 5 minutes old. Nothing of this is decided in the browser.
 5. **Sign-out.** “Se déconnecter” revokes the row and clears the cookie; “Se déconnecter partout” revokes every row. Changing `NUXT_APP_SECRET` also ends every session.
 6. **Passkeys.** Adding one: fresh sign-in, registration ceremony, a label typed by Arthur, audit entry, alert. Removing one: fresh sign-in; the last passkey cannot be removed.
 7. **Recovery.** A new setup token, set through the Scaleway account (see “Sign-in”).
+8. **Password and code** (Arthur, 2026-12-26). *Setup or change:* from `/admin/setup` with the setup token, or from the security screen after a fresh sign-in. The browser makes the key of the codes; he hands it to his app (an `otpauth://` link, which Apple’s Passwords reads, or the key in letters), chooses a password and types the first code, which proves that the app has the key. A change replaces both and ends the sessions the former ones opened, but the one that asks. *Sign-in and fresh sign-in:* both are sent together, in one request, checked together, and refused with one sentence. *Removal:* after a fresh sign-in, and only while there is a passkey; it ends the sessions opened by password.
 
 **Environments**
 - A passkey is bound to its domain: those of production do not work on staging nor on `localhost`, and that is wanted. **Recommendation (V2):** the area stays off on staging; if Arthur wants to try it there, it gets its own database, secrets and passkey, and production data never goes there. In development: `rpID` `localhost`, a local PostgreSQL with made-up contacts, mails caught locally and never sent.
@@ -60,8 +62,15 @@ Asked by Arthur on 2026-12-21 (“rajoute système auth”). The sections “Sig
 - The rate limit and the audit log use the address the platform reports for the client, never a header the client can write itself: `X-Real-IP`, which Scaleway overwrites on every request, and not `X-Forwarded-For`, which it documents as forgeable (its “HTTP headers reference”, read on 2026-12-25). “Hashed IP” means a keyed hash (HMAC-SHA-256 with `NUXT_IP_HASH_KEY`): a plain hash of an IPv4 address is reversed by trying them all.
 
 ## Sign-in (Must)
-- **Passkey only (WebAuthn), no password.** Nothing to guess, to reuse or to phish: the credential is bound to `arthurhamelin.fr` and its private key is never sent to the site. User verification is required (Touch ID, Face ID, device PIN). Module: `nuxt-auth-utils` (official Nuxt module, sealed cookie sessions, WebAuthn helpers over `@simplewebauthn/server` and `@simplewebauthn/browser`).
-- **No public registration.** The first passkey is created on `/admin/setup`, which exists only while the secret `NUXT_ADMIN_SETUP_TOKEN` (32 random bytes or more) is set on the container, and only for a `POST` whose body carries that token (compared in constant time; a token registers one passkey). Once the passkey is saved Arthur removes the secret from the infrastructure variables and the route answers 404 again. Each use of the route is written to the audit log.
+- **Passkey first (WebAuthn).** Nothing to guess, to reuse or to phish: the credential is bound to `arthurhamelin.fr` and its private key is never sent to the site. User verification is required (Touch ID, Face ID, device PIN). Module: `nuxt-auth-utils` (official Nuxt module, sealed cookie sessions, WebAuthn helpers over `@simplewebauthn/server` and `@simplewebauthn/browser`).
+- **Password and code, second way (Must).** Asked by Arthur on 2026-12-26 (“Rajoute un second moyen de connexion je veut utilisé que safari”, then “Rajoute un deuxièeme moyen de connecté fortement”; choice on a card: password and six-digit code). Two factors, always both, and never one alone:
+  - **Password:** 14 characters at least, 128 at most, no other rule. Hashed with scrypt (N = 2^15, r = 8, p = 3, one of OWASP’s settings).
+  - **Code:** six digits, thirty seconds (RFC 6238), a key of 160 bits. The neighbouring periods are accepted. **A code serves once**, in the database, for two requests at the same moment too. The code typed at the setup is not counted: he can sign in with it right away.
+  - **At rest:** hash and key are encrypted together (AES-256-GCM) with a key made from `NUXT_APP_SECRET`, which is not in the database. Changing that secret closes this way until it is set up again.
+  - **Guessing:** ten tries per ten minutes per address; a hundred refusals in an hour, from anywhere, refuse the next sign-ins by password for that hour, his own too (the passkey still opens). **Ten wrong codes in a row after the right password close this way** until it is set up again; without the password nobody can cause that. The log tells that case apart (“Code faux après le bon mot de passe”): the password is then known to somebody, or his clock is wrong.
+  - **To know:** weaker than the passkey, since a false site can ask for both and use them within the minute. A password manager only fills them in on the right address: type them by hand on no page. With the password and the key both in Apple’s Passwords, they are as safe as the Apple account.
+  - No “forgotten password”, by e-mail or otherwise: the passkey, or a new setup token.
+- **No public registration.** The first passkey is created on `/admin/setup`, which exists only while the secret `NUXT_ADMIN_SETUP_TOKEN` (32 random bytes or more) is set on the container, and only for a `POST` whose body carries that token (compared in constant time; a token registers one passkey, or one password with its codes). Once it is saved Arthur removes the secret from the infrastructure variables and the route answers 404 again. Each use of the route is written to the audit log.
 - **Two passkeys at least (Should):** his Mac and his phone, or a hardware key, so that losing one device does not lock him out. A passkey is added or removed from the security screen, after a fresh sign-in (below).
 - **Recovery:** with every passkey lost, the only way back is a new setup token, set through the Scaleway account (itself protected by its own second factor). There is no e-mail or SMS recovery: each would be weaker than the passkey.
 - The sign-in screen says nothing about why a sign-in failed, and the challenge endpoint answers the same way whatever the state of the account.
@@ -69,11 +78,11 @@ Asked by Arthur on 2026-12-21 (“rajoute système auth”). The sections “Sig
 ## Session (Must)
 - Cookie `__Host-session`: `HttpOnly; Secure; SameSite=Strict; Path=/`, no `Domain`. Its value is sealed (encrypted and signed) by `nuxt-auth-utils` with the app secret (`NUXT_APP_SECRET`, 32 characters or more, a container secret). It holds a random session id and nothing else.
 - **Sessions live in the database** (table `sessions`), so they can be listed and revoked: each request of the area checks that the session exists, is not revoked and has not expired. **Recommendation (V2):** 12 hours at most, 2 hours without activity. “Se déconnecter partout” revokes them all.
-- **Fresh sign-in** (a passkey check less than 5 minutes old) before: sending e-mails, exporting or deleting contacts, deleting an application, adding or removing a passkey, revoking sessions.
+- **Fresh sign-in** (a check of the passkey, or of the password and its code, less than 5 minutes old) before: sending e-mails, exporting or deleting contacts, deleting an application, adding or removing a passkey, setting up, changing or removing the password, revoking sessions.
 - Strictly necessary cookie: no consent banner. It is only ever set for Arthur, after a successful sign-in; the legal notice says so (Spec 17).
 
 ## Access control (Must)
-- **Deny by default.** One server middleware refuses every request under `/admin` and `/api/admin` without a valid session, except an explicit allow-list (the sign-in page and its two WebAuthn endpoints, the setup route). Each data handler checks the session again (`requireSession`, which reads the database: the module’s `requireUserSession` only reads the cookie): two locks, not one.
+- **Deny by default.** One server middleware refuses every request under `/admin` and `/api/admin` without a valid session, except an explicit allow-list (the sign-in page, its endpoints for the passkey and for the password, the setup routes). Each data handler checks the session again (`requireSession`, which reads the database: the module’s `requireUserSession` only reads the cookie): two locks, not one.
 - A test lists every server route under `/api/admin` and fails if one answers anything but 401 without a session. A new route cannot ship unprotected by oversight.
 - **As built (#236):** `server/middleware/admin.ts` refuses, `server/utils/areaPath.ts` holds the allow-list, and every route is made by `defineAdminHandler`, which checks the request and the session again, then the input. `test/server/routes.test.ts` reads the routes Nuxt generates: one that is not made by it fails the build. A page asked without a session gets the same empty shell whatever its address, with the status 401, and the browser draws the sign-in in it: the address stays, so Arthur lands on the screen he asked for once signed in. `/admin/setup` answers 404 unless a setup token waits for its passkey.
 - An unexpected error of the area is never shown nor logged as it is: those of the database quote the values of the request. The log keeps its code and the name of the constraint (`server/utils/areaErrors.ts`).
@@ -98,8 +107,9 @@ Asked by Arthur on 2026-12-21 (“rajoute système auth”). The sections “Sig
 |---|---|
 | `passkeys` | credential id (unique), public key, counter, backed-up flag, device type, transports, label, created, last used |
 | `auth_challenges` | attempt id, challenge, created; deleted when read, purged after 5 minutes |
+| `password_sign_ins` | one row at most: the password’s hash and the key of the codes, encrypted; period of the last code used, wrong codes in a row, created, last used |
 | `setup_tokens` | hash of a setup token already used, date |
-| `sessions` | id, passkey (removing it ends the sessions it opened), created, expires, last seen, last fresh sign-in, browser label, hashed IP, revoked |
+| `sessions` | id, passkey (removing it ends the sessions it opened; none for a sign-in by password), created, expires, last seen, last fresh sign-in, browser label, hashed IP, revoked |
 | `applications`, `application_contacts`, `application_events` | the applications, their people and their trail (Spec 28): the job, the offer and its pasted text, status and outcome, how it left, the CV sent, next action and its date, notes |
 | `contacts` | first name, last name, professional e-mail (unique, lower case), company, role, language (`fr`/`en`), **source of the address**, notes, created, updated, last contact, hashed opposition token |
 | `mails` | application, contact, template, language, subject, the HTML and text **as sent**, the variant of the CV attached, state (`draft`, `sending`, `sent`, `failed`), provider message id, created, sending started, sent, error. While it is a draft: the preview line, the message as typed, whether “En bref” is shown, the day he gives thanks for |
@@ -123,11 +133,11 @@ The contacts are personal data of other people: Spec 22 gives the rules of the o
 - Logs (container output, audit log) never hold a secret, a session id, the body of a mail or a full address (`a…@domaine.fr`).
 
 ## Audit and alerts
-- **Must:** the audit log records sign-ins (kept and refused), setup route use, passkey changes, sessions revoked, mails sent, exports, deletions and objections, each nightly purge (by numbers; one that deleted nobody is not shown on the screen), and each draft asked to the language model of Spec 26 (never its content). The security screen shows the last twenty entries and, apart, the last five refusals (anyone can cause a refusal, and would push the rest out), the passkeys, the open sessions and the number of objections. It names a session by a fingerprint of its id: the id itself never leaves the server. Entries are kept twelve months.
+- **Must:** the audit log records sign-ins (kept and refused), setup route use, passkey and password changes, sessions revoked, mails sent, exports, deletions and objections, each nightly purge (by numbers; one that deleted nobody is not shown on the screen), and each draft asked to the language model of Spec 26 (never its content). The security screen shows the last twenty entries and, apart, the last five refusals (anyone can cause a refusal, and would push the rest out), the passkeys, the open sessions and the number of objections. It names a session by a fingerprint of its id: the id itself never leaves the server. Entries are kept twelve months.
 - **Should:** an e-mail to Arthur when a passkey is added and when a sign-in comes from a browser never seen before.
 
 ## Abuse and cost (Must)
-- Rate limit on the sign-in and setup endpoints (ten tries per ten minutes per address) and on `/api/admin` as a whole, through `nuxt-security` (already a dependency): 20 requests, since a try takes two, and 600 for the rest of the area (`config/privateArea.ts`). A passkey cannot be guessed; the limit protects the database and the bill. **To know:** the limiter counts per running instance, so with several instances the real ceiling is that many times higher; accepted, with the instance ceiling of `infra/`.
+- Rate limit on the sign-in and setup endpoints (ten tries per ten minutes per address) and on `/api/admin` as a whole, through `nuxt-security` (already a dependency): 20 requests, since a try takes two, and 600 for the rest of the area (`config/privateArea.ts`). A passkey cannot be guessed; the limit protects the database and the bill. The routes of the password take one request a try: 10, on top of the limits kept in the database (“Sign-in”). **To know:** the limiter counts per running instance, so with several instances the real ceiling is that many times higher; accepted, with the instance ceiling of `infra/`.
 - The container keeps its instance ceiling (`infra/`), requests have a timeout, bodies a size limit.
 
 ## Secrets and supply chain (Must)
@@ -137,7 +147,8 @@ The contacts are personal data of other people: Spec 22 gives the rules of the o
 ## Threats considered
 | Threat | Answer |
 |---|---|
-| Stolen or guessed password, phishing | No password: passkey bound to the domain, user verification required |
+| Phishing | Passkey bound to the domain, user verification required. The password and its code remain open to it: a password manager does not fill them in elsewhere, a code lives a minute and serves once |
+| Stolen or guessed password | Useless without the code; 14 characters, rate limits, closed after ten wrong codes, which the log shows |
 | Someone else registers a passkey | Setup route closed unless the secret token is set; logged; alert |
 | Stolen session cookie | `HttpOnly`, `Secure`, `__Host-`, sealed; short life; revocable; fresh sign-in for sensitive actions |
 | Cross-site request forgery | `SameSite=Strict`, same-origin and JSON checks |
@@ -146,7 +157,7 @@ The contacts are personal data of other people: Spec 22 gives the rules of the o
 | A route left unprotected | Deny-by-default middleware, check in each handler, test on the full route list |
 | Leak of the contacts | Least-privilege database role, TLS, no data in the HTML shell, `no-store`, masked logs, retention |
 | Mail header injection, mail sent to the wrong person | Validated single address, no line break in headers, review before each send, daily cap (Spec 22) |
-| Lost device | Second passkey; recovery through the infrastructure account only |
+| Lost device | Second passkey, or the password and its code; recovery through the infrastructure account only |
 | Dependency compromise | Lockfile, audit in CI, few and well-known dependencies |
 | Cost or availability attack | Rate limits, instance ceiling, timeouts |
 | Replay of a captured sign-in answer | Challenge stored on the server, read once, 5 minutes |
@@ -160,7 +171,7 @@ The contacts are personal data of other people: Spec 22 gives the rules of the o
 | A bill run up through the model draft | Session required, 20 drafts a day counted by the server, spend limit at the provider, key used by nothing else |
 | Personal data of a contact sent to the model provider | The request is built from the offer and the content files only; a test checks that no recipient field is in it |
 | The address of an offer used to make the server call something (Spec 28) | The server never requests it; only `http:` and `https:` are stored; shown as a plain link with `rel="noopener noreferrer"` |
-| Leak of the database alone | No address in `suppressions` (keyed hash, key outside the database), no secret in any table |
+| Leak of the database alone | No address in `suppressions` (keyed hash, key outside the database); the password’s hash and the key of the codes encrypted with a key that is not there; no other secret in any table |
 
 ## Security review with Fable (Must)
 Asked by Arthur on 2026-12-21: “rajoute un gros contrôle sécurité avec fable”. Fable is the Claude model he named: the review is run in Claude Code with that model, or with the most capable Claude model of the day if it has been replaced. It comes on top of the automatic checks (dependency audit, secret scanning, the CSP and Observatory tests, the route-list test) and replaces none of them. It is not a guarantee either: it is a reviewer that reads everything, and Arthur decides.
@@ -171,7 +182,7 @@ Asked by Arthur on 2026-12-21: “rajoute un gros contrôle sécurité avec fabl
 3. **The big one, before the area is switched on in production** (`enable_private_area = true`), and again before any release that changes the sign-in, the sessions, the access control, the database or the sending of mails: the whole repository, not a diff.
 
 **What the big review covers.** Each line ends with a verdict: sound, finding, or not applicable.
-- Authentication: the settings and the seven flows above, tried one by one (replayed answer, wrong origin, used setup token, removed last passkey, counter going backwards).
+- Authentication: the settings and the eight flows above, tried one by one (replayed answer, wrong origin, used setup token, removed last passkey, counter going backwards).
 - Session: cookie attributes, new id at sign-in, the 12 hours and the 2 hours read from the database, revocation, fresh sign-in checked on the server.
 - Access control: every route under `/admin` and `/api/admin`, the allow-list, the same-origin and JSON rules.
 - Input and output: SQL, mail headers, the text Arthur types into a mail (escaped, no HTML accepted), the preview frame, the export files, error messages that say too much.
@@ -225,6 +236,7 @@ Left to check when implementing, because paper cannot settle it:
 ## Acceptance criteria
 - Without a session, every page of the area shows the sign-in screen and every route of `/api/admin` answers 401.
 - Sign-in works with a passkey on Safari and Chrome, on Mac and phone; a wrong or cancelled attempt gives one neutral message.
+- Sign-in works with the password and its code; the password alone, the code alone, a code used twice and a guess get the same refusal.
 - The setup route answers 404 when the token is not set.
 - A revoked session is refused on its next request.
 - Public pages: same JavaScript weight, same Lighthouse budgets, no cookie besides `lang` (Playwright).

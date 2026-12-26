@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm'
 import type { SQL } from 'drizzle-orm'
-import { bigint, boolean, check, date, index, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core'
+import { bigint, boolean, check, date, index, integer, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core'
 import type { AnyPgColumn } from 'drizzle-orm/pg-core'
 // Relative and with their extension: the migration and seed commands run these files with Node alone, without Nuxt.
 import {
@@ -76,10 +76,29 @@ export const authChallenges = pgTable('auth_challenges', {
   createdAt: createdAt(),
 }, table => [index('auth_challenges_created_at_index').on(table.createdAt)])
 
-/** The open sessions. Removing a passkey ends the sessions it opened. */
+/**
+ * The password and its key of codes, the second way to sign in (Spec 21, “Password and code”): one row at most. Encrypted
+ * with a key made from the secret of the site, which is not here.
+ */
+export const passwordSignIns = pgTable('password_sign_ins', {
+  // New at each change: after a restore, it tells a former password from the present one.
+  id: uuid('id').primaryKey().defaultRandom(),
+  sealed: text('sealed').notNull(),
+  // The period of the last code used, so that a code serves once.
+  lastStep: bigint('last_step', { mode: 'number' }).notNull().default(0),
+  // In a row, after the right password.
+  wrongCodes: integer('wrong_codes').notNull().default(0),
+  createdAt: createdAt(),
+  lastUsedAt: moment('last_used_at'),
+}, () => [uniqueIndex('password_sign_ins_one_row').on(sql`(true)`)])
+
+/**
+ * The open sessions. Removing a passkey ends the sessions it opened. Without a passkey, the session was opened by the
+ * password and its code.
+ */
 export const sessions = pgTable('sessions', {
   id: text('id').primaryKey(),
-  passkeyId: uuid('passkey_id').notNull().references(() => passkeys.id, { onDelete: 'cascade' }),
+  passkeyId: uuid('passkey_id').references(() => passkeys.id, { onDelete: 'cascade' }),
   createdAt: createdAt(),
   expiresAt: moment('expires_at').notNull(),
   lastSeenAt: moment('last_seen_at').notNull().defaultNow(),
