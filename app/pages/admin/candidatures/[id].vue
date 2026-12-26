@@ -45,18 +45,17 @@ function mark(status: ApplicationStatus) {
 }
 
 /**
- * Starts what a button of the card of the next thing to do stands for.
+ * Starts what a button of the card of the next thing to do stands for; the composer is a link, not started here.
  * @param act What it starts.
  */
 function start(act: SheetAct) {
-  if (act === 'compose') void navigateTo(composer)
-  else if (act === 'letter') void openLetter()
+  if (act === 'letter') void openLetter()
   else if (act === 'interview') isInterviewing.value = true
   else if (act === 'note') {
     noted.value = dayField()
     isNoting.value = true
   }
-  else mark(act.slice('mark:'.length) as ApplicationStatus)
+  else if (act !== 'compose') mark(act.slice('mark:'.length) as ApplicationStatus)
 }
 
 /**
@@ -167,7 +166,16 @@ async function remove() {
             :label="next.other.label"
             @click="start(next.other.act)"
           />
+          <!-- What leads to the composer is a link, so that it opens in a tab as any other. -->
           <AdminButton
+            v-if="next.primary.act === 'compose'"
+            look="primary"
+            :icon="next.primary.icon"
+            :to="composer"
+            :label="next.primary.label"
+          />
+          <AdminButton
+            v-else
             :look="next.isCalm ? 'outline' : 'primary'"
             :icon="next.primary.icon"
             :label="next.primary.label"

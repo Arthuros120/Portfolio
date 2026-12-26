@@ -68,7 +68,7 @@ const sheetPairs: Pair[] = [
   { name: 'next title', board: '.first h2', site: page => page.getByRole('heading', { name: 'Relancer Camille Martin' }) },
   { name: 'next why', board: '.first .late', site: page => page.getByText('Envoyée il y a 13 jours, toujours sans réponse.') },
   { name: 'answered', board: '.first .ub.out', site: page => page.getByRole('button', { name: 'J’ai eu une réponse' }) },
-  { name: 'follow up', board: '.first .ub.pri', site: page => page.getByRole('button', { name: 'Préparer la relance' }) },
+  { name: 'follow up', board: '.first .ub.pri', site: page => page.getByRole('link', { name: 'Préparer la relance' }) },
   { name: 'trail', board: '.pn >> nth=0', site: panel('Historique') },
   { name: 'panel title', board: '.pn h2', site: page => page.getByRole('heading', { name: 'Historique' }) },
   { name: 'letter link', board: '.tl li >> nth=0 >> a', site: page => page.getByRole('listitem').getByRole('link', { name: 'Ouvrir la lettre' }) },
