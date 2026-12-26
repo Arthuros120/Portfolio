@@ -34,7 +34,7 @@ Build of `dev` at `42b1675`, after #225, 1440 × 900.
 | Elements restyled per scroll frame | 32 | 80 |
 | Elements restyled per frame of a crossing | 157 | 40 (#228) |
 | Paints during a crossing of 119 frames | 627 | none |
-| Frames drawn per second by the scene at rest | 42 | 30 (#226) |
+| Frames drawn per second by the scene at the port, demonstration included | 42 | none: the demonstration runs at full pace |
 | Paints at rest at the bottom of the page, in 3 s | 0 | 0 |
 
 ## The scene, plane by plane, 2026-12-25
