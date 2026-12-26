@@ -30,12 +30,13 @@ test.afterEach(async () => {
 })
 
 /**
- * Reads the e-mails given to the transport.
+ * Reads the e-mails given to the transport, without the alerts that a new passkey raises (test/server/auth.test.ts).
  * @returns Their content.
  */
-async function caught(): Promise<{ to: { address: string }, subject: string, text: string }[]> {
+async function caught(): Promise<{ to: { address: string }, subject: string, text: string, headers: Record<string, string> }[]> {
   const files = await readdir(FOLDER).catch(() => [])
-  return Promise.all(files.map(async file => JSON.parse(await readFile(`${FOLDER}/${file}`, 'utf8'))))
+  const messages: Awaited<ReturnType<typeof caught>> = await Promise.all(files.map(async file => JSON.parse(await readFile(`${FOLDER}/${file}`, 'utf8'))))
+  return messages.filter(({ headers }) => !headers['Auto-Submitted'])
 }
 
 /**

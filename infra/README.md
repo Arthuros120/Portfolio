@@ -99,7 +99,7 @@ Off until the repository variable `ENABLE_PRIVATE_AREA` is `true`, which only Ar
 
 1. `openssl rand -hex 32` gives a setup token. Keep it at hand, and put `{"NUXT_ADMIN_SETUP_TOKEN":"<token>"}`, beside `NUXT_ANTHROPIC_API_KEY` if it is used, in the secret `PRIVATE_AREA_SECRETS` of the GitHub environment `production`, which no pull request can read.
 2. Run the workflow on `main` and approve it, then open `/admin/setup`, paste the token and register the passkey.
-3. Take the token out of the secret and run the workflow again: the page answers 404 from then on. The secret is one JSON object, which GitHub never shows again: when it also holds `NUXT_ANTHROPIC_API_KEY`, write it again with that key alone; delete it only when the token was all it held.
+3. Take the token out of the secret and run the workflow again: the page answers 404 from then on. The secret is one JSON object, which GitHub never shows again: when it also holds `NUXT_ANTHROPIC_API_KEY` or `NUXT_MAIL_PASSWORD`, write it again with those alone; delete it only when the token was all it held.
 
 **Secrets**, all in Secret Manager under `/portfolio-production`, and in the Terraform state, whose bucket is private:
 
@@ -113,6 +113,7 @@ Off until the repository variable `ENABLE_PRIVATE_AREA` is `true`, which only Ar
 | key of the migrations | IAM key, in the state only | the same with `"migrations"` |
 | `NUXT_ADMIN_SETUP_TOKEN` | Arthur, for one passkey | see above; absent the rest of the time |
 | `NUXT_ANTHROPIC_API_KEY` | Arthur, optional: the first draft of a letter (Spec 26) | a new key in the Claude Console, in the same `PRIVATE_AREA_SECRETS`, then delete the old one |
+| `NUXT_MAIL_PASSWORD` | Arthur: the password of the mailbox `bonjour@` at OVHcloud (Spec 22) | change it in the OVHcloud console, then in `PRIVATE_AREA_SECRETS`, and run the workflow; between the two no e-mail leaves |
 
 **First draft of a letter.** Without `NUXT_ANTHROPIC_API_KEY` its button is absent. In the Claude Console, make a workspace for it alone, with a monthly spend limit of 10 $ (Arthur's choice), then a key in that workspace. Removing the key from `PRIVATE_AREA_SECRETS` turns the feature off.
 

@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { PASSKEY_LABEL_LENGTH } from '../../../../shared/admin/security'
 import { insertPasskey, savedCredentials } from '../../../repositories/passkeys'
 import { relyingParty } from '../../../utils/areaRequest'
+import { sendAlert } from '../../../utils/alerts'
 import { writeAudit } from '../../../utils/audit'
 import { storeChallenge, takeChallenge } from '../../../utils/challenge'
 import { defineAdminHandler } from '../../../utils/defineAdminHandler'
@@ -50,6 +51,7 @@ const ceremony = defineWebAuthnRegisterEventHandler({
     if (!isSaved) throw createError({ status: 400, message: 'Token already used' })
     if (setupHash) await writeAudit(event, 'setup.used')
     await writeAudit(event, 'passkey.added', user.userName.trim())
+    await sendAlert(event, 'passkey-added', user.userName.trim())
   },
   onError: async (event) => {
     await writeAudit(event, 'passkey.added', undefined, 'refused')

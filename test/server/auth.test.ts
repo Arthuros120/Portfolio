@@ -1,11 +1,16 @@
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { count, eq } from 'drizzle-orm'
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { applyMigrations } from '../../server/database/migrate'
 import { auditLog, authChallenges, passkeys, sessions, setupTokens } from '../../server/database/schema'
+import type { OutgoingMail } from '../../server/utils/sendMail'
 import { Browser } from './areaRequests'
 import type { CallOptions } from './areaRequests'
 import { Authenticator } from './authenticator'
 import type { AnswerOptions } from './authenticator'
+import siteContent from './mailContent'
 import { runtimeConfig } from './runtimeConfig'
 import { createTestDatabase } from './testDatabase'
 import type { TestDatabase } from './testDatabase'
@@ -321,6 +326,60 @@ describe('passkeys', () => {
     expect((await browser.call(routes.removePasskey, { method: 'DELETE', params: { id: only!.id } })).status).toBe(409)
     expect((await browser.call(routes.removePasskey, { method: 'DELETE', params: { id: 'unknown' } })).status).toBe(404)
     expect(await sessionStatus(browser)).toBe(200)
+  })
+})
+
+describe('alerts', () => {
+  beforeEach(async () => {
+    runtimeConfig.mail.folder = await mkdtemp(join(tmpdir(), 'alerts-'))
+  })
+  afterEach(async () => {
+    await rm(runtimeConfig.mail.folder, { recursive: true, force: true })
+    runtimeConfig.mail.folder = ''
+  })
+
+  /**
+   * Reads the alerts written since the last time, which are then forgotten.
+   * @returns The alerts.
+   */
+  async function alerts(): Promise<OutgoingMail[]> {
+    const { folder } = runtimeConfig.mail
+    return Promise.all((await readdir(folder)).map(async (name) => {
+      const alert = JSON.parse(await readFile(join(folder, name), 'utf8')) as OutgoingMail
+      await rm(join(folder, name))
+      return alert
+    }))
+  }
+
+  it('tells him of a new passkey, of a browser never seen, and of a passkey that may be copied', async () => {
+    const { browser, device } = await signedIn()
+    const [added, ...others] = await alerts()
+    expect(others).toEqual([])
+    expect(added).toMatchObject({ subject: 'Une clé d’accès a été ajoutée', to: { address: siteContent.contact.email } })
+    expect(added!.text).toContain('Clé d’accès : MacBook\nNavigateur : Safari sur Mac')
+    const headers = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0) Firefox/140.0' }
+    /**
+     * Signs in from another computer.
+     * @returns The site's answer.
+     */
+    const elsewhere = async () => browser.call(routes.authenticate, { ...await prepareSignIn(browser, device), headers })
+    await elsewhere()
+    expect((await alerts()).map(({ subject }) => subject)).toEqual(['Connexion depuis un nouveau navigateur'])
+    await elsewhere()
+    expect(await alerts()).toEqual([])
+    await signIn(browser, device, { counter: 9 })
+    expect((await signIn(browser, device, { counter: 8 })).status).toBe(401)
+    expect((await alerts()).map(({ subject }) => subject)).toEqual(['Une clé d’accès a peut-être été copiée'])
+  })
+
+  it('never stops the sign-in when the alert cannot leave', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    await rm(runtimeConfig.mail.folder, { recursive: true })
+    await writeFile(runtimeConfig.mail.folder, 'not a folder')
+    const { browser } = await signedIn()
+    expect(await sessionStatus(browser)).toBe(200)
+    expect(warn).toHaveBeenCalledOnce()
+    warn.mockRestore()
   })
 })
 
