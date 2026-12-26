@@ -60,9 +60,10 @@ export default defineNuxtConfig({
     purgeSecret: '',
     // The only origin the private area answers under; the passkeys are bound to its domain.
     adminOrigin: SITE_URL,
-    // The mailbox the e-mails leave from (Spec 22), NUXT_MAIL_FROM. With NUXT_MAIL_FOLDER they are written in that folder
-    // and never leave: development and tests. The real transport comes with issue 248; without either, nothing is sent.
-    mail: { from: '', folder: '' },
+    // The mailbox the e-mails leave from (Spec 22): NUXT_MAIL_FROM, its address and its user name, NUXT_MAIL_HOST and
+    // NUXT_MAIL_PASSWORD, a secret. With NUXT_MAIL_FOLDER they are written in that folder and never leave: development and
+    // tests. Without either, nothing is sent.
+    mail: { from: '', folder: '', host: '', port: 465, password: '' },
     // The provider of the first draft of a letter (Spec 26): NUXT_ANTHROPIC_API_KEY, a secret without which the feature is not
     // there, and NUXT_ANTHROPIC_MODEL to change the model.
     anthropic: { apiKey: '', model: 'claude-opus-5-6' },

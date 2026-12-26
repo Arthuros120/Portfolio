@@ -5,6 +5,7 @@ import type { AuditAction } from '../../shared/admin/vocabulary'
 import { notePasskeyUse, passkeyByCredential } from '../repositories/passkeys'
 import type { Passkey } from '../repositories/passkeys'
 import { relyingParty } from './areaRequest'
+import { sendAlert } from './alerts'
 import { writeAudit } from './audit'
 import { storeChallenge, takeChallenge } from './challenge'
 import { defineAdminHandler } from './defineAdminHandler'
@@ -39,6 +40,7 @@ async function useCounter(event: RequestEvent, passkey: Passkey, counter: number
   if (await notePasskeyUse(passkey.id, counter)) return
   console.warn('[admin] a passkey counter went backwards: sign-in refused')
   await writeAudit(event, 'passkey.counter-went-back', passkey.label, 'refused')
+  await sendAlert(event, 'cloned-passkey', passkey.label)
   throw createError({ status: 401, message: 'Counter went backwards' })
 }
 

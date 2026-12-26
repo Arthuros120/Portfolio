@@ -33,7 +33,7 @@ variable "private_area_secrets" {
   default     = {}
 
   validation {
-    condition     = length(setsubtract(keys(var.private_area_secrets), ["NUXT_ADMIN_SETUP_TOKEN", "NUXT_ANTHROPIC_API_KEY"])) == 0
+    condition     = length(setsubtract(keys(var.private_area_secrets), ["NUXT_ADMIN_SETUP_TOKEN", "NUXT_ANTHROPIC_API_KEY", "NUXT_MAIL_PASSWORD"])) == 0
     error_message = "Unknown name in private_area_secrets."
   }
 
