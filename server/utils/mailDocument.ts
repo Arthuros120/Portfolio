@@ -8,6 +8,7 @@ import { CV_FILES, cvPath, mainCv } from '../../shared/cv/files'
 import type { CvFile } from '../../shared/cv/files'
 import { fill, inLine } from '../../shared/cv/words'
 import { SITE_URL } from '../../shared/seo'
+import { siteLinkFrom, withoutOrigin } from '../../shared/visitOrigins'
 
 /** The content files an e-mail reads. */
 export type MailContent = Pick<Content, 'profile' | 'contact' | 'social' | 'legal' | 'path' | 'skills'> & { cv: Pick<Content['cv'], 'offered'> }
@@ -159,7 +160,7 @@ function linksOf(template: MailTemplate, { language, cvFile }: MailData, content
     return { button: null, cvLink: null, files: files.map(file => ({ ...cvLink(file, words.files[file.style]), format: words.files.format })) }
   }
   return {
-    button: { label: words.path, address: `${SITE_URL}${language === 'en' ? '/en' : '/'}` },
+    button: { label: words.path, address: siteLinkFrom('email', language === 'en' ? '/en' : '/') },
     cvLink: offered ? cvLink(CV_FILES.find(file => file.id === cvFile) ?? mainCv(language), words.cv) : null,
     files: [],
   }
@@ -192,7 +193,7 @@ export function buildMail(template: MailTemplate, data: MailData, content: MailC
       role: profile.role[language],
       location: profile.location[language],
       links: [
-        { label: new URL(SITE_URL).host, address: `${SITE_URL}/` },
+        { label: new URL(SITE_URL).host, address: siteLinkFrom('email') },
         ...(social.linkedin ? [{ label: 'LinkedIn', address: social.linkedin }] : []),
         ...(social.github ? [{ label: 'GitHub', address: social.github }] : []),
       ],
@@ -202,7 +203,7 @@ export function buildMail(template: MailTemplate, data: MailData, content: MailC
 }
 
 /**
- * Writes the text version, meant to be read as it is: the same sentences, the addresses in full.
+ * Writes the text version, meant to be read as it is: the same sentences, the addresses in full, without the tag of the site's.
  * @param mail What the e-mail says.
  * @returns The text.
  */
@@ -215,7 +216,7 @@ export function mailText(mail: MailDocument): string {
    * @param link.address Its address.
    * @returns `label: address`.
    */
-  const line = ({ label, address }: MailLink) => `${label}${colon}${address}`
+  const line = ({ label, address }: MailLink) => `${label}${colon}${withoutOrigin(address)}`
   const { signature, footer } = mail
   const actions = [mail.button, mail.cvLink, ...mail.files].filter(link => link !== null).map(line)
   return [
@@ -224,7 +225,7 @@ export function mailText(mail: MailDocument): string {
     ...mail.paragraphs,
     mail.brief && [mail.brief.title.toUpperCase(), ...mail.brief.facts.map(({ label, value, startsWithTitle }) => `- ${label}${colon}${startsWithTitle ? inLine(value) : value}`)].join('\n'),
     actions.join('\n'),
-    [signature.closing, signature.name, `${signature.role}, ${signature.location}`, ...signature.links.map(({ address }) => address)].join('\n'),
+    [signature.closing, signature.name, `${signature.role}, ${signature.location}`, ...signature.links.map(({ address }) => withoutOrigin(address))].join('\n'),
     ['--', ...footer.paragraphs.map(paragraph => paragraph.replaceAll(' · ', ', ')), ...footer.links.map(line)].join('\n'),
   ].filter(Boolean).join('\n\n')
 }

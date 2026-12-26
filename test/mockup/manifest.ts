@@ -8,7 +8,7 @@ import { composerEntries } from './admin/mails'
 import { mailEntries } from './mails'
 import { dashboardEntries } from './admin/dashboard'
 import { resourceEntries } from './admin/resources'
-import type { Property } from './measure'
+import type { Property, Pseudo } from './measure'
 import { home, loading } from './entries/home'
 import { objection } from './entries/objection'
 import { pages } from './entries/pages'
@@ -27,6 +27,8 @@ export interface Pair {
   within?: string
   /** Properties that cannot be the same, with the reason in a comment beside them. */
   ignored?: Property[]
+  /** The pseudo-element that draws the line on the site, where the board has a path. */
+  line?: Pseudo
 }
 
 /**

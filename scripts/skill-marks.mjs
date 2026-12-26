@@ -1,7 +1,8 @@
-// Writes app/utils/drawings/skillMarks.ts: the SVG bodies of the tools section's marks, taken from the bundled Iconify sets
-// (Simple Icons, CC0; Lucide, ISC). Inline SVG paints cheaply; Nuxt Icon's CSS masks cost the first load about 120 ms
-// of blocking time (issue 34). Run `node scripts/skill-marks.mjs` after changing the list below.
-import { readFileSync, writeFileSync } from 'node:fs'
+// Draws the tools section's marks, taken from the bundled Iconify sets (Simple Icons, CC0; Lucide, ISC), as one sprite,
+// app/assets/drawings/skill-marks.svg, and writes their order in app/utils/drawings/skillMarks.ts. One image for all: a
+// mask per mark made the browser open 87 SVG documents in one long task (issue 231). Run `node scripts/skill-marks.mjs`
+// after changing the list below.
+import { writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
@@ -101,16 +102,23 @@ const marks = {
   'cqrs': 'lucide:split',
   'deployment-non-event': 'lucide:rocket',
 }
-const lines = Object.entries(marks).map(([key, name]) => {
-  const [set, icon] = name.split(':')
+/** The room of a mark in the sprite: 24 units drawn, 8 empty, so that a neighbour never shows at its edge. */
+const PITCH = 32
+const names = Object.keys(marks)
+const drawings = names.map((key, index) => {
+  const [set, icon] = marks[key].split(':')
   const body = sets[set].icons[icon]?.body
-  if (!body || /['\\]/.test(body)) throw new Error(`no icon ${name}, or one that needs escaping`)
-  return `  '${key}': '${body}',`
+  if (!body) throw new Error(`no icon ${marks[key]}`)
+  return `<g transform="translate(0 ${index * PITCH})">${body}</g>`
 })
-const header = readFileSync(new URL(import.meta.url)).toString().split('\n').slice(0, 3).join('\n')
-writeFileSync(new URL('../app/utils/drawings/skillMarks.ts', import.meta.url), `${header.replaceAll('Writes app/utils/drawings/skillMarks.ts', 'Written by scripts/skill-marks.mjs, do not edit').replaceAll('the list below', 'its list')}
-/** SVG bodies on a 24 × 24 view box, by the \`icon\` key of skills.yaml. */
-export const SKILL_MARKS: Record<string, string> = {
-${lines.join('\n')}
-}
+const height = names.length * PITCH
+writeFileSync(new URL('../app/assets/drawings/skill-marks.svg', import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="${height}" viewBox="0 0 24 ${height}">
+${drawings.join('\n')}
+</svg>
+`)
+writeFileSync(new URL('../app/utils/drawings/skillMarks.ts', import.meta.url), `// Written by scripts/skill-marks.mjs, do not edit.
+/** The marks of app/assets/drawings/skill-marks.svg from top to bottom, by the \`icon\` key of skills.yaml. */
+export const SKILL_MARKS = [
+${names.map(name => `  '${name}',`).join('\n')}
+]
 `)

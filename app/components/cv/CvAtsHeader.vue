@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { CvContact } from '#shared/cv/buildCv'
+import { siteLinkFrom } from '#shared/visitOrigins'
 
 // The top of the plain style: the name, the role and the contact on lines of text, the addresses in full, because the
 // software that reads a CV may drop the link behind a word (Spec 23).
@@ -23,7 +24,7 @@ const addresses = computed(() => [contact.site, contact.linkedin].filter(address
         v-for="(address, index) in addresses"
         :key="address"
       >
-        {{ index ? ' · ' : '' }}<a :href="address">{{ address }}</a>
+        {{ index ? ' · ' : '' }}<a :href="address === contact.site ? siteLinkFrom('cv') : address">{{ address }}</a>
       </template>
     </p>
     <p v-if="contact.github">

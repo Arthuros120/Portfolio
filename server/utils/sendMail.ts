@@ -31,6 +31,9 @@ const STEP_LENGTH = 15_000
 /** How long the whole exchange may take: well under `SENDING_LENGTH`, after which he may say himself how it ended. */
 const EXCHANGE_LENGTH = 60_000
 
+/** The port of Mailpit, the mail server of development and tests, which reads no password and encrypts nothing. */
+const MAILPIT_PORT = 1025
+
 /** What would start another line, so another header, in a mail. */
 // eslint-disable-next-line no-control-regex
 export const CONTROL = /[\u0000-\u001F\u007F\u2028\u2029]/
@@ -56,7 +59,7 @@ function requireSafeHeaders(message: OutgoingMail): void {
 }
 
 /**
- * Writes an e-mail in a folder, for development and tests.
+ * Writes an e-mail in a folder, for the tests.
  * @param folder The folder.
  * @param message The e-mail.
  * @returns Its id.
@@ -71,14 +74,17 @@ async function catchMail(folder: string, message: OutgoingMail): Promise<string>
 
 /**
  * Gives an e-mail to the mail server of the mailbox, over a connection encrypted from its first byte and whose
- * certificate is checked.
+ * certificate is checked: only Mailpit, on this very machine, does without.
  * @param message The e-mail.
  * @returns The id under which it left; it throws `MailNotSent` when the server never took it.
  */
 async function deliverMail(message: OutgoingMail): Promise<string> {
   const { from, host, port, password } = useRuntimeConfig().mail
+  // A real mailbox left in the environment of this machine would otherwise win over the values of development.
+  if (import.meta.dev && host !== 'localhost') throw new MailNotSent('No e-mail leaves from development')
+  const isMailpit = host === 'localhost' && Number(port) === MAILPIT_PORT
   const transport = createTransport({
-    host, port: Number(port), secure: true, auth: { user: from, pass: password }, tls: { minVersion: 'TLSv1.2' },
+    host, port: Number(port), secure: !isMailpit, auth: { user: from, pass: password }, tls: { minVersion: 'TLSv1.2' },
     connectionTimeout: STEP_LENGTH, greetingTimeout: STEP_LENGTH, socketTimeout: STEP_LENGTH, disableFileAccess: true, disableUrlAccess: true,
   })
   let isLeaving = false
@@ -114,7 +120,7 @@ async function deliverMail(message: OutgoingMail): Promise<string> {
 }
 
 /**
- * Gives an e-mail to the transport: the mailbox of Spec 22, or a folder in development and tests, where nothing leaves.
+ * Gives an e-mail to the transport: the mailbox of Spec 22, or a folder in the tests, where nothing leaves.
  * @param message The e-mail.
  * @returns Its id.
  */

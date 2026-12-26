@@ -11,6 +11,8 @@ const lang = useLang()
 const cards = computed(() => props.interests?.interests ?? [])
 // The account's name, as the link shows it (“@la_couleuvre_night”).
 const handle = computed(() => `@${props.instagram?.replace(/\/+$/, '').split('/').pop()}`)
+const interestCards = useTemplateRef<HTMLElement>('interestCards')
+const away = useOutOfView(interestCards)
 </script>
 
 <template>
@@ -32,7 +34,9 @@ const handle = computed(() => `@${props.instagram?.replace(/\/+$/, '').split('/'
           {{ props.interests.about[lang] }}
         </p>
         <ul
+          ref="interestCards"
           class="about__cards"
+          :data-away="away"
           :aria-label="t('about.interests')"
         >
           <li
@@ -41,17 +45,16 @@ const handle = computed(() => `@${props.instagram?.replace(/\/+$/, '').split('/'
             class="interest-card"
             :class="{ 'interest-card--wide': interest.step }"
           >
-            <span class="interest-card__art">
-              <InterestArt :name="interest.illustration" />
-            </span>
-            <div class="interest-card__text">
-              <h3 class="interest-card__title">
-                {{ interest.title[lang] }}
-              </h3>
-              <p class="interest-card__blurb">
-                {{ interest.blurb[lang] }}
-              </p>
-            </div>
+            <InterestArt
+              :name="interest.illustration"
+              class="interest-card__art"
+            />
+            <h3 class="interest-card__title">
+              {{ interest.title[lang] }}
+            </h3>
+            <p class="interest-card__blurb">
+              {{ interest.blurb[lang] }}
+            </p>
             <p
               v-if="interest.step"
               class="interest-card__links"
@@ -69,8 +72,9 @@ const handle = computed(() => `@${props.instagram?.replace(/\/+$/, '').split('/'
                 target="_blank"
                 rel="noopener noreferrer"
                 class="interest-card__link"
+                :aria-label="`${t('about.instagram', { handle })}, ${t('footer.newTab')}`"
               >
-                {{ t('about.instagram', { handle }) }}<span class="sr-only">, {{ t('footer.newTab') }}</span>
+                {{ t('about.instagram', { handle }) }}
               </a>
             </p>
           </li>
@@ -130,7 +134,6 @@ $radius: 0.5rem;
 .interest-card {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
   min-width: 0;
   padding: 0.7rem 0.7rem 1rem;
   border: 1px solid var(--ui-border);
@@ -142,24 +145,18 @@ $radius: 0.5rem;
     grid-column: 1 / -1;
 
     @media (min-width: 40rem) {
-      display: grid;
-      grid-template-columns: 13rem minmax(0, 1fr);
-      align-items: center;
-      gap: 0.2rem 1.5rem;
-      padding: 0.8rem;
+      // The drawing on the left, out of the flow: the texts are centred beside it.
+      position: relative;
+      justify-content: center;
+      min-height: calc(9rem + 1.6rem + 2px);
+      padding: 0.8rem 0.8rem 0.8rem calc(0.8rem + 13rem + 1.5rem);
 
       .interest-card__art {
-        grid-row: 1 / span 2;
-        align-self: center;
+        position: absolute;
+        top: calc(50% - 4.5rem);
+        left: 0.8rem;
+        width: 13rem;
         margin: 0;
-      }
-
-      .interest-card__text {
-        align-self: end;
-      }
-
-      .interest-card__links {
-        align-self: start;
       }
 
       .interest-card__title {
@@ -169,18 +166,21 @@ $radius: 0.5rem;
       .interest-card__blurb {
         margin-top: 0;
       }
+
+      .interest-card__links {
+        margin-top: 1.2rem;
+      }
     }
   }
 }
 
 // Mockup `.vgw`: the object stands on a pale wash panel, all five at one scale.
-.interest-card__art {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+svg.interest-card__art {
   box-sizing: border-box;
+  flex: none;
+  width: 100%;
   height: 7.75rem;
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.95rem;
   padding: 1.1rem 0.75rem 0.8rem;
   overflow: hidden;
   border-radius: 0.6rem;
@@ -214,7 +214,7 @@ $radius: 0.5rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.25rem;
-  margin: 1rem 0;
+  margin: 1.25rem 0 1rem;
 }
 
 .interest-card__link {

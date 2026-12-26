@@ -1,5 +1,6 @@
 import { SESSION_IDLE_LENGTH } from '#shared/admin/session'
 import type { OpenSession } from '#shared/admin/session'
+import type { PasswordAnswer } from '#shared/admin/passwordSignIn'
 
 /** Why the passkey is asked over a screen: the session ended, or the action needs a check less than five minutes old. */
 export type PasskeyReason = 'again' | 'confirm'
@@ -106,9 +107,13 @@ async function readSession(): Promise<boolean> {
   return !!session.value
 }
 
-/** Opens a session with the passkey; throws when the device or the site refuses. */
-async function signIn(): Promise<void> {
-  await checkPasskey(send, 'authenticate')
+/**
+ * Opens a session; throws when the device or the site refuses.
+ * @param answer The password and its code; the passkey is asked when they are left out.
+ */
+async function signIn(answer?: PasswordAnswer): Promise<void> {
+  if (answer) await send('auth/password', { method: 'POST', body: { ...answer } })
+  else await checkPasskey(send, 'authenticate')
   await readSession()
 }
 
@@ -128,12 +133,16 @@ async function signOutEverywhere(): Promise<void> {
   session.value = null
 }
 
-/** Answers the passkey dialog: checks the passkey, then lets the waiting requests leave again. */
-async function answerPasskey(): Promise<void> {
+/**
+ * Answers the passkey dialog: checks who is there, then lets the waiting requests leave again.
+ * @param answer The password and its code; the passkey is asked when they are left out.
+ */
+async function answerPasskey(answer?: PasswordAnswer): Promise<void> {
   const answered = asked.value
   if (!answered) return
   try {
-    if (answered.reason === 'again') await signIn()
+    if (answered.reason === 'again') await signIn(answer)
+    else if (answer) await send('auth/confirm-password', { method: 'POST', body: { ...answer } })
     else await checkPasskey(send, 'confirm')
   }
   catch (error) {

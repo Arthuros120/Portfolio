@@ -43,7 +43,7 @@ The small boat that follows the page under the header (Spec 12, “The boat that
 - Budgets of Spec 18 unchanged; the interaction stays under the 200 ms of a good INP.
 
 ## As built (#255)
-- `useHeaderDock.ts` still places the line and the boat; `BoatScrollbar.vue`, whose code is loaded when the line first docks, lies over it and `useBoatScrollbar.ts` turns the pointer into a place in the page.
+- `useHeaderDock.ts` still places the line and the boat; `BoatScrollbar.vue`, created when the line first docks, lies over it and `useBoatScrollbar.ts` turns the pointer into a place in the page.
 - A press on the boat keeps the gap between the pointer and the boat, so taking it moves nothing. A press beside it sails there with the browser’s own smooth scrolling, which any wheel, key or finger stops; a move of the finger after that press pulls the boat.
 - Pulling the boat, or pressing the line, ends a travel of the scene in progress.
 - On phones the line and its boat now start 24 px from each edge, at rest too: the only change to the V1 at rest, asked by “Phones” above.

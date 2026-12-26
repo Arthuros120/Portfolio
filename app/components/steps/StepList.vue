@@ -68,11 +68,10 @@ function hiddenFacts(step: Step): string {
         :class="stateOf(index + 1)"
         :data-cue="t('steps.more')"
       >
-        <p class="step-card__band">
-          <SceneGlyph
-            :kind="step.kind"
-            class="step-card__glyph"
-          />
+        <p
+          class="step-card__band"
+          :style="{ '--glyph': glyphMask(step.kind) }"
+        >
           {{ t(`kind.${step.kind}`) }}
         </p>
         <h3 class="step-card__title">
@@ -88,21 +87,19 @@ function hiddenFacts(step: Step): string {
             {{ step.title[lang] }}
           </NuxtLink>
         </h3>
-        <p
-          v-if="step.organization"
-          class="step-card__meta"
-        >
-          <a
-            v-if="step.organization.url && step.organization.url.startsWith('https://')"
-            class="step-card__link"
-            :href="step.organization.url"
-            rel="noopener"
-          >{{ step.organization.name }}</a>
-          <template v-else>
-            {{ step.organization.name }}
-          </template>
-        </p>
+        <!-- The place and the dates are two lines of one paragraph: one element less per step (EcoIndex, issue 231). -->
         <p class="step-card__meta">
+          <template v-if="step.organization">
+            <a
+              v-if="step.organization.url && step.organization.url.startsWith('https://')"
+              class="step-card__link"
+              :href="step.organization.url"
+              rel="noopener"
+            >{{ step.organization.name }}</a>
+            <template v-else>
+              {{ step.organization.name }}
+            </template>{{ '\n' }}
+          </template>
           <template
             v-for="(edge, edgeIndex) in stepDates(step, { locale: lang, today: t('scene.today') })"
             :key="edgeIndex"
@@ -136,11 +133,10 @@ function hiddenFacts(step: Step): string {
         :class="stateOf(callNumber)"
         :data-cue="t('hero.contact')"
       >
-        <p class="step-card__band">
-          <SceneGlyph
-            kind="call"
-            class="step-card__glyph"
-          />
+        <p
+          class="step-card__band"
+          :style="{ '--glyph': glyphMask('call') }"
+        >
           {{ t('steps.callKind') }}
         </p>
         <h3 class="step-card__title">

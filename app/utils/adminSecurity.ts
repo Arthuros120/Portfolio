@@ -2,7 +2,7 @@ import type { AuditRow } from '#shared/admin/security'
 import type { AuditAction } from '#shared/admin/vocabulary'
 
 /** The actions whose name is feminine in French: their result agrees with it, “Connexion, réussie”. */
-const FEMININE: readonly AuditAction[] = ['session.opened', 'session.confirmed', 'session.closed', 'contact.deleted', 'contact.objected', 'application.deleted', 'data.purged']
+const FEMININE: readonly AuditAction[] = ['password.opened', 'password.confirmed', 'session.opened', 'session.confirmed', 'session.closed', 'contact.deleted', 'contact.objected', 'application.deleted', 'data.purged']
 
 /** Translates a key of the area. */
 type Translate = (key: string, values?: Record<string, string>) => string

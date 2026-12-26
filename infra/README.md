@@ -98,14 +98,14 @@ Off until the repository variable `ENABLE_PRIVATE_AREA` is `true`, which only Ar
 **First sign-in, or every passkey lost:**
 
 1. `openssl rand -hex 32` gives a setup token. Keep it at hand, and put `{"NUXT_ADMIN_SETUP_TOKEN":"<token>"}`, beside `NUXT_ANTHROPIC_API_KEY` if it is used, in the secret `PRIVATE_AREA_SECRETS` of the GitHub environment `production`, which no pull request can read.
-2. Run the workflow on `main` and approve it, then open `/admin/setup`, paste the token and register the passkey.
+2. Run the workflow on `main` and approve it, then open `/admin/setup`, paste the token and register the passkey (or, there too, a password with its six-digit codes).
 3. Take the token out of the secret and run the workflow again: the page answers 404 from then on. The secret is one JSON object, which GitHub never shows again: when it also holds `NUXT_ANTHROPIC_API_KEY` or `NUXT_MAIL_PASSWORD`, write it again with those alone; delete it only when the token was all it held.
 
 **Secrets**, all in Secret Manager under `/portfolio-production`, and in the Terraform state, whose bucket is private:
 
 | Secret | Comes from | To rotate it |
 | --- | --- | --- |
-| `NUXT_APP_SECRET` | drawn by Terraform | raise its number in `environments/production/main.tf`; every session ends |
+| `NUXT_APP_SECRET` | drawn by Terraform | raise its number in `environments/production/main.tf`; every session ends, and the password with its codes must be set up again |
 | `NUXT_IP_HASH_KEY` | drawn by Terraform | same; the hashes of the audit log no longer match the new ones |
 | `NUXT_PURGE_SECRET` | drawn by Terraform | same; the nightly purge receives the new one in the same run |
 | `NUXT_SUPPRESSION_KEY` | drawn by Terraform | **never**: without it the addresses that objected are no longer recognised. Keep a copy outside Scaleway |
@@ -128,11 +128,11 @@ Off until the repository variable `ENABLE_PRIVATE_AREA` is `true`, which only Ar
    - `-v apply=all` when these rows had been deleted on purpose: they are deleted again;
    - `-v apply=objections` when the restore is there to bring them back, after an accident: they stay. What had been deleted on purpose since the backup comes back with them, so Arthur deletes it again by hand; the audit log says how many contacts and when.
 
-   Both put the objections, the used tokens and the audit log back, take away the passkeys removed since, and end every session.
+   Both put the objections, the used tokens and the audit log back, take away the passkeys removed and the password changed since, and end every session.
 5. Run the workflow on `main`: it creates the policy again, and the site reaches the database.
 6. Call the purge by hand (above), delete the folder.
 
-If the database can no longer be read at step 2, nothing says what was deleted since the backup: skip step 4, delete the rows of `sessions` and any passkey removed lately with `psql`, and Arthur deletes the rest again from memory, starting with the objections, whose e-mails are in his mailbox.
+If the database can no longer be read at step 2, nothing says what was deleted since the backup: skip step 4, delete the rows of `sessions` and `password_sign_ins`, and any passkey removed lately with `psql`, and Arthur deletes the rest again from memory, starting with the objections, whose e-mails are in his mailbox.
 
 Every path above was rehearsed on 2026-12-25 on PostgreSQL 16 with `pg_dump` and `pg_restore` (the format Scaleway exports) and made-up contacts. To do once on Scaleway itself before the area is switched on, since its database does not exist yet.
 

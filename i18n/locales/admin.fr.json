@@ -32,8 +32,26 @@
       "title": "Bon retour à bord",
       "text": "Cet espace est réservé à Arthur.",
       "action": "Se connecter avec ma clé d’accès",
-      "hint": "Aucun mot de passe : ton appareil te reconnaît.",
+      "hint": "Ton appareil te reconnaît : Touch ID, Face ID ou son code.",
       "refused": "Connexion impossible. Réessaie avec ta clé d’accès."
+    },
+    "password": {
+      "password": "Mot de passe",
+      "code": "Code à 6 chiffres",
+      "codeHint": "Celui que ton app de mots de passe affiche, six chiffres.",
+      "action": "Me connecter",
+      "confirm": "Confirmer",
+      "use": "Utiliser un mot de passe et un code",
+      "usePasskey": "Utiliser ma clé d’accès",
+      "hint": "Safari propose les deux s’ils sont dans l’app Mots de passe.",
+      "refused": "Vérification impossible. Vérifie ton mot de passe, attends le code suivant, puis réessaie.",
+      "new": "Nouveau mot de passe",
+      "newHint": "{count} caractères au moins. Accepte celui que Safari propose.",
+      "key": "Clé des codes",
+      "keyHint": "Ouvre-la dans l’app Mots de passe, ou recopie-la dans ton app de codes.",
+      "keyAction": "Ouvrir dans mon app",
+      "firstCodeHint": "Le premier code affiché, pour vérifier que l’app a la bonne clé.",
+      "save": "Enregistrer le mot de passe"
     },
     "setup": {
       "title": "Embarquement",
@@ -50,8 +68,14 @@
         "next": "Il te reste deux gestes :",
         "removeToken": "Retire le jeton des variables du conteneur : cette page répondra de nouveau 404.",
         "addSecond": "Ajoute une deuxième clé sur un autre appareil, depuis « Sécurité ».",
-        "action": "Aller à la connexion"
-      }
+        "action": "Aller à la connexion",
+        "passwordTitle": "Mot de passe enregistré",
+        "passwordText": "Tu te connectes maintenant avec ton mot de passe et un code. C’est écrit au journal.",
+        "addPasskey": "Ajoute une clé d’accès depuis « Sécurité » : perdre ton app de codes ne doit pas t’enfermer dehors."
+      },
+      "passwordText": "Pour choisir un mot de passe et un code à 6 chiffres, à la place d’une clé d’accès.",
+      "passwordRefused": "Installation impossible. Vérifie le jeton et le code, puis réessaie.",
+      "usePasskey": "Créer plutôt une clé d’accès"
     },
     "again": {
       "title": "Ta session est terminée",
@@ -61,7 +85,7 @@
     },
     "confirm": {
       "title": "C’est bien toi ?",
-      "text": "Cette action demande ta clé d’accès, vérifiée il y a moins de cinq minutes.",
+      "text": "Cette action demande une vérification de moins de cinq minutes.",
       "action": "Confirmer avec ma clé d’accès",
       "refused": "Vérification impossible. Réessaie avec ta clé d’accès."
     },
@@ -92,7 +116,7 @@
       "full": "{day} à {time}"
     },
     "security": {
-      "what": "les clés, les sessions et le journal",
+      "what": "les clés, le mot de passe, les sessions et le journal",
       "passkeys": {
         "title": "Clés d’accès",
         "used": "Créée le {created} · utilisée {used}",
@@ -101,6 +125,25 @@
         "removeNamed": "Retirer la clé {label}",
         "add": "Ajouter une clé",
         "advice": "Deux clés au moins : perdre un appareil ne doit pas t’enfermer dehors."
+      },
+      "password": {
+        "title": "Mot de passe et code",
+        "used": "Créé le {created} · utilisé {used}",
+        "unused": "Créé le {created} · jamais utilisé",
+        "row": "Mot de passe et code à 6 chiffres",
+        "closed": "Fermé : trop de codes faux, ou secret du site changé. Change-le pour le rouvrir.",
+        "add": "Ajouter un mot de passe",
+        "change": "Changer le mot de passe",
+        "removeNamed": "Retirer le mot de passe et le code",
+        "advice": "L’autre moyen d’entrer, quand ta clé d’accès ne marche pas.",
+        "text": "Il faudra le mot de passe et le code ensemble. S’il y en avait déjà un, il ne marchera plus, et ses autres sessions se terminent.",
+        "failure": "Mot de passe pas enregistré. Vérifie le code, puis réessaie.",
+        "removing": {
+          "title": "Retirer le mot de passe ?",
+          "text": "Il ne restera que tes clés d’accès, et les sessions ouvertes avec le mot de passe se terminent, celle-ci aussi si c’est le cas.",
+          "action": "Retirer le mot de passe",
+          "failure": "Mot de passe pas retiré. Réessaie dans un instant."
+        }
       },
       "sessions": {
         "title": "Sessions ouvertes",
@@ -134,7 +177,7 @@
       },
       "leaving": {
         "title": "Se déconnecter partout ?",
-        "text": "Toutes les sessions se terminent, celle-ci aussi. Tes clés d’accès restent valables.",
+        "text": "Toutes les sessions se terminent, celle-ci aussi. Tes clés d’accès et ton mot de passe restent valables.",
         "action": "Se déconnecter partout",
         "failure": "Déconnexion impossible. Réessaie dans un instant."
       },
@@ -162,6 +205,13 @@
           "added": "Clé d’accès ajoutée",
           "removed": "Clé d’accès retirée",
           "counter-went-back": "Clé d’accès au compteur incohérent"
+        },
+        "password": {
+          "saved": "Mot de passe enregistré",
+          "removed": "Mot de passe retiré",
+          "opened": "Connexion par mot de passe",
+          "confirmed": "Vérification du mot de passe",
+          "code-refused": "Code faux après le bon mot de passe"
         },
         "session": {
           "opened": "Connexion",

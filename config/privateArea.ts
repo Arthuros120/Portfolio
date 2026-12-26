@@ -62,4 +62,8 @@ export const privateAreaRules: NonNullable<NuxtConfig['routeRules']> = {
   // Ten tries: each one takes two requests, the challenge and its answer.
   '/api/admin/auth/authenticate': { security: limit(20) },
   '/api/admin/auth/register': { security: limit(20) },
+  // Ten tries, in one request each.
+  '/api/admin/auth/password': { security: limit(10) },
+  '/api/admin/auth/confirm-password': { security: limit(10) },
+  '/api/admin/auth/register-password': { security: limit(10) },
 }

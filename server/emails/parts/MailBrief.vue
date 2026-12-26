@@ -50,7 +50,8 @@ defineProps<{ brief: NonNullable<MailDocument['brief']> }>()
                     style="height:8px;font-size:0;line-height:0"
                   />
                 </tr>
-                <tr>
+                <!-- A class, not `:last-child`: Gmail does not know it, and would drop the whole block of the phones. -->
+                <tr :class="{ lst: index === brief.facts.length - 1 }">
                   <th
                     class="mut"
                     scope="row"

@@ -49,7 +49,7 @@ CI runs the same checks, so do not skip the hooks as a habit.
 ## Tests
 
 - `pnpm test`: unit tests (Vitest, `test/unit/`).
-- `pnpm test:server`: tests of the private area (`test/server/`), each file in a new database of the PostgreSQL below; not in a hook, run in CI.
+- `pnpm test:server`: tests of the private area (`test/server/`), each file in a new database of the PostgreSQL below, and the e-mails through its Mailpit; not in a hook, run in CI.
 - `pnpm cv:print`: prints the eight CVs of a build made with `PRINT_PAGES=true` to `.cv/` and checks them (Spec 23; needs Chromium and poppler, `brew install poppler`). A strict `pnpm build` needs these files.
 - `pnpm test:e2e`: Playwright smoke suite (`test/e2e/`) against the Nitro server (`node .output/server/index.mjs` on port 4173, as the image runs it); build it first with `pnpm build:preview`. Chromium locally (`pnpm exec playwright install chromium` once), Chromium and WebKit in CI.
 - `pnpm mockup:render`: writes the image of every board of the mockup in `.mockup/reference/` (`docs/mockup/reference/README.md`); names of boards after it draw only those.
@@ -58,13 +58,13 @@ CI runs the same checks, so do not skip the hooks as a habit.
 
 ## Private area
 
-Sign-in by passkey (Spec 21), on `http://localhost:3000` only: a passkey is bound to its domain. `pnpm dev` switches the area on with the database below and development values, with a session cookie that Safari keeps over plain HTTP; a build has it off unless it is given `NUXT_DATABASE_URL`, `NUXT_APP_SECRET`, `NUXT_IP_HASH_KEY` and `NUXT_SUPPRESSION_KEY`. The e-mails of the area never leave the machine: `pnpm dev` writes them in `.mails/`. The browser tests of the area are skipped when no PostgreSQL runs on the machine; CI always runs them.
+Sign-in by passkey, or by password and six-digit code (Spec 21), on `http://localhost:3000` only: a passkey is bound to its domain. `pnpm dev` switches the area on with the database below and development values, with a session cookie that Safari keeps over plain HTTP; a build has it off unless it is given `NUXT_DATABASE_URL`, `NUXT_APP_SECRET`, `NUXT_IP_HASH_KEY` and `NUXT_SUPPRESSION_KEY`. The e-mails of the area never leave the machine: `pnpm dev` gives them to the Mailpit below, which shows them on `http://localhost:8025` with what each mail app will not understand in them. The browser tests of the area are skipped when no PostgreSQL runs on the machine; CI always runs them.
 
 ## Database
 
 The private area (Spec 21) keeps its data in PostgreSQL; the public site never reaches it. Every command takes the database of `compose.yaml` unless told otherwise.
 
-- `docker compose up -d`: a PostgreSQL on this machine. `pnpm db:migrate` creates its tables, `pnpm db:seed` empties it and fills it with the made-up data of the mockup (refused in production and on any other machine).
+- `docker compose up -d`: a PostgreSQL on this machine, and a Mailpit for the e-mails. `pnpm db:migrate` creates its tables, `pnpm db:seed` empties it and fills it with the made-up data of the mockup (refused in production and on any other machine).
 - After a change of `server/database/schema.ts`: `pnpm db:generate` writes the migration, committed with it; CI fails when it is missing. A migration already merged is never edited.
 - The server reads the address in `NUXT_DATABASE_URL`, the migrations in `MIGRATION_DATABASE_URL`: two accounts, because the site must not be able to change the tables.
 

@@ -37,8 +37,8 @@ describe('routes of the private area', () => {
     expect(isAdminHandler(handler)).toBe(true)
     const body = isOpenRoute(path) && path.endsWith('register') ? { user: { userName: 'Mac' }, verify: false } : undefined
     const { status, cookies } = await new Browser().call(handler, { method: method.toUpperCase(), body, params: path.includes(':id') ? { id: 'any' } : {} })
-    // The sign-in is the one route a visitor may use; it expects a body.
-    expect(status).toBe(path.endsWith('authenticate') ? 400 : 401)
+    // The routes a visitor may use expect a body.
+    expect(status).toBe(isOpenRoute(path) && !body ? 400 : 401)
     expect(cookies).toEqual([])
   })
 
@@ -83,6 +83,6 @@ describe('addresses of the private area', () => {
   })
 
   it('opens the sign-in and the registration, and nothing else', () => {
-    expect(adminRoutes().map(({ path }) => path).filter(isOpenRoute).sort()).toEqual(['/api/admin/auth/authenticate', '/api/admin/auth/register'])
+    expect(adminRoutes().map(({ path }) => path).filter(isOpenRoute).sort()).toEqual(['/api/admin/auth/authenticate', '/api/admin/auth/password', '/api/admin/auth/register', '/api/admin/auth/register-password'])
   })
 })

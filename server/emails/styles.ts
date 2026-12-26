@@ -65,7 +65,7 @@ export const blocks = [
   // Phones: narrower margins, the button on the whole width, each fact under its label.
   `@media (max-width:480px){.top{padding:12px 20px!important}.bdy{padding:22px 20px 26px!important}.ftm{padding:18px 20px 20px!important}.ttl{font-size:27px!important;line-height:29.7px!important}`
   + '.act td{display:block!important;width:auto!important}.act a.btn{display:block!important}.act .bes{padding:10px 0 0!important}'
-  + '.fct th,.fct td{display:block!important;width:auto!important;padding:0!important;height:auto!important}.fct th{padding:2px 0!important}.fct td{margin-bottom:10px}.fct tr:last-child td{margin-bottom:8px}.fct .gap,.fct .gap td,.fct td.spc{display:none!important}}',
+  + '.fct th,.fct td{display:block!important;width:auto!important;padding:0!important;height:auto!important}.fct th{padding:2px 0!important}.fct td{margin-bottom:10px}.fct tr.lst td{margin-bottom:8px}.fct .gap,.fct .gap td,.fct td.spc{display:none!important}}',
   // On a narrow screen the band keeps its height and loses its sides, rather than shrinking.
   '@supports (object-fit:cover){.bnd{height:124px!important;object-fit:cover;object-position:50% 100%}}',
   // The night of the site, where the mail app follows the theme of the system.

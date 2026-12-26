@@ -12,15 +12,15 @@ const MINUTE = 60_000
 /** How long a session lasts, whatever is done with it. */
 const SESSION_LENGTH = 12 * 60 * MINUTE
 
-/** How long a passkey check allows the sensitive actions. */
+/** How long a check of the passkey, or of the password and its code, allows the sensitive actions. */
 const FRESH_LENGTH = 5 * MINUTE
 
 /**
- * Opens a session after a passkey check: a new row under a new random id, and the sealed cookie that names it.
+ * Opens a session after a sign-in: a new row under a new random id, and the sealed cookie that names it.
  * @param event The request.
- * @param passkeyId The passkey that was checked.
+ * @param passkeyId The passkey that was checked; null for the password and its code.
  */
-export async function createSession(event: RequestEvent, passkeyId: string): Promise<void> {
+export async function createSession(event: RequestEvent, passkeyId: string | null): Promise<void> {
   const now = Date.now()
   const id = randomBytes(32).toString('base64url')
   await insertSession({ id, passkeyId, expiresAt: new Date(now + SESSION_LENGTH), browser: browserLabel(event), ipHash: hashedAddress(event) })
@@ -60,7 +60,7 @@ export async function requireSession(event: RequestEvent): Promise<Session> {
 }
 
 /**
- * Whether the passkey was checked recently enough for a sensitive action (Spec 21, “Session”).
+ * Whether the passkey, or the password and its code, was checked recently enough for a sensitive action (Spec 21, “Session”).
  * @param session The session.
  * @returns True for five minutes after a check.
  */
@@ -69,7 +69,7 @@ export function isFresh(session: Session): boolean {
 }
 
 /**
- * Refuses a sensitive action when the passkey was not checked in the last five minutes.
+ * Refuses a sensitive action when nothing was checked in the last five minutes.
  * @param event The request.
  * @returns The session.
  */
@@ -81,7 +81,7 @@ export async function requireFreshSession(event: RequestEvent): Promise<Session>
 }
 
 /**
- * Notes that the passkey was just checked again.
+ * Notes that the passkey, or the password and its code, was just checked again.
  * @param id The session's id.
  */
 export async function refreshSession(id: string): Promise<void> {
