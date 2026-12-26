@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { layersOf } from '../../app/scene/draw/islands/islands'
+import { drawWaveRow } from '../../app/scene/draw/sea/waves'
+import { ROWS } from '../../app/scene/core/constants'
 import { computeGeometry } from '../../app/scene/core/layout'
+import { PaletteMixer } from '../../app/scene/core/palette'
+import { surface } from '../../app/scene/core/sea'
+import type { Context } from '../../app/scene/core/types/canvas'
+import { createSimulation } from '../../app/scene/simulation/simulation'
 import { mapLanes, sideStops } from '../../app/scene/model/minimap'
 import { toMapEntries, toSceneStops } from '../../app/scene/model/stops'
 import { computeTimeline } from '../../app/scene/model/timeline'
@@ -142,5 +148,31 @@ describe('scene mini-map', () => {
   it('write each year at the stop that opens it', () => {
     const entries = toMapEntries(path, { locale: 'en', start: 'Departure', call: 'Port of call' })
     expect(entries.map(entry => entry.year)).toEqual(['', '2020', '2021', '2023', '2025', ''])
+  })
+})
+
+// Each row of waves stops where the next one hides it (#227): one pixel short, and the sky would show through the sea.
+describe('scene waves', () => {
+  it('are filled down to under the row in front, in a gale too', () => {
+    const geometry = computeGeometry({ width: 1280, height: 735, pixelRatio: 1, textZone: 0, minimapBottom: 0 }, 3)
+    const simulation = createSimulation(geometry, 0, 0)
+    const view = { geometry, simulation, palette: new PaletteMixer({}).at(0) } as unknown as SceneView
+    for (const moment of [{ time: 3, gale: 0 }, { time: 4.7, gale: 1 }, { time: 6.1, gale: 0.5 }]) {
+      Object.assign(simulation, moment)
+      for (let row = 0; row < ROWS.count - 1; row++) {
+        let bottom = 0
+        const context = new Proxy({}, {
+          get: (target, name) => (x: number, y: number) => {
+            // The shape starts from its bottom left corner; what comes next is foam.
+            if (name === 'moveTo') bottom ||= y
+            return { addColorStop: () => {} }
+          },
+          set: () => true,
+        }) as unknown as Context
+        drawWaveRow(context, view, row)
+        const troughs = Array.from({ length: 1280 }, (empty, x) => surface(view, row + 1, x))
+        expect(bottom).toBeGreaterThan(Math.max(...troughs))
+      }
+    }
   })
 })

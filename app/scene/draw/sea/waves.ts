@@ -9,14 +9,14 @@ import { drawCrescent } from './crescent'
  * The curve of a row of waves, as functions of the trochoid's angle.
  * @param view The scene.
  * @param row The row of waves.
- * @returns The first and last crests in view, and the place and height of the surface at an angle.
+ * @returns The first and last crests in view, the swell of a crest, and the place and height of the surface at an angle.
  */
 function waveCurve(view: SceneView, row: number) {
   const { geometry, simulation } = view
   const wavelength = geometry.wavelength[row]!
   const radius = wavelength / TAU
   const sharpness = ROWS.sharpness[row]!
-  const amplitude = geometry.amplitude[row]! * (1 + simulation.gale * 0.35)
+  const amplitude = amplitudeOf(view, row)
   const rest = rowRest(view, row)
   const phase = simulation.phases[row]! - simulation.camera * ROWS.parallax[row]!
   const lean = ROWS.leans[row]! * amplitude * Math.sign(ROWS.velocities[row]!)
@@ -26,6 +26,16 @@ function waveCurve(view: SceneView, row: number) {
    * @returns The crest's number.
    */
   const crestOf = (theta: number) => Math.floor(theta / TAU + 0.5)
+  const first = Math.floor((-wavelength * 1.3 - phase) / wavelength)
+  const last = Math.ceil((geometry.width + wavelength * 1.3 - phase) / wavelength)
+  // One crest more on each side: the curve starts and ends at the troughs beside them.
+  const swells = Array.from({ length: last - first + 3 }, (empty, index) => crestSwell(view, row, first - 1 + index))
+  /**
+   * How much a crest swells, worked out once per crest: the curve asks for it at each of its points.
+   * @param crest The crest's number.
+   * @returns A factor of its height.
+   */
+  const swellOf = (crest: number) => swells[crest - first + 1]!
   const lifted = row === ROWS.boat && simulation.bigWaveEased > 0.01
   /**
    * Where the surface is at an angle: the crests lean forward, more on the waves that swell.
@@ -34,7 +44,7 @@ function waveCurve(view: SceneView, row: number) {
    */
   const placeAt = (theta: number) => {
     const crestShare = (1 + Math.cos(theta)) / 2
-    return phase + radius * (theta - sharpness * Math.sin(theta)) + lean * crestSwell(view, row, crestOf(theta)) * crestShare ** 3
+    return phase + radius * (theta - sharpness * Math.sin(theta)) + lean * swellOf(crestOf(theta)) * crestShare ** 3
   }
   /**
    * How high the surface is at an angle; under the boat, the big wave lifts this row too.
@@ -43,12 +53,33 @@ function waveCurve(view: SceneView, row: number) {
    */
   const heightAt = (theta: number) => {
     const cosine = Math.cos(theta)
-    const height = rest - amplitude * cosine * (cosine > 0 ? crestSwell(view, row, crestOf(theta)) : 1)
+    const height = rest - amplitude * cosine * (cosine > 0 ? swellOf(crestOf(theta)) : 1)
     return lifted ? height - bigWaveLift(view, placeAt(theta)) : height
   }
-  const first = Math.floor((-wavelength * 1.3 - phase) / wavelength)
-  const last = Math.ceil((geometry.width + wavelength * 1.3 - phase) / wavelength)
-  return { first, last, rest, amplitude, placeAt, heightAt }
+  return { first, last, rest, amplitude, swellOf, placeAt, heightAt }
+}
+
+/**
+ * How high the waves of a row are, the gale included.
+ * @param view The scene.
+ * @param row The row of waves.
+ * @returns Their amplitude, in pixels.
+ */
+function amplitudeOf(view: SceneView, row: number): number {
+  return view.geometry.amplitude[row]! * (1 + view.simulation.gale * 0.35)
+}
+
+/**
+ * How far down a row has to be filled: to the troughs of the row in front, which hides the rest. Down to the bottom of
+ * the canvas, five shapes overlapped over most of the sea (issue 227).
+ * @param view The scene.
+ * @param row The row of waves.
+ * @returns The bottom of its shape.
+ */
+function bottomOf(view: SceneView, row: number): number {
+  if (row + 1 >= ROWS.count) return view.geometry.height + 6
+  // Two pixels more, under the soft edge of the row in front.
+  return rowRest(view, row + 1) + amplitudeOf(view, row + 1) + 2
 }
 
 /**
@@ -62,7 +93,7 @@ export function drawWaveRow(context: Context, view: SceneView, row: number): voi
   const curve = waveCurve(view, row)
   const start = curve.first * TAU - Math.PI
   const end = curve.last * TAU + Math.PI
-  const bottom = geometry.height + 6
+  const bottom = bottomOf(view, row)
   const nextTop = row + 1 < ROWS.count ? geometry.rowBase[row + 1]! + geometry.amplitude[row + 1]! : geometry.height
   const gradient = context.createLinearGradient(0, curve.rest - curve.amplitude, 0, nextTop)
   gradient.addColorStop(0, palette.sea[row]!)
@@ -108,7 +139,7 @@ function drawFoamLines(context: Context, view: SceneView, row: number, curve: Re
   context.beginPath()
   for (let crest = curve.first; crest <= curve.last; crest++) {
     const centre = crest * TAU
-    const swell = crestSwell(view, row, crest)
+    const swell = curve.swellOf(crest)
     trace(centre + 0.7 + 0.3 * (swell - 1), centre + 1.55 + 0.6 * (swell - 0.8))
     if (((crest % 4) + 4) % 4 === 1) trace(centre - 2.1, centre - 1.4)
   }
@@ -126,7 +157,7 @@ function drawFoamLines(context: Context, view: SceneView, row: number, curve: Re
 function drawWhiteCaps(context: Context, view: SceneView, row: number, curve: ReturnType<typeof waveCurve>): void {
   context.fillStyle = view.palette.whiteCap
   for (let crest = curve.first; crest <= curve.last; crest++) {
-    const strength = clamp((crestSwell(view, row, crest) - 0.98) / 0.26, 0, 1)
+    const strength = clamp((curve.swellOf(crest) - 0.98) / 0.26, 0, 1)
     if (strength < 0.04) continue
     context.globalAlpha = view.palette.opacity.whiteCap * strength
     drawCrescent(context, theta => curve.placeAt(theta), theta => curve.heightAt(theta), crest * TAU, 0.95, (1 + curve.amplitude * 0.2) * strength)
