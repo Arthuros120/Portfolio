@@ -137,7 +137,7 @@ projects:
         - Buttons that move the machine must be held for 0.8 seconds, and gSender always stays in control. The screen connects alongside it, as one more client.
         - The app is written in Rust with egui. The machine is drawn in 3D and follows the position of the real one. Updates come from GitHub, and the previous version comes back if the new one does not start.
         - It was tried on my father’s CNC, and he is delighted with it. Features came little by little, from his needs and habits. The code is public: [github.com/Arthuros120/ecran-cnc](https://github.com/Arthuros120/ecran-cnc).
-    stack: [rust, github-actions]
+    stack: [rust, raspberry-pi, websocket, github-actions]
     media:
       - video: /projects/ecran-cnc/tour.mp4
         poster: /projects/ecran-cnc/tour-poster.webp
