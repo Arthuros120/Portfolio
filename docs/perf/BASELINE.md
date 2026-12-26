@@ -1,6 +1,6 @@
 # Smoothness: the figures before phase 1
 
-What the site did before the changes of phase 1 of the V2 (`docs/plan/PLAN-V2.md`). The counts hold on every machine; the durations only compare with each other on the machine that gave them.
+What the site did before the changes of phase 1 of the V2 (`docs/plan/PLAN-V2.md`); `PHASE-1.md` compares it with what came after. The counts hold on every machine; the durations only compare with each other on the machine that gave them.
 
 ## How to measure
 - `pnpm test:e2e --project perf` counts the work of the page in Chromium: elements restyled per frame, forced layouts, paints, frames drawn by the scene. It runs in CI after `pnpm build:preview`.

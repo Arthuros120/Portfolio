@@ -98,6 +98,7 @@ function unpin() {
         v-for="(group, groupIndex) in groups"
         :key="group.category"
         class="skills__group"
+        :style="{ '--tools': group.skills.length }"
         :aria-labelledby="`skills-${group.category}`"
       >
         <h3

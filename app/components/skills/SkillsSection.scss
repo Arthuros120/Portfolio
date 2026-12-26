@@ -70,6 +70,22 @@
   padding: 0;
   list-style: none;
 
+  // On a phone the section is some ten screens of sentences: laid out group by group, or the scroll that reaches it
+  // holds one long task (issue 232). A group not yet drawn takes the height of its tools, measured at 390 px;
+  // on the tiles, so the group keeps its place on the board.
+  @media (max-width: 39.99rem) {
+    // That containment clips: room for the focus ring of the tools.
+    margin: -0.25rem;
+    padding: 0.25rem;
+    content-visibility: auto;
+    contain-intrinsic-size: auto calc(var(--tools) * 6.5rem - 1.7rem);
+
+    // The English sentences are shorter.
+    &:lang(en) {
+      contain-intrinsic-size: auto calc(var(--tools) * 6.38rem - 1.7rem);
+    }
+  }
+
   @media (min-width: 40rem) {
     grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr));
     gap: 0.5rem;
