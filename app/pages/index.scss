@@ -45,20 +45,34 @@
 
 // Until a section is first drawn it takes this estimate. WebKit has no scroll anchoring, so a wrong one moves what is
 // on screen when the section above is drawn, and a click lands beside its target. Content heights (the padding
-// adds to them) measured at 1280 and 390 px wide.
+// adds to them) measured at 1280, 768 and 390 px wide, with the 87 tools of 2026-12-25: measure again when a section
+// changes size, `test/e2e/anchors.spec.ts` compares them.
 #skills > * {
-  contain-intrinsic-size: auto 51rem;
+  contain-intrinsic-size: auto 90.5rem;
 
-  @media (width < 48rem) {
-    contain-intrinsic-size: auto 200rem;
+  @media (width < 64rem) {
+    contain-intrinsic-size: auto 136rem;
+  }
+
+  @media (width < 40rem) {
+    contain-intrinsic-size: auto 604.5rem;
+
+    // The English sentences are shorter.
+    &:lang(en) {
+      contain-intrinsic-size: auto 590.5rem;
+    }
   }
 }
 
 #about > * {
-  contain-intrinsic-size: auto 40rem;
+  contain-intrinsic-size: auto 47rem;
 
-  @media (width < 48rem) {
-    contain-intrinsic-size: auto 95rem;
+  @media (width < 64rem) {
+    contain-intrinsic-size: auto 77rem;
+  }
+
+  @media (width < 40rem) {
+    contain-intrinsic-size: auto 118rem;
   }
 }
 

@@ -1,4 +1,4 @@
-import { defineAsyncComponent, hydrateOnIdle, hydrateOnInteraction, type Component, type HydrationStrategy } from 'vue'
+import { defineAsyncComponent, hydrateOnIdle, hydrateOnInteraction, hydrateOnVisible, type Component, type HydrationStrategy } from 'vue'
 
 /** Hydrations still waiting, so a navigation can run them first (see `hydrateDeferred`). */
 const waiting = new Set<() => void>()
@@ -78,6 +78,17 @@ export function hydrateWhenIdle<Props extends Component>(component: Props): Prop
  */
 export function hydrateWhenUsed<Props extends Component>(component: Props): Props {
   return defineAsyncComponent({ loader: () => Promise.resolve(component), hydrate: onUse }) as Props
+}
+
+/**
+ * Like `hydrateWhenIdle`, for a component further down: it hydrates 400 px before it enters the screen, so what it
+ * loads is there when the visitor arrives, and never during the load.
+ *
+ * @param component - The component, imported statically.
+ * @returns An async wrapper that renders the same component.
+ */
+export function hydrateWhenNear<Props extends Component>(component: Props): Props {
+  return defineAsyncComponent({ loader: () => Promise.resolve(component), hydrate: hydrateOnVisible({ rootMargin: '400px' }) }) as Props
 }
 
 /**

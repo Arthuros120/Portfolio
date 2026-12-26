@@ -16,34 +16,29 @@ function close() {
     class="cookie-notice"
     aria-labelledby="cookie-notice-title"
   >
-    <span class="cookie-notice__art">
-      <CookieArt />
-    </span>
-    <div>
-      <h2
-        id="cookie-notice-title"
-        class="cookie-notice__title"
+    <CookieArt class="cookie-notice__art" />
+    <h2
+      id="cookie-notice-title"
+      class="cookie-notice__title"
+    >
+      {{ t('cookie.title') }}
+    </h2>
+    <p class="cookie-notice__text">
+      {{ t('cookie.text') }}
+    </p>
+    <div class="cookie-notice__actions">
+      <UButton @click="close">
+        {{ t('cookie.ok') }}
+      </UButton>
+      <!-- No prefetch: the legal page's chunk and payload would spend two requests of the phone budget on every first visit (Spec 18). -->
+      <NuxtLink
+        class="cookie-notice__more"
+        :to="`${t('footer.legalPath')}#cookies`"
+        :prefetch="false"
+        :aria-label="t('cookie.moreLabel')"
       >
-        {{ t('cookie.title') }}
-      </h2>
-      <p class="cookie-notice__text">
-        {{ t('cookie.text') }}
-      </p>
-      <div class="cookie-notice__actions">
-        <UButton
-          :label="t('cookie.ok')"
-          @click="close"
-        />
-        <!-- No prefetch: the legal page's chunk and payload would spend two requests of the phone budget on every first visit (Spec 18). -->
-        <NuxtLink
-          class="cookie-notice__more"
-          :to="`${t('footer.legalPath')}#cookies`"
-          :prefetch="false"
-          :aria-label="t('cookie.moreLabel')"
-        >
-          {{ t('cookie.more') }}
-        </NuxtLink>
-      </div>
+        {{ t('cookie.more') }}
+      </NuxtLink>
     </div>
   </section>
 </template>
@@ -58,11 +53,9 @@ $art-phone: 3.75rem;
   right: 0.75rem;
   bottom: 0.75rem;
   left: 0.75rem;
-  display: grid;
-  grid-template-columns: $art-phone minmax(0, 1fr);
-  gap: 0.8rem;
-  align-items: center;
-  padding: 0.85rem 1.1rem 0.85rem 0.85rem;
+  // The biscuit on the left, out of the flow: the text needs no box of its own (EcoIndex, issue 231).
+  min-height: calc($art-phone + 1.7rem + 2px);
+  padding: 0.85rem 1.1rem 0.85rem calc(0.85rem + $art-phone + 0.8rem);
   border: 1px solid var(--ui-border-accented);
   border-radius: 1rem;
   background: var(--ui-bg);
@@ -73,30 +66,26 @@ $art-phone: 3.75rem;
     bottom: 1rem;
     left: 1rem;
     width: min(25rem, calc(100% - 2rem));
-    grid-template-columns: $art minmax(0, 1fr);
-    gap: 1rem;
+    min-height: calc($art + 1.7rem + 2px);
+    padding-left: calc(0.85rem + $art + 1rem);
   }
 
   &__art {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: absolute;
+    top: calc(50% - $art-phone / 2);
+    left: 0.85rem;
+    box-sizing: border-box;
+    width: $art-phone;
     height: $art-phone;
+    padding: 0.475rem;
     border-radius: 0.7rem;
     background: var(--site-wash);
 
-    svg {
-      width: 2.8rem;
-      height: 2.8rem;
-
-      @media (min-width: 40rem) {
-        width: 3.6rem;
-        height: 3.6rem;
-      }
-    }
-
     @media (min-width: 40rem) {
+      top: calc(50% - $art / 2);
+      width: $art;
       height: $art;
+      padding: 0.575rem;
     }
   }
 

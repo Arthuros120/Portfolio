@@ -1,8 +1,8 @@
 /** The networks a link is shown for, in order (Spec 10). */
 const NETWORKS = [
-  { key: 'linkedin', label: 'LinkedIn', icon: 'i-lucide-linkedin' },
-  { key: 'github', label: 'GitHub', icon: 'i-lucide-github' },
-  { key: 'instagram', label: 'Instagram', icon: 'i-lucide-instagram' },
+  { key: 'linkedin', label: 'LinkedIn' },
+  { key: 'github', label: 'GitHub' },
+  { key: 'instagram', label: 'Instagram' },
 ] as const
 
 /**

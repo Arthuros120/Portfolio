@@ -121,7 +121,7 @@ size. The annex and the “maquette” notes are not part of the screen: leave t
 
 ## Password and code (2026-12-26)
 
-Arthur’s ask: a second, strong way to sign in (README decision 119). **`ConnexionMotDePasse`** is new, cut from `Connexion`. The way to it, “Utiliser un mot de passe et un code”, is added to `Connexion`, `ConnexionMobile`,
+Arthur’s ask: a second, strong way to sign in (README decision 122). **`ConnexionMotDePasse`** is new, cut from `Connexion`. The way to it, “Utiliser un mot de passe et un code”, is added to `Connexion`, `ConnexionMobile`,
 `Installation` and `AdminErreur`, and a part “Mot de passe et code” to `AdminSecurite`. These boards are in this folder only: the live canvas does not have them yet. **To be confirmed by Arthur.**
 
 ## Reading the boards

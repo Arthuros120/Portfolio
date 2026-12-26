@@ -28,13 +28,11 @@ export function applyA11y(settings: A11ySettings) {
 }
 
 /**
- * The accessibility settings, read from localStorage once mounted, with the actions of the panel.
- * @returns The settings, whether motion is reduced, and `set` and `reset`.
+ * Reads the settings the visitor stored. Once for the whole app, from app.vue: this file then comes with the entry, not
+ * in a request of its own (issue 231).
  */
-export function useA11y() {
+export function useStoredA11y() {
   const settings = useState<A11ySettings>('a11y', () => ({ ...defaults }))
-  const systemReduced = ref(false)
-
   onMounted(() => {
     try {
       settings.value = { ...defaults, ...JSON.parse(localStorage.getItem(A11Y_KEY) ?? '{}') }
@@ -42,6 +40,18 @@ export function useA11y() {
     catch {
       settings.value = { ...defaults }
     }
+  })
+}
+
+/**
+ * The accessibility settings, read from localStorage by `useStoredA11y`, with the actions of the panel.
+ * @returns The settings, whether motion is reduced, and `set` and `reset`.
+ */
+export function useA11y() {
+  const settings = useState<A11ySettings>('a11y', () => ({ ...defaults }))
+  const systemReduced = ref(false)
+
+  onMounted(() => {
     const motionQuery = matchMedia('(prefers-reduced-motion: reduce)')
     systemReduced.value = motionQuery.matches
     motionQuery.addEventListener('change', event => (systemReduced.value = event.matches))

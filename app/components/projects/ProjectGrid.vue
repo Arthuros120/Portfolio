@@ -201,9 +201,10 @@ function hasVideo(project: Project): boolean {
         trailing-icon="i-lucide-chevron-down"
         :ui="{ trailingIcon: 'size-4' }"
         aria-expanded="false"
-        :label="t('projectGrid.more', { count: props.projects.length })"
         @click="showAll"
-      />
+      >
+        {{ t('projectGrid.more', { count: props.projects.length }) }}
+      </UButton>
       <!-- Built from the content at render, escaped above; the browser keeps it as text when scripts run. -->
       <!-- eslint-disable-next-line vue/no-v-html -->
       <noscript v-html="othersMarkup()" />
