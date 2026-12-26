@@ -32,5 +32,6 @@
   "keywords": "Keywords",
   "colon": ":",
   "updated": "Updated on {date}",
+  "photo": "Portrait: {name}",
   "title": "Arthur Hamelin’s CV, {role}"
 }

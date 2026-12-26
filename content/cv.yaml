@@ -5,6 +5,10 @@
 # public site (Spec 16, decision 88).
 offered: false
 
+# His photo at the top of the CVs in the style of the site, or null for none (Arthur, 2026-12-26). A file of public/about/,
+# square or cropped to a square, for example /about/portrait.webp. The plain ATS files never have one.
+photo: null
+
 # Two lines under the name. Proposed on 2026-12-25 from his December CV and contact.yaml, his to change.
 headline:
   fr: "Je pilote des applications web internes chez Enedis, après trois ans sur MonOrga, l’outil de près de 40 000 collaborateurs. Ce que j’ai piloté, je l’ai aussi développé, du recueil du besoin à la mise en production."

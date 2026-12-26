@@ -61,7 +61,7 @@ const plainTop: Pair[] = [
  */
 const typeface = (pairs: Pair[]): KnownDifference[] => pairs
   .filter(({ name }) => !['name', 'heading', 'side heading', 'strip name'].includes(name))
-  .map(({ name }) => ({ pair: name, properties: ['font'], reason: 'The board takes the typeface of the machine, a PDF needs one of its own (Spec 23); asked to Arthur' }))
+  .map(({ name }) => ({ pair: name, properties: ['font'], reason: 'The board takes the typeface of the machine, a PDF needs one of its own (Spec 23); accepted by Arthur (decision 116)' }))
 
 /**
  * Shows a later sheet, at the top of the window as on its board.
@@ -100,7 +100,7 @@ const brief: Pair = { name: 'brief step', board: '.cols .one', site: on('.cv-col
 
 /** One page holds everything by its line spacing, the type keeping its size (Spec 23). */
 const tighter: KnownDifference[] = ['sheet', 'role', 'step', 'line']
-  .map(pair => ({ pair, properties: ['line'], reason: 'Lines closer by 1 px than the board, so that one page holds the keywords and the interests (Spec 23); asked to Arthur' }))
+  .map(pair => ({ pair, properties: ['line'], reason: 'Lines closer by 1 px than the board, so that one page holds the keywords and the interests (Spec 23); accepted by Arthur (decision 116)' }))
 
 /** The three other files (issue 247), on a page of the tests: the site offers none for now (decision 88). */
 const formats: Entry = {
