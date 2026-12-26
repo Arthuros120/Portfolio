@@ -171,6 +171,15 @@ describe('sign-in', () => {
     expect((await enter(new Browser())).status).toBe(200)
   })
 
+  it('counts a wrong code as a refusal, or the lock would tell that the password was right', async () => {
+    await save(new Browser())
+    const { countRefusals } = await import('../../server/repositories/passwordSignIn')
+    const since = new Date()
+    await enter(new Browser(), wrongCode())
+    await enter(new Browser(), wrongCode(), 'un mauvais mot de passe')
+    expect(await countRefusals(['password.opened', 'password.code-refused'], since)).toBe(2)
+  })
+
   it('no longer looks after a hundred refusals in an hour, and stops filling the log', async () => {
     await save(new Browser())
     await area.test.database.insert(auditLog).values(Array.from({ length: 100 }, () => ({ action: 'password.opened', result: 'refused' as const })))

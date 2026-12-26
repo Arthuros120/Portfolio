@@ -18,6 +18,12 @@ const HOUR = 3_600_000
 /** How many refusals an hour, from anywhere, before the next ones are refused without a look: it bounds what guessing costs. */
 const REFUSALS_PER_HOUR = 100
 
+/** How many checks an instance runs at once: each one takes 32 MB and a fifth of a second of work. */
+const CHECKS_AT_ONCE = 4
+
+/** The checks under way. */
+let checksUnderWay = 0
+
 /** The cost of a hash, one of those OWASP recommends: 32 MB of memory, which the container can spare. */
 const SCRYPT = { N: 2 ** 15, r: 8, p: 3, maxmem: 64 * 2 ** 20 }
 
@@ -27,6 +33,9 @@ const PROOF_LENGTH = 16
 
 /** What is kept of the password, and the key of the codes. */
 interface Secrets { salt: string, hash: string, key: string }
+
+/** The two moments a password is checked: the sign-in and the fresh sign-in. */
+type PasswordCheck = 'password.opened' | 'password.confirmed'
 
 /** Compared with when nothing is set up, so that the answer takes the same time. */
 const NOBODY: Secrets = { salt: randomBytes(16).toString('base64url'), hash: randomBytes(32).toString('base64url'), key: 'A'.repeat(KEY_LENGTH) }
@@ -95,9 +104,29 @@ export const isPasswordClosed = (saved: PasswordSignIn): boolean => saved.wrongC
  * @param answer The password and the code.
  * @returns Whether both are right.
  */
-export async function checkPassword(event: RequestEvent, action: 'password.opened' | 'password.confirmed', answer: PasswordAnswer): Promise<boolean> {
-  // Nothing is written then: the log itself must not grow without end.
-  if (await countRefusals(action, new Date(Date.now() - HOUR)) >= REFUSALS_PER_HOUR) return false
+export async function checkPassword(event: RequestEvent, action: PasswordCheck, answer: PasswordAnswer): Promise<boolean> {
+  // Many requests at the same moment would all pass the count below, which only sees the ones that ended.
+  if (checksUnderWay >= CHECKS_AT_ONCE) return false
+  checksUnderWay++
+  try {
+    return await compareAnswer(event, action, answer)
+  }
+  finally {
+    checksUnderWay--
+  }
+}
+
+/**
+ * Compares a password and its code with what is saved.
+ * @param event The request.
+ * @param action What the audit log records.
+ * @param answer The password and the code.
+ * @returns Whether both are right.
+ */
+async function compareAnswer(event: RequestEvent, action: PasswordCheck, answer: PasswordAnswer): Promise<boolean> {
+  // Nothing is written then: the log itself must not grow without end. The wrong codes count too, or the lock would tell
+  // that a password was right.
+  if (await countRefusals([action, 'password.code-refused'], new Date(Date.now() - HOUR)) >= REFUSALS_PER_HOUR) return false
   const saved = await savedPasswordSignIn()
   const opened = saved ? openSeal(saved.sealed) : null
   const secrets = opened ?? NOBODY

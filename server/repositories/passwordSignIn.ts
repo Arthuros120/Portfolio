@@ -1,4 +1,4 @@
-import { and, eq, gt, isNull, lt, ne, sql } from 'drizzle-orm'
+import { and, eq, gt, inArray, isNull, lt, ne, sql } from 'drizzle-orm'
 import { auditLog, passkeys, passwordSignIns, sessions, setupTokens } from '../database/schema'
 import type { AuditAction } from '../../shared/admin/vocabulary'
 import { useDatabase } from '../utils/database'
@@ -81,11 +81,11 @@ export async function deletePasswordSignIn(): Promise<'removed' | 'unknown' | 'l
 }
 
 /**
- * Counts the refusals of one action in the audit log.
- * @param action The action.
+ * Counts the refusals of some actions in the audit log.
+ * @param actions The actions.
  * @param since The moment they are counted from.
  * @returns Their number, whoever caused them.
  */
-export async function countRefusals(action: AuditAction, since: Date): Promise<number> {
-  return useDatabase().$count(auditLog, and(gt(auditLog.createdAt, since), eq(auditLog.action, action), eq(auditLog.result, 'refused')))
+export async function countRefusals(actions: AuditAction[], since: Date): Promise<number> {
+  return useDatabase().$count(auditLog, and(gt(auditLog.createdAt, since), inArray(auditLog.action, actions), eq(auditLog.result, 'refused')))
 }
