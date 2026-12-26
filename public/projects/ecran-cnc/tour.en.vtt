@@ -1,56 +1,55 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.558
+00:00:00.000 --> 00:00:02.400
 The screen starts with the sign being milled.
 
-00:00:02.558 --> 00:00:04.345
-Home fits on an 800 x 480 screen.
+00:00:02.400 --> 00:00:03.750
+It is 800 x 480 pixels.
 
-00:00:04.345 --> 00:00:07.507
+00:00:03.750 --> 00:00:07.300
 I pick a file and see its toolpath.
 
-00:00:07.507 --> 00:00:11.385
-The machine finds its origin: this is homing.
+00:00:07.300 --> 00:00:09.850
+The digital twin moves like the real CNC.
 
-00:00:11.385 --> 00:00:14.437
+00:00:09.850 --> 00:00:12.700
 The wheel moves the cutter to the corner of the part.
 
-00:00:14.437 --> 00:00:16.462
+00:00:12.700 --> 00:00:14.800
 The screen checks that the plate touches the cutter.
 
-00:00:16.462 --> 00:00:18.067
+00:00:14.800 --> 00:00:16.300
 The cutter goes down and measures the height.
 
-00:00:18.067 --> 00:00:19.223
-Everything is ready.
-
-00:00:19.223 --> 00:00:20.955
+00:00:16.300 --> 00:00:18.450
 The machine traces around the area before cutting.
 
-00:00:20.955 --> 00:00:24.558
-Machining starts and the progress is shown.
+00:00:18.450 --> 00:00:22.250
+Machining starts and the wood is carved.
 
-00:00:24.558 --> 00:00:26.957
-When paused, the screen turns yellow, then machining resumes.
+00:00:22.250 --> 00:00:24.850
+When paused, the screen turns yellow.
 
-00:00:26.957 --> 00:00:28.215
+00:00:24.850 --> 00:00:26.050
 The part is finished.
 
-00:00:28.215 --> 00:00:30.335
+00:00:26.050 --> 00:00:27.750
+In the twin, I press a limit switch.
+
+00:00:27.750 --> 00:00:29.650
+The screen goes into alarm at once.
+
+00:00:29.650 --> 00:00:31.350
 Settings are kept as versions.
-A new version is checked first.
 
-00:00:30.335 --> 00:00:32.455
-Preferences cover sleep and updates.
-The X, Y and Z limits can be measured.
+00:00:31.350 --> 00:00:33.050
+The logbook can also be read on a phone.
 
-00:00:32.455 --> 00:00:34.575
-A QR code opens gSender on the phone.
-An alarm says what to do.
+00:00:33.050 --> 00:00:34.750
+The limits of each axis can be measured.
 
-00:00:34.575 --> 00:00:36.695
+00:00:34.750 --> 00:00:37.300
 The CNC reconnects with one tap.
-When idle, the screen goes to sleep.
 
-00:00:36.695 --> 00:00:39.360
+00:00:37.300 --> 00:00:39.480
 Every screen follows the same logic.
