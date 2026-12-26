@@ -2,6 +2,7 @@ import { expect, it } from 'vitest'
 import { auditAction, auditResult } from '../../app/utils/adminSecurity'
 import messages from '../../i18n/locales/admin.fr.json'
 import { AUDIT_ACTIONS } from '../../shared/admin/vocabulary'
+import { boardPasskeys } from '../../server/database/boardData'
 
 /**
  * Reads a text of the area, as vue-i18n does.
@@ -28,4 +29,8 @@ it('writes the entries as the board does', () => {
   expect(auditAction({ action: 'session.opened', target: 'Mac' }, translate)).toBe('Connexion')
   expect(auditResult({ action: 'session.opened', target: null, result: 'refused' }, translate)).toBe('Refusée')
   expect(auditAction({ action: 'session.revoked', target: null }, translate)).toBe('Déconnexion partout')
+})
+
+it('gives the made-up passkeys ids that a browser can decode, or they would stop the creation of a real one', () => {
+  for (const { credentialId } of boardPasskeys) expect(() => atob(credentialId.replaceAll('-', '+').replaceAll('_', '/')), credentialId).not.toThrow()
 })
