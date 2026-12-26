@@ -306,6 +306,19 @@ skills:
     label: "Linux"
     blurb: { fr: "Sur mes serveurs et dans mes conteneurs, réseau compris.", en: "On my servers and in my containers, networking included." }
     icon: linux
+  # Arthur, 2026-12-26: "Tu peux ajouter Raspberry et Arduino, WebSocket" (decision 118). Neutral sentence for Arduino until
+  # he says where he used it.
+  - id: raspberry-pi
+    category: devops
+    label: "Raspberry Pi"
+    blurb: { fr: "Il pilote la CNC de mon père, et un autre allume un PC à distance.", en: "One runs my father’s CNC, and another powers on a PC remotely." }
+    icon: raspberry-pi
+    projects: [ecran-cnc, personal]
+  - id: arduino
+    category: devops
+    label: "Arduino"
+    blurb: { fr: "Des cartes à microcontrôleur pour lire des capteurs et commander des moteurs.", en: "Microcontroller boards for reading sensors and driving motors." }
+    icon: arduino
   # Arthur, 2026-12-24: Caddy and Nginx, Prometheus and Grafana, each on its own tile.
   - id: caddy
     category: devops
@@ -473,6 +486,12 @@ skills:
     label: "REST"
     blurb: { fr: "Des API construites sur les ressources et les verbes HTTP.", en: "APIs built on resources and HTTP verbs." }
     icon: rest
+  - id: websocket
+    category: architecture
+    label: "WebSocket"
+    blurb: { fr: "Pour échanger en direct avec la CNC de mon père, et commander à distance une borne de visio.", en: "For talking live with my father’s CNC, and controlling a video-conferencing kiosk remotely." }
+    icon: websocket
+    projects: [ecran-cnc, meet-kiosk]
   - id: graphql
     category: architecture
     label: "GraphQL"

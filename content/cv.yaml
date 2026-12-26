@@ -27,7 +27,7 @@ onePage:
   bullets: 3
   steps: []
   projects: []
-  # 87 tools do not fit on one page: the ones to keep, all of them being on the full version.
+  # 90 tools do not fit on one page: the ones to keep, all of them being on the full version.
   skills:
     [typescript, javascript, php, python, sql, nuxt, vue, adonisjs, symfony, docker, gitlab-ci, git, terraform, aws,
      azure, jira, confluence, claude, codex, pytorch, rag, clean-architecture, ddd, tdd]
