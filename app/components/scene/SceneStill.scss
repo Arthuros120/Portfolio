@@ -1,0 +1,228 @@
+// Typed, so that each length is worked out once: as plain text, the whole formula was read again at each use, which delayed
+// the first paint of a slow phone.
+@property --sea-height {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --boat-length {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --unit {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --waterline {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+// The still scene is laid out by the engine's own rules (app/scene/core/layout.ts and constants.ts), so the boat does not
+// move when the canvas takes over: a change there comes here too, and test/e2e/scene-still.spec.ts compares both.
+.scene-still {
+  --sky: linear-gradient(var(--scene-day-sky-1), var(--scene-day-sky-2) 32%, var(--scene-day-sky-3) 53%);
+  --sail: var(--scene-day-sail);
+  --jib: var(--scene-day-jib);
+  --hull: var(--scene-day-hull);
+  --window: var(--scene-day-window);
+  --pier: var(--scene-day-pier);
+  --pile: var(--scene-day-pile);
+  --marker-on: var(--scene-day-marker-on);
+  --sea-1: var(--scene-day-sea-1);
+  --sea-low-1: var(--scene-day-sea-low-1);
+  --sea-2: var(--scene-day-sea-2);
+  --sea-low-2: var(--scene-day-sea-low-2);
+  --sea-3: var(--scene-day-sea-3);
+  --sea-low-3: var(--scene-day-sea-low-3);
+  --sea-4: var(--scene-day-sea-4);
+  --sea-low-4: var(--scene-day-sea-low-4);
+  --sea-5: var(--scene-day-sea-5);
+  --sea-low-5: var(--scene-day-sea-low-5);
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--sky);
+  pointer-events: none;
+  container-type: size;
+
+  .dark & {
+    --sky: linear-gradient(var(--scene-night-sky-1), var(--scene-night-sky-2) 32%, var(--scene-night-sky-3) 53%);
+    --sail: var(--scene-night-sail);
+    --jib: var(--scene-night-jib);
+    --hull: var(--scene-night-hull);
+    --window: var(--scene-night-window);
+    --pier: var(--scene-night-pier);
+    --pile: var(--scene-night-pile);
+    --marker-on: var(--scene-night-marker-on);
+    --sea-1: var(--scene-night-sea-1);
+    --sea-low-1: var(--scene-night-sea-low-1);
+    --sea-2: var(--scene-night-sea-2);
+    --sea-low-2: var(--scene-night-sea-low-2);
+    --sea-3: var(--scene-night-sea-3);
+    --sea-low-3: var(--scene-night-sea-low-3);
+    --sea-4: var(--scene-night-sea-4);
+    --sea-low-4: var(--scene-night-sea-low-4);
+    --sea-5: var(--scene-night-sea-5);
+    --sea-low-5: var(--scene-night-sea-low-5);
+  }
+
+  // The sun rises on the horizon at the departure, right of the boat on wide screens.
+  @media (min-width: 75rem) {
+    &::before {
+      --sun: var(--scene-day-sun);
+
+      position: absolute;
+      top: calc(var(--picture-top) + (100cqh - var(--picture-top)) * 0.515 - 80px);
+      left: calc(50% + min(50cqw, 640px) - 144px);
+      width: 164px;
+      height: 164px;
+      background: radial-gradient(closest-side, var(--sun) 46%, transparent 47%);
+      content: "";
+    }
+
+    .dark &::before {
+      content: none;
+    }
+  }
+
+  // On its parts: the units of a container are read by what it contains.
+  > * {
+    --sea-height: calc(100cqh - var(--picture-top));
+    --boat-length: min(
+      clamp(100px, 16cqw, 185px + clamp(0px, (var(--sea-height) - 526px) * 0.3, 30px)),
+      (var(--sea-height) * 0.62 - 18px) / 1.382
+    );
+    // One unit of what surrounds the boat: the engine's soft scale.
+    --unit: calc(0.55px + var(--boat-length) * 0.45 / 164);
+    --waterline: calc(var(--picture-top) + var(--sea-height) * 0.62);
+
+    position: absolute;
+  }
+}
+
+// One row of waves: a plain body under a line of crests.
+.scene-still__row {
+  --wave: calc(var(--wavelength) * var(--unit));
+  --crests: calc(var(--amplitude) * 2 * var(--unit));
+
+  inset: calc(var(--picture-top) + var(--sea-height) * var(--share) + var(--crests) / 2) 0 0;
+  background: linear-gradient(var(--from), var(--to) calc(var(--reach) - var(--crests)));
+
+  svg {
+    position: absolute;
+    top: calc(var(--crests) * -1);
+    // One crest stands at the phase, twelve before it.
+    left: calc(var(--phase) - var(--wave) * 12.5);
+    width: calc(var(--wave) * 60);
+    max-width: none;
+    // One pixel over the body, so that no line shows between them.
+    height: calc(var(--crests) + 1px);
+    fill: var(--from);
+  }
+
+  &--1 {
+    --from: var(--sea-1);
+    --to: var(--sea-low-1);
+    --reach: calc(var(--sea-height) * 0.05 + 13 * var(--unit));
+    --share: 0.515;
+    --amplitude: 5;
+    --wavelength: 96;
+    --phase: 0px;
+  }
+
+  &--2 {
+    --from: var(--sea-2);
+    --to: var(--sea-low-2);
+    --reach: calc(var(--sea-height) * 0.055 + 21 * var(--unit));
+    --share: 0.565;
+    --amplitude: 8;
+    --wavelength: 136;
+    --phase: 40px;
+  }
+
+  &--3 {
+    --from: var(--sea-3);
+    --to: var(--sea-low-3);
+    --reach: calc(var(--sea-height) * 0.11 + 28 * var(--unit));
+    --share: 0.62;
+    --amplitude: 13;
+    --wavelength: 190;
+    --phase: 50cqw;
+  }
+
+  &--4 {
+    --from: var(--sea-4);
+    --to: var(--sea-low-4);
+    --reach: calc(var(--sea-height) * 0.105 + 32 * var(--unit));
+    --share: 0.73;
+    --amplitude: 15;
+    --wavelength: 236;
+    --phase: 150px;
+  }
+
+  &--5 {
+    --from: var(--sea-5);
+    --to: var(--sea-low-5);
+    --reach: calc(var(--sea-height) * 0.165 + 17 * var(--unit));
+    --share: 0.835;
+    --amplitude: 17;
+    --wavelength: 284;
+    --phase: 20px;
+  }
+}
+
+// The bare pier of the departure: deck, beam and bollards, its piles, its pennant.
+.scene-still__pier {
+  --half: calc(var(--boat-length) * 0.97);
+
+  top: calc(var(--waterline) + 2px - 80 * var(--unit));
+  left: calc(50% - var(--half));
+  width: calc(var(--half) * 2);
+  height: calc(104 * var(--unit));
+  background:
+    linear-gradient(var(--marker-on) 0 0) 0 calc(50 * var(--unit)) / 100% calc(3 * var(--unit)),
+    linear-gradient(var(--pier) 0 0) 0 calc(50 * var(--unit)) / 100% calc(7.7 * var(--unit)),
+    linear-gradient(var(--pile) 0 0) 0 calc(56.8 * var(--unit)) / 100% calc(2.2 * var(--unit)),
+    // The mast of the pennant, then the two bollards.
+    linear-gradient(var(--hull) 0 0) calc(17.7 * var(--unit)) 0 / calc(2.6 * var(--unit)) calc(50 * var(--unit)),
+    linear-gradient(var(--hull) 0 0) calc(var(--half) * 0.38 - 3 * var(--unit)) calc(42.5 * var(--unit)) / calc(6 * var(--unit)) calc(8 * var(--unit)),
+    linear-gradient(var(--hull) 0 0) calc(var(--half) * 1.74 - 3 * var(--unit)) calc(42.5 * var(--unit)) / calc(6 * var(--unit)) calc(8 * var(--unit));
+  background-repeat: no-repeat;
+
+  // The browser rounds the number of piles as the engine does; the border is the last one.
+  &::before {
+    position: absolute;
+    inset: calc(58 * var(--unit)) calc(7 * var(--unit)) 0;
+    border-right: calc(4 * var(--unit)) solid var(--pile);
+    background: linear-gradient(90deg, var(--pile) calc(4 * var(--unit)), transparent 0) 0 0 / calc(50 * var(--unit)) round;
+    content: "";
+  }
+
+  &::after {
+    position: absolute;
+    left: calc(20.3 * var(--unit));
+    width: calc(19 * var(--unit));
+    height: calc(12 * var(--unit));
+    background: var(--marker-on);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    content: "";
+  }
+}
+
+// The boat rests on a crest at its first frame (createSimulation): its height is that of the engine, to a tenth of a
+// pixel. Its drawing counts 110 units for the length of the boat, from its own waterline.
+.scene-still__boat {
+  top: calc(var(--waterline) + var(--boat-length) * 0.0565 - 5.55px - var(--boat-length) * 150 / 110);
+  left: calc(50% - var(--boat-length) * 0.5);
+  width: calc(var(--boat-length) * 115 / 110);
+  height: calc(var(--boat-length) * 165 / 110);
+  fill: var(--hull);
+}

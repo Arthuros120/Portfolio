@@ -7,7 +7,8 @@ The page shows its shape at once: while the boat scene and the heavier parts loa
 
 ## What gets a skeleton (Must)
 - **The boat scene.** Before its engine has drawn a frame, the band shows a still version of itself: the sky, the horizon, the three bands of sea, the departure port and the sailing boat moored, in the scene’s own flat shapes and colours (light and night). When the engine is ready the canvas replaces it in a short fade; the boat is at the same place in both, so nothing moves. The commands of the scene (arrows, mini-map, “Naviguer”) appear as pale pills of their final size and are not focusable until they work.
-- **As built in V1 (#146, decisions 62 and 64):** until the first frame, rows of wave crests breathe at the waterline (a pseudo-element, no node; still under reduced motion); the tools and “about” sections hydrate at the first interaction, and nothing is rendered late behind grey shapes yet. The still scene above, with the port and the moored boat, is the proposal of the mockup V2: his call whether it replaces the crests.
+- **As built (#258, Arthur, 2026-12-26, decision 115):** the still scene replaces the wave crests of V1 (decisions 62 and 64). It is laid out by the engine’s own rules, not by the drawing of the board: sky, five rows of waves, bare pier with its pennant, moored boat, and the rising sun on wide screens by day. The hills, the lighthouse, the clouds and the helmsman come with the fade. The boat always first rests on a crest, so that its place is known before the engine runs. At the port the only command is “Naviguer”: it is a pale pill, out of the tab order, until the engine has drawn; the arrows and the mini-map do not exist yet (issue 146). Measured on the built home page (Chromium, processor slowed four times, 15 loads each): 1.6 KB more once compressed, largest paint 340 ms against 332, no layout shift, the same 832 nodes once the scene runs, EcoIndex 59.8 before and after. `aria-busy` is on the drawing alone, so that the name and its links are never announced as loading.
+- The tools and “about” sections hydrate at the first interaction, and nothing is rendered late behind grey shapes yet.
 - **The parts below the first screen** that the V1 thread chooses to render late (**Recommendation (V2):** tools, projects, interests, recommendations, publications; their measure decides). Each keeps its real title and wave line; its cards are grey shapes of the final size.
 - **The private area** (Spec 21): tables and counts while the database answers, which is where a wait can really last.
 
@@ -25,7 +26,7 @@ The page shows its shape at once: while the boat scene and the heavier parts loa
 ## Behaviour (Must)
 - Skeletons are HTML and CSS of the first response: no script draws them, no image is requested for them. Budget: 2 KB compressed at most for all of them.
 - A region that loads carries `aria-busy="true"` and one visually hidden status (“Chargement…” / “Loading…”); the shapes are hidden from assistive technologies. The status is removed with the skeleton.
-- If the scene cannot start (no JavaScript, an error, a very old browser), its still drawing simply stays: it is a complete picture, and the step list under it works.
+- If the scene cannot start (no JavaScript, an error, a very old browser), its still drawing simply stays: it is a complete picture, and the step list under it works. Without JavaScript the “Naviguer” button is not shown, since it would never work.
 - A late part renders when it nears the viewport, or at once when an anchor or the menu points to it, so that a link never lands on a skeleton.
 
 ## Measure (Must)
