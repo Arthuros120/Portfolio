@@ -298,6 +298,7 @@
       "deviceNote": "Ces réglages ne quittent pas votre appareil : ce ne sont pas des cookies.",
       "counted": "Ce que le site compte",
       "countedViews": "les pages vues",
+      "countedOrigin": "l’origine de la visite (un CV, un profil…), jamais la personne",
       "countedCv": "le téléchargement du CV",
       "countedMail": "le clic sur « Écrire un e-mail »",
       "countedProject": "l’ouverture d’un projet",

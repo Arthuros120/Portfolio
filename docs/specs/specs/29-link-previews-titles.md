@@ -75,7 +75,7 @@ A link to the site says what it leads to before anyone clicks. In a LinkedIn pos
 - **Objection page** (`/opposition/<token>`, Spec 22): `noindex`, neutral title, no sharing tag, the same answer for a known and an unknown token. A preview fetch is a `GET` and changes nothing: the objection needs the button.
 - **The site never fetches a preview itself:** an offer address pasted in an application is stored and never requested (Spec 28); no screen of the area unfurls a link.
 - **CV files and the brand kit** are files: no tag. A CV keeps its title and its language in the PDF properties (Spec 23).
-- The outreach e-mails (Spec 22) link to the site with plain addresses, without any tracking parameter.
+- The outreach e-mails (Spec 22) link to the site with one fixed UTM tag, the same in every e-mail (decision 120, Spec 17); `og:url` and the canonical never carry it.
 
 ## Checks (Must)
 In CI, on the built output and in both locales:

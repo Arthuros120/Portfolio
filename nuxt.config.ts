@@ -195,6 +195,7 @@ export default defineNuxtConfig({
     host: 'https://gateway.umami.is',
     // Views and events are sent by app/plugins/analytics.client.ts, which honours Do Not Track.
     autoTrack: false,
+    // Only the origin of a visit is kept, by the same plugin.
     excludeQueryParams: true,
   },
 })

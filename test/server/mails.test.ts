@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { withoutOrigin } from '../../shared/visitOrigins'
 import { describe, expect, it } from 'vitest'
 import { DAY, NIGHT } from '../../server/emails/palette'
 import { briefFacts } from '../../server/utils/mailDocument'
@@ -60,7 +61,7 @@ describe.each(everyMail)('the “%s” e-mail in %s', (template, language) => {
     expect(links.length).toBeGreaterThan(3)
     for (const link of links) {
       expect(link).toMatch(/^https:\/\//)
-      expect(text).toContain(link)
+      expect(text).toContain(withoutOrigin(link))
     }
     expect(text).not.toMatch(/<\w|undefined|\[object/)
   })

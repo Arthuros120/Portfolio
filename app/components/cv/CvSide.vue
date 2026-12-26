@@ -2,6 +2,7 @@
 import { blocksOf, headingOf, type CvBlock } from '#shared/cv/blocks'
 import type { CvDocument } from '#shared/cv/buildCv'
 import { cvWords } from '#shared/cv/words'
+import { siteLinkFrom } from '#shared/visitOrigins'
 
 // The side column of the first sheet, in the style of the site: how to reach Arthur, his tools, languages, interests.
 const props = defineProps<{
@@ -18,7 +19,7 @@ const sections = computed(() => [
 const addresses = computed(() => {
   const { email, site, linkedin, github } = props.document.contact
   return [`mailto:${email}`, site, linkedin, github].filter(address => address !== null)
-    .map(href => ({ href, label: href.replace(/^mailto:|^https:\/\/(www\.)?/, '') }))
+    .map(address => ({ href: address === site ? siteLinkFrom('cv') : address, label: address.replace(/^mailto:|^https:\/\/(www\.)?/, '') }))
 })
 </script>
 
