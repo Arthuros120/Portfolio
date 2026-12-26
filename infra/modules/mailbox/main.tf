@@ -36,7 +36,7 @@ resource "scaleway_domain_record" "dkim" {
   ttl      = var.ttl
 }
 
-# Spec 22: DMARC starts at p=none until a test mail shows SPF and DKIM aligned, then moves to quarantine.
+# Spec 22: DMARC starts at p=none until a test mail shows SPF and DKIM aligned, then moves to quarantine: seen at Gmail on 2026-12-26.
 resource "scaleway_domain_record" "dmarc" {
   dns_zone = var.domain
   name     = "_dmarc"

@@ -19,6 +19,7 @@ branch: feat/237-admin-shell
 - Layout `admin`: side menu with counts, session line, sign out, the small sea at the bottom; on a phone, the menu of `AdminMobile`.
 - French only (`defineI18nRoute` with `fr`). The texts live in `i18n/locales/admin.fr.json`, loaded by the layout alone, so that the public pages do not download them.
 - Shared pieces, used by all the screens: `AdminPage`, `AdminTable` (a list on a phone), `AdminField`, `AdminConfirm`, `AdminEmpty`, `AdminSkeleton`.
+- `Installation` and `AdminErreur` hold several states: the first one is compared as a screen, those of the annex are built from it and checked by eye in the pull request.
 - When the session ends while a form is open, `AdminField` values stay on the screen, the sign-in opens over it, and the save is sent again afterwards.
 - The mockup comparison is calibrated here: the threshold found on `Connexion` applies to every following screen.
 

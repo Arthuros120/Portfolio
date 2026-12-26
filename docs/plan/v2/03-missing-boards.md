@@ -22,7 +22,7 @@ branch: docs/221-missing-boards
 **Files:** `docs/mockup/v2/`
 
 ## Acceptance criteria
-- [ ] Arthur has validated the nine boards; each has its row in the coverage table of `PLAN-V2.md`.
+- [ ] Arthur has validated the nine boards (done on 2026-12-25, decision 101); each has its row in the coverage table of `PLAN-V2.md`.
 - [ ] Definition of done of Spec 18, and the rules of `docs/plan/PLAN-V2.md` (mockup, smoothness, security)
 
 ## Pull request

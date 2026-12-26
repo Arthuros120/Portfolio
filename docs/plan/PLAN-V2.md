@@ -11,7 +11,7 @@ Status: **validated by Arthur on 2026-12-24, Specs 21 to 29 with it** (README de
 ## Why the V1 drifted from its mockup, and what changes
 | What happened | What the V2 does |
 |---|---|
-| The boards of the site do not draw outside the canvas: `support.js` is missing from the repository, `Main` shows its variables instead of the page. Nobody could look at the reference while coding. | Reference images made by a command (V2-01). 51 of the 53 boards of `docs/mockup/v2/boards/` draw without that file (checked); the other two are saved, once drawn, with those of the site. |
+| The boards of the site do not draw outside the canvas: `support.js` is missing from the repository, `Main` shows its variables instead of the page. Nobody could look at the reference while coding. | Reference images made by a command (V2-01). 60 of the 62 boards of `docs/mockup/v2/boards/` draw without that file (checked); the other two are saved, once drawn, with those of the site. |
 | The issues named their specs, never their boards. | Each issue with a screen lists its boards, and the coverage table below shows that none is forgotten. |
 | The first side-by-side comparison came after four phases, when Arthur said the colours were wrong (decision 43). | The comparison runs on every pull request (V2-02). |
 | The tokens had the right values but were used in the wrong places, then the blue was written in a form that a Mac shows brighter (decision 89). | CI measures the colour, size, type and position of the elements themselves, not only the tokens. |
@@ -232,19 +232,10 @@ Work goes on with the default; the issue named is the last moment to change it.
 What the specs leave out of this round: a board of applications with cards to drag, a calendar file, a Word version of the CV, a CV made for one offer, a page per project, e-mails written by a model.
 
 ## Coverage of the mockup
-Every board of the V2 and the issue that must match it. “New” boards are drawn by V2-03. The 34 boards of the site belong to V2-04 and V2-05; those listed here carry a change of 2026-12-24 that has its own issue.
+Every board of the V2 and the issue that must match it. The nine boards drawn by V2-03 were validated by Arthur on 2026-12-25 (decision 101); several of them hold an annex, which is not compared. The 34 boards of the site belong to V2-04 and V2-05; those listed here carry a change of 2026-12-24 that has its own issue.
 
 | Page of the canvas | Board | Issue |
 |---|---|---|
-| New | `AdminCandidatureMobile` | V2-22 |
-| New | `AdminCandidaturesMobile` | V2-21 |
-| New | `AdminContactMobile` | V2-23 |
-| New | `AdminErreur` | V2-19 |
-| New | `AdminLettreMobile` | V2-35 |
-| New | `AdminMailMobile` | V2-32 |
-| New | `AdminVide` | V2-21 |
-| New | `Installation` | V2-19 |
-| New | `MailCandidature` | V2-31 |
 | Site (`docs/mockup/boards/`) | `EtatAccessibilite` | V2-46, V2-47 |
 | Site (`docs/mockup/boards/`) | `MainSombre` | V2-46 |
 | Site (`docs/mockup/boards/`) | `MobileAccessibilite` | V2-47 |
@@ -266,6 +257,7 @@ Every board of the V2 and the issue that must match it. “New” boards are dra
 | V2 : chargement | `ChargementMobile` | V2-40 |
 | V2 : chargement | `ChargementSombre` | V2-40 |
 | V2 : e-mails | `MailAnglais` | V2-31 |
+| V2 : e-mails | `MailCandidature` | V2-31 |
 | V2 : e-mails | `MailMerci` | V2-31 |
 | V2 : e-mails | `MailMobile` | V2-31 |
 | V2 : e-mails | `MailPremierContact` | V2-31 |
@@ -276,22 +268,30 @@ Every board of the V2 and the issue that must match it. “New” boards are dra
 | V2 : e-mails | `OppositionFaite` | V2-33 |
 | V2 : espace privé | `AdminCV` | V2-29 |
 | V2 : espace privé | `AdminCandidature` | V2-22 |
+| V2 : espace privé | `AdminCandidatureMobile` | V2-22 |
 | V2 : espace privé | `AdminCandidatures` | V2-21 |
+| V2 : espace privé | `AdminCandidaturesMobile` | V2-21 |
 | V2 : espace privé | `AdminChargement` | V2-19 |
 | V2 : espace privé | `AdminContact` | V2-23 |
+| V2 : espace privé | `AdminContactMobile` | V2-23 |
 | V2 : espace privé | `AdminContacts` | V2-23 |
 | V2 : espace privé | `AdminEnvoi` | V2-32 |
+| V2 : espace privé | `AdminErreur` | V2-19 |
 | V2 : espace privé | `AdminMail` | V2-32 |
+| V2 : espace privé | `AdminMailMobile` | V2-32 |
 | V2 : espace privé | `AdminMobile` | V2-24 |
 | V2 : espace privé | `AdminRessources` | V2-41 |
 | V2 : espace privé | `AdminSecurite` | V2-20 |
 | V2 : espace privé | `AdminSombre` | V2-24 |
 | V2 : espace privé | `AdminTableau` | V2-24 |
+| V2 : espace privé | `AdminVide` | V2-21 |
 | V2 : espace privé | `Connexion` | V2-19 |
 | V2 : espace privé | `ConnexionMobile` | V2-19 |
 | V2 : espace privé | `ConnexionMotDePasse` | V2-19 |
+| V2 : espace privé | `Installation` | V2-19 |
 | V2 : lettres | `AdminLettre` | V2-35 |
 | V2 : lettres | `AdminLettreIA` | V2-36 |
+| V2 : lettres | `AdminLettreMobile` | V2-35 |
 | V2 : lettres | `AdminLettres` | V2-34 |
 | V2 : lettres | `LettreAnglais` | V2-35 |
 | V2 : lettres | `LettreSite` | V2-35 |

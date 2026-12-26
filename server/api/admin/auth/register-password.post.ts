@@ -2,6 +2,7 @@ import { createError } from 'nuxt/server'
 import { z } from 'zod'
 import { KEY_ALPHABET, KEY_LENGTH, PASSWORD_MIN_LENGTH } from '../../../../shared/admin/passwordSignIn'
 import { replacePasswordSignIn } from '../../../repositories/passwordSignIn'
+import { sendAlert } from '../../../utils/alerts'
 import { writeAudit } from '../../../utils/audit'
 import { defineAdminHandler } from '../../../utils/defineAdminHandler'
 import { matchingStep } from '../../../utils/oneTimeCode'
@@ -25,5 +26,6 @@ export default defineAdminHandler({ body: registerBody, open: true }, async (eve
   if (!isSaved) throw createError({ status: 400, message: 'Token already used' })
   if (setupHash) await writeAudit(event, 'setup.used')
   await writeAudit(event, 'password.saved')
+  await sendAlert(event, 'password-saved')
   return { saved: true }
 })

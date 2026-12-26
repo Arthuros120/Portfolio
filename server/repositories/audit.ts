@@ -1,4 +1,4 @@
-import { and, desc, eq, isNotNull, ne, or, sql } from 'drizzle-orm'
+import { and, desc, eq, inArray, isNotNull, ne, or, sql } from 'drizzle-orm'
 import { auditLog, suppressions } from '../database/schema'
 import type { AuditResult } from '../../shared/admin/vocabulary'
 import { useDatabase } from '../utils/database'
@@ -23,6 +23,15 @@ export async function insertAuditEntry(entry: typeof auditLog.$inferInsert, data
 export async function lastAuditEntries(result: AuditResult, limit: number): Promise<Omit<typeof auditLog.$inferSelect, 'ipHash'>[]> {
   return useDatabase().select({ id: auditLog.id, createdAt: auditLog.createdAt, action: auditLog.action, target: auditLog.target, result: auditLog.result, browser: auditLog.browser })
     .from(auditLog).where(and(eq(auditLog.result, result), or(ne(auditLog.action, 'data.purged'), isNotNull(auditLog.target)))).orderBy(desc(auditLog.id)).limit(limit)
+}
+
+/**
+ * Tells whether a browser already signed in, or saved a passkey or the password, in the twelve months the log is kept.
+ * @param browser Its label.
+ * @returns True when it did.
+ */
+export async function isKnownBrowser(browser: string): Promise<boolean> {
+  return await useDatabase().$count(auditLog, and(eq(auditLog.browser, browser), eq(auditLog.result, 'ok'), inArray(auditLog.action, ['session.opened', 'passkey.added', 'password.opened', 'password.saved']))) > 0
 }
 
 /**

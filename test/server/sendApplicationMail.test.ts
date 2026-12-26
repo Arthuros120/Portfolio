@@ -35,7 +35,7 @@ beforeEach(async () => {
   await area.test.database.delete(applicationContacts).where(eq(applicationContacts.applicationId, offer))
   await area.test.database.insert(applicationContacts).values({ applicationId: offer, contactId: person, isMain: true })
   await area.test.database.delete(mails).where(ne(mails.applicationId, applicationId(1)))
-  runtimeConfig.mail = { from: 'bonjour@site.example', folder: await mkdtemp(join(tmpdir(), 'mails-')) }
+  runtimeConfig.mail = { ...runtimeConfig.mail, from: 'bonjour@site.example', folder: await mkdtemp(join(tmpdir(), 'mails-')) }
   packCvs(CV_FILES.map(({ fileName }) => fileName))
   browser = await openBrowser()
 })
@@ -365,7 +365,7 @@ describe('what is refused', () => {
 
   it('everything while no mailbox is set', async () => {
     const { folder } = runtimeConfig.mail
-    runtimeConfig.mail = { from: '', folder }
+    runtimeConfig.mail = { ...runtimeConfig.mail, from: '', folder }
     const { id, seen } = await save()
     expect((await refusal(id, seen)).data).toEqual({ reason: 'not-ready' })
   })

@@ -6,6 +6,7 @@ import { KEY_LENGTH, PASSWORD_MAX_LENGTH } from '../../shared/admin/passwordSign
 import type { PasswordAnswer } from '../../shared/admin/passwordSignIn'
 import { countRefusals, noteCodeUse, savedPasswordSignIn, takeCodeTry, WRONG_CODES_LIMIT } from '../repositories/passwordSignIn'
 import type { PasswordSignIn } from '../repositories/passwordSignIn'
+import { alertNewBrowser } from './alerts'
 import { writeAudit } from './audit'
 import { matchingStep } from './oneTimeCode'
 
@@ -135,6 +136,7 @@ async function compareAnswer(event: RequestEvent, action: PasswordCheck, answer:
   const step = matchingStep(secrets.key, answer.code)
   const hasTry = await takeCodeTry(saved?.id ?? '00000000-0000-0000-0000-000000000000', isPasswordRight)
   const isRight = hasTry && step !== null && await noteCodeUse(saved!.id, step)
+  if (isRight && action === 'password.opened') await alertNewBrowser(event)
   await writeAudit(event, isPasswordRight && !isRight ? 'password.code-refused' : action, undefined, isRight ? 'ok' : 'refused')
   return isRight
 }

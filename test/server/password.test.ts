@@ -1,8 +1,12 @@
+import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { eq } from 'drizzle-orm'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { newCodeKey } from '../../shared/admin/passwordSignIn'
 import { auditLog, passkeys, passwordSignIns, sessions, setupTokens } from '../../server/database/schema'
 import { codeAt, codeStep } from '../../server/utils/oneTimeCode'
+import type { OutgoingMail } from '../../server/utils/sendMail'
 import { Browser } from './areaRequests'
 import { runtimeConfig } from './runtimeConfig'
 import { area, openBrowser, useAreaDatabase } from './signedIn'
@@ -124,6 +128,34 @@ describe('setup', () => {
     expect((await enter(new Browser())).status).toBe(401)
     expect((await enter(new Browser(), code(), 'un autre mot de passe')).status).toBe(200)
     expect(await area.test.database.select().from(passwordSignIns)).toHaveLength(1)
+  })
+})
+
+// Before the hundred refusals below, which the log keeps and which close the sign-in for an hour.
+describe('alerts', () => {
+  it('tells him of the password saved, then of a browser never seen, once', async () => {
+    const folder = await mkdtemp(join(tmpdir(), 'password-alerts-'))
+    runtimeConfig.mail.folder = folder
+    /**
+     * Reads the alerts written so far.
+     * @returns Their subjects, in alphabetical order.
+     */
+    const subjects = async () => (await Promise.all((await readdir(folder)).map(async name => JSON.parse(await readFile(join(folder, name), 'utf8')) as OutgoingMail))).map(({ subject }) => subject).sort()
+    try {
+      await save(new Browser())
+      expect(await subjects()).toEqual(['Un mot de passe a été enregistré'])
+      const headers = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0) Firefox/140.0' }
+      expect((await new Browser().call(routes.enter, { body: { password: PASSWORD, code: wrongCode() }, headers })).status).toBe(401)
+      expect(await subjects()).toHaveLength(1)
+      for (const shift of [0, 1]) {
+        expect((await new Browser().call(routes.enter, { body: { password: PASSWORD, code: code(shift) }, headers })).status).toBe(200)
+        expect(await subjects()).toEqual(['Connexion depuis un nouveau navigateur', 'Un mot de passe a été enregistré'])
+      }
+    }
+    finally {
+      runtimeConfig.mail.folder = ''
+      await rm(folder, { recursive: true, force: true })
+    }
   })
 })
 

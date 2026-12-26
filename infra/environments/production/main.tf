@@ -47,8 +47,13 @@ module "site" {
   image              = var.image
   canonical_host     = var.domain
   secret_environment = var.enable_private_area ? module.secrets[0].environment : {}
-  enable_purge       = var.enable_private_area
-  purge_secret       = var.enable_private_area ? module.secrets[0].environment["NUXT_PURGE_SECRET"] : ""
+  # The mailbox at OVHcloud the e-mails leave from (Spec 22). Its password is NUXT_MAIL_PASSWORD, in private_area_secrets.
+  environment = var.enable_private_area ? {
+    NUXT_MAIL_FROM = "bonjour@${var.domain}"
+    NUXT_MAIL_HOST = "ssl0.ovh.net"
+  } : {}
+  enable_purge = var.enable_private_area
+  purge_secret = var.enable_private_area ? module.secrets[0].environment["NUXT_PURGE_SECRET"] : ""
 }
 
 module "dns" {

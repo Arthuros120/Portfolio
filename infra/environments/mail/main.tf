@@ -5,6 +5,7 @@ module "mailbox" {
   domain             = var.domain
   apple_domain_token = "eYGDXsdt3fuQcwh0"
   spf_includes       = ["icloud.com", "mx.ovh.com"]
+  dmarc_policy       = "quarantine"
 }
 
 # OVHcloud sends the site's outgoing mail from the domain (Spec 22); iCloud keeps receiving it. Its ownership check

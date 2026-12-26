@@ -9,7 +9,7 @@ import type { MailContext } from '../repositories/mails'
 import { readCv } from './printedCvs'
 import { renderMail } from './renderMail'
 import type { RenderedMail } from './renderMail'
-import { isMailReady } from './sendMail'
+import { CONTROL, isMailReady } from './sendMail'
 
 /**
  * The token of the objection link in a preview or a test. It belongs to nobody: he can follow that link without deleting
@@ -19,10 +19,6 @@ export const PREVIEW_TOKEN = 'apercu'
 
 /** A text left to complete, `[poste]` for example; also those of the content files (Spec 14). */
 const PLACEHOLDER = /\[[^\]]*\]/
-
-/** What would start another line, so another header, in a mail. */
-// eslint-disable-next-line no-control-regex
-const CONTROL = /[\u0000-\u001F\u007F\u2028\u2029]/
 
 /**
  * Renders a stored e-mail.
