@@ -47,5 +47,20 @@ Chromium with no graphics card, 1440 × 800 at resolution 2, in milliseconds. Th
 | Five rows of waves | 11 | 10.8 | 11.3 |
 | Period lines | under 0.1 | 1.7 | 3.0 |
 
-## Safari on Arthur's Mac
-To come: see issue #224.
+## Safari on Arthur's Mac, 2026-12-26
+MacBook Air M2, 8 GB, macOS 27.3, Safari 27.3, 60 Hz screen, on mains power. Staging, `dev` at `b389b21`, first run of `pnpm perf:safari`.
+
+| Scenario | Frames per second | 95th percentile | Longest frame | Over 50 ms | Durations |
+|---|---|---|---|---|---|
+| `rest` | 60 | 18 ms | 43 ms | 0 | |
+| `step` | 60 | 19 ms | 29 ms | 0 | crossing 1.9 s |
+| `hop` | 59.8 | 19 ms | 39 ms | 0 | crossing 4.9 s |
+| `scroll` | 60 | 18 ms | 34 ms | 0 | |
+| `step-window` | 58 | 19 ms | 80 ms | 1 | opens in 196 then 29 ms, closes in 305 then 257 ms |
+| `project-window` | 58.2 | 21 ms | 54 ms | 1 | opens in 83 then 35 ms, closes in 253 then 231 ms |
+
+**The second run confirms two scenarios only:** `step` (60 frames per second, crossing 2.0 s) and `scroll` (59.7). Other windows covered Safari during the rest of it, and a covered window draws nothing: its other figures are left out. That two runs agree within 10 % is therefore not shown for the four others.
+
+**The scene alone:** 0.92 ms per frame at the port, 0.82 at step 3, 0.87 during a crossing, out of the 16.7 ms of a frame. Measured plane by plane, the five rows of waves make nearly all of it; the sky, 0.03 ms.
+
+**The blur of the header:** up to 20 more blurred layers over the page, the scroll keeps one frame every 16.7 ms; 40 more, 16.8. One header costs nothing that shows on a 60 Hz screen: it stays.
