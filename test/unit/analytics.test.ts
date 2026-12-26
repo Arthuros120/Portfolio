@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest'
-import { clickEvent } from '../../app/utils/analytics'
+import { clickEvent, originQuery } from '../../app/utils/analytics'
 
 /**
  * Builds a page fragment and returns the element to click in it.
@@ -24,5 +24,16 @@ describe('clickEvent', () => {
     expect(clickEvent(clicked('<a data-click href="/cv/arthur-hamelin-cv-fr.pdf">no download</a>'))).toBeNull()
     expect(clickEvent(clicked('<a data-click href="/mentions-legales">Legal</a>'))).toBeNull()
     expect(clickEvent(clicked('<button data-click>Menu</button>'))).toBeNull()
+  })
+})
+
+describe('originQuery', () => {
+  it('keeps the origin of the visit and nothing else of the address', () => {
+    expect(originQuery('?project=monorga&utm_source=cv&fbclid=someone&utm_medium=pdf')).toBe('?utm_source=cv&utm_medium=pdf')
+    expect(originQuery('?project=monorga&fbclid=someone')).toBe('')
+  })
+
+  it('cuts a value too long to be one of ours', () => {
+    expect(originQuery(`?utm_source=${'a'.repeat(200)}`)).toBe(`?utm_source=${'a'.repeat(50)}`)
   })
 })

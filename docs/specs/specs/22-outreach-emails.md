@@ -8,7 +8,7 @@ From the private area (Spec 21), Arthur writes to the people of his applications
 ## Principles
 - **He reads every mail before it leaves (Must).** Nothing is sent automatically, a follow-up is proposed and never sent on its own, and a mail goes to one person at a time.
 - **Few mails, well aimed.** This is one-to-one writing, not a campaign tool: 20 mails a day at most (**Recommendation (V2)**), enforced by the server.
-- **Privacy as on the site:** no tracking pixel, no tracked link, no personal identifier in a link. Whether someone answered is a status Arthur sets himself.
+- **Privacy as on the site:** no tracking pixel, no redirected link, no identifier of a person, a company or a sending in a link. The two links to the site (the button and the signature) carry one fixed tag, the same in every e-mail (Arthur, 2026-12-26, decision 120, Spec 17); the text version, the CV links, the legal notice and the objection link keep bare addresses. Whether someone answered is a status Arthur sets himself.
 - Never invent facts: the facts of a mail come from the content files (Spec 14); the free paragraphs are typed by Arthur.
 
 ## Templates (Must)

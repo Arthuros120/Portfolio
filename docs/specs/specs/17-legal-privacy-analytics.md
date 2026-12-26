@@ -37,7 +37,26 @@ Because Arthur offers services as a micro-entrepreneur, the site is treated as a
 - Tracked: page views per locale; **optional** custom events kept minimal: CV download, mailto click, project modal opened, outbound social click. No event per scroll or per hover (GreenIT).
 - Umami script bundled/self-hosted; data sent directly to Umami Cloud (`https://gateway.umami.is`), allowed in `connect-src` (Spec 19).
 - Mentioned in the legal notice’s privacy section.
-- **As built (#44, decision 51):** `nuxt-umami` (no script download: the module posts to `https://gateway.umami.is/api/send` itself), enabled only by a production build given `UMAMI_WEBSITE_ID`; `app/plugins/analytics.client.ts` sends page views and the events `cv-download`, `mail` (the contact's button), `project` (with its id) and `social`, with query parameters stripped, and nothing under Do Not Track or Global Privacy Control. `test/e2e/privacy.spec.ts` checks that a preview visit calls no other origin and leaves only the `lang` cookie.
+- **As built (#44, decision 51):** `nuxt-umami` (no script download: the module posts to `https://gateway.umami.is/api/send` itself), enabled only by a production build given `UMAMI_WEBSITE_ID`; `app/plugins/analytics.client.ts` sends page views and the events `cv-download`, `mail` (the contact's button), `project` (with its id) and `social`, with query parameters stripped (except the origin, below), and nothing under Do Not Track or Global Privacy Control. `test/e2e/privacy.spec.ts` checks that a preview visit calls no other origin and leaves only the `lang` cookie.
+- **Origin of the visits, UTM tags (Must; Arthur, 2026-12-26, decision 120: “Rajoute les UTM pour umami”).** A link to the site placed elsewhere carries three tags, which Umami shows in its UTM report (included in the Hobby plan):
+
+  | Where the link is | `utm_source` | `utm_medium` | `utm_campaign` |
+  |---|---|---|---|
+  | The CVs (PDF) | `cv` | `pdf` | `application` |
+  | The cover letters (PDF) | `letter` | `pdf` | `application` |
+  | The application e-mails: button and signature (Spec 22) | `email` | `email` | `application` |
+  | His e-mail signature (brand kit) | `signature` | `email` | `profile` |
+  | The QR code of his business card, through `/c` | `card` | `print` | `profile` |
+  | His LinkedIn profile | `linkedin` | `social` | `profile` |
+  | His GitHub profile | `github` | `social` | `profile` |
+  | A LinkedIn post | `linkedin` | `social` | `post` |
+
+  - Lower case, no other tag. **A tag names a kind of document, never a person, a company, an application or a sending**: every copy holds the same address.
+  - The words of a link keep the bare address. Canonical, `hreflang`, sitemap, Open Graph, structured data, links inside the site and links to a file, the legal notice or the objection page never carry a tag.
+  - The site sends the five `utm_*` parameters of the first view and no other parameter (a network's `fbclid` stays out), then takes them out of the address bar, so a copied link is clean. Under Do Not Track, nothing is sent and the address is cleaned all the same.
+  - **The QR code of the business card holds `https://arthurhamelin.fr/c`** (Arthur, 2026-12-26: the card was not printed yet), which redirects to the tagged home page: the code stays as light to scan as the bare address, and the tag can change after the printing. **`/c` is printed: it must never stop working.** The address written on the card stays bare.
+  - The bare address is also kept by the text version of an e-mail.
+  - **As built:** `shared/visitOrigins.ts` (tags of the documents and e-mails the site makes), `app/plugins/analytics.client.ts`, `assets/brand/build.py` (signature).
 
 ## Acceptance criteria
 - Legal notice reachable from every page’s footer in both locales; production build fails if required legal fields are placeholders.

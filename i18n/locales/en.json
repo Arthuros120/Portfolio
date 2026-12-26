@@ -299,6 +299,7 @@
       "deviceNote": "These settings never leave your device: they are not cookies.",
       "counted": "What the site counts",
       "countedViews": "page views",
+      "countedOrigin": "where the visit comes from (a CV, a profile…), never who",
       "countedCv": "CV downloads",
       "countedMail": "clicks on “Write an e-mail”",
       "countedProject": "project openings",

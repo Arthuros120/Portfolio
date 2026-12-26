@@ -7,7 +7,7 @@ defineProps<{
 }>()
 const { t } = useI18n()
 const cookieRows = ['role', 'lifetime', 'consent', 'recipient'] as const
-const counted = ['Views', 'Cv', 'Mail', 'Project', 'Social'] as const
+const counted = ['Views', 'Origin', 'Cv', 'Mail', 'Project', 'Social'] as const
 </script>
 
 <template>
