@@ -6,6 +6,8 @@
     "backToSite": "Retour au site",
     "retry": "Réessayer",
     "cancel": "Annuler",
+    "undone": "Annulé.",
+    "undoFailed": "Trop tard pour annuler : autre chose a changé depuis.",
     "close": "Fermer",
     "open": "Ouvrir",
     "menu": {
@@ -442,6 +444,7 @@
         "lastFollowUp": "Dernière relance",
         "answer": "Répondre"
       },
+      "marked": "Marquée : {status}.",
       "interviewing": {
         "title": "Ajouter un entretien",
         "action": "Ajouter",

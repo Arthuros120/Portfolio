@@ -11,7 +11,7 @@ const emit = defineEmits<{ choose: [name: Name] }>()
 
 /** The actions in two groups, so that a line stands before what destroys. */
 const groups = computed(() => [props.items.filter(item => !item.isDanger), props.items.filter(item => item.isDanger)]
-  .map(group => group.map(item => ({ label: item.label, icon: item.icon, onSelect: () => emit('choose', item.name) }))))
+  .map(group => group.map(item => ({ label: item.label, icon: item.icon, class: item.isDanger ? 'admin-more__item--danger' : undefined, onSelect: () => emit('choose', item.name) }))))
 </script>
 
 <template>
@@ -64,5 +64,11 @@ const groups = computed(() => [props.items.filter(item => !item.isDanger), props
   padding-inline: 0.625rem;
   color: var(--ui-text);
   font-size: 0.875rem;
+}
+
+// Said by its words and its place too, last and apart: the colour only adds to them.
+.admin-more__item--danger,
+.admin-more__item--danger[data-highlighted] {
+  color: var(--admin-danger);
 }
 </style>

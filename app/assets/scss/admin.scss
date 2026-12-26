@@ -8,6 +8,8 @@
   --admin-warning: #7a4b00;
   --admin-warning-ground: #fff4d6;
   --admin-success: #0a7a4b;
+  // What destroys: dark enough on a menu or a panel to be read (7:1 on white).
+  --admin-danger: #a3231c;
   --admin-dim: rgb(15 23 43 / 50%);
 }
 
@@ -15,6 +17,7 @@
   --admin-warning: #ffd77a;
   --admin-warning-ground: #3a2c08;
   --admin-success: #5fd6a2;
+  --admin-danger: #ffb4a8;
 }
 
 // `.admin` frames the area and each of its dialogs.

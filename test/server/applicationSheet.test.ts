@@ -1,5 +1,5 @@
 import { eq } from 'drizzle-orm'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { applicationId, contactId } from '../../server/database/boardData'
 import { applicationEvents, applications, auditLog, letters, mails, sessions } from '../../server/database/schema'
 import { seedDatabase } from '../../server/database/seed'
@@ -32,6 +32,7 @@ async function open(target = id) {
 const CHANGES = {
   status: () => import('../../server/api/admin/applications/[id]/status.post'),
   events: () => import('../../server/api/admin/applications/[id]/events.post'),
+  undo: () => import('../../server/api/admin/applications/[id]/status/undo.post'),
   patch: () => import('../../server/api/admin/applications/[id].patch'),
 }
 
@@ -87,6 +88,44 @@ describe('“Marquer…”', () => {
   ])('refuses %s', async (_name, body) => {
     expect((await send('status', body)).status).toBe(400)
     expect((await open()).body.steps).toHaveLength(2)
+  })
+})
+
+describe('“Annuler”', () => {
+  it('takes a change of status back, with its event and what the application held', async () => {
+    const target = applicationId(6)
+    const before = (await open(target)).body
+    const left = { sentVia: 'form', sentAt: '2026-12-18T23:00:00.000Z', cvFile: 'ats-full-fr' }
+    const { body } = await send('status', { status: 'sent', ...left, nextAction: 'Relancer', nextActionAt: '2026-12-25T23:00:00.000Z' }, target)
+    const { undo } = JSON.parse(JSON.stringify(body)) as { undo: Record<string, unknown> }
+    expect(undo).toMatchObject({ status: before.status, outcome: null, nextAction: before.nextAction, nextActionAt: before.nextActionAt })
+    expect((await send('undo', undo, target)).status).toBe(200)
+    const { status, sentAt, sentVia, cvFile, nextAction, nextActionAt, steps } = (await open(target)).body
+    expect({ status, sentAt, sentVia, cvFile, nextAction, nextActionAt }).toEqual({ status: before.status, sentAt: null, sentVia: null, cvFile: null, nextAction: before.nextAction, nextActionAt: before.nextActionAt })
+    expect(steps).toHaveLength(before.steps.length)
+    // Once only.
+    expect((await send('undo', undo, target)).status).toBe(409)
+  })
+
+  it('takes back the last step only, a change of status, and of this application', async () => {
+    const target = applicationId(6)
+    const first = JSON.parse(JSON.stringify((await send('status', { status: 'answered' }, target)).body)) as { undo: Record<string, unknown> }
+    expect((await send('undo', first.undo)).status).toBe(409)
+    await send('events', { type: 'interview', status: 'interview', happensAt: '2026-12-28T09:00:00.000Z' }, target)
+    expect((await send('undo', first.undo, target)).status).toBe(409)
+    expect((await open(target)).body.status).toBe('interview')
+    for (const wrong of [{ ...first.undo, eventId: 'any' }, { ...first.undo, status: 'closed' }, { ...first.undo, more: true }, { eventId: first.undo.eventId }])
+      expect((await send('undo', wrong, target)).status).toBe(400)
+    expect((await send('undo', first.undo, applicationId(99))).status).toBe(409)
+  })
+
+  it('is over after ten minutes', async () => {
+    const target = applicationId(6)
+    const { undo } = JSON.parse(JSON.stringify((await send('status', { status: 'answered' }, target)).body)) as { undo: Record<string, unknown> }
+    vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 11 * 60 * 1000)
+    expect((await send('undo', undo, target)).status).toBe(409)
+    vi.restoreAllMocks()
+    expect((await send('undo', undo, target)).status).toBe(200)
   })
 })
 

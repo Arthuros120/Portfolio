@@ -177,3 +177,6 @@ boards with the code, one part at a time:
 - **The sheet of an application** (`AdminCandidature`, `AdminCandidatureMobile`, and under the dialog of `AdminErreur`):
   the wave line is the status, with the boat above the step reached; one card says what to do next; “Historique”
   comes first, then the documents and “L’annonce”; three buttons at the top, the third opens the other actions.
+- **Not on a board:** the line that follows a change of status (“Marquée : Proposition.” with “Annuler”) and the red
+  of “Supprimer la candidature” in “Autres actions” are drawn in the prototype only; they show after a click, which
+  no board holds.

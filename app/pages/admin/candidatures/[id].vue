@@ -9,7 +9,9 @@ const { id } = defineProps<{ id: string }>()
 const words = useAdminDate()
 const { t } = words
 const { request } = useAdminArea()
+const { show } = useAdminToast()
 const { data: sheet, state, isUnknown, load } = useAdminData<ApplicationSheet>(() => `applications/${encodeURIComponent(id)}`)
+const { mark: markNow } = useStatusMark(() => load())
 const lines = computed(() => sheet.value ? trailLines(sheet.value, words) : [])
 const next = computed(() => sheet.value && nextStep(sheet.value, new Date(), words))
 const position = computed(() => sheet.value ? [sheet.value.company, sheet.value.place, sheet.value.contract && t(`admin.applications.contract.${sheet.value.contract}`)].filter(Boolean).join(', ') : '')
@@ -36,12 +38,24 @@ const proposed = ref<ApplicationStatus>('sent')
 const noted = ref('')
 
 /**
- * Opens “Marquer…”.
- * @param status The status chosen first.
+ * Marks a status. At once, with “Annuler”, when the status says it all; “Marquer…” opens for what must be told with
+ * it: how it ended, or how it left the first time.
+ * @param status The status chosen.
  */
-function mark(status: ApplicationStatus) {
-  proposed.value = status
-  isMarking.value = true
+async function mark(status: ApplicationStatus) {
+  if (status === 'closed' || (status === 'sent' && !sheet.value?.sentAt)) {
+    proposed.value = status
+    isMarking.value = true
+    return
+  }
+  // What “Marquer…” would propose for this status.
+  const { action, day } = proposedAction(status, '', t)
+  try {
+    await markNow(id, { status, nextAction: action, nextActionAt: momentOf(day) })
+  }
+  catch (error) {
+    if (!(error instanceof PasskeyDismissed)) show({ text: t('admin.applications.mark.failure'), hasFailed: true })
+  }
 }
 
 /**
@@ -55,7 +69,7 @@ function start(act: SheetAct) {
     noted.value = dayField()
     isNoting.value = true
   }
-  else if (act !== 'compose') mark(act.slice('mark:'.length) as ApplicationStatus)
+  else if (act !== 'compose') void mark(act.slice('mark:'.length) as ApplicationStatus)
 }
 
 /**

@@ -14,7 +14,7 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ saved: [] }>()
 const { t } = useI18n()
-const { request } = useAdminArea()
+const { mark } = useStatusMark(() => emit('saved'))
 
 const status = ref<ApplicationStatus>('sent')
 const form = reactive({ outcome: 'no-answer', via: 'form', sentOn: '', cv: '', action: '', actionDay: '' })
@@ -32,13 +32,12 @@ watch([open, status, () => form.sentOn], () => {
 
 /** Saves the status and what goes with it. */
 async function save() {
-  const body: Record<string, unknown> = { status: status.value }
+  const body: { status: ApplicationStatus } & Record<string, unknown> = { status: status.value }
   if (status.value === 'closed') body.outcome = form.outcome
   else Object.assign(body, { nextAction: form.action, nextActionAt: momentOf(form.actionDay) })
   // Today is now; another day has no hour.
   if (isFirstSending.value) Object.assign(body, { sentVia: form.via, sentAt: form.sentOn === dayField() ? new Date().toISOString() : momentOf(form.sentOn), cvFile: form.cv || null })
-  await request(`applications/${props.sheet.id}/status`, { method: 'POST', body })
-  emit('saved')
+  await mark(props.sheet.id, body)
 }
 </script>
 

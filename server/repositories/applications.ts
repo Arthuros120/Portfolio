@@ -141,26 +141,62 @@ export async function updateApplication(id: string, patch: ApplicationPatch): Pr
 /** The event that says a status was reached. Going back to one, or to an interview, is a plain change of status. */
 const EVENT_OF_STATUS = { 'to-prepare': 'status-changed', 'sent': 'sent', 'answered': 'answered', 'interview': 'status-changed', 'offer': 'offer', 'closed': 'closed' } as const
 
+/** What a change of status replaced, with its event: enough to take the change back. */
+export interface StatusUndo extends Pick<Application, 'status' | 'outcome' | 'nextAction' | 'nextActionAt'> { eventId: string }
+
+/** How long a change of status can be taken back: the time of a slip, not a way to rewrite the trail. */
+const UNDO_LENGTH = 10 * 60 * 1000
+
 /**
  * Changes the status of an application and adds the event to its trail, both or neither.
  * @param id Its id.
  * @param change The new status, whichever it was before, with how it ended for `closed`, how it left for a first
  * `sent`, and what comes next.
- * @returns The application, or undefined when there is none.
+ * @returns The application with what takes the change back, or undefined when there is none.
  */
-export async function setStatus(id: string, change: StatusChange): Promise<Application | undefined> {
+export async function setStatus(id: string, change: StatusChange): Promise<Application & { undo: StatusUndo } | undefined> {
   const { status, outcome = null, sentVia, sentAt = new Date(), cvFile, ...next } = change
   return useDatabase().transaction(async (transaction) => {
-    const [before] = await transaction.select({ sentAt: applications.sentAt }).from(applications).where(eq(applications.id, id)).for('update')
+    const [before] = await transaction
+      .select({ sentAt: applications.sentAt, status: applications.status, outcome: applications.outcome, nextAction: applications.nextAction, nextActionAt: applications.nextActionAt })
+      .from(applications).where(eq(applications.id, id)).for('update')
     if (!before) return undefined
     const isFirstSending = status === 'sent' && !before.sentAt
     const [application] = await transaction.update(applications)
       .set({ status, outcome, ...next, ...(isFirstSending && { sentAt, sentVia, cvFile }) })
       .where(eq(applications.id, id)).returning()
     const type = status === 'sent' && !isFirstSending ? 'status-changed' : EVENT_OF_STATUS[status]
-    await transaction.insert(applicationEvents).values({ applicationId: id, type, status, happensAt: isFirstSending ? sentAt : new Date() })
+    const [event] = await transaction.insert(applicationEvents)
+      .values({ applicationId: id, type, status, happensAt: isFirstSending ? sentAt : new Date() }).returning({ id: applicationEvents.id })
     if (isFirstSending || status === 'answered' || status === 'offer') await touchPerson(transaction, id, isFirstSending ? sentAt : new Date())
-    return application
+    const { sentAt: _sentAt, ...replaced } = before
+    return { ...application!, undo: { ...replaced, eventId: event!.id } }
+  })
+}
+
+/**
+ * Takes back a change of status made a moment ago: its event leaves the trail and the application gets back what it
+ * held. Only the last step of the trail can go, and never one an e-mail of the site wrote. The date of the last exchange
+ * with the person stays: it only makes the retention start again a moment later (Spec 21).
+ * @param id The application's id.
+ * @param undo What `setStatus` gave.
+ * @returns False when there is nothing to take back any more.
+ */
+export async function undoStatus(id: string, undo: StatusUndo): Promise<boolean> {
+  const { eventId, ...replaced } = undo
+  return useDatabase().transaction(async (transaction) => {
+    const [application] = await transaction.select({ id: applications.id }).from(applications).where(eq(applications.id, id)).for('update')
+    if (!application) return false
+    const [last] = await transaction.select().from(applicationEvents)
+      .where(eq(applicationEvents.applicationId, id)).orderBy(desc(applicationEvents.createdAt), desc(applicationEvents.id)).limit(1)
+    const isTheChange = last?.id === eventId && last.status !== null && !last.mailId && last.type !== 'interview'
+    if (!isTheChange || Date.now() - last.createdAt.getTime() > UNDO_LENGTH) return false
+    await transaction.delete(applicationEvents).where(eq(applicationEvents.id, eventId))
+    // `sent` is the event of a first sending only: the application had not left before it.
+    await transaction.update(applications)
+      .set({ ...replaced, ...(last.type === 'sent' && { sentAt: null, sentVia: null, cvFile: null }) })
+      .where(eq(applications.id, id))
+    return true
   })
 }
 
