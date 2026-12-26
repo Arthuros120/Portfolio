@@ -63,6 +63,8 @@ const uiLocale = computed(() => (locale.value === 'en' ? en : fr))
       </div>
     </main>
     <AppFooter />
+    <!-- Here too: the wave that leaves this page is the same one that app.vue lowers on the next. -->
+    <PageWave />
   </SiteApp>
 </template>
 
