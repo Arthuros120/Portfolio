@@ -7,7 +7,8 @@ export default defineAppConfig({
     // Pill buttons (Spec 12, mockup v3): 44 px at least each way, and the large ones of the mockup (`.ub`, `.gob`).
     button: {
       slots: {
-        base: 'rounded-full justify-center',
+        // On one line, also when the text comes in the slot, without the label's own box (issue 231).
+        base: 'rounded-full justify-center whitespace-nowrap',
       },
       variants: {
         size: {

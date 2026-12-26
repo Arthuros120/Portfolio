@@ -30,9 +30,7 @@ onBeforeUnmount(() => observer?.disconnect())
     :style="{ '--from': stops[props.step], '--to': stops[props.step + 1] }"
     aria-hidden="true"
   >
-    <WaveStroke class="sh-l" />
-    <span class="sh-d"><WaveStroke done /></span>
-    <span class="sh-b"><SvgoBoat class="block h-auto w-full" /></span>
+    <SvgoBoat class="sh-b" />
   </div>
 </template>
 
@@ -45,40 +43,40 @@ $sail: 1.5s var(--ease-sea);
   height: 3rem;
   margin: 0 0 1.25rem;
 
-  &.seen {
-    .sh-d { width: var(--to); }
-    .sh-b { left: var(--to); }
+  // The way ahead, then the way done over it. Drawn by the style sheet: each section shows one, and each element counts
+  // in the page's EcoIndex (issue 231).
+  &::before,
+  &::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: $wave;
+    background: var(--ui-border-accented);
+    content: "";
+    mask: var(--site-wave-line) 0 0 / 50px $wave repeat-x;
   }
-}
 
-.sh-l,
-.sh-d {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: $wave;
-}
+  &::after {
+    width: var(--from);
+    background: var(--site-sail);
+    mask-image: var(--site-wave-line-done);
+    transition: width $sail;
+  }
 
-.sh-l {
-  width: 100%;
-}
-
-.sh-d {
-  width: var(--from);
-  overflow: hidden;
-  transition: width $sail;
-
-  svg {
-    display: block;
-    width: 100vw;
+  &.seen {
+    &::after { width: var(--to); }
+    .sh-b { left: var(--to); }
   }
 }
 
 .sh-b {
   position: absolute;
+  z-index: 1;
   bottom: 1px;
   left: var(--from);
   width: 2.1rem;
+  height: auto;
   margin-left: -1.05rem;
   transition: left $sail;
 }

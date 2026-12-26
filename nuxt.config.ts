@@ -160,7 +160,7 @@ export default defineNuxtConfig({
     // Icons are bundled at build, never fetched from the Iconify API (no CDN, Specs 07, 19).
     provider: 'none',
     fallbackToApi: false,
-    // The scan reads the components by default; some composables name icons too (useSocialLinks), and an icon it misses
+    // The scan reads the components by default; some composables may name icons too, and an icon it misses
     // is not drawn.
     clientBundle: { scan: { globInclude: ['**/*.{vue,jsx,tsx,md,mdc,mdx,yml,yaml}', 'app/composables/**/*.ts'] } },
     serverBundle: 'local',

@@ -182,11 +182,12 @@ function raiseWind(event: MouseEvent) {
             ref="sail"
             size="xl"
             icon="i-lucide-sailboat"
-            :label="t('hero.sail')"
             class="path-scene__sail-button"
             :class="{ 'path-scene__sail-button--invite': drawn && !status.used && !reduced }"
             @click="wind(1)"
-          />
+          >
+            {{ t('hero.sail') }}
+          </UButton>
         </p>
       </div>
       <Transition name="path-scene-hint">

@@ -4,19 +4,21 @@ import { homeGraph } from '#shared/content/jsonLd'
 import { toMapEntries, toSceneStops } from '~/scene/model/stops'
 import StepList from '~/components/steps/StepList.vue'
 import ProjectGrid from '~/components/projects/ProjectGrid.vue'
-import RecommendationsSection from '~/components/recommendations/RecommendationsSection.vue'
-import PostsSection from '~/components/posts/PostsSection.vue'
+import SkillsSection from '~/components/skills/SkillsSection.vue'
 import ContactSection from '~/components/contact/ContactSection.vue'
 
 // Below the scene: hydrated after the scene, in a task of its own (issue 102).
 const IdleStepList = hydrateWhenIdle(StepList)
 const IdleProjectGrid = hydrateWhenIdle(ProjectGrid)
-// Nothing to do there before a pointer or the focus reaches it: hydrated at first use only (issue 34). The tools
-// (when visible) and the about sections are lazy components of Nuxt besides: their code (tooltips, carousel) loads at that first use, not
-// with the page (Spec 18 JavaScript budget, decision 64).
-const USE = ['pointerenter', 'pointerdown', 'click', 'focusin', 'keydown'] as const
-const IdleRecommendationsSection = hydrateWhenUsed(RecommendationsSection)
-const IdlePostsSection = hydrateWhenUsed(PostsSection)
+// Nothing to do there before a pointer or the focus reaches it: hydrated at first use only (issue 34). The about
+// section is a lazy component of Nuxt besides: its code (the carousel) loads at that first use, not with the page
+// (Spec 18 JavaScript budget, decision 64). So are the recommendations and the posts, absent as long as they are empty.
+// One array for good: a new one at each render counts as an update, and Vue then drops the server's HTML of the section,
+// which stays empty until its code arrives (the page jumped, issue 231).
+const USE: (keyof HTMLElementEventMap)[] = ['pointerenter', 'pointerdown', 'click', 'focusin', 'keydown']
+// Hydrated as it nears the screen, so its marks load before the visitor gets there (decision 76). Its code comes with
+// the page: apart, it took three requests (EcoIndex, issue 231).
+const NearSkillsSection = hydrateWhenNear(SkillsSection)
 // The travel to the contact moves its boat on the page itself, so the section waits for its first use too.
 const IdleContactSection = hydrateWhenUsed(ContactSection)
 
@@ -95,15 +97,17 @@ useSchemaOrg(computed(() => profile.value && contact.value && social.value && le
             :prefetch="false"
             variant="outline"
             color="neutral"
-            :label="t('hero.projects')"
-          />
+          >
+            {{ t('hero.projects') }}
+          </UButton>
           <UButton
             to="#contact"
             :prefetch="false"
             variant="outline"
             color="neutral"
-            :label="t('hero.contact')"
-          />
+          >
+            {{ t('hero.contact') }}
+          </UButton>
           <UButton
             v-if="cvLink"
             :to="cvLink.file"
@@ -144,10 +148,7 @@ useSchemaOrg(computed(() => profile.value && contact.value && social.value && le
       class="page-section"
       aria-labelledby="skills-title"
     >
-      <!-- Hydrated as it nears the screen, so its marks load little by little before the visitor gets there (decision
-           76); Lighthouse does not scroll, so the first load does not pay for it. -->
-      <LazySkillsSection
-        :hydrate-on-visible="{ rootMargin: '400px' }"
+      <NearSkillsSection
         :skills="skills?.skills ?? []"
         :projects="projects?.projects ?? []"
       />
@@ -158,7 +159,7 @@ useSchemaOrg(computed(() => profile.value && contact.value && social.value && le
       aria-labelledby="about-title"
     >
       <LazyAboutSection
-        :hydrate-on-interaction="[...USE]"
+        :hydrate-on-interaction="USE"
         :interests="interests"
         :instagram="social?.instagram ?? undefined"
       />
@@ -169,7 +170,10 @@ useSchemaOrg(computed(() => profile.value && contact.value && social.value && le
       class="page-section"
       aria-labelledby="recommendations-title"
     >
-      <IdleRecommendationsSection :path="path?.path ?? []" />
+      <LazyRecommendationsSection
+        :hydrate-on-interaction="USE"
+        :path="path?.path ?? []"
+      />
     </section>
     <section
       v-if="posts?.posts.length"
@@ -177,7 +181,10 @@ useSchemaOrg(computed(() => profile.value && contact.value && social.value && le
       class="page-section page-band"
       aria-labelledby="posts-title"
     >
-      <IdlePostsSection :posts="posts.posts" />
+      <LazyPostsSection
+        :hydrate-on-interaction="USE"
+        :posts="posts.posts"
+      />
     </section>
     <section
       id="contact"

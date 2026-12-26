@@ -18,9 +18,9 @@ export const CENTRED: Property[] = ['x', 'width']
  * @param name Its name in the messages.
  * @param board The CSS selector on the board.
  * @param site The CSS selector on the site.
- * @param options What it is measured from, and the properties left out.
+ * @param options What it is measured from, the properties left out, and what draws its line.
  * @returns The pair.
  */
-export function pair(name: string, board: string, site: string, options: Pick<Pair, 'within' | 'ignored'> = {}): Pair {
+export function pair(name: string, board: string, site: string, options: Pick<Pair, 'within' | 'ignored' | 'line'> = {}): Pair {
   return { name, board, site: page => page.locator(site), ...options }
 }

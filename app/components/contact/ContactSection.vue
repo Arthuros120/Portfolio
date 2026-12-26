@@ -67,17 +67,15 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
           v-if="until"
           class="contact__availability"
         >
-          <span
-            class="contact__dot"
-            aria-hidden="true"
-          />
-          <span v-if="daysLeft !== null && daysLeft <= 0">{{ t('contact.now') }}</span>
-          <span v-else>
+          <template v-if="daysLeft !== null && daysLeft <= 0">
+            {{ t('contact.now') }}
+          </template>
+          <template v-else>
             <time :datetime="until">{{ t('contact.mission', { date: untilText }) }}</time>
             <template v-if="daysLeft !== null">
               {{ ' ' + t('contact.countdown', { n: daysLeft }, daysLeft) }}
             </template>
-          </span>
+          </template>
         </p>
         <ul
           v-if="availability"
@@ -110,17 +108,19 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
             :to="mailto!"
             external
             icon="i-lucide-mail"
-            :label="t('contact.write')"
             :aria-expanded="drafting"
             @click="write"
-          />
+          >
+            {{ t('contact.write') }}
+          </UButton>
           <UButton
             size="xl"
             variant="outline"
             color="neutral"
+            aria-live="polite"
             @click="copy"
           >
-            <span aria-live="polite">{{ copied ? t('contact.copied') : t('contact.copy') }}</span>
+            {{ copied ? t('contact.copied') : t('contact.copy') }}
           </UButton>
         </div>
         <div
@@ -166,27 +166,25 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
             :links="cvLink.others"
           />
         </div>
-        <ul
+        <p
           v-if="links.length"
           class="contact__social"
+          role="group"
           :aria-label="t('footer.social')"
         >
-          <li
+          <a
             v-for="link in links"
             :key="link.key"
+            class="network-link"
+            :style="{ '--glyph': networkMask(link.key) }"
+            :href="link.href"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-label="`${link.label}, ${t('footer.newTab')}`"
           >
-            <a
-              :href="link.href"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <UIcon
-                :name="link.icon"
-                aria-hidden="true"
-              />{{ link.label }}<span class="sr-only">, {{ t('footer.newTab') }}</span>
-            </a>
-          </li>
-        </ul>
+            {{ link.label }}
+          </a>
+        </p>
       </div>
     </div>
   </div>

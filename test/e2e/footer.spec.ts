@@ -6,7 +6,7 @@ test.use({ locale: 'fr-FR' })
 test('footer holds the social links, the legal notice and the source code', async ({ page, context }) => {
   await page.goto('/')
   const footer = page.getByRole('contentinfo')
-  const social = footer.getByRole('list', { name: 'Réseaux' })
+  const social = footer.getByRole('group', { name: 'Réseaux' })
   await expect(social.getByRole('link')).toHaveCount(3)
   await expect(social.getByRole('link', { name: /GitHub/ })).toHaveAttribute('rel', 'noopener noreferrer')
   await expect(footer.getByRole('link', { name: 'Mentions légales' })).toHaveAttribute('href', '/mentions-legales')
