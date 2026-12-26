@@ -6,6 +6,7 @@ import Band from '~/assets/svg/cv/band.svg'
 defineProps<{
   name: string
   role: string
+  photo?: { image: string, alt: string } | null
   strip?: boolean
 }>()
 </script>
@@ -31,7 +32,18 @@ defineProps<{
       width="794"
       height="150"
     />
-    <div class="band__name">
+    <img
+      v-if="photo"
+      class="band__photo"
+      :src="photo.image"
+      :alt="photo.alt"
+      width="104"
+      height="104"
+    >
+    <div
+      class="band__name"
+      :class="{ 'band__name--beside': photo }"
+    >
       <h1>{{ name }}</h1>
       <p>{{ role }}</p>
     </div>
@@ -45,6 +57,8 @@ defineProps<{
   overflow: hidden;
 
   &__name { position: absolute; top: 40px; right: 300px; left: 40px; }
+  &__name--beside { left: 164px; }
+  &__photo { position: absolute; top: 23px; left: 40px; width: 104px; height: 104px; border: 4px solid var(--paper-ground); border-radius: 50%; object-fit: cover; }
 
   h1 {
     color: var(--paper-strong);

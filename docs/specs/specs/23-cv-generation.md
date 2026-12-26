@@ -16,7 +16,9 @@ The CV is no longer a file Arthur redraws: it is built from the same YAML files 
 - A4 portrait, at the public address `/cv/<file>` while they are offered (decision 105). The one-page site style keeps the names of Spec 16: it stays the file behind “Télécharger le CV”.
 - **Never invent facts (Must):** every line comes from `profile.yaml`, `path.yaml`, `skills.yaml`, `projects.yaml`, `contact.yaml`, `interests.yaml` and the CV block below. A placeholder (`[TO PROVIDE]`) reaching a CV fails the production build (Spec 14).
 - **A degree is stated only once obtained (Must, Arthur, 2026-12-24: “Enlève diplôme d’ingénieur en poche, J'attend d'avoir mon Toeic pour le confirmer”):** an education step is printed as a degree only when `path.yaml` marks it `awarded: true`. Without the mark the CV prints the step’s own title, its school and its dates as studies, and no line, heading, pill or summary calls it a degree or him a graduate. Today that is the engineering course at Polytech Nantes: the studies stay on every CV, and the degree comes back when Arthur confirms it. The build stops when a text of one of the eight CVs names a degree outside the steps so marked (`shared/cv/degree.ts`). The same rule binds the e-mails (Spec 22), the letters (Spec 26) and the descriptions (Spec 29).
-- **Privacy (Must, as Spec 16):** no postal address, no personal phone number, no birth date; the public contact e-mail, the city, the site, LinkedIn and GitHub. No photo (**Recommendation (V2)**: none is provided, and it weighs on the file and on the reading; his call).
+- **Privacy (Must, as Spec 16):** no postal address, no personal phone number, no birth date; the public contact e-mail, the city, the site, LinkedIn and GitHub. 
+- **Photo (Arthur, 2026-12-26: “rajoute la posibilité de mettre une photo”, decision 116):** optional, `photo` in `cv.yaml`, a file of `public/about/` or `null`. Arthur chose the same day to print the portrait of the site (`/about/portrait.webp`). It stands in a circle at the left of the name, on the first page of the style of the site; the ATS style never has one. The print draws it again at the size of the paper, so what the camera wrote in it (place, date, device) is not in the PDF.
+- **Information of the PDF (Must, Arthur, 2026-12-26: “fait attention au metadata faut que ce soit propre a la generation”):** title, author, subject (role and city), keywords (the tools of the one-page file), language, and the site as the creator. Nothing names the tool or the machine that printed the file, not even in a former version kept inside it; the build checks it.
 
 ## Site style (Must)
 “Le style du site bien marqué”: someone who saw the site recognises it on paper.
@@ -67,7 +69,7 @@ One sentence right under the heading “Compétences” / “Skills”, before t
 - **In CI, by the browser already used for the tests.** The CVs are pages of the app with a print stylesheet (`@page` A4, margins, `break-inside`), reachable only in a build that asks for them (the pattern of the e2e fixture pages, decision 36). After the build, a script opens each one in Playwright’s Chromium and prints it to PDF (tagged PDF, document title, language and author set), then writes the eight files and their sizes. **No new dependency, no browser in the production image, nothing generated on request** (**Recommendation (V2)**).
 - The same components draw the CV previews of the private area (Spec 21): what he sees there is what the build prints.
 - **Checks in CI (Must):** page count of each file; the eight files exist and weigh 300 KB or less; text can be selected; for the ATS files, the text extracted from the PDF holds the headings in order, every step title, every date and every highlighted keyword; no placeholder.
-- **As built (#246, decision 105):** `pnpm cv:print` serves the build of `.output` (made with `PRINT_PAGES=true`), prints the files to `.cv/files/` with `.cv/data/cv-manifest.json` (pages, weight, date), then checks them; `.cv/` is never committed. The name of the author is added after the print, which Chromium cannot do. For the ATS files, the text read back with `pdftotext` must be the whole text of the page, letter for letter and in order, which holds the headings, titles, dates and keywords. `modules/cv-files.ts` packs the files in the server for the private area, and gives them their public address only with `offered: true`. A strict build without the eight files fails.
+- **As built (#246, decision 105):** `pnpm cv:print` serves the build of `.output` (made with `PRINT_PAGES=true`), prints the files to `.cv/files/` with `.cv/data/cv-manifest.json` (pages, weight, date), then checks them; `.cv/` is never committed. The information of the file is replaced after the print, Chromium naming itself there (#319). For the ATS files, the text read back with `pdftotext` must be the whole text of the page, letter for letter and in order, which holds the headings, titles, dates and keywords. `modules/cv-files.ts` packs the files in the server for the private area, and gives them their public address only with `offered: true`. A strict build without the eight files fails.
 - A change of content changes the CVs at the next release: no step for Arthur besides editing the YAML.
 
 ## On the public site (Spec 16)
@@ -87,6 +89,7 @@ One sentence right under the heading “Compétences” / “Skills”, before t
 # cv.yaml, illustrative shape only
 offered: false                            # the public download (Spec 16)
 headline: { fr: "…", en: "…" }            # two lines under the name
+photo: /about/portrait.webp               # or null; style of the site only
 skillsNote: { fr: "…", en: "…" }          # one sentence under “Compétences”; proposed wording above
 languages:                                # spoken languages
   - { name: { fr: "Français", en: "French" }, level: { fr: "…", en: "…" } }
@@ -101,10 +104,9 @@ The rules live in `shared/cv/buildCv.ts`, the eight ids and file names in `share
 The `file` and `updated` keys of today’s `cv.yaml` disappear: paths follow the table above, the date is the build’s.
 
 ## Open questions (ask Arthur)
-- The headline under his name: proposed on 2026-12-25 from his December CV and `contact.yaml`, in `cv.yaml`; his spoken languages come from that same CV. To confirm.
+- The headline under his name: proposed on 2026-12-25 from his December CV and `contact.yaml`, in `cv.yaml`; his spoken languages come from that same CV. Validated by Arthur on 2026-12-26 (“CV parfait”).
 - The wording of the skills note, in French and in English, and whether the same sentence goes on the skills section of the site (Spec 07): not asked, not done.
 - A Word version (`.docx`) of the ATS style: some recruiting tools ask for it. Not planned; say if needed.
-- Photo or not on the site style.
 - The CV files in search engines or not (Spec 29; its recommendation: kept out with `noindex`, the site being the entry).
 
 ## Acceptance criteria

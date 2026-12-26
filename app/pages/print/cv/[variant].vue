@@ -19,7 +19,13 @@ useHead({
   title: fill(cvWords(file.locale).title, { role: cv.role }),
   // Read by the print script: the previews of the private area are drawn from it.
   script: [{ id: 'cv-document', type: 'application/json', innerHTML: JSON.stringify(cv) }],
-  meta: [{ name: 'author', content: cv.name }, { name: 'robots', content: 'noindex' }],
+  // The information of the PDF, with the tools of the one-page file: all of them would be a list nobody reads.
+  meta: [
+    { name: 'author', content: cv.name },
+    { name: 'description', content: `${cv.role}, ${cv.location}` },
+    { name: 'keywords', content: buildCv(content, { ...file, length: 'one-page', builtOn: builtOn.value }).skills.flatMap(({ tools }) => tools).join(', ') },
+    { name: 'robots', content: 'noindex' },
+  ],
 })
 </script>
 

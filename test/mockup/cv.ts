@@ -61,7 +61,7 @@ const plainTop: Pair[] = [
  */
 const typeface = (pairs: Pair[]): KnownDifference[] => pairs
   .filter(({ name }) => !['name', 'heading', 'side heading', 'strip name'].includes(name))
-  .map(({ name }) => ({ pair: name, properties: ['font'], reason: 'The board takes the typeface of the machine, a PDF needs one of its own (Spec 23); asked to Arthur' }))
+  .map(({ name }) => ({ pair: name, properties: ['font'], reason: 'The board takes the typeface of the machine, a PDF needs one of its own (Spec 23); accepted by Arthur (decision 116)' }))
 
 /**
  * Shows a later sheet, at the top of the window as on its board.
@@ -100,7 +100,7 @@ const brief: Pair = { name: 'brief step', board: '.cols .one', site: on('.cv-col
 
 /** One page holds everything by its line spacing, the type keeping its size (Spec 23). */
 const tighter: KnownDifference[] = ['sheet', 'role', 'step', 'line']
-  .map(pair => ({ pair, properties: ['line'], reason: 'Lines closer by 1 px than the board, so that one page holds the keywords and the interests (Spec 23); asked to Arthur' }))
+  .map(pair => ({ pair, properties: ['line'], reason: 'Lines closer by 1 px than the board, so that one page holds the keywords and the interests (Spec 23); accepted by Arthur (decision 116)' }))
 
 /** The three other files (issue 247), on a page of the tests: the site offers none for now (decision 88). */
 const formats: Entry = {
@@ -142,12 +142,16 @@ const area: Entry = {
   ],
 }
 
+/** The photo stands where the board has the name, which moves beside it. */
+const beside: KnownDifference[] = ['name', 'role']
+  .map(pair => ({ pair, properties: ['x', 'width'], reason: 'His photo is at the left of the name, chosen by Arthur (decision 116)' }))
+
 /** The sheets of the CVs (issue 245), on the pages they are printed from, and the list of the site. */
 export const cvEntries: Entry[] = [
   formats,
   area,
-  { board: 'CvSite', url: '/print/cv/site-one-page-fr', theme: 'light', act: showSheet(0), pairs: [...sitePairs, pills, brief], known: typeface([...sitePairs, pills, brief]), maxDifference: 0.09 },
-  { board: 'CvSiteComplet1', url: '/print/cv/site-full-fr', theme: 'light', act: showSheet(0), pairs: sitePairs, known: typeface(sitePairs), maxDifference: 0.09 },
+  { board: 'CvSite', url: '/print/cv/site-one-page-fr', theme: 'light', act: showSheet(0), pairs: [...sitePairs, pills, brief], known: [...typeface([...sitePairs, pills, brief]), ...beside], maxDifference: 0.09 },
+  { board: 'CvSiteComplet1', url: '/print/cv/site-full-fr', theme: 'light', act: showSheet(0), pairs: sitePairs, known: [...typeface(sitePairs), ...beside], maxDifference: 0.09 },
   { board: 'CvSiteComplet2', url: '/print/cv/site-full-fr', theme: 'light', act: showSheet(1), pairs: stripPairs, known: typeface(stripPairs), maxDifference: 0.09 },
   { board: 'CvAts', url: '/print/cv/ats-one-page-fr', theme: 'light', act: showSheet(0), pairs: [...plainTop, ...plainPairs], known: tighter, maxDifference: 0.09 },
   { board: 'CvAtsComplet1', url: '/print/cv/ats-full-fr', theme: 'light', act: showSheet(0), pairs: [...plainTop, ...plainPairs], maxDifference: 0.09 },
