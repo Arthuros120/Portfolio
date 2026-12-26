@@ -307,11 +307,11 @@ skills:
     blurb: { fr: "Sur mes serveurs et dans mes conteneurs, réseau compris.", en: "On my servers and in my containers, networking included." }
     icon: linux
   # Arthur, 2026-12-26: "Tu peux ajouter Raspberry et Arduino, WebSocket" (decision 118), then for Arduino:
-  # "au lycée et dans des projets perso chez moi".
+  # "au lycée et dans des projets perso chez moi", and for Raspberry Pi: "aussi en perso".
   - id: raspberry-pi
     category: devops
     label: "Raspberry Pi"
-    blurb: { fr: "Il pilote la CNC de mon père, et un autre allume un PC à distance.", en: "One runs my father’s CNC, and another powers on a PC remotely." }
+    blurb: { fr: "Dans mes projets perso : piloter la CNC de mon père, allumer un PC à distance.", en: "In my personal projects: running my father’s CNC, powering on a PC remotely." }
     icon: raspberry-pi
     projects: [ecran-cnc, personal]
   - id: arduino
