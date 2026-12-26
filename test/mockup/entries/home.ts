@@ -143,3 +143,20 @@ home.push(
 function unrooted(entry: Pair): Pair {
   return entry.name === 'projects' ? { ...entry, within: undefined, ignored: [...entry.ignored ?? [], 'y'] } : entry
 }
+
+/**
+ * Keeps the engine of the scene from starting: what is there while it loads stays.
+ * @param page The page, before it opens.
+ * @returns Once the engine is held.
+ */
+const holdScene = (page: Page) => page.route(/worker[^/]*\.js/, route => route.abort())
+
+/**
+ * The still scene (Spec 24). The boards show its idea, over a page of their own: the port, the boat and the sea are laid
+ * out here as the engine draws them, so that nothing moves, and are compared with it by test/e2e/scene-still.spec.ts.
+ */
+export const loading: Entry[] = [
+  { board: 'Chargement', url: '/', theme: 'light', prepare: holdScene, pairs: [], maxDifference: 0.17 },
+  { board: 'ChargementSombre', url: '/', theme: 'dark', prepare: holdScene, pairs: [], maxDifference: 0.11 },
+  { board: 'ChargementMobile', url: '/', theme: 'light', prepare: holdScene, pairs: [], maxDifference: 0.15 },
+]

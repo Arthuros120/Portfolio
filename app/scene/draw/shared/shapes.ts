@@ -1,14 +1,12 @@
 import type { Context } from '../../core/types/canvas'
+import { HULL_SHAPES } from './hull-shapes'
 
 /**
  * The shapes the scene draws many times, built once as Path2D (mockup scene-source). Coordinates are those of the
  * sailboat drawing: 164 units long, the waterline at 0, everything that rises in negative.
  */
 const SHAPES = {
-  mainSail: 'M2 -131 L2 -43.5 L-44 -41.5 C-37 -73 -20 -108 2 -131 Z',
-  jib: 'M8 -119 L56 -23 C40 -22 22 -25 9 -31 C13 -60 12 -92 8 -119 Z',
-  hull: 'M-52 -17 C-30 -11 20 -11 58 -23 C52 -8 34 8 6 10 C-20 12 -42 8 -49 -4 Z',
-  cabin: 'M-20 -12 L-17 -25 Q-16.5 -27 -14 -27 L15 -27 Q18.5 -27 20 -24.5 L26 -12 Z',
+  ...HULL_SHAPES,
   /** The creel boat of the far plane. */
   creelHull: 'M-50 -13 L-46 4 Q-44 9 -36 9 L30 9 Q42 8 52 -19 L36 -15 Z',
   /** The buoys share one float. Education: a turret, its cap and a lamp under its roof. */
