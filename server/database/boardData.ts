@@ -237,9 +237,12 @@ export const boardEvents: (typeof applicationEvents.$inferInsert)[] = [
   { applicationId: applicationId(5), contactId: contactId(5), type: 'interview', interviewFormat: 'video', happensAt: at('2027-01-06', '10:00'), note: 'Avec Dominique Leroy.' },
 ]
 
-/** The two passkeys. Their public keys are not real: nobody signs in with them. */
+/**
+ * The two passkeys. Their public keys are not real: nobody signs in with them. Their ids must still read as base64url: the
+ * browser decodes those already saved before it creates a new one.
+ */
 export const boardPasskeys: (typeof passkeys.$inferInsert)[] = [
-  { id: fixedId(5, 1), credentialId: 'board-macbook', publicKey: 'board', backedUp: true, deviceType: 'multiDevice', transports: ['internal'], label: 'MacBook d’Arthur', createdAt: at('2026-12-21', '08:00'), lastUsedAt: at('2026-12-21', '09:02') },
+  { id: fixedId(5, 1), credentialId: 'board-mac-book', publicKey: 'board', backedUp: true, deviceType: 'multiDevice', transports: ['internal'], label: 'MacBook d’Arthur', createdAt: at('2026-12-21', '08:00'), lastUsedAt: at('2026-12-21', '09:02') },
   { id: fixedId(5, 2), credentialId: 'board-iphone', publicKey: 'board', backedUp: true, deviceType: 'multiDevice', transports: ['internal'], label: 'iPhone d’Arthur', createdAt: at('2026-12-21', '08:05'), lastUsedAt: at('2026-12-20', '18:01') },
 ]
 
