@@ -7,7 +7,8 @@ import { APPLICATION_OUTCOMES, APPLICATION_STATUSES } from '#shared/admin/vocabu
 // the first time, and what comes next.
 const open = defineModel<boolean>('open', { required: true })
 const props = defineProps<{
-  sheet: ApplicationSheet
+  /** The application: its sheet, or its line in the list. */
+  sheet: Pick<ApplicationSheet, 'id' | 'sentAt'>
   /** The status chosen when the dialog opens. */
   proposed: ApplicationStatus
 }>()
@@ -25,7 +26,7 @@ watch(open, (isOpen) => {
 })
 // Marking “sent” again keeps the date it left.
 watch([open, status, () => form.sentOn], () => {
-  const { action, day } = isFirstSending.value ? proposedAction(status.value, form.sentOn, t) : { action: '', day: '' }
+  const { action, day } = isFirstSending.value || status.value !== 'sent' ? proposedAction(status.value, form.sentOn, t) : { action: '', day: '' }
   Object.assign(form, { action, actionDay: day })
 })
 

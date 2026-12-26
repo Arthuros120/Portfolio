@@ -199,7 +199,7 @@
       "new": "Nouvelle candidature",
       "list": "Candidatures",
       "open": "Ouvrir la candidature {job}",
-      "added": "« {job} » est ajoutée, « À préparer ».",
+      "added": "« {job} » est ajoutée.",
       "search": "Rechercher une candidature",
       "searchHint": "Poste ou entreprise",
       "filters": "Candidatures par statut",
@@ -210,7 +210,7 @@
         "answered": "Réponse reçue",
         "interview": "Entretien",
         "offer": "Proposition",
-        "closed": "Close"
+        "closed": "Terminée"
       },
       "filter": {
         "to-prepare": "À préparer",
@@ -218,7 +218,7 @@
         "answered": "Réponse reçue",
         "interview": "Entretien",
         "offer": "Proposition",
-        "closed": "Closes"
+        "closed": "Terminées"
       },
       "outcome": {
         "accepted": "Acceptée",
@@ -243,21 +243,21 @@
       "column": {
         "job": "Poste",
         "status": "Statut",
-        "sent": "Envoyée",
+        "sent": "Envoi",
         "contact": "Contact",
-        "next": "Prochaine action"
+        "next": "À faire"
       },
       "field": {
         "company": "Entreprise",
-        "offerUrl": "Adresse de l’offre",
+        "offerUrl": "Lien de l’annonce",
         "offerUrlHint": "Adresse de l’offre (si elle existe)",
         "offerUrlHelp": "L’adresse complète, qui commence par http:// ou https://",
         "offerSource": "Où tu l’as trouvée"
       },
-      "notSent": "Pas encore",
+      "notSent": "Pas encore envoyée",
       "followUps": "{count} relance | {count} relances",
       "noContact": "Aucun",
-      "noAction": "Aucune",
+      "noAction": "Rien pour l’instant",
       "action": {
         "since": "{action} · depuis le {day}",
         "today": "{action} · aujourd’hui",
@@ -269,8 +269,8 @@
       "next": "Suivantes",
       "empty": {
         "title": "Aucune candidature pour l’instant",
-        "text": "Ajoute la première avec la ligne du dessus : le poste et l’entreprise suffisent. Elle arrivera ici, « À préparer ».",
-        "textPhone": "Ajoute la première avec les champs du dessous : le poste et l’entreprise suffisent. Elle arrivera ici, « À préparer »."
+        "text": "Ajoute la première : le poste et l’entreprise suffisent. Tu la retrouveras ici, avec ce qu’il te reste à faire.",
+        "action": "Ajouter une candidature"
       },
       "none": {
         "title": "Aucune candidature ne correspond",
@@ -380,7 +380,7 @@
         "prepare": "Préparer la relance"
       },
       "mark": {
-        "title": "Marquer la candidature",
+        "title": "Où en est cette candidature ?",
         "action": "Enregistrer",
         "failure": "Statut non changé. Réessaie.",
         "status": "Statut",
@@ -390,7 +390,8 @@
         "cv": "CV envoyé",
         "noCv": "Aucun, ou un autre",
         "followUp": "Relancer",
-        "lastFollowUp": "Dernière relance"
+        "lastFollowUp": "Dernière relance",
+        "answer": "Répondre"
       },
       "interviewing": {
         "title": "Ajouter un entretien",
@@ -463,6 +464,38 @@
         "book": "Ouvrir le carnet pour l’ajouter",
         "failure": "Pas enregistré. Réessaie.",
         "unread": "Le carnet n’a pas pu être lu. Réessaie."
+      },
+      "when": {
+        "since": "depuis le {day}",
+        "today": "aujourd’hui",
+        "todayAt": "aujourd’hui à {time}",
+        "day": "le {day}",
+        "dayAt": "le {day} à {time}"
+      },
+      "group": {
+        "now": "À faire maintenant",
+        "later": "À venir",
+        "whenever": "Quand tu veux",
+        "closed": "Terminées"
+      },
+      "changeStatus": "Statut de {job} : {status}. Changer",
+      "adding": {
+        "intro": "Le poste et l’entreprise suffisent. Tu compléteras le reste quand tu voudras.",
+        "action": "Ajouter la candidature",
+        "failure": "Candidature non ajoutée. Ce que tu as tapé est toujours là.",
+        "urlHint": "Colle l’adresse de la page. Les annonces disparaissent : tu pourras aussi garder son texte.",
+        "more": "Ajouter des détails",
+        "moreWhat": "ville, contrat, origine",
+        "place": "Ville ou télétravail",
+        "source": "Où l’as-tu trouvée ?",
+        "sources": "Endroits proposés",
+        "sourceNames": {
+          "linkedin": "LinkedIn",
+          "jungle": "Welcome to the Jungle",
+          "company": "Site de l’entreprise",
+          "word": "Bouche-à-oreille"
+        },
+        "again": "En saisir une autre juste après"
       }
     },
     "modify": "Modifier",
@@ -1026,6 +1059,7 @@
         "projects": "Projets"
       },
       "letters": "Les lettres de motivation ne sont pas ici : aucun PDF n’en est gardé, chacune s’imprime depuis l’écran"
-    }
+    },
+    "optional": "facultatif"
   }
 }

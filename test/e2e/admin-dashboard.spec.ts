@@ -33,15 +33,14 @@ test('leads to what waits, to each status and to a new application', async ({ pa
   await page.getByRole('link', { name: 'Ouvrir : Ingénieur logiciel, Agence E' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ingénieur logiciel')
   await page.goBack()
-  await page.getByRole('link', { name: '4 Closes' }).click()
+  await page.getByRole('link', { name: '4 Terminées' }).click()
   await expect(page).toHaveURL('/admin/candidatures?statut=closed')
-  await expect(page.getByRole('row')).toHaveCount(5)
+  await expect(page.getByRole('row')).toHaveCount(6)
   await page.goBack()
   await expect(page.getByText(/^Entretien en visio le 06\/01 à \d\d:00, avec Dominique Leroy$/)).toBeVisible()
   await expect(page.getByRole('link', { name: 'Voir les huit fichiers' })).toHaveAttribute('href', '/admin/cv')
   await page.keyboard.press('c')
-  await expect(page).toHaveURL('/admin/candidatures#ajout')
-  await expect(page.getByRole('textbox', { name: 'Poste', exact: true })).toBeFocused()
+  await expect(page.getByRole('dialog', { name: 'Nouvelle candidature' }).getByRole('textbox', { name: 'Poste', exact: true })).toBeFocused()
 })
 
 test('says on the first day that nothing waits', async ({ page }) => {

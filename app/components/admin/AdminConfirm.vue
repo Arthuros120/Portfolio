@@ -16,6 +16,8 @@ const props = withDefaults(defineProps<{
   wide?: boolean
   /** Keeps it open while the request runs: its answer changes the screen under it. */
   held?: boolean
+  /** Stays open once done: what it holds is filled again. */
+  kept?: boolean
   /** What is said while a long request runs. */
   waiting?: string
 }>(), { icon: undefined, waiting: '' })
@@ -31,7 +33,7 @@ async function confirm() {
   hasFailed.value = false
   try {
     await props.run()
-    open.value = false
+    if (!props.kept) open.value = false
   }
   catch (error) {
     hasFailed.value = !(error instanceof PasskeyDismissed)

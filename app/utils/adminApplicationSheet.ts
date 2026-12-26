@@ -159,13 +159,16 @@ export function trailLines(sheet: ApplicationSheet, now: Date, words: AdminWords
 }
 
 /**
- * Proposes what comes next once a status is marked: a follow-up a week after the sending, otherwise nothing, since the
- * action of the previous status is over. He can change it before saving.
+ * Proposes what comes next once a status is marked: a follow-up a week after the sending, an answer to give today when
+ * they wrote or made a proposal, so that the application goes up the list; otherwise nothing, since the action of the
+ * previous status is over. He can change it before saving.
  * @param status The new status.
  * @param sentOn The day it was sent, as `YYYY-MM-DD`.
  * @param t What translates.
  * @returns The action and its day.
  */
 export function proposedAction(status: ApplicationStatus, sentOn: string, t: AdminWords['t']): { action: string, day: string } {
-  return status === 'sent' && sentOn ? { action: t('admin.applications.mark.followUp'), day: addDays(sentOn, 7) } : { action: '', day: '' }
+  if (status === 'sent' && sentOn) return { action: t('admin.applications.mark.followUp'), day: addDays(sentOn, 7) }
+  if (status === 'answered' || status === 'offer') return { action: t('admin.applications.mark.answer'), day: dayField() }
+  return { action: '', day: '' }
 }

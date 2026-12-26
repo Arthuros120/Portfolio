@@ -12,11 +12,12 @@ const { data: dashboard, state, load } = useAdminData<Dashboard>('dashboard')
 const now = new Date()
 const leaving = computed(() => dashboard.value ? leavingText(dashboard.value.leaving, t) : '')
 
-/**
- * Goes to the line that adds an application.
- * @returns Once the screen has changed.
- */
-const create = () => navigateTo('/admin/candidatures#ajout')
+const isAdding = ref(false)
+
+/** Opens “Nouvelle candidature”. */
+function create() {
+  isAdding.value = true
+}
 defineShortcuts({ c: create })
 </script>
 
@@ -203,6 +204,10 @@ defineShortcuts({ c: create })
         </AdminPanel>
       </div>
     </template>
+    <ApplicationNew
+      v-model:open="isAdding"
+      @added="load"
+    />
   </AdminPage>
 </template>
 

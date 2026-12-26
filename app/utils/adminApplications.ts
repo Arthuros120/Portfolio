@@ -30,22 +30,6 @@ export function positionText(row: Pick<ApplicationRow, 'company' | 'place' | 'co
 }
 
 /**
- * Says when and how an application left.
- * @param row The application.
- * @param words What translates and writes the dates.
- * @returns “06/12 · e-mail du site · 1 relance”, or “Pas encore”.
- */
-export function sendingText(row: Pick<ApplicationRow, 'sentAt' | 'sentVia' | 'followUps'>, words: AdminWords): string {
-  const { t, dayMonth } = words
-  if (!row.sentAt) return t('admin.applications.notSent')
-  return [
-    dayMonth(row.sentAt),
-    row.sentVia && t(`admin.applications.way.${row.sentVia}`),
-    row.followUps > 0 && t('admin.applications.followUps', { count: row.followUps }, row.followUps),
-  ].filter(Boolean).join(' · ')
-}
-
-/**
  * Says what comes next for an application; once closed, how it ended.
  * @param row The application.
  * @param words What translates and writes the dates.
@@ -77,4 +61,50 @@ export function datedActionText(action: string, date: string | null, writeDay: (
   const hasTime = values.time !== '00:00'
   if (days === 0) return t(`${texts}.${hasTime ? 'todayAt' : 'today'}`, values)
   return t(`${texts}.${hasTime ? 'dayAt' : 'day'}`, values)
+}
+
+/** How pressing an application is, in the order of the list (Spec 28, “The list”). */
+export const URGENCIES = ['now', 'later', 'whenever', 'closed'] as const
+export type Urgency = typeof URGENCIES[number]
+
+/**
+ * Says how pressing an application is. The list comes sorted the same way, so its groups never mix.
+ * @param row The application.
+ * @param daysAhead What counts the whole days from today.
+ * @returns `now` when its action is due today or late, `later` when it has a day to come, `whenever` when it has none.
+ */
+export function urgencyOf(row: Pick<ApplicationRow, 'status' | 'nextActionAt'>, daysAhead: AdminWords['daysAhead']): Urgency {
+  if (row.status === 'closed') return 'closed'
+  if (!row.nextActionAt) return 'whenever'
+  return daysAhead(row.nextActionAt) <= 0 ? 'now' : 'later'
+}
+
+/**
+ * Says the action of an application and its day apart, for the two lines of the list.
+ * @param row The application.
+ * @param words What translates and writes the dates.
+ * @returns “Relancer” and “depuis le 15/12”; how it ended once closed; no day when the action has none.
+ */
+export function nextActionParts(row: Pick<ApplicationRow, 'status' | 'outcome' | 'nextAction' | 'nextActionAt'>, words: AdminWords): { action: string, when: string, isLate: boolean } {
+  const { t, dayMonth, time, daysAhead } = words
+  if (row.outcome) return { action: t(`admin.applications.outcome.${row.outcome}`), when: '', isLate: false }
+  if (row.status === 'closed' || !row.nextAction) return { action: t('admin.applications.noAction'), when: '', isLate: false }
+  if (!row.nextActionAt) return { action: row.nextAction, when: '', isLate: false }
+  const days = daysAhead(row.nextActionAt)
+  const values = { day: dayMonth(row.nextActionAt), time: time(row.nextActionAt) }
+  // Midnight is a day without an hour: an action rarely has one, an interview always does.
+  const hasTime = values.time !== '00:00'
+  const key = days < 0 ? 'since' : `${days === 0 ? 'today' : 'day'}${hasTime ? 'At' : ''}`
+  return { action: row.nextAction, when: t(`admin.applications.when.${key}`, values), isLate: days < 0 }
+}
+
+/**
+ * Says how an application left, under the day it did.
+ * @param row The application.
+ * @param words What translates.
+ * @returns “e-mail du site · 1 relance”.
+ */
+export function sendingDetails(row: Pick<ApplicationRow, 'sentVia' | 'followUps'>, words: AdminWords): string {
+  const { t } = words
+  return [row.sentVia && t(`admin.applications.way.${row.sentVia}`), row.followUps > 0 && t('admin.applications.followUps', { count: row.followUps }, row.followUps)].filter(Boolean).join(' · ')
 }

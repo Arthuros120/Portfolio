@@ -1,69 +1,124 @@
 <script setup lang="ts" generic="Row extends { id: string }">
 // A list of the area: a table on a computer (mockup V2 `.tb`), one card per row on a phone, with the titles of the columns
-// as labels (board AdminCandidaturesMobile). Each cell is a slot named after its column.
-defineProps<{
+// as labels (board AdminCandidaturesMobile). Each cell is a slot named after its column. Its rows can come in groups, each
+// under its name: the rows must arrive sorted by group.
+const props = defineProps<{
   /** What the list holds, read aloud. */
   label: string
   columns: AdminColumn[]
   rows: readonly Row[]
-  /** The screen of a row: a button at its end on a computer, the whole card on a phone. */
+  /** The screen of a row: a button at its end and a click anywhere on it on a computer, the whole card on a phone. */
   to?: (row: Row) => string
   /** What that button does, read aloud: “Ouvrir la candidature …”. */
   openLabel?: (row: Row) => string
+  /** The group of a row, when the list has groups. */
+  groupOf?: (row: Row) => string
+  /** The name of a group. */
+  groupLabel?: (group: string) => string
 }>()
 defineSlots<Record<string, (props: { row: Row }) => unknown>>()
 const { t } = useI18n()
 const isPhone = useIsPhone()
 const RouteLink = resolveComponent('NuxtLink')
+
+/** The rows by group, in the order they came; one group without a name when the list has none. */
+const groups = computed(() => {
+  const found: { key: string, label: string, rows: Row[] }[] = []
+  for (const row of props.rows) {
+    const key = props.groupOf?.(row) ?? ''
+    if (found.at(-1)?.key !== key) found.push({ key, label: key && (props.groupLabel?.(key) ?? key), rows: [] })
+    found.at(-1)!.rows.push(row)
+  }
+  return found
+})
+
+/**
+ * Opens the screen of a row clicked anywhere but on what already does something.
+ * @param event The click.
+ * @param row The row.
+ */
+function openRow(event: MouseEvent, row: Row) {
+  if (!props.to || (event.target as Element).closest('a, button, input, label')) return
+  void navigateTo(props.to(row))
+}
 </script>
 
 <template>
-  <ul
+  <div
     v-if="isPhone"
-    class="cards"
-    :aria-label="label"
+    class="groups"
   >
-    <li
-      v-for="row in rows"
-      :key="row.id"
+    <template
+      v-for="group in groups"
+      :key="group.key"
     >
-      <component
-        :is="to ? RouteLink : 'div'"
-        :to="to?.(row)"
-        class="card"
+      <h2
+        v-if="group.label"
+        class="group"
       >
-        <span class="card__head">
-          <span
-            v-for="column in columns.filter(({ card }) => card)"
-            :key="column.key"
-            :class="`card__${column.card}`"
+        {{ group.label }}<span>{{ group.rows.length }}</span>
+      </h2>
+      <ul
+        class="cards"
+        :aria-label="group.label ? `${label}, ${group.label}` : label"
+      >
+        <li
+          v-for="row in group.rows"
+          :key="row.id"
+        >
+          <component
+            :is="to ? RouteLink : 'div'"
+            :to="to?.(row)"
+            class="card"
           >
-            <slot
-              :name="column.key"
-              :row="row"
-            />
-          </span>
-        </span>
-        <dl class="card__values">
-          <template
-            v-for="column in columns.filter(({ card }) => !card)"
-            :key="column.key"
-          >
-            <dt>{{ column.label }}</dt>
-            <dd>
+            <span class="card__head">
+              <span
+                v-for="column in columns.filter(({ card }) => card === 'title' || card === 'aside')"
+                :key="column.key"
+                :class="`card__${column.card}`"
+              >
+                <slot
+                  :name="column.key"
+                  :row="row"
+                />
+              </span>
+            </span>
+            <span
+              v-for="column in columns.filter(({ card }) => card === 'line')"
+              :key="column.key"
+              class="card__line"
+            >
               <slot
                 :name="column.key"
                 :row="row"
               />
-            </dd>
-          </template>
-        </dl>
-      </component>
-    </li>
-  </ul>
+            </span>
+            <dl
+              v-if="columns.some(({ card }) => !card)"
+              class="card__values"
+            >
+              <template
+                v-for="column in columns.filter(({ card }) => !card)"
+                :key="column.key"
+              >
+                <dt>{{ column.label }}</dt>
+                <dd>
+                  <slot
+                    :name="column.key"
+                    :row="row"
+                  />
+                </dd>
+              </template>
+            </dl>
+          </component>
+        </li>
+      </ul>
+    </template>
+  </div>
   <table
     v-else
     class="table"
+    :class="{ 'table--opening': to }"
     :aria-label="label"
   >
     <thead>
@@ -84,10 +139,25 @@ const RouteLink = resolveComponent('NuxtLink')
         </th>
       </tr>
     </thead>
-    <tbody>
+    <tbody
+      v-for="group in groups"
+      :key="group.key"
+    >
       <tr
-        v-for="row in rows"
+        v-if="group.label"
+        class="table__group"
+      >
+        <th
+          scope="rowgroup"
+          :colspan="columns.length + (to ? 1 : 0)"
+        >
+          {{ group.label }}<span>{{ group.rows.length }}</span>
+        </th>
+      </tr>
+      <tr
+        v-for="row in group.rows"
         :key="row.id"
+        @click="openRow($event, row)"
       >
         <td
           v-for="column in columns"
@@ -136,8 +206,50 @@ const RouteLink = resolveComponent('NuxtLink')
     text-align: left;
   }
 
-  tr:last-child td {
+  tbody:last-child tr:last-child td {
     border-bottom: 0;
+  }
+
+  .table__group th {
+    padding: 1rem 0.75rem 0.375rem;
+    background: none;
+    color: var(--ui-text-highlighted);
+    font-size: 0.84375rem;
+    font-weight: 700;
+
+    span {
+      margin-left: 0.375rem;
+      color: var(--ui-text-muted);
+      font-weight: 400;
+    }
+  }
+}
+
+// A click anywhere on a row opens it; the button at its end is what the keyboard reaches.
+.table--opening tbody tr:not(.table__group) {
+  cursor: pointer;
+
+  &:hover td {
+    background: var(--site-tint);
+  }
+}
+
+.groups {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.group {
+  margin: 0.375rem 0.125rem 0;
+  font-family: var(--font-sans);
+  color: var(--ui-text-highlighted);
+  font-size: 0.84375rem;
+  font-weight: 700;
+
+  span {
+    margin-left: 0.375rem;
+    color: var(--ui-text-muted);
+    font-weight: 400;
   }
 }
 
@@ -194,6 +306,11 @@ const RouteLink = resolveComponent('NuxtLink')
   :slotted(small) {
     margin-top: 1px;
   }
+}
+
+.card__line {
+  display: block;
+  font-size: 0.875rem;
 }
 
 .card__values {

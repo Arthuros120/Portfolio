@@ -5,8 +5,11 @@ export interface AdminColumn {
   label: string
   /** Its share of the table, `27%`. */
   width?: string
-  /** On a phone: the title of the card, or what stands at its right. The others go under, with their label. */
-  card?: 'title' | 'aside'
+  /**
+   * On a phone: the title of the card, what stands at its right, a line of its own under them, or nothing at all. The
+   * others go under, with their label.
+   */
+  card?: 'title' | 'aside' | 'line' | 'hidden'
   /** Its label is read aloud only. */
   isLabelHidden?: boolean
 }

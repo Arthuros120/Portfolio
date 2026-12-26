@@ -76,7 +76,7 @@ test('the text of an offer is text, and the notes save themselves', async ({ pag
   const dialog = page.getByRole('dialog')
   const html = '<img src=x onerror="document.title=\'pwned\'"><b>Poste</b>'
   await dialog.getByLabel('Texte de l’offre').fill(html)
-  await dialog.getByLabel('Adresse de l’offre').fill('https://entreprise-f.example/offre')
+  await dialog.getByLabel('Lien de l’annonce').fill('https://entreprise-f.example/offre')
   await dialog.getByRole('button', { name: 'Enregistrer' }).click()
   await expect(page.getByRole('link', { name: 'entreprise-f.example/offre' })).toHaveAttribute('rel', 'noopener noreferrer')
   await page.getByRole('button', { name: 'Relire' }).click()

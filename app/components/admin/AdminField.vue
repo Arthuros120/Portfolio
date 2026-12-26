@@ -11,6 +11,8 @@ const props = withDefaults(defineProps<{
   rows?: number
   /** The most characters it takes; shown beside the label once half of them are used. */
   limit?: number
+  /** Says beside the label that it can stay empty. */
+  optional?: boolean
   /** Shows the count from the first character. */
   alwaysCounted?: boolean
   /** What is wrong, said under the field. */
@@ -45,6 +47,10 @@ const hasCounter = computed(() => !!props.limit && (props.alwaysCounted || model
         v-if="hasCounter"
         class="field__counter"
       >{{ counter }}</span>
+      <span
+        v-else-if="optional"
+        class="field__optional"
+      >{{ t('admin.optional') }}</span>
     </span>
     <small
       v-if="hint"
@@ -108,6 +114,12 @@ const hasCounter = computed(() => !!props.limit && (props.alwaysCounted || model
   color: var(--ui-text-muted);
   font-family: var(--font-mono);
   font-size: 0.71875rem;
+  font-weight: 400;
+}
+
+.field__optional {
+  color: var(--ui-text-muted);
+  font-size: 0.75rem;
   font-weight: 400;
 }
 
