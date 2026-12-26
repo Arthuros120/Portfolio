@@ -31,6 +31,7 @@ onMounted(() => {
     <NuxtPage />
     <IdleFooter v-if="isPublic" />
     <TripLayer v-if="isPublic" />
+    <PageWave v-if="isPublic" />
     <LazyCookieNotice
       v-if="cookieNotice"
       @close="cookieNotice = false"
