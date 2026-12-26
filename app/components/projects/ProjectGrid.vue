@@ -33,7 +33,9 @@ const OPENING = 450
 /**
  * Shows every project and moves the focus to the first one that was hidden, where the reading goes on. The area opens
  * from the height it had, button included, so the sections below slide instead of jumping (Spec 05, decision 99): the
- * one animation of a height on the site, short enough for its shifts not to count (CLS, Spec 18).
+ * one animation of a height on the site, short enough for its shifts not to count (CLS, Spec 18). The browser's scroll
+ * anchoring waits meanwhile: a recent Safari sometimes follows an element the opening moves, and the page jumps by the
+ * button's height.
  */
 async function showAll() {
   const grid = cards.value
@@ -41,6 +43,8 @@ async function showAll() {
   if (!grid || !section) return
   const moves = !motionReduced()
   const folded = moves ? section.offsetHeight : 0
+  const page = document.documentElement.style
+  if (moves) page.overflowAnchor = 'none'
   unfolded.value = moves
   expanded.value = true
   await nextTick()
@@ -48,10 +52,12 @@ async function showAll() {
   if (!moves) return
   const height = grid.offsetHeight
   const start = height - (section.offsetHeight - folded)
-  grid.animate(
+  const opening = grid.animate(
     [{ height: `${start}px`, overflow: 'clip' }, { height: `${height}px`, overflow: 'clip' }],
     { duration: OPENING, easing: 'cubic-bezier(.2, .8, .2, 1)' },
   )
+  // Also when the page is left halfway, which cancels the animation.
+  for (const end of ['finish', 'cancel']) opening.addEventListener(end, () => page.removeProperty('overflow-anchor'))
 }
 
 /**
