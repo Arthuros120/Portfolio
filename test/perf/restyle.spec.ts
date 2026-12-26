@@ -117,5 +117,7 @@ test('the bottom of the page at rest', async ({ page, browser }) => {
   await openHome(page)
   await scrollPage(page, 0, 1, 60)
   await page.waitForTimeout(2000)
-  note('bottom at rest', await countWork(browser, () => page.waitForTimeout(3000)))
+  const work = await countWork(browser, () => page.waitForTimeout(3000))
+  note('bottom at rest', work)
+  expect(work.paints).toBe(0)
 })

@@ -30,6 +30,7 @@ const minimap = useTemplateRef<{ $el: HTMLElement, moveBoat: (progress: number) 
 let motion: SceneMotion = { portShift: 0, portPresence: 1, progress: 0 }
 const timeline = computed(() => computeTimeline(props.stops))
 const { reduced } = useA11y()
+const away = useOutOfView(root)
 const { status, drawn, sailTo, wind, windAt } = useSceneEngine(canvas, {
   stops: () => props.stops,
   reduced,
@@ -137,6 +138,7 @@ function raiseWind(event: MouseEvent) {
       :data-position="status.position"
       :data-busy="status.busy"
       :data-drawn="drawn"
+      :data-away="away"
       tabindex="-1"
     >
       <canvas

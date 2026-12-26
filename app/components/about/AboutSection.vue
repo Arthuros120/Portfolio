@@ -11,6 +11,8 @@ const lang = useLang()
 const cards = computed(() => props.interests?.interests ?? [])
 // The account's name, as the link shows it (“@la_couleuvre_night”).
 const handle = computed(() => `@${props.instagram?.replace(/\/+$/, '').split('/').pop()}`)
+const interestCards = useTemplateRef<HTMLElement>('interestCards')
+const away = useOutOfView(interestCards)
 </script>
 
 <template>
@@ -32,7 +34,9 @@ const handle = computed(() => `@${props.instagram?.replace(/\/+$/, '').split('/'
           {{ props.interests.about[lang] }}
         </p>
         <ul
+          ref="interestCards"
           class="about__cards"
+          :data-away="away"
           :aria-label="t('about.interests')"
         >
           <li

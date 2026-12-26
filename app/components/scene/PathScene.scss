@@ -86,7 +86,7 @@
   // Sky and sea before the first frame.
   background: linear-gradient(var(--scene-day-sky-1), var(--scene-day-sky-3) 60%, var(--scene-day-sea-1) 60%, var(--scene-day-sea-5));
 
-  :global(.dark) & {
+  .dark & {
     background: linear-gradient(var(--scene-night-sky-1), var(--scene-night-sky-3) 60%, var(--scene-night-sea-1) 60%, var(--scene-night-sea-5));
   }
 }
@@ -187,6 +187,11 @@
   &--invite {
     animation: path-scene-invite 3s ease-in-out 1s infinite;
   }
+}
+
+// Out of view, the endless loops of the scene's controls wait (issue 230); the canvas does the same in the engine.
+.path-scene[data-away="true"] .path-scene__sail-button {
+  animation-play-state: paused;
 }
 
 @keyframes path-scene-invite {
