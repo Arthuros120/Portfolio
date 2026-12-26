@@ -97,9 +97,9 @@ Off until the repository variable `ENABLE_PRIVATE_AREA` is `true`, which only Ar
 
 **First sign-in, or every passkey lost:**
 
-1. `openssl rand -hex 32` gives a setup token. Keep it at hand, and put `{"NUXT_ADMIN_SETUP_TOKEN":"<token>"}` in the secret `PRIVATE_AREA_SECRETS` of the GitHub environment `production`, which no pull request can read.
+1. `openssl rand -hex 32` gives a setup token. Keep it at hand, and put `{"NUXT_ADMIN_SETUP_TOKEN":"<token>"}`, beside `NUXT_ANTHROPIC_API_KEY` if it is used, in the secret `PRIVATE_AREA_SECRETS` of the GitHub environment `production`, which no pull request can read.
 2. Run the workflow on `main` and approve it, then open `/admin/setup`, paste the token and register the passkey.
-3. Delete the secret and run the workflow again: the page answers 404 from then on.
+3. Take the token out of the secret and run the workflow again: the page answers 404 from then on. The secret is one JSON object, which GitHub never shows again: when it also holds `NUXT_ANTHROPIC_API_KEY`, write it again with that key alone; delete it only when the token was all it held.
 
 **Secrets**, all in Secret Manager under `/portfolio-production`, and in the Terraform state, whose bucket is private:
 
