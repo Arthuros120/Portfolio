@@ -113,6 +113,82 @@ projects:
         alt: { fr: "On cherche des lieux par type et par rayon, et la carte montre la zone.", en: "Searching for locations by type and radius, with the area shown on the map." }
       - image: /projects/lifespanning/manager-dashboard.webp
         alt: { fr: "Ce que voit un gérant : son tableau de bord et ses lieux.", en: "What a manager sees: their dashboard and their locations." }
+  - id: ecran-cnc
+    title: { fr: "Écran CNC", en: "CNC screen" }
+    kind: { fr: "Application embarquée", en: "Embedded application" }
+    frame: { fr: "projet personnel", en: "personal project" }
+    summary:
+      fr: "Un petit écran tactile qui guide mon père, étape par étape, pour usiner une pièce avec sa CNC. Avant, il passait par une carte SD et des commandes G-code, et un réglage oublié pouvait fausser la hauteur de la fraise."
+      en: "A small touch screen that guides my father, step by step, through machining a part on his CNC. Before that he used an SD card and G-code commands, and one forgotten setting could throw off the height of the cutter."
+    description:
+      fr: |
+        J’ai offert un Raspberry Pi à mon père en décembre 2026 pour piloter sa petite CNC avec le logiciel gSender. Son interface était illisible sur un écran de 800 × 480, alors je lui ai fait une application à côté, avec de gros boutons et une seule chose à faire par écran.
+
+        - J’ai choisi le matériel et le logiciel, défini le besoin, les écrans et les règles de sécurité, puis testé sur la machine. Le code a été écrit avec Claude.
+        - La préparation est guidée : prise d’origine, position de la pièce, test du contact, palpage de la hauteur. « Démarrer » reste bloqué tant qu’une étape manque ou si le fichier descend trop bas.
+        - Les boutons qui font bouger la machine se maintiennent 0,8 seconde, et gSender garde toujours la main. L’écran se branche à côté, comme un client de plus.
+        - L’application est écrite en Rust avec egui. La machine y est dessinée en 3D et suit la position de la vraie. Les mises à jour arrivent par GitHub, avec retour à la version précédente si la nouvelle ne démarre pas.
+        - Elle a été essayée sur la CNC de mon père, qui en est ravi. Les fonctions sont venues petit à petit, selon ses besoins et ses habitudes. Le code est public : [github.com/Arthuros120/ecran-cnc](https://github.com/Arthuros120/ecran-cnc).
+      en: |
+        In December 2026 I gave my father a Raspberry Pi to run his small CNC with the gSender software. Its interface was unreadable on an 800 × 480 screen, so I made him an app that sits next to it, with large buttons and one thing to do per screen.
+
+        - I chose the hardware and the software, defined the need, the screens and the safety rules, then tested on the machine. The code was written with Claude.
+        - Setup is guided: homing, position of the part, contact test, height probing. “Start” stays locked while a step is missing or if the file cuts too deep.
+        - Buttons that move the machine must be held for 0.8 seconds, and gSender always stays in control. The screen connects alongside it, as one more client.
+        - The app is written in Rust with egui. The machine is drawn in 3D and follows the position of the real one. Updates come from GitHub, and the previous version comes back if the new one does not start.
+        - It was tried on my father’s CNC, and he is delighted with it. Features came little by little, from his needs and habits. The code is public: [github.com/Arthuros120/ecran-cnc](https://github.com/Arthuros120/ecran-cnc).
+    stack: [rust, github-actions]
+    media:
+      - video: /projects/ecran-cnc/tour.mp4
+        poster: /projects/ecran-cnc/tour-poster.webp
+        captions: { fr: /projects/ecran-cnc/tour.fr.vtt, en: /projects/ecran-cnc/tour.en.vtt }
+        alt:
+          fr: "Le parcours complet sur l’écran tactile, du choix du fichier à la pièce terminée, avec la machine en 3D qui bouge à côté."
+          en: "The whole path on the touch screen, from choosing the file to the finished part, with the 3D machine moving beside it."
+      - image: /projects/ecran-cnc/home.webp
+        alt:
+          fr: "L’accueil montre la machine en 3D, sa position et un gros bouton pour préparer l’usinage."
+          en: "The home screen shows the machine in 3D, its position and a large button to prepare the job."
+      - image: /projects/ecran-cnc/file-picker.webp
+        alt:
+          fr: "La liste des fichiers à usiner, avec le tracé et les dimensions de celui qui est choisi."
+          en: "The list of files to machine, with the toolpath and size of the selected one."
+      - image: /projects/ecran-cnc/guided-setup.webp
+        alt:
+          fr: "La première étape de la préparation demande de dégager la machine avant de chercher son origine."
+          en: "The first setup step asks to clear the machine before finding its origin."
+      - image: /projects/ecran-cnc/jog-wheel.webp
+        alt:
+          fr: "Une roue à huit directions sert à amener la fraise au coin de la pièce."
+          en: "An eight-direction wheel moves the cutter to the corner of the part."
+      - image: /projects/ecran-cnc/contact-test.webp
+        alt:
+          fr: "L’écran confirme que la cale touche bien la fraise avant de mesurer la hauteur."
+          en: "The screen confirms that the plate touches the cutter before measuring the height."
+      - image: /projects/ecran-cnc/ready-to-start.webp
+        alt:
+          fr: "Toutes les étapes sont cochées, la profondeur est vérifiée et le bouton Démarrer est disponible."
+          en: "Every step is ticked, the depth is checked and the Start button is available."
+      - image: /projects/ecran-cnc/machining.webp
+        alt:
+          fr: "Pendant l’usinage, l’écran vert affiche l’avancement, le temps restant et le tracé."
+          en: "While machining, the green screen shows the progress, the time left and the toolpath."
+      - image: /projects/ecran-cnc/paused.webp
+        alt:
+          fr: "En pause, l’écran devient jaune et rappelle que la broche peut encore tourner."
+          en: "When paused, the screen turns yellow and warns that the spindle may still be spinning."
+      - image: /projects/ecran-cnc/alarm.webp
+        alt:
+          fr: "En cas d’alarme, l’écran rouge dit ce qui s’est passé et quoi faire, en trois étapes."
+          en: "On an alarm, the red screen says what happened and what to do, in three steps."
+      - image: /projects/ecran-cnc/saved-configurations.webp
+        alt:
+          fr: "Les réglages de la machine sont gardés en versions, avec ce qui changerait en remettant une ancienne."
+          en: "The machine settings are kept as versions, showing what would change when an old one is restored."
+      - image: /projects/ecran-cnc/winch-hatch.webp
+        alt:
+          fr: "Une trappe ronde sur charnière, dans une plaque transparente, faite avec la CNC pour un treuil."
+          en: "A round hinged hatch in a clear panel, made with the CNC for a winch."
   - id: cashba
     title: { fr: "CashBah", en: "CashBah" }
     kind: { fr: "Application web (PWA)", en: "Web application (PWA)" }

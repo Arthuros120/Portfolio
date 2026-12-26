@@ -90,7 +90,7 @@ skills:
     blurb: { fr: "L’agent de bureau de SetAi, et deux autres applications Tauri restées à quai.", en: "SetAi’s desktop agent, and two other Tauri apps that never left the harbour." }
     icon: rust
     since: "2025-12"
-    projects: [setai]
+    projects: [setai, ecran-cnc]
   - id: csharp
     category: languages
     label: "C#"
@@ -276,7 +276,7 @@ skills:
     blurb: { fr: "Tests et images Docker de mes projets personnels.", en: "Tests and Docker images for my personal projects." }
     icon: github-actions
     since: "2024-12"
-    projects: [cashba, setai, runningmap]
+    projects: [cashba, setai, runningmap, ecran-cnc]
   - id: azure
     category: cloud
     label: "Azure"
