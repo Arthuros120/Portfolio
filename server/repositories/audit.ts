@@ -26,12 +26,12 @@ export async function lastAuditEntries(result: AuditResult, limit: number): Prom
 }
 
 /**
- * Tells whether a browser already signed in, or registered a passkey, in the twelve months the log is kept.
+ * Tells whether a browser already signed in, or saved a passkey or the password, in the twelve months the log is kept.
  * @param browser Its label.
  * @returns True when it did.
  */
 export async function isKnownBrowser(browser: string): Promise<boolean> {
-  return await useDatabase().$count(auditLog, and(eq(auditLog.browser, browser), eq(auditLog.result, 'ok'), inArray(auditLog.action, ['session.opened', 'passkey.added']))) > 0
+  return await useDatabase().$count(auditLog, and(eq(auditLog.browser, browser), eq(auditLog.result, 'ok'), inArray(auditLog.action, ['session.opened', 'passkey.added', 'password.opened', 'password.saved']))) > 0
 }
 
 /**

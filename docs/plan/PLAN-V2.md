@@ -287,6 +287,7 @@ Every board of the V2 and the issue that must match it. The nine boards drawn by
 | V2 : espace privé | `AdminVide` | V2-21 |
 | V2 : espace privé | `Connexion` | V2-19 |
 | V2 : espace privé | `ConnexionMobile` | V2-19 |
+| V2 : espace privé | `ConnexionMotDePasse` | V2-19 |
 | V2 : espace privé | `Installation` | V2-19 |
 | V2 : lettres | `AdminLettre` | V2-35 |
 | V2 : lettres | `AdminLettreIA` | V2-36 |

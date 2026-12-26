@@ -29,6 +29,13 @@
       "when": 1798212491917,
       "tag": "0003_composer",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798290062351,
+      "tag": "0004_password_sign_in",
+      "breakpoints": true
     }
   ]
 }

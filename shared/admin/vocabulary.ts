@@ -46,6 +46,7 @@ export const AUDIT_RESULTS = ['ok', 'refused'] as const
 /** What the audit log records (Spec 21, “Audit and alerts”). */
 export const AUDIT_ACTIONS = [
   'setup.used', 'passkey.added', 'passkey.removed', 'passkey.counter-went-back',
+  'password.saved', 'password.removed', 'password.opened', 'password.confirmed', 'password.code-refused',
   'session.opened', 'session.confirmed', 'session.closed', 'session.revoked',
   'mail.sent', 'contact.exported', 'contact.deleted', 'contact.objected', 'application.deleted', 'letter.drafted', 'data.purged',
 ] as const

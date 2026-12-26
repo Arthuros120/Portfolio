@@ -10,7 +10,7 @@ const AREA_OFF = 'http://localhost:4174'
 const JSON_HEADERS = { 'origin': 'http://localhost:4173', 'sec-fetch-site': 'same-origin', 'content-type': 'application/json' }
 
 test('every route of the API answers 401, whatever its address looks like', async ({ request }) => {
-  const paths = adminRoutes().filter(({ path }) => !/(?:authenticate|register)$/.test(path)).map(({ path, method }) => ({ path, method }))
+  const paths = adminRoutes().filter(({ path }) => !/auth\/(?:authenticate|register|password|register-password)$/.test(path)).map(({ path, method }) => ({ path, method }))
   const unknown = ['/api/admin', '/api/admin/unknown', '/API/admin/auth/session', '/api//admin/auth/session', '/api/%61dmin/auth/session'].map(path => ({ path, method: 'get' }))
   for (const { path, method } of [...paths, ...unknown]) {
     const answer = await request.fetch(path, { method, headers: JSON_HEADERS })

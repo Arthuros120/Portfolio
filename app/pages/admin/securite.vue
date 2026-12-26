@@ -1,22 +1,27 @@
 <script setup lang="ts">
 import { PASSKEY_LABEL_LENGTH } from '#shared/admin/security'
 import type { AuditAnswer, PasskeyRow, SessionRow } from '#shared/admin/security'
+import type { PasswordStatus } from '#shared/admin/passwordSignIn'
 
-// The security screen (Spec 21, flows 5 and 6; mockup V2 board AdminSecurite): the passkeys, the open sessions and the
-// end of the audit log. Every change asks for a recent check of the passkey, which `request` handles.
+// The security screen (Spec 21, flows 5, 6 and 8; mockup V2 board AdminSecurite): the passkeys, the password and its
+// codes, the open sessions and the end of the audit log. Every change asks for a recent check of the passkey, which `request` handles.
 const { t } = useI18n()
 const { day, short, moment, ago } = useAdminDate()
 const { request, signOutEverywhere } = useAdminArea()
 const passkeys = useAdminData<PasskeyRow[]>('passkeys')
 const sessions = useAdminData<SessionRow[]>('sessions')
 const audit = useAdminData<AuditAnswer>('audit')
-const parts = [passkeys, sessions, audit]
+const password = useAdminData<PasswordStatus>('password')
+const parts = [passkeys, sessions, audit, password]
 const state = computed(() => (['failed', 'loading'] as const).find(name => parts.some(part => part.state.value === name)) ?? 'ready')
 
-/** Reads the three parts again: a change in one also shows in the log. */
+/** Reads every part again: a change in one also shows in the log. */
 async function reload() {
   await Promise.all(parts.map(part => part.load()))
 }
+
+/** The changes asked before they are made, by the name of their texts. */
+type Change = 'removing' | 'revoking' | 'leaving' | 'password.removing'
 
 const label = ref('')
 const isAdding = ref(false)
@@ -28,8 +33,26 @@ async function add() {
   await reload()
 }
 
+const savedPassword = computed(() => password.data.value?.saved ?? null)
+const passwordText = computed(() => {
+  const saved = savedPassword.value
+  if (!saved) return ''
+  if (saved.isClosed) return t('admin.security.password.closed')
+  return t(`admin.security.password.${saved.lastUsedAt ? 'used' : 'unused'}`, { created: day(saved.createdAt), used: saved.lastUsedAt ? moment(saved.lastUsedAt) : '' })
+})
+const typed = ref(emptyPassword())
+const isSettingPassword = ref(false)
+// A new key each time: the one shown before may have been saved in an app, or seen.
+watch(isSettingPassword, () => (typed.value = emptyPassword()))
+
+/** Saves the password and its codes in place of the former ones. */
+async function savePassword() {
+  await registerPassword(request, typed.value)
+  await reload()
+}
+
 /** What the confirmation dialog is about; kept while it closes, so that its words stay. */
-const change = shallowRef<{ name: 'removing' | 'revoking' | 'leaving', values: Record<string, string>, run: () => Promise<void> }>()
+const change = shallowRef<{ name: Change, values: Record<string, string>, run: () => Promise<void> }>()
 const isConfirming = ref(false)
 
 /**
@@ -38,7 +61,7 @@ const isConfirming = ref(false)
  * @param values What they name.
  * @param run What it does.
  */
-function ask(name: 'removing' | 'revoking' | 'leaving', values: Record<string, string>, run: () => Promise<void>) {
+function ask(name: Change, values: Record<string, string>, run: () => Promise<void>) {
   change.value = { name, values, run }
   isConfirming.value = true
 }
@@ -110,6 +133,36 @@ const columns = computed<AdminColumn[]>(() => [
         />
         <p class="security__note">
           {{ t('admin.security.passkeys.advice') }}
+        </p>
+        <h3 class="security__part">
+          {{ t('admin.security.password.title') }}
+        </h3>
+        <ul
+          v-if="savedPassword"
+          class="security__rows"
+        >
+          <AdminRow
+            :title="t('admin.security.password.row')"
+            :text="passwordText"
+          >
+            <AdminButton
+              v-if="passkeys.data.value?.length"
+              small
+              :label="t('admin.security.passkeys.remove')"
+              :aria-label="t('admin.security.password.removeNamed')"
+              @click="ask('password.removing', {}, () => remove('password'))"
+            />
+          </AdminRow>
+        </ul>
+        <AdminButton
+          class="security__action"
+          small
+          :icon="savedPassword ? 'lock' : 'plus'"
+          :label="t(`admin.security.password.${savedPassword ? 'change' : 'add'}`)"
+          @click="isSettingPassword = true"
+        />
+        <p class="security__note">
+          {{ t('admin.security.password.advice') }}
         </p>
       </AdminPanel>
       <AdminPanel
@@ -200,6 +253,19 @@ const columns = computed<AdminColumn[]>(() => [
       />
     </AdminConfirm>
     <AdminConfirm
+      v-model:open="isSettingPassword"
+      :title="t('admin.security.password.title')"
+      :action="t('admin.password.save')"
+      icon="lock"
+      :failure="t('admin.security.password.failure')"
+      :run="savePassword"
+    >
+      <p class="security__text">
+        {{ t('admin.security.password.text') }}
+      </p>
+      <AdminPasswordSetup v-model="typed" />
+    </AdminConfirm>
+    <AdminConfirm
       v-if="change"
       v-model:open="isConfirming"
       :title="t(`admin.security.${change.name}.title`)"
@@ -232,6 +298,14 @@ const columns = computed<AdminColumn[]>(() => [
 
 .security__action {
   margin-top: 0.75rem;
+}
+
+.security__part {
+  margin: 1.25rem 0 0.5rem;
+  color: var(--ui-text-highlighted);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .admin .security__note {
