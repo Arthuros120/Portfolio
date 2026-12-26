@@ -88,7 +88,7 @@ export function updateSimulation(view: SceneView, seconds: number, voyage: Voyag
 }
 
 /**
- * Whether nothing moves but the sea at rest: the loop then draws every other frame, about 30 per second (Spec 04).
+ * Whether nothing moves but the sea at rest: the loop then draws about 30 frames per second (Spec 04).
  * @param simulation The simulation.
  * @returns True when the scene is calm.
  */

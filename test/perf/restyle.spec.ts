@@ -74,14 +74,20 @@ test('a crossing', async ({ page, browser }) => {
   note('crossing', { ...work, frames, restyledPerFrame: Math.round(work.restyled / frames) })
 })
 
-test('the scene at rest', async ({ page }) => {
+test('the scene at rest draws 30 frames per second at most', async ({ page }) => {
   await openHome(page)
+  // At the port the demonstration's gust comes and goes, at full pace: at a step, only the sea moves.
+  await page.locator('.path-scene__sail-button').click()
+  await expect(page.locator('.path-scene[data-position="1"][data-busy="false"]')).toBeVisible({ timeout: 20_000 })
+  await page.waitForTimeout(5000)
   const framesDrawn = await countSceneFrames(page)
   const start = Date.now()
   await page.waitForTimeout(3000)
   const perSecond = Math.round(await framesDrawn() / ((Date.now() - start) / 1000))
   note('scene at rest', { perSecond })
   expect(perSecond).toBeGreaterThan(0)
+  // One more than 30: the count and the clock do not start together.
+  expect(perSecond).toBeLessThanOrEqual(31)
 })
 
 test('the bottom of the page at rest', async ({ page, browser }) => {
