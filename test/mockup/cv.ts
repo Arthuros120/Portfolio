@@ -142,6 +142,10 @@ const area: Entry = {
   ],
 }
 
+/** The photo stands where the board has the name, which moves beside it. */
+const beside: KnownDifference[] = ['name', 'role']
+  .map(pair => ({ pair, properties: ['x', 'width'], reason: 'His photo is at the left of the name, chosen by Arthur (decision 116)' }))
+
 /** The sheets of the CVs (issue 245), on the pages they are printed from, and the list of the site. */
 export const cvEntries: Entry[] = [
   formats,
