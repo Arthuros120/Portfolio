@@ -17,6 +17,8 @@ export default defineNuxtConfig({
       suppressionKey: 'development',
       adminSetupToken: 'setup-token-of-the-development-server-only-0000',
       adminOrigin: 'http://localhost:3000',
+      // Safari keeps no Secure cookie from http://localhost, and the prefix `__Host-` asks for one (WebKit bug 232088).
+      session: { name: 'development-session', cookie: { secure: false } },
       mail: { from: 'bonjour@site.example', folder: '.mails' },
     },
   },
